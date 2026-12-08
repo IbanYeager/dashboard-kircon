@@ -1536,6 +1536,15 @@
         }
       };
       const curYr = String(STATE.year || '2026');
+      const MONTHLY_MARKET_ISSUES_2025 = {
+        Sep: {
+          label: 'September 2025',
+          title: 'Pelemahan Daya Beli & Koreksi Retail Nasional',
+          desc: 'Menurut Gaikindo, penjualan retail nasional September 2025 turun -4,2% MoM (63.723 unit) dan anjlok -12,2% YoY akibat tekanan ekonomi & melemahnya daya beli masyarakat.',
+          source: 'Gaikindo / Kabarbisnis / CNN'
+        }
+      };
+      const activeIssuesByYear = curYr === '2025' ? MONTHLY_MARKET_ISSUES_2025 : (curYr === '2026' ? MONTHLY_MARKET_ISSUES_2026 : {});
 
       charts.salesMonthly = new Chart(ctxSalesMonthly, {
         type: 'bar',
@@ -1588,12 +1597,12 @@
                   return ' Aktual: ' + u + ' Unit (' + ach + '%, GAP: ' + (gap >= 0 ? '+' : '') + gap + ' Unit)';
                 },
                 afterBody: (items) => {
-                  if (!items || !items.length || curYr !== '2026') return [];
+                  if (!items || !items.length) return [];
                   const idx = items[0].dataIndex;
                   const mKey = periodMonths[idx];
                   const u = monthlyUnits[idx];
                   const tgt = targets[idx];
-                  const issue = MONTHLY_MARKET_ISSUES_2026[mKey];
+                  const issue = activeIssuesByYear[mKey];
                   if (u > 0 && u < tgt && issue) {
                     return ['', 'Issue Pasar: ' + issue.title, issue.desc + ' (' + issue.source + ')'];
                   }
@@ -1651,6 +1660,37 @@
           }
         ];
 
+        const QUARTERLY_ISSUES_2025 = [
+          {
+            q: 'Q1',
+            label: 'Q1 (Jan–Mar)',
+            months: ['Jan', 'Feb', 'Mar'],
+            issue: 'Tekanan ekonomi awal tahun & pelemahan daya beli membuat penjualan nasional terkoreksi sekitar -4,7% YoY (210.766 unit retail nasional).',
+            source: 'Gaikindo / Oto'
+          },
+          {
+            q: 'Q2',
+            label: 'Q2 (Apr–Jun)',
+            months: ['Apr', 'May', 'Jun'],
+            issue: 'Perlambatan penjualan nasional pasca-Lebaran akibat pergeseran prioritas pengeluaran masyarakat (182.012 unit retail nasional).',
+            source: 'Gaikindo / Indo-Drive'
+          },
+          {
+            q: 'Q3',
+            label: 'Q3 (Jul–Sep)',
+            months: ['Jul', 'Aug', 'Sep'],
+            issue: 'Mulai membaik lewat stimulus GIIAS 2025, namun September terkoreksi -4,2% MoM (-12,2% YoY retail nasional) akibat tekanan daya beli.',
+            source: 'Gaikindo / Kabarbisnis / CNN'
+          },
+          {
+            q: 'Q4',
+            label: 'Q4 (Okt–Des)',
+            months: ['Oct', 'Nov', 'Dec'],
+            issue: 'Lonjakan tertinggi tahun 2025 (247.766 unit retail nasional) didorong pameran GJAW 2025 & promo akhir tahun Desember.',
+            source: 'Gaikindo / Detik / Kontan'
+          }
+        ];
+
         const monthActMap = {};
         const monthTgtMap = {};
         periodMonths.forEach((m, idx) => {
@@ -1659,8 +1699,9 @@
         });
 
         let quarterlyHtml = '';
-        if (curYr === '2026') {
-          const qCards = QUARTERLY_ISSUES_2026.map(qInfo => {
+        const qListForYear = curYr === '2025' ? QUARTERLY_ISSUES_2025 : (curYr === '2026' ? QUARTERLY_ISSUES_2026 : []);
+        if (qListForYear.length > 0) {
+          const qCards = qListForYear.map(qInfo => {
             const activeMs = qInfo.months.filter(m => (monthActMap[m] || 0) > 0);
             if (activeMs.length === 0) return '';
             const evalMs = activeMs.length < qInfo.months.length ? activeMs : qInfo.months;
@@ -1697,7 +1738,7 @@
             quarterlyHtml = `
               <div style="margin-bottom: 8px;">
                 <div style="font-size:10.5px; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:5px;">
-                  <i class="fa-solid fa-layer-group" style="margin-right:4px; color:#0284c7;"></i>Capaian &amp; Issue Per Kuartal (Q1–Q4 2026)
+                  <i class="fa-solid fa-layer-group" style="margin-right:4px; color:#0284c7;"></i>Capaian &amp; Issue Per Kuartal (Q1–Q4 ${curYr})
                 </div>
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:6px;">
                   ${qCards}
@@ -1712,9 +1753,9 @@
           .filter(item => item.u > 0 && item.u < item.tgt);
 
         let monthlyHtml = '';
-        if (curYr === '2026' && belowMonths.length > 0) {
+        if (belowMonths.length > 0 && Object.keys(activeIssuesByYear).length > 0) {
           const cardsHtml = belowMonths.map(item => {
-            const info = MONTHLY_MARKET_ISSUES_2026[item.m];
+            const info = activeIssuesByYear[item.m];
             if (!info) return '';
             const gap = item.u - item.tgt;
             return `
@@ -2297,24 +2338,65 @@
       });
     }
 
-    let ds = window._foaDistricts30Cache || null;
-    if (!ds) {
+    const yr = String(STATE.year || '2026');
+    const load2026 = async () => {
+      if (window._foaDistricts30Cache2026) return window._foaDistricts30Cache2026;
       try {
         const lsRaw = localStorage.getItem('tunas_cabang_sync_v2_districts30');
         if (lsRaw) {
           const parsed = JSON.parse(lsRaw);
-          if (parsed && Array.isArray(parsed.districts)) ds = parsed;
+          if (parsed && Array.isArray(parsed.districts)) {
+            window._foaDistricts30Cache2026 = parsed;
+            return parsed;
+          }
         }
       } catch (e) {}
-    }
-    if (!ds) {
       try {
         const res = await fetch('data/districts_monthly_sales_30.json?v=' + Date.now());
-        if (res.ok) ds = await res.json();
+        if (res.ok) {
+          const d = await res.json();
+          window._foaDistricts30Cache2026 = d;
+          return d;
+        }
       } catch (e) {}
+      return null;
+    };
+
+    const load2025 = async () => {
+      if (window._foaDistricts30Cache2025) return window._foaDistricts30Cache2025;
+      try {
+        const res = await fetch('data/districts_monthly_sales_30_2025.json?v=' + Date.now());
+        if (res.ok) {
+          const d = await res.json();
+          window._foaDistricts30Cache2025 = d;
+          return d;
+        }
+      } catch (e) {}
+      return null;
+    };
+
+    let ds = null;
+    if (yr === '2025') {
+      ds = await load2025();
+    } else if (yr === 'all') {
+      const [d25, d26] = await Promise.all([load2025(), load2026()]);
+      if (d25 && d26) {
+        ds = {
+          activeMonths: (d25.activeMonths || 12) + (d26.activeMonths || 11),
+          districts: d26.districts.map(d => {
+            const m25 = (d25.districts.find(x => x.name === d.name) || {}).monthly || {};
+            const mergedMonthly = {};
+            UPPER_MONTHS.forEach(m => { mergedMonthly[m] = ((d.monthly && d.monthly[m]) || 0) + (m25[m] || 0); });
+            return { name: d.name, isFoa: d.isFoa, monthly: mergedMonthly };
+          })
+        };
+      } else {
+        ds = d26 || d25;
+      }
+    } else {
+      ds = await load2026();
     }
     if (!ds || !Array.isArray(ds.districts)) return;
-    window._foaDistricts30Cache = ds;
 
     const enriched = ds.districts.map(d => {
       const total = UPPER_MONTHS.reduce((s, m) => s + ((d.monthly && d.monthly[m]) || 0), 0);
