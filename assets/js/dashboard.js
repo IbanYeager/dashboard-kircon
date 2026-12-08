@@ -1620,10 +1620,98 @@
 
       const issuesBox = document.getElementById('monthly-sales-issues-box');
       if (issuesBox) {
+        const QUARTERLY_ISSUES_2026 = [
+          {
+            q: 'Q1',
+            label: 'Q1 (Jan–Mar)',
+            months: ['Jan', 'Feb', 'Mar'],
+            issue: 'Normalisasi awal tahun pasca promo Desember (retail nasional Jan -28,7% MoM) & libur panjang/cuti bersama Idul Fitri di Maret yang memangkas hari kerja efektif (retail nasional Mar -14,8% MoM).',
+            source: 'Gaikindo / Kompas'
+          },
+          {
+            q: 'Q2',
+            label: 'Q2 (Apr–Jun)',
+            months: ['Apr', 'May', 'Jun'],
+            issue: 'Transisi pemulihan logistik pasca-Lebaran (Apr), ricuh aksi May Day 1 Mei di Bandung, banyak libur nasional Mei, fluktuasi rupiah & penyesuaian BBM (retail Mei -5,1% MoM), lalu rebound kuat di Juni.',
+            source: 'Gaikindo / Liputan6 / Kompas'
+          },
+          {
+            q: 'Q3',
+            label: 'Q3 (Jul–Sep)',
+            months: ['Jul', 'Aug', 'Sep'],
+            issue: 'Didorong momentum pameran GIIAS 2026 (akhir Jul–Agu) & peluncuran model EV/Hybrid baru yang mencetak puncak penjualan YTD di Agustus (83.422 retail nasional), meski September terkoreksi tipis -2,6% MoM.',
+            source: 'Gaikindo / Bisnis / Detik'
+          },
+          {
+            q: 'Q4',
+            label: 'Q4 (Okt–Des)',
+            months: ['Oct', 'Nov', 'Dec'],
+            issue: 'Tren akhir tahun solid ditopang pameran Gaikindo Auto Week (GAW) 2026 November & promo tutup tahun; akumulasi nasional Jan–Nov mencapai 99,48% dari target tahunan 850 ribu unit.',
+            source: 'Gaikindo / Bisnis / Detik'
+          }
+        ];
+
+        const monthActMap = {};
+        const monthTgtMap = {};
+        periodMonths.forEach((m, idx) => {
+          monthActMap[m] = monthlyUnits[idx] || 0;
+          monthTgtMap[m] = targets[idx] || 0;
+        });
+
+        let quarterlyHtml = '';
+        if (curYr === '2026') {
+          const qCards = QUARTERLY_ISSUES_2026.map(qInfo => {
+            const activeMs = qInfo.months.filter(m => (monthActMap[m] || 0) > 0);
+            if (activeMs.length === 0) return '';
+            const evalMs = activeMs.length < qInfo.months.length ? activeMs : qInfo.months;
+            const qAct = evalMs.reduce((s, m) => s + (monthActMap[m] || 0), 0);
+            const qTgt = evalMs.reduce((s, m) => s + (monthTgtMap[m] || 0), 0);
+            const isAchieved = qAct >= qTgt;
+            const qGap = qAct - qTgt;
+            const qPct = qTgt > 0 ? ((qAct / qTgt) * 100).toFixed(1) : '100.0';
+            const ytdNote = activeMs.length < qInfo.months.length ? ` (${activeMs.join('–')} YTD)` : '';
+            const bg = isAchieved ? '#f0fdf4' : '#fef2f2';
+            const border = isAchieved ? '#bbf7d0' : '#fecaca';
+            const leftBorder = isAchieved ? '#16a34a' : '#dc2626';
+            const titleColor = isAchieved ? '#166534' : '#991b1b';
+            const badgeBg = isAchieved ? '#dcfce7' : '#fee2e2';
+            const badgeColor = isAchieved ? '#15803d' : '#dc2626';
+            const statusText = isAchieved ? '✓ Capai Target' : '✗ Di Bawah Target';
+
+            return `
+              <div style="background:${bg}; border:1px solid ${border}; border-left:3.5px solid ${leftBorder}; border-radius:8px; padding:7px 9px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;">
+                  <span style="font-size:11px; font-weight:800; color:${titleColor};">${qInfo.label}${ytdNote}</span>
+                  <span style="font-size:10px; font-weight:800; background:${badgeBg}; color:${badgeColor}; padding:1px 7px; border-radius:10px; white-space:nowrap;">
+                    ${statusText} &bull; ${qAct}/${qTgt} (${qPct}%, ${qGap >= 0 ? '+' : ''}${qGap})
+                  </span>
+                </div>
+                <p style="margin:0; font-size:10.5px; color:#334155; line-height:1.4;">
+                  ${qInfo.issue} <span style="color:${titleColor}; font-weight:700;">[${qInfo.source}]</span>
+                </p>
+              </div>
+            `;
+          }).filter(Boolean).join('');
+
+          if (qCards) {
+            quarterlyHtml = `
+              <div style="margin-bottom: 8px;">
+                <div style="font-size:10.5px; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:5px;">
+                  <i class="fa-solid fa-layer-group" style="margin-right:4px; color:#0284c7;"></i>Capaian &amp; Issue Per Kuartal (Q1–Q4 2026)
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:6px;">
+                  ${qCards}
+                </div>
+              </div>
+            `;
+          }
+        }
+
         const belowMonths = periodMonths
           .map((m, idx) => ({ m, u: monthlyUnits[idx], tgt: targets[idx] }))
           .filter(item => item.u > 0 && item.u < item.tgt);
 
+        let monthlyHtml = '';
         if (curYr === '2026' && belowMonths.length > 0) {
           const cardsHtml = belowMonths.map(item => {
             const info = MONTHLY_MARKET_ISSUES_2026[item.m];
@@ -1646,12 +1734,19 @@
             `;
           }).filter(Boolean).join('');
 
-          issuesBox.innerHTML = cardsHtml
-            ? `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px;">${cardsHtml}</div>`
-            : '';
-        } else {
-          issuesBox.innerHTML = '';
+          if (cardsHtml) {
+            monthlyHtml = `
+              <div>
+                <div style="font-size:10.5px; font-weight:800; color:#991b1b; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:5px;">
+                  <i class="fa-solid fa-calendar-xmark" style="margin-right:4px;"></i>Detail Issue Bulan Di Bawah Target
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px;">${cardsHtml}</div>
+              </div>
+            `;
+          }
         }
+
+        issuesBox.innerHTML = quarterlyHtml + monthlyHtml;
       }
     }
 
