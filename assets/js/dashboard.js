@@ -4336,7 +4336,7 @@
       if (u.includes('DENO')) return 'Deno (Magang)';
       if (u.includes('ISNA')) return 'Isna (Magang)';
       if (u.includes('NOFIA') || u.includes('FIA')) return 'Fia (Magang)';
-      return raw;
+      return 'Lainnya (Ex-Sales)';
     };
 
     const spMap = {};
@@ -4408,7 +4408,11 @@
         creditPct,
         sharePct
       };
-    }).sort((a, b) => b.units - a.units);
+    }).sort((a, b) => {
+      if (a.name === 'Lainnya (Ex-Sales)') return 1;
+      if (b.name === 'Lainnya (Ex-Sales)') return -1;
+      return b.units - a.units;
+    });
 
     // 1. Update Stat Strip
     const statTotalSalesmen = document.getElementById('stat-total-salesmen');
@@ -4416,7 +4420,8 @@
     const statHighSales = document.getElementById('stat-high-sales');
     const statLocalUnits = document.getElementById('stat-total-local-units');
 
-    const totalSalesmen = list.length;
+    const activeListForCount = isFeryantoLeaderboard ? list.filter(s => s.name !== 'Lainnya (Ex-Sales)') : list;
+    const totalSalesmen = activeListForCount.length;
     const avgUnitsPerSalesman = totalSalesmen > 0 ? (sourceTxs.length / totalSalesmen).toFixed(1) : '0';
     const highTierCount = list.filter(s => s.units >= 20).length;
 
