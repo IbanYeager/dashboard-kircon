@@ -6351,22 +6351,22 @@
         style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 22px;">
         <!-- Left: SPV Breakdown -->
         <div
-          style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); display: flex; flex-direction: column;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
             <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a;">
               <i class="fa-solid fa-users" style="color: #2563eb; margin-right: 6px;"></i>
               Komparasi SPK per Supervisor
             </h3>
-            <span style="font-size: 11px; color: #64748b; font-weight: 600;">3 Tim Supervisor</span>
+            <span id="spk-spv-count-badge" style="font-size: 11px; color: #64748b; font-weight: 600;">3 Tim Supervisor</span>
           </div>
-          <div id="spk-spv-analytics-grid" style="display: grid; grid-template-columns: 1fr; gap: 12px;">
+          <div id="spk-spv-analytics-grid" style="display: flex; flex-direction: column; gap: 12px; flex: 1;">
             <!-- Populated via JS -->
           </div>
         </div>
 
         <!-- Right: Top Model Kendaraan Ranking -->
         <div
-          style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); display: flex; flex-direction: column;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
             <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a;">
               <i class="fa-solid fa-car-side" style="color: #2563eb; margin-right: 6px;"></i>
@@ -6374,7 +6374,7 @@
             </h3>
             <span style="font-size: 11px; color: #64748b; font-weight: 600;">Klik model untuk filter</span>
           </div>
-          <div id="spk-model-bars-container" style="max-height: 290px; overflow-y: auto; padding-right: 6px;">
+          <div id="spk-model-bars-container" style="flex: 1; overflow-y: auto; padding-right: 6px;">
             <!-- Populated via JS -->
           </div>
         </div>
