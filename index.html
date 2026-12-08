@@ -851,7 +851,7 @@
       <div class="chart-panels-duo" style="margin-top: 24px;">
 
         <!-- PENJUALAN PMA PER BULAN -->
-        <div class="executive-panel" id="panel-pma-monthly">
+        <div class="executive-panel" id="panel-pma-monthly" style="display: flex; flex-direction: column;">
           <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
             <div>
               <div style="display: flex; align-items: center; gap: 8px;">
@@ -867,7 +867,7 @@
                 style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Total PMA: 0 Unit</span>
             </div>
           </div>
-          <div class="chart-canvas-shell" style="height: 255px;">
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 300px;">
             <canvas id="chart-pma-monthly"></canvas>
           </div>
           <div style="margin-top: 12px; overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
@@ -897,6 +897,7 @@
               <tbody id="tbody-pma-monthly"></tbody>
             </table>
           </div>
+          <div id="pma-monthly-summary-footer" style="margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;"></div>
         </div>
 
         <!-- PENJUALAN FOA KOTA BANDUNG PER BULAN (30 KECAMATAN & FOKUS 8 KECAMATAN) -->
@@ -928,10 +929,10 @@
               <span style="color: #dc2626;"><span style="display:inline-block;width:12px;border-top:2px dashed #dc2626;vertical-align:middle;margin-right:4px;"></span>Target 1/Kec/Bln</span>
             </div>
           </div>
-          <div class="chart-canvas-shell" style="height: 390px;">
+          <div class="chart-canvas-shell" style="height: 350px;">
             <canvas id="chart-foa-monthly"></canvas>
           </div>
-          <div style="margin-top: 12px; max-height: 290px; overflow: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <div style="margin-top: 12px; max-height: 245px; overflow: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
             <table id="table-foa-monthly"
               style="width: 100%; border-collapse: collapse; font-size: 11px; text-align: right;">
               <thead style="background: #f8fafc; color: #475569; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 2;">
@@ -1180,7 +1181,7 @@
         </div>
 
         <!-- Fokus Model vs Target -->
-        <div class="executive-panel">
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
           <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
             <div>
               <h3>FOKUS MODEL KENDARAAN VS TARGET</h3>
@@ -1195,7 +1196,7 @@
             </div>
           </div>
           <div id="legend-models-comp" class="op-comp-legend"></div>
-          <div class="chart-canvas-shell" style="height: 340px;">
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 340px;">
             <canvas id="chart-models-doughnut"></canvas>
           </div>
         </div>

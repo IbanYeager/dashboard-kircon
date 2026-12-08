@@ -2150,6 +2150,31 @@
       }).join('');
       html += `<tr style="background: #f0f9ff; border-top: 1.5px solid #bae6fd;"><td style="text-align:left;padding:6px 8px;font-weight:800;color:#0c4a6e;white-space:nowrap;">TOTAL PMA</td>${totalCells}<td style="padding:6px 8px;font-weight:900;background:#e0f2fe;color:#0c4a6e;">${formatNum(totalSum)}</td></tr>`;
       tbody.innerHTML = html;
+
+      const pmaMonthlyFooter = document.getElementById('pma-monthly-summary-footer');
+      if (pmaMonthlyFooter) {
+        const activeMonthKeys = MONTHS.filter(m => colTotals[m] > 0);
+        const peakMonth = activeMonthKeys.reduce((best, m) => (!best || colTotals[m] > colTotals[best] ? m : best), null);
+        const avgPerMonth = activeMonthKeys.length > 0 ? Math.round(totalSum / activeMonthKeys.length) : 0;
+        const corePmaTotal = ['KOTA BANDUNG', 'KAB. BANDUNG', 'KAB. BANDUNG BARAT', 'KOTA CIMAHI']
+          .reduce((acc, lbl) => acc + MONTHS.reduce((s, m) => s + (monthlyMatrix[lbl][m] || 0), 0), 0);
+        const coreShare = totalSum > 0 ? ((corePmaTotal / totalSum) * 100).toFixed(1) : '0.0';
+
+        pmaMonthlyFooter.innerHTML = `
+          <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:7px 9px;">
+            <div style="font-size:10px; font-weight:700; color:#0369a1; text-transform:uppercase;">Puncak Bulanan PMA</div>
+            <div style="font-size:13.5px; font-weight:900; color:#0c4a6e; margin-top:2px;">${peakMonth || '-'} <span style="font-size:11px; font-weight:700; color:#0284c7;">(${peakMonth ? formatNum(colTotals[peakMonth]) : 0} Unit)</span></div>
+          </div>
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:7px 9px;">
+            <div style="font-size:10px; font-weight:700; color:#475569; text-transform:uppercase;">Rata-rata / Bulan</div>
+            <div style="font-size:13.5px; font-weight:900; color:#0f172a; margin-top:2px;">${formatNum(avgPerMonth)} Unit <span style="font-size:10.5px; font-weight:600; color:#64748b;">(${activeMonthKeys.length} bln aktif)</span></div>
+          </div>
+          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:7px 9px;">
+            <div style="font-size:10px; font-weight:700; color:#065f46; text-transform:uppercase;">Dominasi 4 Kota/Kab PMA</div>
+            <div style="font-size:13.5px; font-weight:900; color:#064e3b; margin-top:2px;">${formatNum(corePmaTotal)} Unit <span style="font-size:11px; font-weight:700; color:#059669;">(${coreShare}%)</span></div>
+          </div>
+        `;
+      }
     }
   }
 
