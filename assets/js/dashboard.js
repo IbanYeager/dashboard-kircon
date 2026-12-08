@@ -4436,7 +4436,12 @@
         creditPct,
         sharePct
       };
-    }).sort((a, b) => b.units - a.units);
+    }).sort((a, b) => {
+      const aEx = a.name === 'Lainnya (Ex-Sales)' ? 1 : 0;
+      const bEx = b.name === 'Lainnya (Ex-Sales)' ? 1 : 0;
+      if (aEx !== bEx) return aEx - bEx;
+      return b.units - a.units;
+    });
 
     // 1. Update Stat Strip
     const statTotalSalesmen = document.getElementById('stat-total-salesmen');
