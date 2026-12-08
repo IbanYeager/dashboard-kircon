@@ -2208,11 +2208,17 @@
     const total30Sum = enriched.reduce((s, d) => s + d.total, 0);
     const foa8Sum = foa8List.reduce((s, d) => s + d.total, 0);
     const activeM = ds.activeMonths || 11;
+    const tgtPerKecYtd = activeM * 1; // Target: 1 unit per bulan per kecamatan
     const target8Ytd = activeM * 8;
+    const target30Ytd = activeM * 30;
     const foa8Pct = target8Ytd > 0 ? ((foa8Sum / target8Ytd) * 100).toFixed(1) : '0.0';
+    const foa30Pct = target30Ytd > 0 ? ((total30Sum / target30Ytd) * 100).toFixed(1) : '0.0';
 
     const b30 = document.getElementById('badge-foa30-total');
-    if (b30) b30.textContent = `30 Kec: ${formatNum(total30Sum)} Unit`;
+    if (b30) {
+      b30.textContent = `30 Kec: ${formatNum(total30Sum)} / ${formatNum(target30Ytd)} (${foa30Pct}%)`;
+      b30.className = total30Sum >= target30Ytd ? 'chart-badge-total green' : 'chart-badge-total';
+    }
     const b8 = document.getElementById('badge-foa8-total');
     if (b8) {
       b8.textContent = `Fokus 8 Kec: ${formatNum(foa8Sum)} / ${formatNum(target8Ytd)} (${foa8Pct}%)`;
@@ -2220,6 +2226,33 @@
     }
 
     const visibleList = mode === 'foa8' ? foa8List : (mode === 'other22' ? other22List : orderedAll);
+
+    // Plugin garis vertikal target YTD (1 unit/bln × activeM bulan)
+    const foaTargetLinePlugin = {
+      id: 'foaTargetLinePlugin',
+      afterDatasetsDraw(chart) {
+        const xScale = chart.scales && chart.scales.x;
+        const area = chart.chartArea;
+        if (!xScale || !area) return;
+        const xPos = xScale.getPixelForValue(tgtPerKecYtd);
+        if (xPos < area.left || xPos > area.right) return;
+        const ctx = chart.ctx;
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#dc2626';
+        ctx.moveTo(xPos, area.top);
+        ctx.lineTo(xPos, area.bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#dc2626';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`Tgt ${tgtPerKecYtd} (1/bln)`, Math.min(xPos + 4, area.right - 72), area.top + 11);
+        ctx.restore();
+      }
+    };
 
     // Chart: Horizontal bar per kecamatan — 8 Fokus FOA ditonjolkan dengan warna amber & bintang
     const ctxFoa = document.getElementById('chart-foa-monthly');
@@ -2241,6 +2274,7 @@
             barPercentage: 0.78
           }]
         },
+        plugins: [foaTargetLinePlugin],
         options: {
           indexAxis: 'y',
           responsive: true,
@@ -2252,8 +2286,11 @@
               align: 'right',
               offset: 4,
               color: (ctx) => visibleList[ctx.dataIndex]?.isFoa ? '#92400e' : '#475569',
-              font: (ctx) => ({ size: 9.5, weight: visibleList[ctx.dataIndex]?.isFoa ? '800' : '600' }),
-              formatter: (v) => v + ' Unit'
+              font: (ctx) => ({ size: 9, weight: visibleList[ctx.dataIndex]?.isFoa ? '800' : '600' }),
+              formatter: (v) => {
+                const pct = tgtPerKecYtd > 0 ? Math.round((v / tgtPerKecYtd) * 100) : 0;
+                return `${v}/${tgtPerKecYtd} (${pct}%)`;
+              }
             },
             tooltip: {
               callbacks: {
@@ -2261,12 +2298,16 @@
                   const d = visibleList[items[0].dataIndex];
                   return d ? (d.isFoa ? `⭐ ${d.name} (Fokus FOA)` : `${d.name} (22 Kec Lainnya)`) : '';
                 },
-                label: (ctx) => ` Total YTD: ${ctx.parsed.x} Unit`,
+                label: (ctx) => {
+                  const v = ctx.parsed.x;
+                  const pct = tgtPerKecYtd > 0 ? ((v / tgtPerKecYtd) * 100).toFixed(1) : '0.0';
+                  const gap = v - tgtPerKecYtd;
+                  return ` Aktual: ${v} / Target ${tgtPerKecYtd} Unit (${pct}%, GAP: ${gap >= 0 ? '+' : ''}${gap})`;
+                },
                 afterLabel: (ctx) => {
                   const d = visibleList[ctx.dataIndex];
                   if (!d) return '';
-                  const topM = UPPER_MONTHS.map(m => `${m}:${d.monthly[m] || 0}`).join(' | ');
-                  return topM;
+                  return UPPER_MONTHS.map(m => `${m}:${d.monthly[m] || 0}`).join(' | ');
                 }
               }
             }
@@ -2274,7 +2315,7 @@
           scales: {
             x: {
               beginAtZero: true,
-              suggestedMax: Math.max(...dataVals, 10) + 12,
+              suggestedMax: Math.max(...dataVals, tgtPerKecYtd) + 16,
               grid: { color: '#f1f5f9' },
               ticks: { font: { size: 9.5 } }
             },
@@ -2294,17 +2335,30 @@
       });
     }
 
-    // Tabel Rincian Per Kecamatan & Bulan (Jan-Des) dengan 8 Fokus FOA ditonjolkan di atas
+    // Tabel Rincian Per Kecamatan & Bulan (Jan-Des) dengan Target 1/Kec/Bln
     const tbody = document.getElementById('tbody-foa-monthly');
     if (tbody) {
       const renderRow = (d) => {
-        const cells = UPPER_MONTHS.map(m => {
+        const achPct = tgtPerKecYtd > 0 ? ((d.total / tgtPerKecYtd) * 100).toFixed(0) + '%' : '-';
+        const achColor = d.total >= tgtPerKecYtd ? '#059669' : '#dc2626';
+        const cells = UPPER_MONTHS.map((m, idx) => {
           const val = (d.monthly && d.monthly[m]) || 0;
-          const color = d.isFoa
-            ? (val >= 1 ? '#059669' : '#d97706')
-            : (val > 0 ? '#0f172a' : '#cbd5e1');
+          const isActiveMonth = idx < activeM;
+          let color = '#cbd5e1';
+          let bg = 'transparent';
+          if (isActiveMonth) {
+            if (val >= 1) {
+              color = '#059669';
+              bg = d.isFoa ? 'rgba(16,185,129,0.08)' : 'transparent';
+            } else {
+              color = '#dc2626';
+              bg = d.isFoa ? 'rgba(239,68,68,0.08)' : 'transparent';
+            }
+          } else if (val > 0) {
+            color = '#0f172a';
+          }
           const weight = (d.isFoa || val > 0) ? '700' : '400';
-          return `<td style="padding:5px 5px;color:${color};font-weight:${weight};">${val}</td>`;
+          return `<td style="padding:5px 5px;color:${color};background:${bg};font-weight:${weight};">${val}</td>`;
         }).join('');
         if (d.isFoa) {
           return `<tr style="background:#fffbeb;border-bottom:1px solid #fde68a;border-left:3.5px solid #d97706;">
@@ -2313,28 +2367,33 @@
               <span style="font-size:9px;background:#fef3c7;color:#b45309;padding:1px 5px;border-radius:4px;margin-left:4px;border:1px solid #fcd34d;">FOA</span>
             </td>
             ${cells}
+            <td style="padding:5px 6px;font-weight:700;background:#fef2f2;color:#dc2626;">${tgtPerKecYtd}</td>
             <td style="padding:5px 8px;font-weight:900;background:#fef3c7;color:#92400e;">${formatNum(d.total)}</td>
+            <td style="padding:5px 6px;font-weight:800;color:${achColor};">${achPct}</td>
           </tr>`;
         }
         return `<tr style="border-bottom:1px solid #f1f5f9;">
           <td style="text-align:left;padding:5px 8px;font-weight:600;color:#475569;white-space:nowrap;">${d.name}</td>
           ${cells}
+          <td style="padding:5px 6px;font-weight:600;background:#fef2f2;color:#dc2626;">${tgtPerKecYtd}</td>
           <td style="padding:5px 8px;font-weight:700;background:#f8fafc;color:#334155;">${formatNum(d.total)}</td>
+          <td style="padding:5px 6px;font-weight:700;color:${achColor};">${achPct}</td>
         </tr>`;
       };
 
       let html = '';
       if (mode === 'all' || mode === 'foa8') {
-        html += `<tr style="background:#fef3c7;"><td colspan="14" style="text-align:left;padding:5px 8px;font-size:10px;font-weight:900;color:#92400e;letter-spacing:0.4px;text-transform:uppercase;">&#9733; 8 KECAMATAN FOKUS FOA (TARGET 1 UNIT / KEC / BULAN)</td></tr>`;
+        html += `<tr style="background:#fef3c7;"><td colspan="16" style="text-align:left;padding:5px 8px;font-size:10px;font-weight:900;color:#92400e;letter-spacing:0.4px;text-transform:uppercase;">&#9733; 8 KECAMATAN FOKUS FOA (TARGET 1 UNIT / KEC / BULAN = ${tgtPerKecYtd} YTD)</td></tr>`;
         html += foa8List.map(renderRow).join('');
-        const sub8Cells = UPPER_MONTHS.map(m => {
+        const sub8Cells = UPPER_MONTHS.map((m, idx) => {
           const s = foa8List.reduce((a, d) => a + ((d.monthly && d.monthly[m]) || 0), 0);
-          return `<td style="padding:5px 5px;font-weight:800;color:#92400e;">${s}</td>`;
+          const clr = (idx < activeM && s < 8) ? '#dc2626' : '#92400e';
+          return `<td style="padding:5px 5px;font-weight:800;color:${clr};">${s}</td>`;
         }).join('');
-        html += `<tr style="background:#fde68a;border-bottom:2px solid #f59e0b;"><td style="text-align:left;padding:5px 8px;font-weight:900;color:#78350f;white-space:nowrap;">SUBTOTAL 8 FOKUS FOA</td>${sub8Cells}<td style="padding:5px 8px;font-weight:900;background:#f59e0b;color:#ffffff;">${formatNum(foa8Sum)}</td></tr>`;
+        html += `<tr style="background:#fde68a;border-bottom:2px solid #f59e0b;"><td style="text-align:left;padding:5px 8px;font-weight:900;color:#78350f;white-space:nowrap;">SUBTOTAL 8 FOKUS FOA (Tgt 8/bln)</td>${sub8Cells}<td style="padding:5px 6px;font-weight:800;background:#fee2e2;color:#991b1b;">${formatNum(target8Ytd)}</td><td style="padding:5px 8px;font-weight:900;background:#f59e0b;color:#ffffff;">${formatNum(foa8Sum)}</td><td style="padding:5px 6px;font-weight:900;color:#065f46;">${foa8Pct}%</td></tr>`;
       }
       if (mode === 'all' || mode === 'other22') {
-        html += `<tr style="background:#f1f5f9;"><td colspan="14" style="text-align:left;padding:5px 8px;font-size:10px;font-weight:800;color:#475569;letter-spacing:0.4px;text-transform:uppercase;">22 KECAMATAN KOTA BANDUNG LAINNYA</td></tr>`;
+        html += `<tr style="background:#f1f5f9;"><td colspan="16" style="text-align:left;padding:5px 8px;font-size:10px;font-weight:800;color:#475569;letter-spacing:0.4px;text-transform:uppercase;">22 KECAMATAN KOTA BANDUNG LAINNYA (TARGET 1 UNIT / KEC / BULAN = ${tgtPerKecYtd} YTD)</td></tr>`;
         html += other22List.map(renderRow).join('');
       }
       if (mode === 'all') {
@@ -2342,7 +2401,7 @@
           const s = enriched.reduce((a, d) => a + ((d.monthly && d.monthly[m]) || 0), 0);
           return `<td style="padding:6px 5px;font-weight:800;color:#1d4ed8;">${s}</td>`;
         }).join('');
-        html += `<tr style="background:#eff6ff;border-top:1.5px solid #bfdbfe;"><td style="text-align:left;padding:6px 8px;font-weight:900;color:#1e3a8a;white-space:nowrap;">TOTAL 30 KECAMATAN KOTA BANDUNG</td>${totCells}<td style="padding:6px 8px;font-weight:900;background:#dbeafe;color:#1e3a8a;">${formatNum(total30Sum)}</td></tr>`;
+        html += `<tr style="background:#eff6ff;border-top:1.5px solid #bfdbfe;"><td style="text-align:left;padding:6px 8px;font-weight:900;color:#1e3a8a;white-space:nowrap;">TOTAL 30 KECAMATAN (Tgt 30/bln)</td>${totCells}<td style="padding:6px 6px;font-weight:800;background:#fee2e2;color:#991b1b;">${formatNum(target30Ytd)}</td><td style="padding:6px 8px;font-weight:900;background:#dbeafe;color:#1e3a8a;">${formatNum(total30Sum)}</td><td style="padding:6px 6px;font-weight:900;color:#1e40af;">${foa30Pct}%</td></tr>`;
       }
       tbody.innerHTML = html;
     }
