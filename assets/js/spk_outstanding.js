@@ -146,6 +146,7 @@
 
     currentPage = 1;
     renderKPIs();
+    renderAnalytics();
     renderTable();
     renderPagination();
   }
@@ -316,18 +317,42 @@
   function renderAnalytics() {
     if (!rawData) return;
 
-    // Supervisor Cards
+    const activeSpvFilter = (filters && filters.spv && filters.spv !== 'all') ? filters.spv.toUpperCase() : 'all';
+
+    // Supervisor Cards (hanya tampilkan SPV terpilih jika filter SPV aktif)
     const elSpvGrid = document.getElementById('spk-spv-analytics-grid');
-    if (elSpvGrid && rawData.by_supervisor) {
+    const elSpvBadge = document.getElementById('spk-spv-count-badge');
+    if (elSpvGrid) {
       let spvHtml = '';
-      const spvs = [
+      const allSpvs = [
         { name: 'ALVIN', label: 'Tim Alvin', color: '#2563eb', bg: '#eff6ff' },
         { name: 'FERYANTO', label: 'Tim Feryanto', color: '#16a34a', bg: '#f0fdf4' },
         { name: 'MUHAMMAD CAISARIVA', label: 'Tim Riva', color: '#d97706', bg: '#fffbeb' }
       ];
 
-      spvs.forEach(s => {
-        const d = rawData.by_supervisor[s.name] || { total: 0, valid: 0, batal: 0, do: 0, leasing: 0, tunai: 0 };
+      const visibleSpvs = activeSpvFilter === 'all'
+        ? allSpvs
+        : allSpvs.filter(s => s.name === activeSpvFilter || s.name.includes(activeSpvFilter) || (activeSpvFilter === 'RIVA' && s.name.includes('CAISARIVA')));
+
+      if (elSpvBadge) {
+        elSpvBadge.textContent = visibleSpvs.length === 1
+          ? `1 Tim Supervisor (${visibleSpvs[0].label})`
+          : `${visibleSpvs.length} Tim Supervisor`;
+      }
+
+      visibleSpvs.forEach(s => {
+        const spvRecs = filteredRecords.filter(r => {
+          const spvU = (r.supervisor || '').toUpperCase();
+          return spvU === s.name || spvU.includes(s.name) || (s.name.includes('CAISARIVA') && spvU.includes('RIVA'));
+        });
+        const d = {
+          total: spvRecs.length,
+          valid: spvRecs.filter(r => r.status_spk === 'VALID').length,
+          batal: spvRecs.filter(r => r.status_spk === 'BATAL').length,
+          do: spvRecs.filter(r => r.status_do === 'DO').length,
+          leasing: spvRecs.filter(r => r.payment_method === 'LEASING').length,
+          tunai: spvRecs.filter(r => r.payment_method === 'TUNAI').length
+        };
         const validPct = d.total > 0 ? ((d.valid / d.total) * 100).toFixed(0) : 0;
         const doPct = d.total > 0 ? ((d.do / d.total) * 100).toFixed(0) : 0;
 
@@ -358,33 +383,69 @@
             </div>
           </div>
         `;
+
+        // Jika hanya 1 SPV yang tampil, tambahkan rincian SPK per Wiraniaga di tim tersebut agar seimbang & bebas white space
+        if (visibleSpvs.length === 1 && spvRecs.length > 0) {
+          const salesMap = {};
+          spvRecs.forEach(r => {
+            const sp = (r.sales_person || 'Lainnya').trim();
+            if (!salesMap[sp]) salesMap[sp] = { total: 0, valid: 0, doCount: 0, batal: 0 };
+            salesMap[sp].total++;
+            if (r.status_spk === 'VALID') salesMap[sp].valid++;
+            if (r.status_do === 'DO') salesMap[sp].doCount++;
+            if (r.status_spk === 'BATAL') salesMap[sp].batal++;
+          });
+          const topSales = Object.entries(salesMap).sort((a, b) => b[1].total - a[1].total);
+          spvHtml += `
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px;">
+              <div style="font-size: 11.5px; font-weight: 800; color: #334155; margin-bottom: 8px; display: flex; justify-content: space-between;">
+                <span><i class="fa-solid fa-user-tie" style="color: ${s.color}; margin-right: 5px;"></i>Rincian SPK Wiraniaga (${s.label})</span>
+                <span style="color: #64748b; font-weight: 600;">${topSales.length} Sales</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto;">
+                ${topSales.map(([spName, st]) => `
+                  <div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 10px; font-size: 11px;">
+                    <span style="font-weight: 700; color: #0f172a;">${spName}</span>
+                    <span style="color: #475569;"><strong>${st.total}</strong> SPK &bull; <span style="color:#15803d;">${st.valid} Valid</span> &bull; <span style="color:#1d4ed8;">${st.doCount} DO</span> &bull; <span style="color:#b91c1c;">${st.batal} Batal</span></span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
       });
       elSpvGrid.innerHTML = spvHtml;
     }
 
-    // Model Distribution Bars
+    // Model Distribution Bars (dihitung dinamis dari filteredRecords agar sesuai filter SPV/periode)
     const elModelBars = document.getElementById('spk-model-bars-container');
-    if (elModelBars && rawData.by_model) {
-      const sortedModels = Object.entries(rawData.by_model).sort((a, b) => b[1] - a[1]);
+    if (elModelBars) {
+      const modelCounts = {};
+      filteredRecords.forEach(r => {
+        const m = r.model_group || 'LAINNYA';
+        modelCounts[m] = (modelCounts[m] || 0) + 1;
+      });
+      const sortedModels = Object.entries(modelCounts).sort((a, b) => b[1] - a[1]);
       const maxCount = sortedModels[0] ? sortedModels[0][1] : 1;
+      const totalRec = filteredRecords.length || 1;
       let modelHtml = '';
 
       sortedModels.forEach(([model, count]) => {
         const pct = ((count / maxCount) * 100).toFixed(0);
-        const totalPct = ((count / rawData.metadata.total_records) * 100).toFixed(1);
+        const totalPct = ((count / totalRec) * 100).toFixed(1);
         modelHtml += `
-          <div style="margin-bottom: 9px; cursor: pointer;" onclick="window.filterBySpkModel('${model}')" title="Klik untuk filter model ${model}">
-            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px;">
+          <div style="margin-bottom: 10px; cursor: pointer;" onclick="window.filterBySpkModel('${model}')" title="Klik untuk filter model ${model}">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 700; color: #1e293b;">${model}</span>
               <span style="color: #64748b; font-size: 11px;"><strong>${count}</strong> Unit (${totalPct}%)</span>
             </div>
-            <div style="height: 7px; background: #f1f5f9; border-radius: 999px; overflow: hidden;">
+            <div style="height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden;">
               <div style="height: 100%; width: ${pct}%; background: linear-gradient(90deg, #2563eb, #38bdf8); border-radius: 999px;"></div>
             </div>
           </div>
         `;
       });
-      elModelBars.innerHTML = modelHtml;
+      elModelBars.innerHTML = modelHtml || '<div style="text-align:center;color:#94a3b8;padding:24px;font-size:12px;">Tidak ada data model SPK pada filter ini.</div>';
     }
   }
 
