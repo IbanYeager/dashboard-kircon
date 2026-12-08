@@ -2518,7 +2518,11 @@
     }
 
     // 2B. Penjualan PMA Per Bulan (Primary Market Area)
-    renderPmaMonthlySection(yearTxs, periodMonths, pmaLabels, classifyPmaCity);
+    const pmaYearTxs = getYearTransactions();
+    const pmaPeriodMonths = (STATE.month && STATE.month !== 'all')
+      ? [STATE.month]
+      : ((STATE.quarter && STATE.quarter !== 'all' && qMonthsMap[STATE.quarter]) ? qMonthsMap[STATE.quarter] : MONTHS);
+    renderPmaMonthlySection(pmaYearTxs, pmaPeriodMonths, pmaLabels, classifyPmaCity);
 
     // 2C. Penjualan FOA Kota Bandung Per Bulan (30 Kecamatan & Fokus 8 Kecamatan)
     renderFoaMonthlySection();
