@@ -3199,16 +3199,16 @@
 
       const isFeryantoTeam = STATE.spv.toUpperCase() === 'FERYANTO';
       const FERYANTO_ROSTER = [
-        { key: 'REGY', match: ['REGY'], label: 'REGYAWAN KURNIA' },
-        { key: 'RAHMA', match: ['RAHMA'], label: 'RAHMAWATI' },
-        { key: 'ERICK', match: ['ERICK'], label: 'ERICK JANUAR LISAPALY' },
-        { key: 'YANI', match: ['YANI'], label: 'YANI ANDRIYANI' },
-        { key: 'JAJANG', match: ['JAJANG'], label: 'JAJANG NURJAMAN' },
-        { key: 'INDAH', match: ['INDAH'], label: 'INDAH PITALOKA' },
-        { key: 'RIZKI', match: ['RIZKI', 'RIZKY'], label: 'RIZKI RISMAWAN' },
-        { key: 'DENO', match: ['DENO'], label: 'DENO (Magang)' },
-        { key: 'ISNA', match: ['ISNA'], label: 'ISNA NURHAYATI (Magang)' },
-        { key: 'FIA', match: ['NOFIA', 'FIA'], label: 'NOFIA NURIFAH (Magang)' }
+        { key: 'REGY', match: (u) => u.includes('REGYAWAN') || u === 'REGY', label: 'REGYAWAN KURNIA' },
+        { key: 'RAHMA', match: (u) => u.includes('RAHMAWATI') || u === 'RAHMA', label: 'RAHMAWATI' },
+        { key: 'ERICK', match: (u) => u.includes('ERICK JANUAR') || u.startsWith('ERICK'), label: 'ERICK JANUAR LISAPALY' },
+        { key: 'YANI', match: (u) => u.includes('YANI ANDRIYANI') || u === 'YANI', label: 'YANI ANDRIYANI' },
+        { key: 'JAJANG', match: (u) => u.includes('JAJANG NURJAMAN') || u === 'JAJANG', label: 'JAJANG NURJAMAN' },
+        { key: 'INDAH', match: (u) => u.includes('INDAH PITALOKA') || u === 'INDAH', label: 'INDAH PITALOKA' },
+        { key: 'RIZKI', match: (u) => u.includes('RIZKI RISMAWAN') || u === 'RIZKI' || u === 'RIZKY', label: 'RIZKI RISMAWAN' },
+        { key: 'DENO', match: (u) => u === 'DENO' || u.startsWith('DENO '), label: 'DENO (Magang)' },
+        { key: 'ISNA', match: (u) => u.includes('ISNA NURHAYATI') || u === 'ISNA', label: 'ISNA NURHAYATI (Magang)' },
+        { key: 'FIA', match: (u) => u.includes('NOFIA') || u === 'FIA' || u.startsWith('FIA '), label: 'NOFIA NURIFAH (Magang)' }
       ];
 
       if (isFeryantoTeam) {
@@ -3220,7 +3220,7 @@
         txs.forEach(t => {
           const spRaw = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
           const qty = (t.qty !== undefined ? t.qty : 1);
-          const matched = FERYANTO_ROSTER.find(r => r.match.some(m => spRaw.includes(m)));
+          const matched = FERYANTO_ROSTER.find(r => r.match(spRaw));
           if (matched) {
             rosterCounts[matched.label] += qty;
           } else {
@@ -4340,16 +4340,16 @@
     const isFeryantoLeaderboard = normalizeSpvCode(STATE.spv) === 'FERYANTO';
     const formatFeryantoDisplayName = (raw) => {
       const u = (raw || '').toUpperCase().trim();
-      if (u.includes('REGY')) return 'REGYAWAN KURNIA';
-      if (u.includes('RAHMA')) return 'RAHMAWATI';
-      if (u.includes('ERICK')) return 'ERICK JANUAR LISAPALY';
-      if (u.includes('YANI')) return 'YANI ANDRIYANI';
-      if (u.includes('JAJANG')) return 'JAJANG NURJAMAN';
-      if (u.includes('INDAH')) return 'INDAH PITALOKA';
-      if (u.includes('RIZKI') || u.includes('RIZKY')) return 'RIZKI RISMAWAN';
-      if (u.includes('DENO')) return 'DENO (Magang)';
-      if (u.includes('ISNA')) return 'ISNA NURHAYATI (Magang)';
-      if (u.includes('NOFIA') || u.includes('FIA')) return 'NOFIA NURIFAH (Magang)';
+      if (u.includes('REGYAWAN') || u === 'REGY') return 'REGYAWAN KURNIA';
+      if (u.includes('RAHMAWATI') || u === 'RAHMA') return 'RAHMAWATI';
+      if (u.includes('ERICK JANUAR') || u.startsWith('ERICK')) return 'ERICK JANUAR LISAPALY';
+      if (u.includes('YANI ANDRIYANI') || u === 'YANI') return 'YANI ANDRIYANI';
+      if (u.includes('JAJANG NURJAMAN') || u === 'JAJANG') return 'JAJANG NURJAMAN';
+      if (u.includes('INDAH PITALOKA') || u === 'INDAH') return 'INDAH PITALOKA';
+      if (u.includes('RIZKI RISMAWAN') || u === 'RIZKI' || u === 'RIZKY') return 'RIZKI RISMAWAN';
+      if (u === 'DENO' || u.startsWith('DENO ')) return 'DENO (Magang)';
+      if (u.includes('ISNA NURHAYATI') || u === 'ISNA') return 'ISNA NURHAYATI (Magang)';
+      if (u.includes('NOFIA') || u === 'FIA' || u.startsWith('FIA ')) return 'NOFIA NURIFAH (Magang)';
       return 'Lainnya (Ex-Sales)';
     };
 
