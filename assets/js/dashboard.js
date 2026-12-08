@@ -1647,7 +1647,7 @@
           }).filter(Boolean).join('');
 
           issuesBox.innerHTML = cardsHtml
-            ? `<div style="display: flex; flex-direction: column; gap: 6px;">${cardsHtml}</div>`
+            ? `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px;">${cardsHtml}</div>`
             : '';
         } else {
           issuesBox.innerHTML = '';
@@ -2515,6 +2515,36 @@
     if (ctxCityDoughnut) {
       if (charts.citiesDoughnut) charts.citiesDoughnut.destroy();
       charts.citiesDoughnut = createHorizontalComparisonBar(ctxCityDoughnut, pmaLabels, pmaActual, foaTarget, '#0284c7', 'Aktual Unit', 'Target Cabang');
+    }
+
+    const pmaFooter = document.getElementById('pma-summary-footer');
+    if (pmaFooter) {
+      const pmaCoreAct = pmaMap['KOTA BANDUNG'] + pmaMap['KAB. BANDUNG'] + pmaMap['KAB. BANDUNG BARAT'] + pmaMap['KOTA CIMAHI'];
+      const pmaCoreTgt = foaTarget[0] + foaTarget[1] + foaTarget[2] + foaTarget[3];
+      const pmaCorePct = pmaCoreTgt > 0 ? ((pmaCoreAct / pmaCoreTgt) * 100).toFixed(1) : '0.0';
+      const luarPmaAct = pmaMap['OTHERS (LUAR PMA)'];
+      const grandAll = pmaCoreAct + luarPmaAct;
+      const pmaSharePct = grandAll > 0 ? ((pmaCoreAct / grandAll) * 100).toFixed(1) : '0.0';
+      const luarSharePct = grandAll > 0 ? ((luarPmaAct / grandAll) * 100).toFixed(1) : '0.0';
+      const bdgSharePct = grandAll > 0 ? ((bandungAct / grandAll) * 100).toFixed(1) : '0.0';
+
+      pmaFooter.innerHTML = `
+        <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:8px 10px;">
+          <div style="font-size:10px; font-weight:700; color:#0369a1; text-transform:uppercase;">Total 4 Wilayah PMA</div>
+          <div style="font-size:14px; font-weight:900; color:#0c4a6e; margin-top:2px;">${formatNum(pmaCoreAct)} <span style="font-size:11px; font-weight:700; color:#0284c7;">/ ${formatNum(pmaCoreTgt)} (${pmaCorePct}%)</span></div>
+          <div style="font-size:10px; color:#475569; margin-top:2px;">Kontribusi ${pmaSharePct}% total unit</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 10px;">
+          <div style="font-size:10px; font-weight:700; color:#475569; text-transform:uppercase;">Share Kota Bandung</div>
+          <div style="font-size:14px; font-weight:900; color:#0f172a; margin-top:2px;">${formatNum(bandungAct)} Unit <span style="font-size:11px; font-weight:700; color:#059669;">(${bdgSharePct}%)</span></div>
+          <div style="font-size:10px; color:#64748b; margin-top:2px;">Basis utama FOA 30 Kec</div>
+        </div>
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px 10px;">
+          <div style="font-size:10px; font-weight:700; color:#92400e; text-transform:uppercase;">Others (Luar PMA)</div>
+          <div style="font-size:14px; font-weight:900; color:#78350f; margin-top:2px;">${formatNum(luarPmaAct)} <span style="font-size:11px; font-weight:700; color:#d97706;">/ ${formatNum(foaTarget[4])} Unit</span></div>
+          <div style="font-size:10px; color:#92400e; margin-top:2px;">Kontribusi ${luarSharePct}% luar area</div>
+        </div>
+      `;
     }
 
     // 2B. Penjualan PMA Per Bulan (Primary Market Area)

@@ -823,7 +823,7 @@
         </div>
 
         <!-- PMA (PRIMARY MARKET AREA) VS TARGET -->
-        <div class="executive-panel">
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
           <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
             <div>
               <h3>PMA (PRIMARY MARKET AREA) VS TARGET</h3>
@@ -839,9 +839,10 @@
             </div>
           </div>
           <div id="legend-cities-comp" class="op-comp-legend"></div>
-          <div class="chart-canvas-shell" style="height: 295px;">
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 310px;">
             <canvas id="chart-cities-doughnut"></canvas>
           </div>
+          <div id="pma-summary-footer" style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;"></div>
         </div>
 
       </div>
