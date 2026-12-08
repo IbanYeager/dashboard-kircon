@@ -3229,8 +3229,22 @@
           }
         });
 
+        const teamTotalUnits = txs.reduce((s, t) => s + (t.qty !== undefined ? t.qty : 1), 0);
+
+        // Sertakan histori Feb-Okt Indah & Rizki untuk tampilan tanpa mengubah total penjualan Tim Feryanto
+        allTransactions.forEach(t => {
+          if (!isYearInFilter(t.year) || !isMonthInFilter(t.month) || !isPaymentInFilter(t.mop)) return;
+          if (normalizeSpvCode(t.spv) === 'FERYANTO') return;
+          const spRaw = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
+          if (spRaw.includes('INDAH')) {
+            rosterCounts['Indah'] += (t.qty !== undefined ? t.qty : 1);
+          } else if (spRaw.includes('RIZKI') || spRaw.includes('RIZKY')) {
+            rosterCounts['Rizki'] += (t.qty !== undefined ? t.qty : 1);
+          }
+        });
+
         const sortedRoster = Object.entries(rosterCounts).sort((a, b) => b[1] - a[1]);
-        const totalUnits = sortedRoster.reduce((s, item) => s + item[1], 0) + othersSum;
+        const totalUnits = teamTotalUnits;
 
         spvLabels = sortedRoster.map(s => s[0]);
         spvData = sortedRoster.map(s => s[1]);
@@ -4336,20 +4350,20 @@
       if (u.includes('DENO')) return 'Deno (Magang)';
       if (u.includes('ISNA')) return 'Isna (Magang)';
       if (u.includes('NOFIA') || u.includes('FIA')) return 'Fia (Magang)';
-      return 'Lainnya (Ex-Sales)';
+      return raw;
     };
 
     const spMap = {};
-    sourceTxs.forEach(t => {
+    const addTxToSpMap = (t, forcedSpName) => {
       const rawSp = (t.sales_person || 'SALES').toUpperCase().trim();
-      const sp = isFeryantoLeaderboard ? formatFeryantoDisplayName(rawSp) : rawSp;
+      const sp = forcedSpName || (isFeryantoLeaderboard ? formatFeryantoDisplayName(rawSp) : rawSp);
       const txSpv = normalizeSpvCode(t.spv);
       if (!spMap[sp]) {
         let spvName = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (CURRENT_SALES_SPV_MAP[rawSp] || txSpv));
 
         spMap[sp] = {
           name: sp,
-          spv: spvName || 'CABANG',
+          spv: forcedSpName ? 'FERYANTO' : (spvName || 'CABANG'),
           _spvCounts: {},
           units: 0,
           credit: 0,
@@ -4359,8 +4373,10 @@
         };
         MONTHS.forEach(m => spMap[sp].months[m] = 0);
       }
-      let curSpv = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (CURRENT_SALES_SPV_MAP[sp] || txSpv));
-      if (curSpv) spMap[sp]._spvCounts[curSpv] = (spMap[sp]._spvCounts[curSpv] || 0) + 1;
+      if (!forcedSpName) {
+        let curSpv = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (CURRENT_SALES_SPV_MAP[sp] || txSpv));
+        if (curSpv) spMap[sp]._spvCounts[curSpv] = (spMap[sp]._spvCounts[curSpv] || 0) + 1;
+      }
 
       spMap[sp].units++;
       if (t.mop === 'KREDIT') spMap[sp].credit++;
@@ -4371,7 +4387,19 @@
       }
       const m = (t.model || 'LAINNYA').toUpperCase();
       spMap[sp].models[m] = (spMap[sp].models[m] || 0) + 1;
-    });
+    };
+
+    sourceTxs.forEach(t => addTxToSpMap(t, null));
+
+    if (isFeryantoLeaderboard) {
+      allTransactions.forEach(t => {
+        if (!isYearInFilter(t.year) || !isMonthInFilter(t.month) || !isPaymentInFilter(t.mop)) return;
+        if (normalizeSpvCode(t.spv) === 'FERYANTO') return;
+        const rawSp = (t.sales_person || '').toUpperCase().trim();
+        if (rawSp.includes('INDAH')) addTxToSpMap(t, 'Indah');
+        else if (rawSp.includes('RIZKI') || rawSp.includes('RIZKY')) addTxToSpMap(t, 'Rizki');
+      });
+    }
 
     const list = Object.values(spMap).map(sp => {
       if (STATE.spv === 'all' && CURRENT_SALES_SPV_MAP[sp.name]) {
@@ -4408,11 +4436,7 @@
         creditPct,
         sharePct
       };
-    }).sort((a, b) => {
-      if (a.name === 'Lainnya (Ex-Sales)') return 1;
-      if (b.name === 'Lainnya (Ex-Sales)') return -1;
-      return b.units - a.units;
-    });
+    }).sort((a, b) => b.units - a.units);
 
     // 1. Update Stat Strip
     const statTotalSalesmen = document.getElementById('stat-total-salesmen');
@@ -4420,8 +4444,7 @@
     const statHighSales = document.getElementById('stat-high-sales');
     const statLocalUnits = document.getElementById('stat-total-local-units');
 
-    const activeListForCount = isFeryantoLeaderboard ? list.filter(s => s.name !== 'Lainnya (Ex-Sales)') : list;
-    const totalSalesmen = activeListForCount.length;
+    const totalSalesmen = list.length;
     const avgUnitsPerSalesman = totalSalesmen > 0 ? (sourceTxs.length / totalSalesmen).toFixed(1) : '0';
     const highTierCount = list.filter(s => s.units >= 20).length;
 
@@ -4572,12 +4595,17 @@
 
       // 4. Update Summary Tfoot (16 Columns Total)
       if (tfoot) {
-        const sumUnits = filtered.reduce((s, item) => s + item.units, 0);
-        const sumCredit = filtered.reduce((s, item) => s + item.credit, 0);
+        const useTeamTotals = isFeryantoLeaderboard && !q;
+        const sumUnits = useTeamTotals ? sourceTxs.length : filtered.reduce((s, item) => s + item.units, 0);
+        const sumCredit = useTeamTotals
+          ? sourceTxs.filter(t => t.mop === 'KREDIT').length
+          : filtered.reduce((s, item) => s + item.credit, 0);
         const sumCreditPct = sumUnits > 0 ? ((sumCredit / sumUnits) * 100).toFixed(1) : '0';
 
         const sumMonthsTds = LEADERBOARD_MONTHS.map(m => {
-          const totMonth = filtered.reduce((s, item) => s + (item.months[m] || 0), 0);
+          const totMonth = useTeamTotals
+            ? sourceTxs.filter(t => t.month === m).length
+            : filtered.reduce((s, item) => s + (item.months[m] || 0), 0);
           return '<td class="col-month" style="text-align: center; font-weight: 800; color: #1e293b;">' + totMonth + '</td>';
         }).join('');
 
