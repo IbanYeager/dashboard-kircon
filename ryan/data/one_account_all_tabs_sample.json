@@ -1,0 +1,82 @@
+[
+  {
+    "tab": {
+      "name": "Januari 2026",
+      "month": "Jan",
+      "gid": "0"
+    },
+    "rowCount": 38
+  },
+  {
+    "tab": {
+      "name": "Februari 2026",
+      "month": "Feb",
+      "gid": "1997147479"
+    },
+    "rowCount": 88
+  },
+  {
+    "tab": {
+      "name": "Maret 2026",
+      "month": "Mar",
+      "gid": "543986218"
+    },
+    "rowCount": 72
+  },
+  {
+    "tab": {
+      "name": "April 2026",
+      "month": "Apr",
+      "gid": "48425437"
+    },
+    "rowCount": 67
+  },
+  {
+    "tab": {
+      "name": "Mei 2026",
+      "month": "May",
+      "gid": "1537698476"
+    },
+    "rowCount": 68
+  },
+  {
+    "tab": {
+      "name": "Juni 2026",
+      "month": "Jun",
+      "gid": "93374729"
+    },
+    "rowCount": 79
+  },
+  {
+    "tab": {
+      "name": "Juli 2026",
+      "month": "Jul",
+      "gid": "1324160646"
+    },
+    "rowCount": 77
+  },
+  {
+    "tab": {
+      "name": "Agustus ",
+      "month": "Aug",
+      "gid": "1264328175"
+    },
+    "rowCount": 70
+  },
+  {
+    "tab": {
+      "name": "September",
+      "month": "Sep",
+      "gid": "1563068558"
+    },
+    "rowCount": 91
+  },
+  {
+    "tab": {
+      "name": "Oktober",
+      "month": "Oct",
+      "gid": "1650644767"
+    },
+    "rowCount": 54
+  }
+]

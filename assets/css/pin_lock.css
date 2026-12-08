@@ -1,0 +1,354 @@
+/* ==========================================================================
+   PIN LOCK SCREEN & SECURITY OVERLAY
+   Tunas Toyota Kiaracondong — Internal Branch Access
+   ========================================================================== */
+
+/* Fullscreen Overlay — Lightweight solid gradient (no GPU blur lag) */
+html.kc-pin-preunlocked #dashboardPinOverlay {
+  display: none !important;
+}
+
+#dashboardPinOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 60%, #090d16 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+  will-change: opacity;
+}
+
+#dashboardPinOverlay.hidden-unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: none;
+}
+
+/* Authentic Executive Auth Card */
+.pin-auth-card {
+  width: 100%;
+  max-width: 375px;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 26px;
+  padding: 32px 28px 24px;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  color: #f8fafc;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle Toyota Red Accent Line */
+.pin-auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #e60012;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Brand Identity Header */
+.pin-brand-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pin-brand-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.pin-branch-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.pin-dot-sep {
+  color: #64748b;
+  font-size: 8px;
+}
+
+.pin-title-block {
+  margin-bottom: 20px;
+}
+
+.pin-card-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+}
+
+.pin-card-desc {
+  font-size: 12.5px;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Minimalist PIN Dots (Apple/Banking Passcode Style) */
+.pin-dots-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+  min-height: 22px;
+}
+
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pin-dot.filled {
+  border-color: #ffffff;
+  background: #ffffff;
+  transform: scale(1.15);
+}
+
+.pin-dot.error {
+  border-color: #ef4444;
+  background: #ef4444;
+  transform: scale(1.1);
+}
+
+.pin-dot.success {
+  border-color: #22c55e;
+  background: #22c55e;
+  transform: scale(1.1);
+}
+
+/* Hidden Real Input */
+.pin-hidden-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+/* Status / Alert Message */
+.pin-status-msg {
+  min-height: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #94a3b8;
+  transition: all 0.2s;
+}
+
+.pin-status-msg.info {
+  color: #94a3b8;
+}
+
+.pin-status-msg.error {
+  color: #f87171;
+}
+
+.pin-status-msg.success {
+  color: #4ade80;
+}
+
+/* Circular Tactile Keypad Grid (Authentic iOS/App Style) */
+.pin-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 16px;
+  max-width: 270px;
+  margin: 0 auto 20px;
+  justify-items: center;
+}
+
+.pin-key-btn {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 0;
+}
+
+.pin-key-btn .key-num {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.pin-key-btn .key-sub {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.pin-key-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.pin-key-btn:hover .key-sub {
+  color: #94a3b8;
+}
+
+.pin-key-btn:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.pin-key-btn.action-btn {
+  background: transparent;
+  border-color: transparent;
+  color: #94a3b8;
+}
+
+.pin-key-btn.action-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.pin-key-btn.action-btn .key-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.pin-key-btn.action-btn i {
+  font-size: 17px;
+}
+
+.pin-key-btn.clear-btn:hover {
+  color: #f87171;
+}
+
+/* Action Button */
+.pin-submit-btn {
+  width: 100%;
+  height: 44px;
+  background: #e60012;
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(230, 0, 18, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pin-submit-btn:hover {
+  background: #cc0010;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(230, 0, 18, 0.4);
+}
+
+.pin-submit-btn:active {
+  transform: scale(0.98);
+}
+
+.pin-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Footer Hint */
+.pin-footer-hint {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Shake Animation on Wrong PIN */
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-9px); }
+  40%, 80% { transform: translateX(9px); }
+}
+
+.pin-auth-card.shake {
+  animation: pinShake 0.4s ease-in-out;
+}
+
+/* Navbar Lock & PIN Buttons */
+.btn-lock-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-lock-nav:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}

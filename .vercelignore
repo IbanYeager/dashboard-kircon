@@ -1,0 +1,19 @@
+# Excel files, presentations, and raw spreadsheets
+*.xlsx
+*.xls
+*.csv
+*.pptx
+
+# Build scripts and scratch utilities
+scripts/
+scratch/
+*.ps1
+
+# System and logs
+.git/
+.vscode/
+*.log
+.env*
+.env.local
+
+bin/

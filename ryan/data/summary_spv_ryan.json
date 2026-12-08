@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "sheetName": "Summary 2026",
+    "sheetGid": "2109739455",
+    "updatedAt": "2026-12-06T05:31:03.668Z",
+    "activeMonths": 11
+  },
+  "spv": {
+    "name": "Feryanto",
+    "role": "Sales SPV (Ryan)",
+    "team": "Tim Ryan"
+  },
+  "kpi2025": [
+    {
+      "kpi": "NPS Sales",
+      "actual": "100%",
+      "target": "85%",
+      "gap": "+15%",
+      "actRyan": "100%",
+      "eva": "O"
+    },
+    {
+      "kpi": "RS (Outlet Sales Area)",
+      "actual": "701",
+      "target": "610",
+      "gap": "+91 unit",
+      "actRyan": "375 unit",
+      "eva": "O"
+    },
+    {
+      "kpi": "Ratio Sales in FOA",
+      "actual": "53%",
+      "target": "55%",
+      "gap": "-2%",
+      "actRyan": "47%",
+      "eva": "O"
+    },
+    {
+      "kpi": "Sales in FOA",
+      "actual": "411",
+      "target": "426",
+      "gap": "-15 unit",
+      "actRyan": "194 unit",
+      "eva": "O"
+    },
+    {
+      "kpi": "Collaborated Insurance Share",
+      "actual": "39%",
+      "target": "20%",
+      "gap": "+94%",
+      "actRyan": "49%",
+      "eva": "O"
+    },
+    {
+      "kpi": "Trade In Ratio",
+      "actual": "18%",
+      "target": "12%",
+      "gap": "+6%",
+      "actRyan": "38%",
+      "eva": "O"
+    }
+  ],
+  "kpi2026": [
+    {
+      "kpi": "NPS Sales",
+      "actual": "100%",
+      "target": "85%",
+      "gap": "+15%",
+      "actRyan": "100%",
+      "eva": "O"
+    },
+    {
+      "kpi": "RS (Outlet Sales Area)",
+      "actual": "868",
+      "target": "711",
+      "gap": "+157 unit",
+      "actRyan": "388 unit",
+      "eva": "O"
+    },
+    {
+      "kpi": "Ratio Sales in FOA",
+      "actual": "69%",
+      "target": "64%",
+      "gap": "+5%",
+      "actRyan": "48%",
+      "eva": "O"
+    },
+    {
+      "kpi": "Sales in FOA",
+      "actual": "601",
+      "target": "556",
+      "gap": "+45 unit",
+      "actRyan": "288 unit",
+      "eva": "O"
+    },
+    {
+      "kpi": "Collaborated Insurance Share",
+      "actual": "34%",
+      "target": "20%",
+      "gap": "+94%",
+      "actRyan": "52%",
+      "eva": "O"
+    },
+    {
+      "kpi": "Trade In Ratio",
+      "actual": "13%",
+      "target": "12%",
+      "gap": "+1%",
+      "actRyan": "50%",
+      "eva": "O"
+    }
+  ],
+  "teamSales": [
+    {
+      "name": "Rahmawati",
+      "status": "Senior Sales Executive"
+    },
+    {
+      "name": "Regyawan Kurnia",
+      "status": "Senior Sales Executive"
+    },
+    {
+      "name": "Jajang Nurjaman",
+      "status": "Sales Executive"
+    },
+    {
+      "name": "Yani Andriyani",
+      "status": "Sales Executive"
+    },
+    {
+      "name": "Rizki Rismawan",
+      "status": "Sales Executive"
+    },
+    {
+      "name": "Indah Pitaloka",
+      "status": "Junior Sales Executive"
+    },
+    {
+      "name": "Erick Januar Lisapaly",
+      "status": "Sales Executive"
+    },
+    {
+      "name": "Deno",
+      "status": "Sales Executive"
+    },
+    {
+      "name": "Nofia Nurifah (Fia)",
+      "status": "Trainee Sales"
+    },
+    {
+      "name": "Isna Nurhayati",
+      "status": "Trainee Sales"
+    }
+  ],
+  "districts": [
+    {
+      "name": "KEC. ANDIR",
+      "kircon": 13,
+      "ryan": 11,
+      "pct": 85
+    },
+    {
+      "name": "KEC. ANTAPANI",
+      "kircon": 24,
+      "ryan": 18,
+      "pct": 75
+    },
+    {
+      "name": "KEC. ARCAMANIK",
+      "kircon": 27,
+      "ryan": 17,
+      "pct": 63
+    },
+    {
+      "name": "KEC. ASTANA ANYAR",
+      "kircon": 12,
+      "ryan": 2,
+      "pct": 17
+    },
+    {
+      "name": "KEC. BABAKAN CIPARAY",
+      "kircon": 25,
+      "ryan": 3,
+      "pct": 12
+    },
+    {
+      "name": "KEC. BANDUNG KIDUL",
+      "kircon": 23,
+      "ryan": 13,
+      "pct": 57
+    },
+    {
+      "name": "KEC. BANDUNG KULON",
+      "kircon": 10,
+      "ryan": 3,
+      "pct": 30
+    },
+    {
+      "name": "KEC. BANDUNG WETAN",
+      "kircon": 8,
+      "ryan": 2,
+      "pct": 25
+    },
+    {
+      "name": "KEC. BATUNUNGGAL",
+      "kircon": 14,
+      "ryan": 5,
+      "pct": 36
+    },
+    {
+      "name": "KEC. BOJONGLOA KALER",
+      "kircon": 25,
+      "ryan": 9,
+      "pct": 36
+    },
+    {
+      "name": "KEC. BOJONGLOA KIDUL",
+      "kircon": 27,
+      "ryan": 16,
+      "pct": 59
+    },
+    {
+      "name": "KEC. BUAH BATU",
+      "kircon": 28,
+      "ryan": 12,
+      "pct": 43
+    },
+    {
+      "name": "KEC. CIBEUNYING KALER",
+      "kircon": 11,
+      "ryan": 3,
+      "pct": 27
+    },
+    {
+      "name": "KEC. CIBEUNYING KIDUL",
+      "kircon": 22,
+      "ryan": 9,
+      "pct": 41
+    },
+    {
+      "name": "KEC. CIBIRU",
+      "kircon": 13,
+      "ryan": 7,
+      "pct": 54
+    },
+    {
+      "name": "KEC. CICENDO",
+      "kircon": 16,
+      "ryan": 11,
+      "pct": 69
+    },
+    {
+      "name": "KEC. CIDADAP",
+      "kircon": 13,
+      "ryan": 4,
+      "pct": 31
+    },
+    {
+      "name": "KEC. CINAMBO",
+      "kircon": 18,
+      "ryan": 8,
+      "pct": 44
+    },
+    {
+      "name": "KEC. COBLONG",
+      "kircon": 22,
+      "ryan": 8,
+      "pct": 36
+    },
+    {
+      "name": "KEC. GEDEBAGE",
+      "kircon": 22,
+      "ryan": 4,
+      "pct": 18
+    },
+    {
+      "name": "KEC. KIARACONDONG",
+      "kircon": 25,
+      "ryan": 11,
+      "pct": 44
+    },
+    {
+      "name": "KEC. LENGKONG",
+      "kircon": 23,
+      "ryan": 9,
+      "pct": 39
+    },
+    {
+      "name": "KEC. MANDALAJATI",
+      "kircon": 19,
+      "ryan": 6,
+      "pct": 32
+    },
+    {
+      "name": "KEC. PANYILEUKAN",
+      "kircon": 17,
+      "ryan": 11,
+      "pct": 65
+    },
+    {
+      "name": "KEC. RANCASARI",
+      "kircon": 58,
+      "ryan": 50,
+      "pct": 86
+    },
+    {
+      "name": "KEC. REGOL",
+      "kircon": 20,
+      "ryan": 9,
+      "pct": 45
+    },
+    {
+      "name": "KEC. SUKAJADI",
+      "kircon": 15,
+      "ryan": 6,
+      "pct": 40
+    },
+    {
+      "name": "KEC. SUKASARI",
+      "kircon": 19,
+      "ryan": 8,
+      "pct": 42
+    },
+    {
+      "name": "KEC. SUMUR BANDUNG",
+      "kircon": 14,
+      "ryan": 7,
+      "pct": 50
+    },
+    {
+      "name": "KEC. UJUNGBERUNG",
+      "kircon": 18,
+      "ryan": 6,
+      "pct": 33
+    }
+  ],
+  "totalFOA": {
+    "name": "TOTAL FOA",
+    "kircon": 601,
+    "ryan": 288,
+    "pct": "48%"
+  }
+}

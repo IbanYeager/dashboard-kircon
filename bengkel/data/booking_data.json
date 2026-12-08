@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "title": "Monitoring Saluran Booking & Live TikTok",
+    "spreadsheet_id": "1b60d-JO50LU4KyywuULokmDIU7z3Ts_1",
+    "gid": "1751906512",
+    "updated_at": "2026-11-27T02:03:01.041Z",
+    "year": 2026,
+    "source": "live_google_sheets",
+    "valid_until": "Des 2026",
+    "active_months_count": 12,
+    "note": "Data berhasil disinkronkan live dari Google Sheets (GID: 1751906512 & 1727895687)."
+  },
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "Mei",
+    "Jun",
+    "Jul",
+    "Agt",
+    "Sep",
+    "Okt",
+    "Nov",
+    "Des"
+  ],
+  "channels": {
+    "inc_call": {
+      "title": "Incoming Call (Inc. Call)",
+      "code": "INC_CALL",
+      "ytd_total": 824,
+      "monthly": [
+        49,
+        38,
+        95,
+        89,
+        90,
+        93,
+        81,
+        72,
+        68,
+        94,
+        55,
+        null
+      ]
+    },
+    "boc": {
+      "title": "Booking on Call (BOC)",
+      "code": "BOC",
+      "ytd_total": 1147,
+      "monthly": [
+        82,
+        109,
+        110,
+        112,
+        98,
+        79,
+        100,
+        98,
+        129,
+        112,
+        115,
+        3
+      ]
+    },
+    "sa_total": {
+      "title": "SA Total / Summary",
+      "code": "SA_TOTAL",
+      "ytd_total": 671,
+      "monthly": [
+        71,
+        72,
+        83,
+        73,
+        52,
+        61,
+        71,
+        55,
+        52,
+        42,
+        39,
+        null
+      ]
+    },
+    "sa_didin": {
+      "title": "SA Didin",
+      "code": "SA_DIDIN",
+      "ytd_total": 280,
+      "monthly": [
+        28,
+        34,
+        39,
+        25,
+        24,
+        29,
+        28,
+        17,
+        19,
+        18,
+        19,
+        null
+      ]
+    },
+    "sa_ficky": {
+      "title": "SA Ficky",
+      "code": "SA_FICKY",
+      "ytd_total": 193,
+      "monthly": [
+        31,
+        17,
+        21,
+        17,
+        13,
+        20,
+        15,
+        23,
+        13,
+        11,
+        12,
+        null
+      ]
+    },
+    "sa_acep": {
+      "title": "SA Acep",
+      "code": "SA_ACEP",
+      "ytd_total": 133,
+      "monthly": [
+        10,
+        15,
+        11,
+        20,
+        10,
+        8,
+        17,
+        10,
+        14,
+        12,
+        6,
+        null
+      ]
+    },
+    "m_toyota": {
+      "title": "M-Toyota",
+      "code": "M_TOYOTA",
+      "ytd_total": 104,
+      "monthly": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        25,
+        18,
+        10,
+        13,
+        20,
+        18,
+        null
+      ]
+    },
+    "sales": {
+      "title": "Sales Booking Referral",
+      "code": "SALES",
+      "ytd_total": 215,
+      "monthly": [
+        20,
+        12,
+        16,
+        24,
+        5,
+        20,
+        36,
+        39,
+        20,
+        18,
+        5,
+        null
+      ]
+    }
+  },
+  "tiktok_live": {
+    "title": "Performa Live TikTok Bengkel",
+    "source": "Google Sheets (LIVE TIKTOK - GID 1727895687)",
+    "kpis": {
+      "duration_minutes": {
+        "value": 55,
+        "unit": "Menit/sesi",
+        "label": "Duration (Minute)"
+      },
+      "likes_per_day": {
+        "value": 417,
+        "unit": "Likes/hari",
+        "label": "Likes / day"
+      },
+      "viewer_per_day": {
+        "value": 53,
+        "unit": "Viewer/hari",
+        "label": "Viewer / day"
+      },
+      "comments_per_day": {
+        "value": 11,
+        "unit": "Komen/hari",
+        "label": "Comment / day"
+      },
+      "total_booking": {
+        "value": 39,
+        "unit": "Unit Booking",
+        "label": "Booking Acquired"
+      }
+    },
+    "monthly_trend": [
+      {
+        "month": "Jan",
+        "duration": 58,
+        "likes": 482,
+        "viewer": 54,
+        "comments": 15,
+        "booking": 4,
+        "has_data": true
+      },
+      {
+        "month": "Feb",
+        "duration": 58,
+        "likes": 427,
+        "viewer": 52,
+        "comments": 12,
+        "booking": 4,
+        "has_data": true
+      },
+      {
+        "month": "Mar",
+        "duration": 57,
+        "likes": 444,
+        "viewer": 49,
+        "comments": 10,
+        "booking": 5,
+        "has_data": true
+      },
+      {
+        "month": "Apr",
+        "duration": 51,
+        "likes": 503,
+        "viewer": 47,
+        "comments": 12,
+        "booking": 5,
+        "has_data": true
+      },
+      {
+        "month": "Mei",
+        "duration": 57,
+        "likes": 522,
+        "viewer": 53,
+        "comments": 15,
+        "booking": 4,
+        "has_data": true
+      },
+      {
+        "month": "Jun",
+        "duration": 57,
+        "likes": 404,
+        "viewer": 50,
+        "comments": 12,
+        "booking": 5,
+        "has_data": true
+      },
+      {
+        "month": "Jul",
+        "duration": 55,
+        "likes": 387,
+        "viewer": 146,
+        "comments": 11,
+        "booking": 3,
+        "has_data": true
+      },
+      {
+        "month": "Agt",
+        "duration": 53,
+        "likes": 387,
+        "viewer": 55,
+        "comments": 11,
+        "booking": 1,
+        "has_data": true
+      },
+      {
+        "month": "Sep",
+        "duration": 57,
+        "likes": 304,
+        "viewer": 27,
+        "comments": 6,
+        "booking": 3,
+        "has_data": true
+      },
+      {
+        "month": "Okt",
+        "duration": 55,
+        "likes": 407,
+        "viewer": 27,
+        "comments": 7,
+        "booking": 3,
+        "has_data": true
+      },
+      {
+        "month": "Nov",
+        "duration": 43,
+        "likes": 325,
+        "viewer": 28,
+        "comments": 7,
+        "booking": 2,
+        "has_data": true
+      },
+      {
+        "month": "Des",
+        "duration": null,
+        "likes": null,
+        "viewer": null,
+        "comments": null,
+        "booking": null,
+        "has_data": false
+      }
+    ]
+  }
+}

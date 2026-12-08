@@ -1,0 +1,12 @@
+.vercel
+.env*
+node_modules/
+bin/
+scripts/
+scratch/
+*.xlsx
+*.xls
+*.csv
+*.pptx
+*.zip
+*.exe

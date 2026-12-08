@@ -1,0 +1,754 @@
+{
+  "AGYA": {
+    "category": "Hatchback",
+    "monthly": {
+      "Jan": {
+        "target": 2,
+        "actual": 1
+      },
+      "Feb": {
+        "target": 2,
+        "actual": 5
+      },
+      "Mar": {
+        "target": 2,
+        "actual": 4
+      },
+      "Apr": {
+        "target": 2,
+        "actual": 9
+      },
+      "May": {
+        "target": 2,
+        "actual": 2
+      },
+      "Jun": {
+        "target": 2,
+        "actual": 5
+      },
+      "Jul": {
+        "target": 2,
+        "actual": 5
+      },
+      "Aug": {
+        "target": 2,
+        "actual": 0
+      },
+      "Sep": {
+        "target": 2,
+        "actual": 8
+      },
+      "Oct": {
+        "target": 2,
+        "actual": 6
+      }
+    },
+    "totalTarget": 20,
+    "totalActual": 45
+  },
+  "AGYA GR-S": {
+    "category": "Hatchback",
+    "monthly": {
+      "Jan": {
+        "target": 1,
+        "actual": 0
+      },
+      "Feb": {
+        "target": 1,
+        "actual": 0
+      },
+      "Mar": {
+        "target": 1,
+        "actual": 0
+      },
+      "Apr": {
+        "target": 1,
+        "actual": 0
+      },
+      "May": {
+        "target": 1,
+        "actual": 0
+      },
+      "Jun": {
+        "target": 1,
+        "actual": 0
+      },
+      "Jul": {
+        "target": 1,
+        "actual": 0
+      },
+      "Aug": {
+        "target": 1,
+        "actual": 0
+      },
+      "Sep": {
+        "target": 1,
+        "actual": 0
+      },
+      "Oct": {
+        "target": 1,
+        "actual": 0
+      }
+    },
+    "totalTarget": 10,
+    "totalActual": 0
+  },
+  "ALPHARD HYBRID": {
+    "category": "MPV",
+    "monthly": {
+      "Jan": {
+        "target": 2,
+        "actual": 0
+      },
+      "Feb": {
+        "target": 2,
+        "actual": 0
+      },
+      "Mar": {
+        "target": 2,
+        "actual": 0
+      },
+      "Apr": {
+        "target": 2,
+        "actual": 1
+      },
+      "May": {
+        "target": 2,
+        "actual": 1
+      },
+      "Jun": {
+        "target": 2,
+        "actual": 0
+      },
+      "Jul": {
+        "target": 2,
+        "actual": 1
+      },
+      "Aug": {
+        "target": 2,
+        "actual": 1
+      },
+      "Sep": {
+        "target": 2,
+        "actual": 2
+      },
+      "Oct": {
+        "target": 2,
+        "actual": 1
+      }
+    },
+    "totalTarget": 20,
+    "totalActual": 7
+  },
+  "AVANZA": {
+    "category": "MPV",
+    "monthly": {
+      "Jan": {
+        "target": 10,
+        "actual": 12
+      },
+      "Feb": {
+        "target": 12,
+        "actual": 25
+      },
+      "Mar": {
+        "target": 7,
+        "actual": 8
+      },
+      "Apr": {
+        "target": 9,
+        "actual": 10
+      },
+      "May": {
+        "target": 9,
+        "actual": 22
+      },
+      "Jun": {
+        "target": 9,
+        "actual": 12
+      },
+      "Jul": {
+        "target": 9,
+        "actual": 10
+      },
+      "Aug": {
+        "target": 9,
+        "actual": 11
+      },
+      "Sep": {
+        "target": 8,
+        "actual": 16
+      },
+      "Oct": {
+        "target": 9,
+        "actual": 11
+      }
+    },
+    "totalTarget": 91,
+    "totalActual": 137
+  },
+  "CALYA": {
+    "category": "MPV",
+    "monthly": {
+      "Jan": {
+        "target": 10,
+        "actual": 8
+      },
+      "Feb": {
+        "target": 10,
+        "actual": 8
+      },
+      "Mar": {
+        "target": 7,
+        "actual": 10
+      },
+      "Apr": {
+        "target": 9,
+        "actual": 9
+      },
+      "May": {
+        "target": 9,
+        "actual": 9
+      },
+      "Jun": {
+        "target": 8,
+        "actual": 25
+      },
+      "Jul": {
+        "target": 8,
+        "actual": 17
+      },
+      "Aug": {
+        "target": 9,
+        "actual": 13
+      },
+      "Sep": {
+        "target": 8,
+        "actual": 15
+      },
+      "Oct": {
+        "target": 9,
+        "actual": 17
+      }
+    },
+    "totalTarget": 87,
+    "totalActual": 131
+  },
+  "FORTUNER": {
+    "category": "SUV",
+    "monthly": {
+      "Jan": {
+        "target": 2,
+        "actual": 3
+      },
+      "Feb": {
+        "target": 2,
+        "actual": 1
+      },
+      "Mar": {
+        "target": 2,
+        "actual": 5
+      },
+      "Apr": {
+        "target": 2,
+        "actual": 3
+      },
+      "May": {
+        "target": 2,
+        "actual": 2
+      },
+      "Jun": {
+        "target": 2,
+        "actual": 1
+      },
+      "Jul": {
+        "target": 2,
+        "actual": 2
+      },
+      "Aug": {
+        "target": 2,
+        "actual": 1
+      },
+      "Sep": {
+        "target": 2,
+        "actual": 3
+      },
+      "Oct": {
+        "target": 2,
+        "actual": 2
+      }
+    },
+    "totalTarget": 20,
+    "totalActual": 23
+  },
+  "HIACE": {
+    "category": "Commercial",
+    "monthly": {
+      "Jan": {
+        "target": 4,
+        "actual": 5
+      },
+      "Feb": {
+        "target": 4,
+        "actual": 5
+      },
+      "Mar": {
+        "target": 4,
+        "actual": 3
+      },
+      "Apr": {
+        "target": 4,
+        "actual": 5
+      },
+      "May": {
+        "target": 4,
+        "actual": 2
+      },
+      "Jun": {
+        "target": 4,
+        "actual": 5
+      },
+      "Jul": {
+        "target": 4,
+        "actual": 10
+      },
+      "Aug": {
+        "target": 4,
+        "actual": 0
+      },
+      "Sep": {
+        "target": 4,
+        "actual": 5
+      },
+      "Oct": {
+        "target": 4,
+        "actual": 5
+      }
+    },
+    "totalTarget": 40,
+    "totalActual": 45
+  },
+  "HILUX": {
+    "category": "Commercial",
+    "monthly": {
+      "Jan": {
+        "target": 4,
+        "actual": 4
+      },
+      "Feb": {
+        "target": 4,
+        "actual": 0
+      },
+      "Mar": {
+        "target": 4,
+        "actual": 3
+      },
+      "Apr": {
+        "target": 4,
+        "actual": 3
+      },
+      "May": {
+        "target": 4,
+        "actual": 3
+      },
+      "Jun": {
+        "target": 4,
+        "actual": 3
+      },
+      "Jul": {
+        "target": 4,
+        "actual": 7
+      },
+      "Aug": {
+        "target": 4,
+        "actual": 3
+      },
+      "Sep": {
+        "target": 4,
+        "actual": 3
+      },
+      "Oct": {
+        "target": 4,
+        "actual": 6
+      }
+    },
+    "totalTarget": 40,
+    "totalActual": 35
+  },
+  "INV REBORN": {
+    "category": "MPV",
+    "monthly": {
+      "Jan": {
+        "target": 5,
+        "actual": 6
+      },
+      "Feb": {
+        "target": 5,
+        "actual": 1
+      },
+      "Mar": {
+        "target": 4,
+        "actual": 7
+      },
+      "Apr": {
+        "target": 5,
+        "actual": 12
+      },
+      "May": {
+        "target": 5,
+        "actual": 4
+      },
+      "Jun": {
+        "target": 5,
+        "actual": 8
+      },
+      "Jul": {
+        "target": 5,
+        "actual": 5
+      },
+      "Aug": {
+        "target": 5,
+        "actual": 9
+      },
+      "Sep": {
+        "target": 5,
+        "actual": 10
+      },
+      "Oct": {
+        "target": 5,
+        "actual": 4
+      }
+    },
+    "totalTarget": 49,
+    "totalActual": 66
+  },
+  "INV ZENIX GAS": {
+    "category": "MPV",
+    "monthly": {
+      "Jan": {
+        "target": 2,
+        "actual": 0
+      },
+      "Feb": {
+        "target": 2,
+        "actual": 6
+      },
+      "Mar": {
+        "target": 2,
+        "actual": 0
+      },
+      "Apr": {
+        "target": 2,
+        "actual": 1
+      },
+      "May": {
+        "target": 2,
+        "actual": 0
+      },
+      "Jun": {
+        "target": 2,
+        "actual": 1
+      },
+      "Jul": {
+        "target": 2,
+        "actual": 0
+      },
+      "Aug": {
+        "target": 2,
+        "actual": 0
+      },
+      "Sep": {
+        "target": 2,
+        "actual": 1
+      },
+      "Oct": {
+        "target": 2,
+        "actual": 0
+      }
+    },
+    "totalTarget": 20,
+    "totalActual": 9
+  },
+  "INV ZENIX HYBRID": {
+    "category": "MPV",
+    "monthly": {
+      "Jan": {
+        "target": 7,
+        "actual": 21
+      },
+      "Feb": {
+        "target": 8,
+        "actual": 8
+      },
+      "Mar": {
+        "target": 5,
+        "actual": 9
+      },
+      "Apr": {
+        "target": 7,
+        "actual": 7
+      },
+      "May": {
+        "target": 7,
+        "actual": 9
+      },
+      "Jun": {
+        "target": 7,
+        "actual": 5
+      },
+      "Jul": {
+        "target": 7,
+        "actual": 3
+      },
+      "Aug": {
+        "target": 7,
+        "actual": 15
+      },
+      "Sep": {
+        "target": 7,
+        "actual": 20
+      },
+      "Oct": {
+        "target": 7,
+        "actual": 12
+      }
+    },
+    "totalTarget": 69,
+    "totalActual": 109
+  },
+  "RAIZE": {
+    "category": "SUV",
+    "monthly": {
+      "Jan": {
+        "target": 2,
+        "actual": 2
+      },
+      "Feb": {
+        "target": 2,
+        "actual": 3
+      },
+      "Mar": {
+        "target": 2,
+        "actual": 3
+      },
+      "Apr": {
+        "target": 2,
+        "actual": 3
+      },
+      "May": {
+        "target": 2,
+        "actual": 4
+      },
+      "Jun": {
+        "target": 2,
+        "actual": 0
+      },
+      "Jul": {
+        "target": 2,
+        "actual": 4
+      },
+      "Aug": {
+        "target": 2,
+        "actual": 4
+      },
+      "Sep": {
+        "target": 2,
+        "actual": 4
+      },
+      "Oct": {
+        "target": 2,
+        "actual": 4
+      }
+    },
+    "totalTarget": 20,
+    "totalActual": 31
+  },
+  "RUSH": {
+    "category": "SUV",
+    "monthly": {
+      "Jan": {
+        "target": 5,
+        "actual": 1
+      },
+      "Feb": {
+        "target": 6,
+        "actual": 3
+      },
+      "Mar": {
+        "target": 4,
+        "actual": 1
+      },
+      "Apr": {
+        "target": 5,
+        "actual": 1
+      },
+      "May": {
+        "target": 5,
+        "actual": 2
+      },
+      "Jun": {
+        "target": 5,
+        "actual": 6
+      },
+      "Jul": {
+        "target": 5,
+        "actual": 7
+      },
+      "Aug": {
+        "target": 5,
+        "actual": 0
+      },
+      "Sep": {
+        "target": 5,
+        "actual": 7
+      },
+      "Oct": {
+        "target": 5,
+        "actual": 6
+      }
+    },
+    "totalTarget": 50,
+    "totalActual": 34
+  },
+  "VELOZ": {
+    "category": "MPV",
+    "monthly": {
+      "Jan": {
+        "target": 15,
+        "actual": 0
+      },
+      "Feb": {
+        "target": 15,
+        "actual": 0
+      },
+      "Mar": {
+        "target": 13,
+        "actual": 11
+      },
+      "Apr": {
+        "target": 15,
+        "actual": 9
+      },
+      "May": {
+        "target": 14,
+        "actual": 3
+      },
+      "Jun": {
+        "target": 12,
+        "actual": 9
+      },
+      "Jul": {
+        "target": 13,
+        "actual": 6
+      },
+      "Aug": {
+        "target": 14,
+        "actual": 28
+      },
+      "Sep": {
+        "target": 12,
+        "actual": 16
+      },
+      "Oct": {
+        "target": 12,
+        "actual": 16
+      }
+    },
+    "totalTarget": 135,
+    "totalActual": 98
+  },
+  "YARIS": {
+    "category": "Hatchback",
+    "monthly": {
+      "Jan": {
+        "target": 2,
+        "actual": 2
+      },
+      "Feb": {
+        "target": 2,
+        "actual": 0
+      },
+      "Mar": {
+        "target": 2,
+        "actual": 1
+      },
+      "Apr": {
+        "target": 2,
+        "actual": 1
+      },
+      "May": {
+        "target": 2,
+        "actual": 2
+      },
+      "Jun": {
+        "target": 2,
+        "actual": 0
+      },
+      "Jul": {
+        "target": 2,
+        "actual": 3
+      },
+      "Aug": {
+        "target": 2,
+        "actual": 4
+      },
+      "Sep": {
+        "target": 2,
+        "actual": 0
+      },
+      "Oct": {
+        "target": 2,
+        "actual": 0
+      }
+    },
+    "totalTarget": 20,
+    "totalActual": 13
+  },
+  "COROLLA CROSS": {
+    "category": "SUV",
+    "monthly": {
+      "Jan": {
+        "target": 0,
+        "actual": 0
+      },
+      "Feb": {
+        "target": 0,
+        "actual": 0
+      },
+      "Mar": {
+        "target": 0,
+        "actual": 0
+      },
+      "Apr": {
+        "target": 0,
+        "actual": 0
+      },
+      "May": {
+        "target": 0,
+        "actual": 0
+      },
+      "Jun": {
+        "target": 0,
+        "actual": 0
+      },
+      "Jul": {
+        "target": 0,
+        "actual": 1
+      },
+      "Aug": {
+        "target": 0,
+        "actual": 0
+      },
+      "Sep": {
+        "target": 0,
+        "actual": 0
+      },
+      "Oct": {
+        "target": 0,
+        "actual": 0
+      }
+    },
+    "totalTarget": 0,
+    "totalActual": 1
+  }
+}

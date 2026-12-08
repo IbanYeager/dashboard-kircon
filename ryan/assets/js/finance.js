@@ -1,0 +1,621 @@
+/**
+ * finance.js - Finance & Profit Loss Dashboard Module
+ * Cabang Tunas Toyota Kiara Condong (#146)
+ * Sesuai Perhitungan Excel "DASHBOARD SR 2026 TEST (Recovered)" & "REKAP EPICOR KC 2026"
+ * NOTE: Sesuai instruksi manajemen, Diskon TIDAK DITAMPILKAN di dashboard.
+ * NOTE: Analisis penjualan showroom (Model, Leasing, SPV) telah dihapus sesuai instruksi manajemen.
+ */
+
+(function () {
+  'use strict';
+
+  let financeData = window.FINANCE_EPICOR_DATA || null;
+  let currentStream = 'total';   // 'total' | 'showroom' | 'workshop'
+  let currentMonth = 'all';      // 'all' | 'Jan' | 'Feb' ... 'Okt'
+
+  // Chart instances
+  let chartTrend = null;
+  let chartBudget = null;
+  let chartOpex = null;
+
+  function formatRp(num, isShort = false) {
+    if (num === null || num === undefined || isNaN(num)) return 'Rp 0';
+    const isNegative = num < 0;
+    const absVal = Math.abs(num);
+
+    if (isShort) {
+      if (absVal >= 1e12) return (isNegative ? '-' : '') + 'Rp ' + (absVal / 1e12).toFixed(2).replace('.', ',') + ' T';
+      if (absVal >= 1e9) return (isNegative ? '-' : '') + 'Rp ' + (absVal / 1e9).toFixed(2).replace('.', ',') + ' M';
+      if (absVal >= 1e6) return (isNegative ? '-' : '') + 'Rp ' + (absVal / 1e6).toFixed(1).replace('.', ',') + ' Jt';
+      return (isNegative ? '-' : '') + 'Rp ' + absVal.toLocaleString('id-ID');
+    }
+
+    return (isNegative ? '-' : '') + 'Rp ' + Math.round(absVal).toLocaleString('id-ID');
+  }
+
+  function formatPct(num) {
+    if (num === null || num === undefined || isNaN(num)) return '0.0%';
+    return num.toFixed(2).replace('.', ',') + '%';
+  }
+
+  async function loadFinanceData() {
+    if (window.FINANCE_EPICOR_DATA) {
+      financeData = window.FINANCE_EPICOR_DATA;
+      renderAll();
+      initChartRetry();
+      return;
+    }
+
+    try {
+      const res = await fetch('../data/finance_epicor_2026.json?v=' + Date.now());
+      if (res.ok) {
+        financeData = await res.json();
+      } else {
+        const res2 = await fetch('/data/finance_epicor_2026.json?v=' + Date.now());
+        if (res2.ok) financeData = await res2.json();
+      }
+    } catch (err) {
+      console.warn('Failed to load finance JSON, trying fallback...', err);
+      try {
+        const res2 = await fetch('data/finance_epicor_2026.json?v=' + Date.now());
+        if (res2.ok) financeData = await res2.json();
+      } catch (e) {
+        console.error('Critical: Could not load finance JSON.', e);
+      }
+    }
+
+    if (financeData) {
+      renderAll();
+      initChartRetry();
+    }
+  }
+
+  // Retry rendering charts if Chart.js CDN is slightly delayed
+  function initChartRetry() {
+    if (typeof Chart !== 'undefined') {
+      renderCharts();
+      return;
+    }
+    let attempts = 0;
+    const interval = setInterval(() => {
+      attempts++;
+      if (typeof Chart !== 'undefined') {
+        clearInterval(interval);
+        renderCharts();
+      } else if (attempts >= 40) {
+        clearInterval(interval);
+        console.warn('Chart.js CDN did not load in time.');
+      }
+    }, 100);
+  }
+
+  function getActivePeriodData() {
+    if (!financeData) return null;
+    if (currentMonth === 'all') {
+      return {
+        streamData: financeData.ytd[currentStream],
+        expenseDetails: financeData.ytd.expenseDetails,
+        monthName: 'Januari - Oktober 2026 (YTD)'
+      };
+    }
+    const found = financeData.monthly.find(m => m.month === currentMonth || m.code === currentMonth);
+    if (found) {
+      return {
+        streamData: found[currentStream],
+        expenseDetails: found.expensesBreakdown,
+        monthName: found.monthName + ' 2026'
+      };
+    }
+    return {
+      streamData: financeData.ytd[currentStream],
+      expenseDetails: financeData.ytd.expenseDetails,
+      monthName: 'YTD 2026'
+    };
+  }
+
+  function renderHeroCards(active) {
+    if (!active || !active.streamData) return;
+    const s = active.streamData;
+
+    // 1. REVENUE
+    const elRev = document.getElementById('fin-kpi-revenue');
+    const elRevSub = document.getElementById('fin-kpi-revenue-sub');
+    if (elRev) elRev.textContent = formatRp(s.revenue, true);
+    if (elRevSub) elRevSub.textContent = 'Nominal: ' + formatRp(s.revenue, false);
+
+    // 2. GP (GROSS PROFIT for workshop/total, GP UNIT for showroom)
+    const elGp = document.getElementById('fin-kpi-gp');
+    const elGpRatio = document.getElementById('fin-kpi-gp-ratio');
+    const elGpTunas = document.getElementById('fin-kpi-gp-tunas');
+    const elGpLabel = document.getElementById('fin-kpi-gp-label');
+    if (elGpLabel) {
+      elGpLabel.textContent = (currentStream === 'showroom') ? 'GP UNIT' : 'GROSS PROFIT';
+    }
+    if (elGp) elGp.textContent = formatRp(s.gp, true);
+    if (elGpRatio) elGpRatio.textContent = 'Ratio GP: ' + formatPct(s.ratioGp);
+    if (elGpTunas) {
+      const tb = s.tunasBenchmark;
+      if (tb && tb.gpRatio !== undefined && !isNaN(tb.gpRatio)) {
+        elGpTunas.textContent = 'TUNAS ' + formatPct(tb.gpRatio);
+      } else {
+        elGpTunas.textContent = 'TUNAS';
+      }
+    }
+
+    // 3. OPEX (with TUNAS benchmark ratio in blue bottom bar)
+    const elOpex = document.getElementById('fin-kpi-opex');
+    const elOpexRatio = document.getElementById('fin-kpi-opex-ratio');
+    const elOpexTunas = document.getElementById('fin-kpi-opex-tunas');
+    if (elOpex) elOpex.textContent = formatRp(s.opex, true);
+    if (elOpexRatio) elOpexRatio.textContent = 'Ratio Opex: ' + formatPct(s.ratioOpex);
+    if (elOpexTunas) {
+      const tb = s.tunasBenchmark;
+      if (tb && tb.opexRatio !== undefined && !isNaN(tb.opexRatio)) {
+        elOpexTunas.textContent = 'TUNAS ' + formatPct(tb.opexRatio);
+      } else {
+        elOpexTunas.textContent = 'TUNAS';
+      }
+    }
+
+    // 4. PBT (Profit Before Tax - with TUNAS benchmark ratio)
+    const elEbt = document.getElementById('fin-kpi-ebt');
+    const elEbtRatio = document.getElementById('fin-kpi-ebt-ratio');
+    const elEbtTunas = document.getElementById('fin-kpi-ebt-tunas');
+    if (elEbt) elEbt.textContent = formatRp(s.pbt, true);
+    if (elEbtRatio) elEbtRatio.textContent = 'Ratio PBT: ' + formatPct(s.ratioPbt);
+    if (elEbtTunas) {
+      const tb = s.tunasBenchmark;
+      if (tb && tb.ebtRatio !== undefined && !isNaN(tb.ebtRatio)) {
+        elEbtTunas.textContent = 'TUNAS ' + formatPct(tb.ebtRatio);
+      } else {
+        elEbtTunas.textContent = 'TUNAS';
+      }
+    }
+
+    // 5. TOTAL PENJUALAN (Volume Unit & Entry)
+    const elVol = document.getElementById('fin-kpi-vol');
+    const elGross = document.getElementById('fin-kpi-gross-sales');
+    if (elVol) {
+      if (currentStream === 'workshop') {
+        elVol.textContent = (s.entries || 0).toLocaleString('id-ID') + ' Entry';
+      } else if (currentStream === 'total') {
+        elVol.textContent = (s.units || 769).toLocaleString('id-ID') + ' Unit & ' + (s.entries || 8201).toLocaleString('id-ID') + ' Entry';
+      } else {
+        elVol.textContent = (s.units || 769).toLocaleString('id-ID') + ' Unit';
+      }
+    }
+    if (elGross) {
+      elGross.textContent = 'Revenue: ' + formatRp(s.revenue, true);
+    }
+
+    // 6. DETAIL BREAKDOWN (TUNAI/CREDIT vs OLI/PART vs SHOWROOM/AFTERSALES)
+    const elCashLabel = document.getElementById('fin-kpi-cash-label');
+    const elCreditLabel = document.getElementById('fin-kpi-credit-label');
+    const elCash = document.getElementById('fin-kpi-cash');
+    const elCredit = document.getElementById('fin-kpi-credit');
+    if (elCash && elCredit) {
+      if (currentStream === 'workshop') {
+        if (elCashLabel) elCashLabel.textContent = 'OLI';
+        if (elCreditLabel) elCreditLabel.textContent = 'PART/OIL';
+        elCash.textContent = formatRp(s.salesOil || 0, true) + ' (Jasa: ' + formatRp(s.salesSvc || 0, true) + ')';
+        elCredit.textContent = formatRp((s.salesPart || 0) + (s.salesOil || 0), true);
+      } else if (currentStream === 'total') {
+        if (elCashLabel) elCashLabel.textContent = 'SHOWROOM';
+        if (elCreditLabel) elCreditLabel.textContent = 'AFTERSALES';
+        const shwRev = (window.FINANCE_DATA && window.FINANCE_DATA.ytd && window.FINANCE_DATA.ytd.showroom && window.FINANCE_DATA.ytd.showroom.revenue) || 256273367795;
+        const wsRev = (window.FINANCE_DATA && window.FINANCE_DATA.ytd && window.FINANCE_DATA.ytd.workshop && window.FINANCE_DATA.ytd.workshop.revenue) || 11755821809;
+        elCash.textContent = '769 Unit (' + formatRp(shwRev, true) + ')';
+        elCredit.textContent = '8.201 Entry (' + formatRp(wsRev, true) + ')';
+      } else {
+        if (elCashLabel) elCashLabel.textContent = 'TUNAI';
+        if (elCreditLabel) elCreditLabel.textContent = 'CREDIT';
+        const cashU = s.cashUnits !== undefined ? s.cashUnits : 157;
+        const credU = s.creditUnits !== undefined ? s.creditUnits : 612;
+        const cashP = s.cashPct !== undefined ? s.cashPct : 20.4;
+        const credP = s.creditPct !== undefined ? s.creditPct : 79.6;
+        elCash.textContent = `${cashU} (${cashP}%)`;
+        elCredit.textContent = `${credU} (${credP}%)`;
+      }
+    }
+
+    // Period Badge
+    const elPeriodBadge = document.getElementById('fin-active-period-badge');
+    if (elPeriodBadge) {
+      let streamLabel = 'Total Cabang (Gabungan)';
+      if (currentStream === 'showroom') streamLabel = 'Showroom (Vehicle)';
+      if (currentStream === 'workshop') streamLabel = 'Bengkel (Workshop)';
+      elPeriodBadge.textContent = `${streamLabel} • ${active.monthName}`;
+    }
+  }
+
+  function renderRatiosRibbon(active) {
+    if (!active || !active.streamData) return;
+    const s = active.streamData;
+
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setVal('fin-ratio-gp', formatPct(s.ratioGp));
+    setVal('fin-ratio-pbt', formatPct(s.ratioPbt));
+    setVal('fin-ratio-opex', formatPct(s.ratioOpex));
+    setVal('fin-ratio-oi', formatPct(s.ratioOi));
+  }
+
+  function renderPlTable() {
+    const tbody = document.getElementById('fin-pl-table-tbody');
+    if (!tbody || !financeData) return;
+
+    const stream = currentStream;
+    const months = financeData.monthly;
+    const ytdData = financeData.ytd[stream];
+
+    // NOTE: Sesuai instruksi manajemen, Diskon TIDAK DITAMPILKAN di tabel P&L
+    const rowsDef = [
+      { key: 'sales', label: '1. Gross Sales (Penjualan Bruto)', isHeader: true, isBold: true, isMoney: true },
+      { key: 'revenue', label: '2. Nett Sales (Revenue Bersih)', isHeader: true, isBold: true, isMoney: true, bg: '#f0fdf4' },
+      { key: 'cogs', label: '3. COGS / HPP (Modal Unit/Material)', isBold: false, isMoney: true, isRed: true },
+      { key: 'gp', label: '4. Gross Profit (GP) [2 - 3]', isHeader: true, isBold: true, isMoney: true, bg: '#eff6ff' },
+      { key: 'opex', label: '5. Beban Operasional (OPEX)', isBold: false, isMoney: true, isRed: true },
+      { key: 'oi', label: '6. Other Income (Pendapatan Lain-lain)', isBold: false, isMoney: true, isGreen: true },
+      { key: 'oe', label: '7. Other Expense (Beban Lain-lain)', isBold: false, isMoney: true, isRed: true },
+      { key: 'pbt', label: '8. Laba Sebelum Pajak (PBT - Profit Before Tax) [4+6-5-7]', isHeader: true, isBold: true, isMoney: true, bg: '#fef3c7' },
+      { key: 'divider', isDivider: true },
+      { key: 'ratioGp', label: 'Rasio GP (GP : Revenue)', isRatio: true, isBold: true },
+      { key: 'ratioOpex', label: 'Rasio OPEX (Opex : Revenue)', isRatio: true },
+      { key: 'ratioPbt', label: 'Rasio PBT (PBT : Revenue)', isRatio: true, isBold: true },
+      { key: 'ratioOi', label: 'Rasio Other Income (OI : Revenue)', isRatio: true },
+      { key: 'divider2', isDivider: true },
+      { key: 'units_vol', label: stream === 'workshop' ? 'Total Entry Bengkel' : 'Total Unit Penjualan', isVol: true, isBold: true }
+    ];
+
+    let html = '';
+    rowsDef.forEach(r => {
+      if (r.isDivider) {
+        html += `<tr style="background: #f1f5f9; height: 4px;"><td colspan="14" style="padding: 0;"></td></tr>`;
+        return;
+      }
+
+      const rowBg = r.bg ? `background-color: ${r.bg};` : '';
+      const fontWeight = r.isBold ? 'font-weight: 700;' : 'font-weight: 500;';
+      const color = r.isRed ? 'color: #dc2626;' : (r.isGreen ? 'color: #16a34a;' : 'color: #1e293b;');
+
+      html += `<tr style="${rowBg} ${fontWeight}">`;
+      html += `<td style="padding: 9px 12px; white-space: nowrap; ${fontWeight} color: #0f172a; border-right: 1px solid #e2e8f0;">${r.label}</td>`;
+
+      // 10 Months (Jan s/d Okt)
+      months.forEach(m => {
+        const item = m[stream];
+        let valStr = '-';
+        if (r.isMoney) {
+          const v = item[r.key];
+          valStr = formatRp(v, true).replace('Rp ', '');
+        } else if (r.isRatio) {
+          valStr = formatPct(item[r.key]);
+        } else if (r.isVol) {
+          valStr = stream === 'workshop' ? (item.entries || 0).toLocaleString('id-ID') : (item.units || 0).toLocaleString('id-ID');
+        }
+        html += `<td style="text-align: right; padding: 9px 8px; ${color}">${valStr}</td>`;
+      });
+
+      // YTD Actual
+      let ytdStr = '-';
+      if (r.isMoney) {
+        ytdStr = formatRp(ytdData[r.key], true).replace('Rp ', '');
+      } else if (r.isRatio) {
+        ytdStr = formatPct(ytdData[r.key]);
+      } else if (r.isVol) {
+        ytdStr = stream === 'workshop' ? (ytdData.entries || 0).toLocaleString('id-ID') : (ytdData.units || 0).toLocaleString('id-ID');
+      }
+      html += `<td style="text-align: right; padding: 9px 12px; background: #f8fafc; font-weight: 800; border-left: 2px solid #cbd5e1; ${color}">${ytdStr}</td>`;
+
+      // Budget & Achv
+      let budStr = '-';
+      let achvStr = '-';
+      const budKey = r.key + 'Budget';
+      if (ytdData && ytdData[budKey] !== undefined && ytdData[budKey] !== 0) {
+        budStr = formatRp(ytdData[budKey], true).replace('Rp ', '');
+        const actVal = Math.abs(ytdData[r.key] || 0);
+        const budVal = Math.abs(ytdData[budKey] || 1);
+        const achv = (actVal / budVal) * 100;
+        const achvColor = achv >= 100 ? '#16a34a' : '#d97706';
+        achvStr = `<span style="color: ${achvColor}; font-weight: 700;">${achv.toFixed(1)}%</span>`;
+      } else if (r.isVol) {
+        const budVol = stream === 'workshop' ? (ytdData.entriesBudget || 0) : (ytdData.unitsBudget || 0);
+        if (budVol > 0) {
+          budStr = budVol.toLocaleString('id-ID');
+          const actVol = stream === 'workshop' ? ytdData.entries : ytdData.units;
+          const achv = (actVol / budVol) * 100;
+          achvStr = `<span style="color: ${achv >= 100 ? '#16a34a' : '#d97706'}; font-weight: 700;">${achv.toFixed(1)}%</span>`;
+        }
+      }
+
+      html += `<td style="text-align: right; padding: 9px 10px; background: #f8fafc; color: #64748b;">${budStr}</td>`;
+      html += `<td style="text-align: center; padding: 9px 10px; background: #f8fafc;">${achvStr}</td>`;
+      html += `</tr>`;
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function renderOpexTable() {
+    const tbody = document.getElementById('fin-opex-table-tbody');
+    if (!tbody || !financeData) return;
+
+    const details = financeData.ytd.expenseDetails || {};
+    let html = '';
+    let totalAct = 0;
+    let totalBud = 0;
+
+    const sorted = Object.entries(details).sort((a, b) => b[1].actual - a[1].actual);
+
+    sorted.forEach(([key, d], idx) => {
+      totalAct += d.actual;
+      totalBud += d.budget;
+      const dev = d.actual - d.budget;
+      const devPct = d.budget > 0 ? (dev / d.budget) * 100 : 0;
+      const isOver = dev > 0;
+
+      html += `<tr>`;
+      html += `<td style="text-align: center; padding: 8px; color: #64748b; font-weight: 600;">${idx + 1}</td>`;
+      html += `<td style="padding: 8px 12px; font-weight: 700; color: #0f172a;">${d.label}</td>`;
+      html += `<td style="text-align: right; padding: 8px 12px; font-weight: 700; color: #dc2626;">${formatRp(d.actual, false)}</td>`;
+      html += `<td style="text-align: right; padding: 8px 12px; color: #64748b;">${formatRp(d.budget, false)}</td>`;
+      html += `<td style="text-align: right; padding: 8px 12px; font-weight: 600; color: ${isOver ? '#dc2626' : '#16a34a'};">${(isOver ? '+' : '') + formatRp(dev, false)}</td>`;
+      html += `<td style="text-align: center; padding: 8px 12px;">
+        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; background: ${isOver ? '#fee2e2; color: #dc2626;' : '#dcfce7; color: #15803d;'}">
+          ${(isOver ? '+' : '') + devPct.toFixed(1)}%
+        </span>
+      </td>`;
+      html += `</tr>`;
+    });
+
+    // Total Row
+    html += `<tr style="background: #f8fafc; font-weight: 800; border-top: 2px solid #cbd5e1;">`;
+    html += `<td colspan="2" style="padding: 10px 12px; color: #0f172a;">TOTAL BIAYA OPERASIONAL (OPEX)</td>`;
+    html += `<td style="text-align: right; padding: 10px 12px; color: #dc2626; font-size: 14px;">${formatRp(totalAct, false)}</td>`;
+    html += `<td style="text-align: right; padding: 10px 12px; color: #64748b;">${formatRp(totalBud, false)}</td>`;
+    const totDev = totalAct - totalBud;
+    html += `<td style="text-align: right; padding: 10px 12px; color: ${totDev > 0 ? '#dc2626' : '#16a34a'};">${formatRp(totDev, false)}</td>`;
+    html += `<td style="text-align: center; padding: 10px 12px;">
+      <span style="padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; background: ${totDev > 0 ? '#fee2e2; color: #dc2626;' : '#dcfce7; color: #15803d;'}">
+        ${totalBud > 0 ? ((totDev / totalBud) * 100).toFixed(1) + '%' : '-'}
+      </span>
+    </td>`;
+    html += `</tr>`;
+
+    tbody.innerHTML = html;
+  }
+
+  function renderCharts() {
+    if (!financeData || typeof Chart === 'undefined') return;
+
+    const stream = currentStream;
+    const months = financeData.monthly;
+    const labels = months.map(m => m.monthName);
+    const revData = months.map(m => m[stream].revenue / 1e9);
+    const gpData = months.map(m => m[stream].gp / 1e9);
+    const pbtData = months.map(m => m[stream].pbt / 1e9);
+
+    // 1. Trend Chart
+    const ctxTrend = document.getElementById('chart-fin-trend');
+    if (ctxTrend) {
+      if (chartTrend) chartTrend.destroy();
+      chartTrend = new Chart(ctxTrend, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Revenue (Miliar Rp)',
+              data: revData,
+              backgroundColor: 'rgba(37, 99, 235, 0.75)',
+              borderColor: '#2563eb',
+              borderWidth: 1.5,
+              borderRadius: 4,
+              order: 2,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: 'Gross Profit (Miliar Rp)',
+              data: gpData,
+              borderColor: '#10b981',
+              backgroundColor: '#10b981',
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 4,
+              order: 1,
+              yAxisID: 'y1'
+            },
+            {
+              type: 'line',
+              label: 'PBT (Miliar Rp)',
+              data: pbtData,
+              borderColor: '#f59e0b',
+              backgroundColor: '#f59e0b',
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 4,
+              order: 0,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { weight: 600 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: Rp ${ctx.parsed.y.toFixed(2)} Miliar`
+              }
+            }
+          },
+          scales: {
+            y: {
+              type: 'linear',
+              display: true,
+              position: 'left',
+              title: { display: true, text: 'Revenue (Miliar Rp)' },
+              grid: { color: 'rgba(226, 232, 240, 0.8)' }
+            },
+            y1: {
+              type: 'linear',
+              display: true,
+              position: 'right',
+              title: { display: true, text: 'GP & PBT (Miliar Rp)' },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
+
+    // 2. Budget vs Actual Comparison Chart
+    const ctxBud = document.getElementById('chart-fin-budget');
+    if (ctxBud) {
+      if (chartBudget) chartBudget.destroy();
+      const revBudData = months.map(m => (m[stream].revenueBudget || 0) / 1e9);
+      chartBudget = new Chart(ctxBud, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Aktual Revenue',
+              data: revData,
+              backgroundColor: '#3b82f6',
+              borderRadius: 4
+            },
+            {
+              label: 'Budget Revenue',
+              data: revBudData,
+              backgroundColor: '#cbd5e1',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { weight: 600 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: Rp ${ctx.parsed.y.toFixed(2)} Miliar`
+              }
+            }
+          },
+          scales: {
+            y: {
+              title: { display: true, text: 'Miliar Rp' },
+              grid: { color: 'rgba(226, 232, 240, 0.8)' }
+            }
+          }
+        }
+      });
+    }
+
+    // 3. Top OPEX Composition Donut Chart
+    const ctxOpex = document.getElementById('chart-fin-opex');
+    if (ctxOpex) {
+      if (chartOpex) chartOpex.destroy();
+      const details = financeData.ytd.expenseDetails || {};
+      const sorted = Object.entries(details).sort((a, b) => b[1].actual - a[1].actual).slice(0, 6);
+      const opexLabels = sorted.map(s => s[1].label);
+      const opexVals = sorted.map(s => (s[1].actual / 1e6));
+
+      chartOpex = new Chart(ctxOpex, {
+        type: 'doughnut',
+        data: {
+          labels: opexLabels,
+          datasets: [{
+            data: opexVals,
+            backgroundColor: [
+              '#ef4444', '#f97316', '#f59e0b', '#3b82f6', '#8b5cf6', '#64748b'
+            ],
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11, weight: 600 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.label}: Rp ${ctx.parsed.toLocaleString('id-ID')} Juta`
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  function renderAll() {
+    const active = getActivePeriodData();
+    if (!active) return;
+    renderHeroCards(active);
+    renderRatiosRibbon(active);
+    renderPlTable();
+    renderOpexTable();
+    renderCharts();
+  }
+
+  // Window exports for UI interactions
+  window.renderFinanceAll = renderAll;
+  window.initFinanceDashboard = loadFinanceData;
+  window.renderFinanceCharts = renderCharts;
+  window.setFinanceStream = function (stream) {
+    if (stream !== 'total' && stream !== 'showroom' && stream !== 'workshop') return;
+    currentStream = stream;
+
+    const select = document.getElementById('filter-fin-stream-select');
+    if (select && select.value !== stream) select.value = stream;
+
+    document.querySelectorAll('.fin-stream-btn').forEach(btn => {
+      if (btn.getAttribute('data-stream') === stream) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    renderAll();
+  };
+
+  window.setFinanceMonth = function (m) {
+    currentMonth = m;
+    const select = document.getElementById('filter-fin-month');
+    if (select && select.value !== m) select.value = m;
+    renderAll();
+  };
+
+  // Start initialization immediately or on DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFinanceData();
+      const selectMonth = document.getElementById('filter-fin-month');
+      if (selectMonth) {
+        selectMonth.addEventListener('change', (e) => {
+          window.setFinanceMonth(e.target.value);
+        });
+      }
+    });
+  } else {
+    loadFinanceData();
+    const selectMonth = document.getElementById('filter-fin-month');
+    if (selectMonth) {
+      selectMonth.addEventListener('change', (e) => {
+        window.setFinanceMonth(e.target.value);
+      });
+    }
+  }
+
+})();

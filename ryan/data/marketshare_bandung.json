@@ -1,0 +1,1144 @@
+[
+  {
+    "no": 1,
+    "name": "Tunas Toyota Kiara Condong",
+    "alias": "Tunas Toyota Kiara Condong",
+    "isOwn": true,
+    "group": "Tunas Toyota",
+    "groupBadge": "red",
+    "jan": {
+      "pct": "11.6%",
+      "rank": "#4",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "9.4%",
+      "rank": "#4",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "9.0%",
+      "rank": "#4",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "9.1%",
+      "rank": "#6",
+      "isTop": false
+    },
+    "may": {
+      "pct": "9.2%",
+      "rank": "#4",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "12.0%",
+      "rank": "★ 1",
+      "isTop": true
+    },
+    "jul": {
+      "pct": "12.3%",
+      "rank": "★ 1",
+      "isTop": true
+    },
+    "ytdUnits2026": "769",
+    "ytdUnits2025": "702",
+    "vsLY": "9,5%",
+    "ytdRank2026": "2",
+    "aug": {
+      "pct": "12.6%",
+      "rank": "★ 1",
+      "isTop": true,
+      "units": "91"
+    },
+    "sep": {
+      "pct": "9.2%",
+      "rank": "#4",
+      "isTop": false,
+      "units": "87"
+    },
+    "oct": {
+      "pct": "11.5%",
+      "rank": "#2",
+      "isTop": false,
+      "units": "87"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "10.3%"
+  },
+  {
+    "no": 2,
+    "name": "Tunas Toyota Cimindi",
+    "group": "Tunas Toyota",
+    "groupBadge": "red",
+    "jan": {
+      "pct": "13.9%",
+      "rank": "★ 1",
+      "isTop": true
+    },
+    "feb": {
+      "pct": "8.4%",
+      "rank": "",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "11.3%",
+      "rank": "#3",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "8.6%",
+      "rank": "",
+      "isTop": false
+    },
+    "may": {
+      "pct": "8.4%",
+      "rank": "",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "9.8%",
+      "rank": "#3",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "9.1%",
+      "rank": "#4",
+      "isTop": false
+    },
+    "ytdUnits2026": "624",
+    "ytdUnits2025": "575",
+    "vsLY": "8,5%",
+    "ytdRank2026": "3",
+    "aug": {
+      "pct": "10.1%",
+      "rank": "#3",
+      "isTop": false,
+      "units": "73"
+    },
+    "sep": {
+      "pct": "7.2%",
+      "rank": "",
+      "isTop": false,
+      "units": "68"
+    },
+    "oct": {
+      "pct": "10.6%",
+      "rank": "#3",
+      "isTop": false,
+      "units": "80"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "8.4%"
+  },
+  {
+    "no": 3,
+    "name": "Tunas Toyota Gatot Subroto",
+    "group": "Tunas Toyota",
+    "groupBadge": "red",
+    "jan": {
+      "pct": "9.8%",
+      "rank": "#4",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "8.1%",
+      "rank": "",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "11.6%",
+      "rank": "★ 1",
+      "isTop": true
+    },
+    "apr": {
+      "pct": "8.9%",
+      "rank": "",
+      "isTop": false
+    },
+    "may": {
+      "pct": "8.5%",
+      "rank": "#5",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "6.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "9.0%",
+      "rank": "#5",
+      "isTop": false
+    },
+    "ytdUnits2026": "595",
+    "ytdUnits2025": "544",
+    "vsLY": "9,4%",
+    "ytdRank2026": "5",
+    "aug": {
+      "pct": "7.7%",
+      "rank": "#6",
+      "isTop": false,
+      "units": "56"
+    },
+    "sep": {
+      "pct": "7.4%",
+      "rank": "#5",
+      "isTop": false,
+      "units": "70"
+    },
+    "oct": {
+      "pct": "8.9%",
+      "rank": "#4",
+      "isTop": false,
+      "units": "67"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "8.0%"
+  },
+  {
+    "no": 4,
+    "name": "AUTO2000 Pasteur",
+    "group": "AUTO2000",
+    "groupBadge": "blue",
+    "jan": {
+      "pct": "8.1%",
+      "rank": "",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "9.6%",
+      "rank": "#2",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "5.9%",
+      "rank": "",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "10.3%",
+      "rank": "#2",
+      "isTop": false
+    },
+    "may": {
+      "pct": "8.2%",
+      "rank": "",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "7.4%",
+      "rank": "",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "6.1%",
+      "rank": "",
+      "isTop": false
+    },
+    "ytdUnits2026": "598",
+    "ytdUnits2025": "612",
+    "vsLY": "-2,3%",
+    "ytdRank2026": "4",
+    "aug": {
+      "pct": "7.7%",
+      "rank": "#6",
+      "isTop": false,
+      "units": "56"
+    },
+    "sep": {
+      "pct": "10.9%",
+      "rank": "★ 1",
+      "isTop": true,
+      "units": "103"
+    },
+    "oct": {
+      "pct": "6.1%",
+      "rank": "",
+      "isTop": false,
+      "units": "46"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "8.0%"
+  },
+  {
+    "no": 5,
+    "name": "AUTO2000 Soekarno Hatta",
+    "group": "AUTO2000",
+    "groupBadge": "blue",
+    "jan": {
+      "pct": "6.9%",
+      "rank": "",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "5.4%",
+      "rank": "",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "7.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "9.3%",
+      "rank": "#4",
+      "isTop": false
+    },
+    "may": {
+      "pct": "9.8%",
+      "rank": "#2",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "6.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "7.0%",
+      "rank": "",
+      "isTop": false
+    },
+    "ytdUnits2026": "567",
+    "ytdUnits2025": "792",
+    "vsLY": "-28,4%",
+    "ytdRank2026": "7",
+    "aug": {
+      "pct": "5.5%",
+      "rank": "",
+      "isTop": false,
+      "units": "40"
+    },
+    "sep": {
+      "pct": "10.4%",
+      "rank": "#2",
+      "isTop": false,
+      "units": "98"
+    },
+    "oct": {
+      "pct": "7.8%",
+      "rank": "#5",
+      "isTop": false,
+      "units": "59"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "7.6%"
+  },
+  {
+    "no": 6,
+    "name": "AUTO2000 Bandung Suci",
+    "group": "AUTO2000",
+    "groupBadge": "blue",
+    "jan": {
+      "pct": "2.7%",
+      "rank": "",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "3.1%",
+      "rank": "",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "6.4%",
+      "rank": "",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "4.9%",
+      "rank": "",
+      "isTop": false
+    },
+    "may": {
+      "pct": "9.2%",
+      "rank": "#4",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "2.1%",
+      "rank": "",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "3.0%",
+      "rank": "",
+      "isTop": false
+    },
+    "ytdUnits2026": "336",
+    "ytdUnits2025": "297",
+    "vsLY": "13,1%",
+    "ytdRank2026": "13",
+    "aug": {
+      "pct": "3.7%",
+      "rank": "",
+      "isTop": false,
+      "units": "27"
+    },
+    "sep": {
+      "pct": "6.1%",
+      "rank": "",
+      "isTop": false,
+      "units": "58"
+    },
+    "oct": {
+      "pct": "3.6%",
+      "rank": "",
+      "isTop": false,
+      "units": "27"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "4.5%"
+  },
+  {
+    "no": 7,
+    "name": "AUTO2000 Cibiru",
+    "group": "AUTO2000",
+    "groupBadge": "blue",
+    "jan": {
+      "pct": "3.7%",
+      "rank": "",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "9.4%",
+      "rank": "#5",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "8.9%",
+      "rank": "#5",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "10.5%",
+      "rank": "★ 1",
+      "isTop": true
+    },
+    "may": {
+      "pct": "8.4%",
+      "rank": "",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "8.7%",
+      "rank": "#4",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "8.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "ytdUnits2026": "583",
+    "ytdUnits2025": "479",
+    "vsLY": "21,7%",
+    "ytdRank2026": "6",
+    "aug": {
+      "pct": "7.7%",
+      "rank": "#6",
+      "isTop": false,
+      "units": "56"
+    },
+    "sep": {
+      "pct": "7.2%",
+      "rank": "",
+      "isTop": false,
+      "units": "68"
+    },
+    "oct": {
+      "pct": "6.4%",
+      "rank": "#6",
+      "isTop": false,
+      "units": "48"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "7.8%"
+  },
+  {
+    "no": 8,
+    "name": "AUTO2000 Asia Afrika",
+    "group": "AUTO2000",
+    "groupBadge": "blue",
+    "jan": {
+      "pct": "4.6%",
+      "rank": "",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "3.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "3.6%",
+      "rank": "",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "5.7%",
+      "rank": "",
+      "isTop": false
+    },
+    "may": {
+      "pct": "4.3%",
+      "rank": "",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "7.2%",
+      "rank": "",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "6.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "ytdUnits2026": "366",
+    "ytdUnits2025": "364",
+    "vsLY": "0,5%",
+    "ytdRank2026": "11",
+    "aug": {
+      "pct": "4.4%",
+      "rank": "",
+      "isTop": false,
+      "units": "32"
+    },
+    "sep": {
+      "pct": "5.7%",
+      "rank": "",
+      "isTop": false,
+      "units": "54"
+    },
+    "oct": {
+      "pct": "4.4%",
+      "rank": "",
+      "isTop": false,
+      "units": "33"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "4.9%"
+  },
+  {
+    "no": 9,
+    "name": "AUTO2000 Setiabudi",
+    "group": "AUTO2000",
+    "groupBadge": "blue",
+    "jan": {
+      "pct": "4.0%",
+      "rank": "",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "7.7%",
+      "rank": "",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "5.1%",
+      "rank": "",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "5.0%",
+      "rank": "",
+      "isTop": false
+    },
+    "may": {
+      "pct": "2.7%",
+      "rank": "",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "3.9%",
+      "rank": "",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "4.6%",
+      "rank": "",
+      "isTop": false
+    },
+    "ytdUnits2026": "368",
+    "ytdUnits2025": "375",
+    "vsLY": "-1,9%",
+    "ytdRank2026": "10",
+    "aug": {
+      "pct": "3.5%",
+      "rank": "",
+      "isTop": false,
+      "units": "25"
+    },
+    "sep": {
+      "pct": "7.0%",
+      "rank": "",
+      "isTop": false,
+      "units": "66"
+    },
+    "oct": {
+      "pct": "6.0%",
+      "rank": "",
+      "isTop": false,
+      "units": "45"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "5.0%"
+  },
+  {
+    "no": 10,
+    "name": "AUTO2000 Rancaekek",
+    "group": "AUTO2000",
+    "groupBadge": "blue",
+    "jan": {
+      "pct": "5.1%",
+      "rank": "",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "4.9%",
+      "rank": "",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "4.7%",
+      "rank": "",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "4.6%",
+      "rank": "",
+      "isTop": false
+    },
+    "may": {
+      "pct": "4.1%",
+      "rank": "",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "3.1%",
+      "rank": "",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "4.4%",
+      "rank": "",
+      "isTop": false
+    },
+    "ytdUnits2026": "345",
+    "ytdUnits2025": "396",
+    "vsLY": "-12,9%",
+    "ytdRank2026": "12",
+    "aug": {
+      "pct": "4.8%",
+      "rank": "",
+      "isTop": false,
+      "units": "35"
+    },
+    "sep": {
+      "pct": "5.1%",
+      "rank": "",
+      "isTop": false,
+      "units": "48"
+    },
+    "oct": {
+      "pct": "5.6%",
+      "rank": "",
+      "isTop": false,
+      "units": "42"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "4.6%"
+  },
+  {
+    "no": 11,
+    "name": "Plaza Toyota Bandung",
+    "group": "Plaza Toyota",
+    "groupBadge": "amber",
+    "jan": {
+      "pct": "11.8%",
+      "rank": "#2",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "12.2%",
+      "rank": "★ 1",
+      "isTop": true
+    },
+    "mar": {
+      "pct": "9.7%",
+      "rank": "#3",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "10.2%",
+      "rank": "#3",
+      "isTop": false
+    },
+    "may": {
+      "pct": "11.3%",
+      "rank": "★ 1",
+      "isTop": true
+    },
+    "jun": {
+      "pct": "11.6%",
+      "rank": "#2",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "12.0%",
+      "rank": "#3",
+      "isTop": false
+    },
+    "ytdUnits2026": "828",
+    "ytdUnits2025": "738",
+    "vsLY": "12,2%",
+    "ytdRank2026": "1",
+    "aug": {
+      "pct": "11.9%",
+      "rank": "#2",
+      "isTop": false,
+      "units": "86"
+    },
+    "sep": {
+      "pct": "9.7%",
+      "rank": "#3",
+      "isTop": false,
+      "units": "92"
+    },
+    "oct": {
+      "pct": "13.2%",
+      "rank": "★ 1",
+      "isTop": true,
+      "units": "100"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "11.1%"
+  },
+  {
+    "no": 12,
+    "name": "Wijaya Toyota Dago",
+    "group": "Wijaya Toyota",
+    "groupBadge": "green",
+    "jan": {
+      "pct": "8.7%",
+      "rank": "",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "9.6%",
+      "rank": "#3",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "5.4%",
+      "rank": "",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "6.2%",
+      "rank": "",
+      "isTop": false
+    },
+    "may": {
+      "pct": "6.2%",
+      "rank": "",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "7.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "9.4%",
+      "rank": "#2",
+      "isTop": false
+    },
+    "ytdUnits2026": "503",
+    "ytdUnits2025": "530",
+    "vsLY": "-5,1%",
+    "ytdRank2026": "8",
+    "aug": {
+      "pct": "6.6%",
+      "rank": "",
+      "isTop": false,
+      "units": "48"
+    },
+    "sep": {
+      "pct": "4.9%",
+      "rank": "",
+      "isTop": false,
+      "units": "46"
+    },
+    "oct": {
+      "pct": "5.4%",
+      "rank": "",
+      "isTop": false,
+      "units": "41"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "6.8%"
+  },
+  {
+    "no": 13,
+    "name": "Wijaya Toyota A. Yani",
+    "group": "Wijaya Toyota",
+    "groupBadge": "green",
+    "jan": {
+      "pct": "4.7%",
+      "rank": "",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "5.4%",
+      "rank": "",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "7.3%",
+      "rank": "",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "5.9%",
+      "rank": "",
+      "isTop": false
+    },
+    "may": {
+      "pct": "4.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "8.4%",
+      "rank": "#5",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "5.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "ytdUnits2026": "392",
+    "ytdUnits2025": "555",
+    "vsLY": "-29,4%",
+    "ytdRank2026": "9",
+    "aug": {
+      "pct": "6.2%",
+      "rank": "",
+      "isTop": false,
+      "units": "45"
+    },
+    "sep": {
+      "pct": "2.9%",
+      "rank": "",
+      "isTop": false,
+      "units": "27"
+    },
+    "oct": {
+      "pct": "3.6%",
+      "rank": "",
+      "isTop": false,
+      "units": "27"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "5.3%"
+  },
+  {
+    "no": 14,
+    "name": "Wijaya Toyota Padalarang",
+    "group": "Wijaya Toyota",
+    "groupBadge": "green",
+    "jan": {
+      "pct": "5.0%",
+      "rank": "",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "3.6%",
+      "rank": "",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "4.0%",
+      "rank": "",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "2.2%",
+      "rank": "",
+      "isTop": false
+    },
+    "may": {
+      "pct": "6.0%",
+      "rank": "",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "4.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "2.0%",
+      "rank": "",
+      "isTop": false
+    },
+    "ytdUnits2026": "300",
+    "ytdUnits2025": "369",
+    "vsLY": "-18,7%",
+    "ytdRank2026": "14",
+    "aug": {
+      "pct": "4.3%",
+      "rank": "",
+      "isTop": false,
+      "units": "31"
+    },
+    "sep": {
+      "pct": "3.9%",
+      "rank": "",
+      "isTop": false,
+      "units": "37"
+    },
+    "oct": {
+      "pct": "5.6%",
+      "rank": "",
+      "isTop": false,
+      "units": "42"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "4.0%"
+  },
+  {
+    "no": 15,
+    "name": "Wijaya Toyota Subang",
+    "group": "Wijaya Toyota",
+    "groupBadge": "green",
+    "jan": {
+      "pct": "9.6%",
+      "rank": "#4",
+      "isTop": false
+    },
+    "feb": {
+      "pct": "4.5%",
+      "rank": "",
+      "isTop": false
+    },
+    "mar": {
+      "pct": "4.3%",
+      "rank": "",
+      "isTop": false
+    },
+    "apr": {
+      "pct": "3.2%",
+      "rank": "",
+      "isTop": false
+    },
+    "may": {
+      "pct": "3.3%",
+      "rank": "",
+      "isTop": false
+    },
+    "jun": {
+      "pct": "3.8%",
+      "rank": "",
+      "isTop": false
+    },
+    "jul": {
+      "pct": "5.2%",
+      "rank": "",
+      "isTop": false
+    },
+    "ytdUnits2026": "258",
+    "ytdUnits2025": "392",
+    "vsLY": "-34,2%",
+    "ytdRank2026": "15",
+    "aug": {
+      "pct": "3.2%",
+      "rank": "",
+      "isTop": false,
+      "units": "23"
+    },
+    "sep": {
+      "pct": "2.5%",
+      "rank": "",
+      "isTop": false,
+      "units": "24"
+    },
+    "oct": {
+      "pct": "1.5%",
+      "rank": "",
+      "isTop": false,
+      "units": "11"
+    },
+    "nov": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "dec": {
+      "pct": "-",
+      "rank": "",
+      "isTop": false,
+      "units": 0
+    },
+    "ytd": "3.5%"
+  }
+]

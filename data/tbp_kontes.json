@@ -1,0 +1,1007 @@
+{
+  "source": "live-sheets",
+  "spreadsheetId": "1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4",
+  "gid": "227870091",
+  "sheetUrl": "https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=227870091",
+  "updatedAt": "2026-11-30T05:38:49.663Z",
+  "kpiPriority": [
+    {
+      "period": "2025 Final",
+      "department": "Sales",
+      "indicator": "NPS Sales",
+      "actual": "100%",
+      "target": "90%",
+      "gap": "11%",
+      "eval": "O"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Sales",
+      "indicator": "RS (Outlet Sales Area)",
+      "actual": "701",
+      "target": "610",
+      "gap": "15%",
+      "eval": "O"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Sales",
+      "indicator": "Ratio Sales in FOA",
+      "actual": "53%",
+      "target": "55%",
+      "gap": "-2%",
+      "eval": "X"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Sales",
+      "indicator": "Collaborated Insurance Share",
+      "actual": "39%",
+      "target": "20%",
+      "gap": "94%",
+      "eval": "O"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Sales",
+      "indicator": "Trade In Ratio",
+      "actual": "18%",
+      "target": "12%",
+      "gap": "6%",
+      "eval": "O"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Aftersales",
+      "indicator": "NPS After Sales",
+      "actual": "100%",
+      "target": "90%",
+      "gap": "10%",
+      "eval": "O"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Aftersales",
+      "indicator": "CPUS",
+      "actual": "110%",
+      "target": "100%",
+      "gap": "10%",
+      "eval": "O"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Aftersales",
+      "indicator": "PSDN",
+      "actual": "101%",
+      "target": "100%",
+      "gap": "1%",
+      "eval": "O"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Aftersales",
+      "indicator": "SSC Completion",
+      "actual": "166%",
+      "target": "100%",
+      "gap": "66%",
+      "eval": "O"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Aftersales",
+      "indicator": "T-Care Retention (1st-7th Svc)",
+      "actual": "87%",
+      "target": "91%",
+      "gap": "-4%",
+      "eval": "X"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Aftersales",
+      "indicator": "GP Service Ratio",
+      "actual": "51%",
+      "target": "43%",
+      "gap": "18%",
+      "eval": "O"
+    },
+    {
+      "period": "2025 Final",
+      "department": "Aftersales",
+      "indicator": "GP Parts Ratio",
+      "actual": "28%",
+      "target": "27%",
+      "gap": "1%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Sales",
+      "indicator": "NPS Sales",
+      "actual": "100%",
+      "target": "85%",
+      "gap": "15%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Sales",
+      "indicator": "RS (Outlet Sales Area)",
+      "actual": "651",
+      "target": "570",
+      "gap": "14%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Sales",
+      "indicator": "Ratio Sales in FOA",
+      "actual": "71%",
+      "target": "64%",
+      "gap": "7%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Sales",
+      "indicator": "Collaborated Insurance Share",
+      "actual": "33.5%",
+      "target": "20%",
+      "gap": "13.5%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Sales",
+      "indicator": "Trade In Ratio",
+      "actual": "12%",
+      "target": "12%",
+      "gap": "0%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Aftersales",
+      "indicator": "NPS After Sales",
+      "actual": "100%",
+      "target": "90%",
+      "gap": "10%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Aftersales",
+      "indicator": "CPUS",
+      "actual": "113%",
+      "target": "100%",
+      "gap": "13%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Aftersales",
+      "indicator": "PSDN",
+      "actual": "105%",
+      "target": "100%",
+      "gap": "5%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Aftersales",
+      "indicator": "SSC Completion",
+      "actual": "165%",
+      "target": "100%",
+      "gap": "65%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Aftersales",
+      "indicator": "1st-2nd Service T-Care Lite (LCGC)",
+      "actual": "92%",
+      "target": "91%",
+      "gap": "1%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Aftersales",
+      "indicator": "1st-2nd Service T-Care (Non LCGC)",
+      "actual": "90%",
+      "target": "91%",
+      "gap": "-1%",
+      "eval": "X"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Aftersales",
+      "indicator": "PM Rate T-Care Lite 1st-7th (LCGC)",
+      "actual": "72%",
+      "target": "81%",
+      "gap": "-9%",
+      "eval": "X"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Aftersales",
+      "indicator": "PM Rate T-Care 1st-7th (Non LCGC)",
+      "actual": "87%",
+      "target": "91%",
+      "gap": "-4%",
+      "eval": "X"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Aftersales",
+      "indicator": "GP Service Ratio",
+      "actual": "49%",
+      "target": "43%",
+      "gap": "6%",
+      "eval": "O"
+    },
+    {
+      "period": "YTM Sep 2026",
+      "department": "Aftersales",
+      "indicator": "GP Parts Ratio",
+      "actual": "27%",
+      "target": "27%",
+      "gap": "4%",
+      "eval": "O"
+    }
+  ],
+  "marketBrand": [
+    {
+      "rank": 1,
+      "brand": "TOYOTA",
+      "rs2024": 11112,
+      "ms2024": 35.5,
+      "rs2025": 8702,
+      "ms2025": 33.7,
+      "rsDiff": -2410,
+      "msDiff": -1.8,
+      "trend": "DECLINE"
+    },
+    {
+      "rank": 2,
+      "brand": "HONDA",
+      "rs2024": 6319,
+      "ms2024": 20.2,
+      "rs2025": 3301,
+      "ms2025": 12.8,
+      "rsDiff": -3018,
+      "msDiff": -7.4,
+      "trend": "DECLINE"
+    },
+    {
+      "rank": 3,
+      "brand": "DAIHATSU",
+      "rs2024": 3849,
+      "ms2024": 12.3,
+      "rs2025": 2840,
+      "ms2025": 11,
+      "rsDiff": -1009,
+      "msDiff": -1.3,
+      "trend": "DECLINE"
+    },
+    {
+      "rank": 4,
+      "brand": "MITSUBISHI",
+      "rs2024": 2774,
+      "ms2024": 8.9,
+      "rs2025": 2539,
+      "ms2025": 9.8,
+      "rsDiff": -235,
+      "msDiff": 1,
+      "trend": "GROWTH MS"
+    },
+    {
+      "rank": 5,
+      "brand": "SUZUKI",
+      "rs2024": 2133,
+      "ms2024": 6.8,
+      "rs2025": 2068,
+      "ms2025": 8,
+      "rsDiff": -65,
+      "msDiff": 1.2,
+      "trend": "GROWTH MS"
+    },
+    {
+      "rank": 6,
+      "brand": "HYUNDAI",
+      "rs2024": 1223,
+      "ms2024": 3.9,
+      "rs2025": 1334,
+      "ms2025": 5.2,
+      "rsDiff": 111,
+      "msDiff": 1.3,
+      "trend": "GROWTH"
+    },
+    {
+      "rank": 7,
+      "brand": "WULING",
+      "rs2024": 1119,
+      "ms2024": 3.6,
+      "rs2025": 1084,
+      "ms2025": 4.2,
+      "rsDiff": -35,
+      "msDiff": 0.6,
+      "trend": "GROWTH MS"
+    },
+    {
+      "rank": 8,
+      "brand": "ISUZU",
+      "rs2024": 492,
+      "ms2024": 1.6,
+      "rs2025": 410,
+      "ms2025": 3.5,
+      "rsDiff": -82,
+      "msDiff": 2,
+      "trend": "GROWTH MS"
+    },
+    {
+      "rank": 9,
+      "brand": "CHERY",
+      "rs2024": 332,
+      "ms2024": 1.1,
+      "rs2025": 750,
+      "ms2025": 2.9,
+      "rsDiff": 418,
+      "msDiff": 1.8,
+      "trend": "GROWTH"
+    },
+    {
+      "rank": 10,
+      "brand": "BYD",
+      "rs2024": 331,
+      "ms2024": 1.1,
+      "rs2025": 430,
+      "ms2025": 1.7,
+      "rsDiff": 99,
+      "msDiff": 0.6,
+      "trend": "GROWTH"
+    }
+  ],
+  "energyShare": [
+    {
+      "segment": "ICE",
+      "val2024": 67.5,
+      "val2025": 55.3,
+      "val2026": "-",
+      "note": "Turun 12.2 ppt"
+    },
+    {
+      "segment": "HEV",
+      "val2024": 9.9,
+      "val2025": 12.5,
+      "val2026": "-",
+      "note": "Naik 2.6 ppt (Dipimpin Toyota)"
+    },
+    {
+      "segment": "EV",
+      "val2024": 6,
+      "val2025": 14.6,
+      "val2026": "-",
+      "note": "Naik 8.6 ppt (Dipimpin BYD)"
+    }
+  ],
+  "evOutlets": [
+    {
+      "brand": "Wuling",
+      "y2024": 2,
+      "y2025": 2,
+      "y2026": 2,
+      "note": "Outlet EV"
+    },
+    {
+      "brand": "BYD",
+      "y2024": 0,
+      "y2025": 2,
+      "y2026": 2,
+      "note": "Outlet EV"
+    },
+    {
+      "brand": "DFSK",
+      "y2024": 2,
+      "y2025": 2,
+      "y2026": 2,
+      "note": "Outlet EV"
+    },
+    {
+      "brand": "MG (Morris Garages)",
+      "y2024": 2,
+      "y2025": 2,
+      "y2026": 2,
+      "note": "Outlet EV"
+    },
+    {
+      "brand": "Chery",
+      "y2024": 1,
+      "y2025": 1,
+      "y2026": 2,
+      "note": "Outlet EV"
+    },
+    {
+      "brand": "GAC Aion",
+      "y2024": 0,
+      "y2025": 0,
+      "y2026": 1,
+      "note": "Outlet EV"
+    },
+    {
+      "brand": "Neta",
+      "y2024": 0,
+      "y2025": 1,
+      "y2026": 0,
+      "note": "Outlet EV"
+    },
+    {
+      "brand": "Jetour",
+      "y2024": 0,
+      "y2025": 2,
+      "y2026": 2,
+      "note": "Outlet EV"
+    },
+    {
+      "brand": "Jaecoo",
+      "y2024": 0,
+      "y2025": 0,
+      "y2026": 1,
+      "note": "Outlet EV"
+    }
+  ],
+  "fuelInfra": [
+    {
+      "item": "Pertamax RON 92 (Rp/L)",
+      "y2024": 12100,
+      "y2025": 12200,
+      "y2026": 15950,
+      "unit": "Harga BBM"
+    },
+    {
+      "item": "Dexlite CN 51 (Rp/L)",
+      "y2024": 12700,
+      "y2025": 13700,
+      "y2026": 23700,
+      "unit": "Harga BBM"
+    },
+    {
+      "item": "Total Stasiun BBM Bandung",
+      "y2024": 84,
+      "y2025": 84,
+      "y2026": 84,
+      "unit": "Lokasi"
+    },
+    {
+      "item": "EV Charging Stations Bandung",
+      "y2024": 37,
+      "y2025": 37,
+      "y2026": 37,
+      "unit": "Lokasi"
+    }
+  ],
+  "bandungDemo": [
+    {
+      "category": "Demografi Bandung",
+      "item": "Populasi Kota Bandung",
+      "v1": "2.5 Juta",
+      "v2": "2.5 Juta",
+      "v3": "12 Cabang Toyota",
+      "note": "Same Brand Network"
+    },
+    {
+      "category": "Demografi Bandung",
+      "item": "Gender (Male / Female)",
+      "v1": "50%",
+      "v2": "50%",
+      "v3": "Seimbang",
+      "note": "Customer Profile"
+    },
+    {
+      "category": "Demografi Bandung",
+      "item": "Generasi Y (Milenial)",
+      "v1": "32%",
+      "v2": "-",
+      "v3": "Dominan",
+      "note": "Customer Profile"
+    },
+    {
+      "category": "Demografi Bandung",
+      "item": "Generasi X",
+      "v1": "20%",
+      "v2": "-",
+      "v3": "Age Group",
+      "note": "Customer Profile"
+    },
+    {
+      "category": "Demografi Bandung",
+      "item": "Baby Boomer",
+      "v1": "4%",
+      "v2": "-",
+      "v3": "Age Group",
+      "note": "Customer Profile"
+    },
+    {
+      "category": "Demografi Bandung",
+      "item": "Generasi Z",
+      "v1": "2%",
+      "v2": "-",
+      "v3": "Age Group",
+      "note": "Customer Profile"
+    },
+    {
+      "category": "Posisi Kota Bandung",
+      "item": "Market Toyota Kota Bandung",
+      "v1": "-",
+      "v2": "-",
+      "v3": "7331 (28.9%)",
+      "note": "Okt 2026"
+    },
+    {
+      "category": "Posisi Kota Bandung",
+      "item": "Kontribusi Tunas Kiaracondong",
+      "v1": "-",
+      "v2": "-",
+      "v3": "769 (10.4%)",
+      "note": "Okt 2026"
+    }
+  ],
+  "foa8Retention": [
+    {
+      "district": "Kiaracondong",
+      "quadrant": "Priority 2",
+      "criteria": "MS <30%, Ret >91%",
+      "ncs2025": 19,
+      "ret1_7_2025": 75,
+      "ret8_2025": 6,
+      "ncs2026": 25,
+      "ret1_7_2026": 90,
+      "ret8_2026": 17
+    },
+    {
+      "district": "Bojongloa Kidul",
+      "quadrant": "Priority 1",
+      "criteria": "MS <30%, Ret <91%",
+      "ncs2025": 16,
+      "ret1_7_2025": 59,
+      "ret8_2025": 5,
+      "ncs2026": 19,
+      "ret1_7_2026": 68,
+      "ret8_2026": 10
+    },
+    {
+      "district": "Ujung Berung",
+      "quadrant": "Priority 2",
+      "criteria": "MS <30%, Ret >91%",
+      "ncs2025": 15,
+      "ret1_7_2025": 56,
+      "ret8_2025": 5,
+      "ncs2026": 10,
+      "ret1_7_2026": 68,
+      "ret8_2026": 11
+    },
+    {
+      "district": "Antapani",
+      "quadrant": "Priority 1",
+      "criteria": "MS <30%, Ret <91%",
+      "ncs2025": 26,
+      "ret1_7_2025": 54,
+      "ret8_2025": 3,
+      "ncs2026": 21,
+      "ret1_7_2026": 65,
+      "ret8_2026": 10
+    },
+    {
+      "district": "Buah Batu",
+      "quadrant": "Priority 2",
+      "criteria": "MS <30%, Ret >91%",
+      "ncs2025": 34,
+      "ret1_7_2025": 57,
+      "ret8_2025": 4,
+      "ncs2026": 14,
+      "ret1_7_2026": 66,
+      "ret8_2026": 15
+    },
+    {
+      "district": "Andir",
+      "quadrant": "Priority 1",
+      "criteria": "MS <30%, Ret <91%",
+      "ncs2025": 22,
+      "ret1_7_2025": 41,
+      "ret8_2025": 4,
+      "ncs2026": 7,
+      "ret1_7_2026": 42,
+      "ret8_2026": 9
+    },
+    {
+      "district": "Arcamanik",
+      "quadrant": "Priority 1",
+      "criteria": "MS <30%, Ret <91%",
+      "ncs2025": 32,
+      "ret1_7_2025": 49,
+      "ret8_2025": 2,
+      "ncs2026": 23,
+      "ret1_7_2026": 62,
+      "ret8_2026": 14
+    },
+    {
+      "district": "Cidadap",
+      "quadrant": "Priority 1",
+      "criteria": "MS <30%, Ret <91%",
+      "ncs2025": 6,
+      "ret1_7_2025": 51,
+      "ret8_2025": 11,
+      "ncs2026": 11,
+      "ret1_7_2026": 56,
+      "ret8_2026": 8
+    }
+  ],
+  "priorityQuads": [
+    {
+      "quadrant": "Priority 1 Territory",
+      "criteria": "Market Share <30%, Retention <91%",
+      "count": 5,
+      "districts": "Andir, Antapani, Arcamanik, Bojongloa Kidul, Cidadap",
+      "strategy": "Pameran model potensial tinggi + kolaborasi Aftersales (THS/Win-Back) tingkatkan retensi"
+    },
+    {
+      "quadrant": "Priority 2 Territory",
+      "criteria": "Market Share <30%, Retention >91%",
+      "count": 3,
+      "districts": "Buah Batu, Ujung Berung, Kiaracondong",
+      "strategy": "Fokus pameran & penetrasi sales model potensial tinggi di wilayah loyal bengkel"
+    },
+    {
+      "quadrant": "Priority 3 Territory",
+      "criteria": "Market Share >30%, Retention <91%",
+      "count": 6,
+      "districts": "Bandung Kidul, Bandung Kulon, Regol, Sumur Bandung, Cibiru, Batununggal",
+      "strategy": "Dorong program retensi servis berkala & CARE-X agar pelanggan tetap servis di KC"
+    },
+    {
+      "quadrant": "Priority 4 Territory",
+      "criteria": "Market Share >30%, Retention >91%",
+      "count": 16,
+      "districts": "Panyileukan, Cicendo, Rancasari, Sukasari, Coblong, Lengkong, Mandalajati, Cibeunying Kaler, Bojongloa Kaler, Cibeunying Kidul, Bandung Wetan, Babakan Ciparay, Gedebage, Cinambo, Astana Anyar, Sukajadi",
+      "strategy": "Pertahankan loyalitas & aktivasi program referral/repurchase berkala"
+    }
+  ],
+  "kaizenSalesFunnel": [
+    {
+      "program": "Sales Force Attacklist",
+      "segment": "HIGH (Score 90-100) • Apr 2026",
+      "prospect": 28,
+      "hot": 26,
+      "spk": 24,
+      "doCount": 24,
+      "convRate": "100%",
+      "note": "Follow up 3-4x/bln, usia mobil 2.5-7 th"
+    },
+    {
+      "program": "Sales Force Attacklist",
+      "segment": "MED (Score 85-89) • Apr 2026",
+      "prospect": 18,
+      "hot": 8,
+      "spk": 3,
+      "doCount": 3,
+      "convRate": "100%",
+      "note": "Follow up 8-10x/3 bln + simulasi trade-in"
+    },
+    {
+      "program": "Sales Force Attacklist",
+      "segment": "LOW (Score 80-84) • Apr 2026",
+      "prospect": 24,
+      "hot": 3,
+      "spk": 1,
+      "doCount": 1,
+      "convRate": "100%",
+      "note": "Follow up 10-12x/6 bln + private test drive"
+    },
+    {
+      "program": "Sales Force Attacklist",
+      "segment": "HIGH (Score 90-100) • Sep 2026",
+      "prospect": 33,
+      "hot": 30,
+      "spk": 28,
+      "doCount": 28,
+      "convRate": "100%",
+      "note": "Update YTM Sep 2026 (Phase 2)"
+    },
+    {
+      "program": "Sales Force Attacklist",
+      "segment": "MED (Score 85-89) • Sep 2026",
+      "prospect": 30,
+      "hot": 10,
+      "spk": 4,
+      "doCount": 4,
+      "convRate": "100%",
+      "note": "Update YTM Sep 2026 (Phase 2)"
+    },
+    {
+      "program": "Targeted FOA Exhibition",
+      "segment": "YTM Apr 2026",
+      "prospect": 72,
+      "hot": 21,
+      "spk": 16,
+      "doCount": 14,
+      "convRate": "87%",
+      "note": "Kolaborasi Sales, THS & CRC di 8 Kec FOA"
+    },
+    {
+      "program": "Targeted FOA Exhibition",
+      "segment": "YTM Sep 2026",
+      "prospect": 80,
+      "hot": 24,
+      "spk": 19,
+      "doCount": 17,
+      "convRate": "87%",
+      "note": "Update YTM Sep 2026"
+    },
+    {
+      "program": "Virtual Dealer 360° & Scoring",
+      "segment": "Phase 2 (Jul 2026)",
+      "prospect": 37,
+      "hot": 20,
+      "spk": 15,
+      "doCount": 13,
+      "convRate": "90%",
+      "note": "Interest, Intent & Budget Scoring"
+    },
+    {
+      "program": "Virtual Dealer 360° & Scoring",
+      "segment": "YTM Sep 2026",
+      "prospect": 37,
+      "hot": 20,
+      "spk": 15,
+      "doCount": 14,
+      "convRate": "93%",
+      "note": "Update YTM Sep 2026"
+    }
+  ],
+  "foa8RsImpact": [
+    {
+      "label": "Before Improvement (Database & Exhibition)",
+      "units": 44,
+      "share": "16%",
+      "comparison": "Baseline",
+      "note": "Kontribusi sebelum integrasi Kaizen"
+    },
+    {
+      "label": "After Improvement (Total Jan-Okt 2026)",
+      "units": 139,
+      "share": "33%",
+      "comparison": "0,17",
+      "note": "Total kontribusi 8 Fokus FOA naik ke 33%"
+    },
+    {
+      "label": "Breakdown: AFS - Repurchase",
+      "units": 71,
+      "share": "51%",
+      "comparison": "Sumber #1",
+      "note": "Pelanggan Aftersales kembali beli unit baru"
+    },
+    {
+      "label": "Breakdown: Virtual Dealer 360°",
+      "units": 50,
+      "share": "36%",
+      "comparison": "Sumber #2",
+      "note": "Konversi tur showroom virtual 360"
+    },
+    {
+      "label": "Breakdown: Regular Activity",
+      "units": 14,
+      "share": "10%",
+      "comparison": "Sumber #3",
+      "note": "Aktivitas reguler pameran & database"
+    },
+    {
+      "label": "Breakdown: Other Activity",
+      "units": 4,
+      "share": "3%",
+      "comparison": "Sumber #4",
+      "note": "Sumber kolaborasi lainnya"
+    }
+  ],
+  "winbackFunnel": [
+    {
+      "stage": "Before Improvement (Baseline MRA)",
+      "potency": 332,
+      "p1": 92,
+      "p2": 33,
+      "connected": null,
+      "contacted": null,
+      "booking": null,
+      "cai": 43,
+      "convRate": "13%",
+      "note": "P3 (1x Out Area): 118, P4 (2x Out Area): 89, Not CAI: 289 (87%)"
+    },
+    {
+      "stage": "A1. Preventive: Service 1st - 6th (<2.5 Th)",
+      "potency": 105,
+      "p1": 54,
+      "p2": 51,
+      "connected": 98,
+      "contacted": 93,
+      "booking": 90,
+      "cai": 87,
+      "convRate": "97%",
+      "note": "P1 CAI: 43/54, P2 CAI: 44/51 | Fast Line + Pickup Delivery + Voucher"
+    },
+    {
+      "stage": "A2. Corrective: Golden Period (Service 7th)",
+      "potency": 66,
+      "p1": 23,
+      "p2": 43,
+      "connected": 61,
+      "contacted": 57,
+      "booking": 49,
+      "cai": 44,
+      "convRate": "90%",
+      "note": "P1 CAI: 13/23, P2 CAI: 31/43 | Termasuk Free Appraisal OLX"
+    },
+    {
+      "stage": "B. Retained: Service 8th Up (CARE-X Package)",
+      "potency": 39,
+      "p1": 15,
+      "p2": 24,
+      "connected": 37,
+      "contacted": 36,
+      "booking": 29,
+      "cai": 27,
+      "convRate": "93%",
+      "note": "P1 CAI: 13/15, P2 CAI: 14/24 | Paket Servis Hemat Pasca T-Care"
+    }
+  ],
+  "winbackTradein": [
+    {
+      "stage": "Potency Service 7th (CAI)",
+      "units": 44,
+      "ratio": "100%",
+      "districts": "Basis ditawarkan Free Appraisal OLX"
+    },
+    {
+      "stage": "Appraisal OLX Autos",
+      "units": 14,
+      "ratio": "31%",
+      "districts": "14 dari 44 unit inspeksi OLX"
+    },
+    {
+      "stage": "Deal Trade-In Closed",
+      "units": 4,
+      "ratio": "29%",
+      "districts": "Bojongloa Kidul (1), Antapani (1), Ujung Berung (1), Buah Batu (1)"
+    }
+  ],
+  "cxActivity": [
+    {
+      "month": "Jan",
+      "realPromotor": null,
+      "nps": null,
+      "mToyotaPct": 3,
+      "targetPct": 5,
+      "mToyotaUsers": 9,
+      "tIntouchUsers": 9
+    },
+    {
+      "month": "Feb",
+      "realPromotor": null,
+      "nps": null,
+      "mToyotaPct": 1,
+      "targetPct": 5,
+      "mToyotaUsers": 44,
+      "tIntouchUsers": 15
+    },
+    {
+      "month": "Mar",
+      "realPromotor": null,
+      "nps": null,
+      "mToyotaPct": 14,
+      "targetPct": 5,
+      "mToyotaUsers": 57,
+      "tIntouchUsers": 17
+    },
+    {
+      "month": "Apr",
+      "realPromotor": null,
+      "nps": null,
+      "mToyotaPct": 8,
+      "targetPct": 5,
+      "mToyotaUsers": 57,
+      "tIntouchUsers": 9
+    },
+    {
+      "month": "Mei",
+      "realPromotor": null,
+      "nps": null,
+      "mToyotaPct": 15,
+      "targetPct": 5,
+      "mToyotaUsers": 58,
+      "tIntouchUsers": 8
+    },
+    {
+      "month": "Jun",
+      "realPromotor": null,
+      "nps": null,
+      "mToyotaPct": 16,
+      "targetPct": 5,
+      "mToyotaUsers": 76,
+      "tIntouchUsers": 8
+    },
+    {
+      "month": "Jul",
+      "realPromotor": 92,
+      "nps": 100,
+      "mToyotaPct": 18,
+      "targetPct": 5,
+      "mToyotaUsers": 71,
+      "tIntouchUsers": 8
+    },
+    {
+      "month": "Agu",
+      "realPromotor": 87,
+      "nps": 100,
+      "mToyotaPct": 7,
+      "targetPct": 5,
+      "mToyotaUsers": 67,
+      "tIntouchUsers": 10
+    },
+    {
+      "month": "Sep",
+      "realPromotor": 100,
+      "nps": 100,
+      "mToyotaPct": 18,
+      "targetPct": 5,
+      "mToyotaUsers": 87,
+      "tIntouchUsers": 30
+    }
+  ],
+  "roiCost": [
+    {
+      "no": 1,
+      "item": "Sales Force System",
+      "qty": 1,
+      "amount": 5000000,
+      "period": "Annual"
+    },
+    {
+      "no": 2,
+      "item": "Virtual Dealer 360°",
+      "qty": 1,
+      "amount": 10000000,
+      "period": "Annual"
+    },
+    {
+      "no": 3,
+      "item": "Aftersales: Promotion Offer & CARE-X",
+      "qty": 150,
+      "amount": 5000000,
+      "period": "Annual"
+    },
+    {
+      "no": 4,
+      "item": "K.I.A.R.A. & Mempesona Activity",
+      "qty": 1,
+      "amount": 6000000,
+      "period": "Annual"
+    }
+  ],
+  "roiBenefit": [
+    {
+      "no": 1,
+      "item": "Sales: DO 55 Unit",
+      "units": 55,
+      "revenue": 16500000000,
+      "gpRatio": "4.0%",
+      "grossProfit": 660000000,
+      "note": "16.5 Miliar x 4% GP"
+    },
+    {
+      "no": 2,
+      "item": "Aftersales: CARE-X (27 CPUS) + Win-Back (150 CPUS)",
+      "units": 177,
+      "revenue": 237000000,
+      "gpRatio": "40.6%",
+      "grossProfit": 96000000,
+      "note": "237 Juta x 40.6% GP"
+    }
+  ]
+}

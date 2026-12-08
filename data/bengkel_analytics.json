@@ -1,0 +1,1526 @@
+{
+  "meta": {
+    "source": "Tunas Toyota Kiaracondong — Aftersales Intelligence Dashboard (Cabang #146)",
+    "source_url": "https://dashboard-bengkel-kiaracondong.vercel.app/",
+    "updated_at": "2026-11-19",
+    "year": 2026,
+    "period": "Januari - Oktober 2026 (YTD)"
+  },
+  "kpi": {
+    "total_ue": 7908,
+    "total_cpus": 6865,
+    "cpus_composition_pct": 92.8,
+    "total_revenue": 11590565933,
+    "revenue_jasa": 3632806271,
+    "revenue_part": 2735606737,
+    "revenue_oli": 2089727275,
+    "revenue_mat": 827748056,
+    "sales_per_unit": 1415963,
+    "total_gp": 3748231852,
+    "gp_margin_pct": 40.4,
+    "total_pbt": 1919929097,
+    "pbt_ratio_pct": 20.7,
+    "total_opex": 1828025918,
+    "opex_ratio_pct": 19.7,
+    "total_sbe": 3949,
+    "sbe_cpus_pct": 54.3,
+    "total_tcare": 3067,
+    "tcare_sbe_pct": 77.1,
+    "total_gr": 2017,
+    "total_go": 367,
+    "cust_retail_pct": 61.7,
+    "cust_fleet_pct": 38.3,
+    "stall_count": 10,
+    "stall_productivity": 3.79,
+    "sa_productivity": 12.74,
+    "mechanic_productivity": 3.7
+  },
+  "revenue_composition": [
+    {
+      "label": "Jasa Servis (Labor)",
+      "amount": 3632806271,
+      "share_pct": 31.3,
+      "color": "#2563eb"
+    },
+    {
+      "label": "Spare Parts",
+      "amount": 2735606737,
+      "share_pct": 23.6,
+      "color": "#059669"
+    },
+    {
+      "label": "Oli & Pelumas (TMO)",
+      "amount": 2089727275,
+      "share_pct": 18,
+      "color": "#d97706"
+    },
+    {
+      "label": "Material & Kimia",
+      "amount": 827748056,
+      "share_pct": 7.1,
+      "color": "#7c3aed"
+    },
+    {
+      "label": "Lainnya / OTR Sublet",
+      "amount": 2304677594,
+      "share_pct": 20,
+      "color": "#64748b"
+    }
+  ],
+  "service_type_composition": [
+    {
+      "type": "Servis Berkala (SBE / Periodic Maintenance)",
+      "count": 3949,
+      "share_pct": 57.5,
+      "color": "#16a34a"
+    },
+    {
+      "type": "General Repair (Perbaikan Umum)",
+      "count": 2017,
+      "share_pct": 29.4,
+      "color": "#2563eb"
+    },
+    {
+      "type": "Ganti Oli Saja (GO)",
+      "count": 367,
+      "share_pct": 5.3,
+      "color": "#d97706"
+    },
+    {
+      "type": "T-Care (Gratis Jasa & Part TAM)",
+      "count": 3067,
+      "share_pct": 44.7,
+      "color": "#0891b2"
+    }
+  ],
+  "monthly_trend": [
+    {
+      "month": "January",
+      "month_id": "Jan",
+      "ue": 826,
+      "cpus": 725,
+      "revenue": 1130438652,
+      "revenue_jasa": 354279474,
+      "revenue_part": 266783522,
+      "revenue_oli": 203818089,
+      "revenue_mat": 80713320,
+      "tcare": 304,
+      "sbe": 380,
+      "gr": 345
+    },
+    {
+      "month": "February",
+      "month_id": "Feb",
+      "ue": 795,
+      "cpus": 697,
+      "revenue": 1090099517,
+      "revenue_jasa": 341637189,
+      "revenue_part": 257263486,
+      "revenue_oli": 196544943,
+      "revenue_mat": 77833106,
+      "tcare": 304,
+      "sbe": 377,
+      "gr": 320
+    },
+    {
+      "month": "March",
+      "month_id": "Mar",
+      "ue": 882,
+      "cpus": 784,
+      "revenue": 1241002667,
+      "revenue_jasa": 388930236,
+      "revenue_part": 292876629,
+      "revenue_oli": 223752781,
+      "revenue_mat": 88607590,
+      "tcare": 312,
+      "sbe": 426,
+      "gr": 358
+    },
+    {
+      "month": "April",
+      "month_id": "Apr",
+      "ue": 824,
+      "cpus": 707,
+      "revenue": 1298247570,
+      "revenue_jasa": 406870788,
+      "revenue_part": 306386427,
+      "revenue_oli": 234074037,
+      "revenue_mat": 92694876,
+      "tcare": 349,
+      "sbe": 445,
+      "gr": 262
+    },
+    {
+      "month": "May",
+      "month_id": "May",
+      "ue": 810,
+      "cpus": 694,
+      "revenue": 1237620606,
+      "revenue_jasa": 387870298,
+      "revenue_part": 292078463,
+      "revenue_oli": 223142995,
+      "revenue_mat": 88366111,
+      "tcare": 346,
+      "sbe": 438,
+      "gr": 256
+    },
+    {
+      "month": "June",
+      "month_id": "June",
+      "ue": 813,
+      "cpus": 707,
+      "revenue": 1238102193,
+      "revenue_jasa": 388021227,
+      "revenue_part": 292192118,
+      "revenue_oli": 223229825,
+      "revenue_mat": 88400497,
+      "tcare": 308,
+      "sbe": 400,
+      "gr": 307
+    },
+    {
+      "month": "July",
+      "month_id": "July",
+      "ue": 829,
+      "cpus": 706,
+      "revenue": 1179388566,
+      "revenue_jasa": 369620377,
+      "revenue_part": 278335702,
+      "revenue_oli": 212643758,
+      "revenue_mat": 84208344,
+      "tcare": 308,
+      "sbe": 415,
+      "gr": 291
+    },
+    {
+      "month": "August",
+      "month_id": "Agt",
+      "ue": 808,
+      "cpus": 696,
+      "revenue": 1187046805,
+      "revenue_jasa": 372020469,
+      "revenue_part": 280143046,
+      "revenue_oli": 214024539,
+      "revenue_mat": 84755142,
+      "tcare": 334,
+      "sbe": 409,
+      "gr": 287
+    },
+    {
+      "month": "September",
+      "month_id": "Sep",
+      "ue": 836,
+      "cpus": 722,
+      "revenue": 1204409566,
+      "revenue_jasa": 377461958,
+      "revenue_part": 284240658,
+      "revenue_oli": 217155045,
+      "revenue_mat": 85994843,
+      "tcare": 295,
+      "sbe": 397,
+      "gr": 325
+    },
+    {
+      "month": "October",
+      "month_id": "Okt",
+      "ue": 485,
+      "cpus": 427,
+      "revenue": 784209791,
+      "revenue_jasa": 245771348,
+      "revenue_part": 185073511,
+      "revenue_oli": 141393025,
+      "revenue_mat": 55992579,
+      "tcare": 207,
+      "sbe": 262,
+      "gr": 165
+    }
+  ],
+  "sa_leaderboard": [
+    {
+      "sa": "DIDIN",
+      "cpus": 2316,
+      "ue": 2642,
+      "revenue": 4127873940,
+      "tcare": 1257,
+      "sbe": 1534,
+      "monthly": {
+        "April": {
+          "cpus": 236,
+          "ue": 272,
+          "revenue": 470043002
+        },
+        "August": {
+          "cpus": 219,
+          "ue": 260,
+          "revenue": 424865957
+        },
+        "February": {
+          "cpus": 235,
+          "ue": 267,
+          "revenue": 373502110
+        },
+        "January": {
+          "cpus": 257,
+          "ue": 290,
+          "revenue": 403195188
+        },
+        "July": {
+          "cpus": 235,
+          "ue": 273,
+          "revenue": 443537866
+        },
+        "June": {
+          "cpus": 250,
+          "ue": 284,
+          "revenue": 467602184
+        },
+        "March": {
+          "cpus": 278,
+          "ue": 298,
+          "revenue": 416353589
+        },
+        "May": {
+          "cpus": 225,
+          "ue": 261,
+          "revenue": 402585440
+        },
+        "October": {
+          "cpus": 142,
+          "ue": 158,
+          "revenue": 281757579
+        },
+        "September": {
+          "cpus": 239,
+          "ue": 279,
+          "revenue": 444431025
+        }
+      }
+    },
+    {
+      "sa": "ACEP",
+      "cpus": 2231,
+      "ue": 2668,
+      "revenue": 4117306737,
+      "tcare": 1318,
+      "sbe": 1609,
+      "monthly": {
+        "April": {
+          "cpus": 227,
+          "ue": 275,
+          "revenue": 430311265
+        },
+        "August": {
+          "cpus": 244,
+          "ue": 287,
+          "revenue": 472981303
+        },
+        "February": {
+          "cpus": 216,
+          "ue": 265,
+          "revenue": 358497641
+        },
+        "January": {
+          "cpus": 234,
+          "ue": 273,
+          "revenue": 352999449
+        },
+        "July": {
+          "cpus": 225,
+          "ue": 287,
+          "revenue": 474861912
+        },
+        "June": {
+          "cpus": 230,
+          "ue": 270,
+          "revenue": 377442560
+        },
+        "March": {
+          "cpus": 257,
+          "ue": 294,
+          "revenue": 414772538
+        },
+        "May": {
+          "cpus": 226,
+          "ue": 272,
+          "revenue": 477832793
+        },
+        "October": {
+          "cpus": 137,
+          "ue": 166,
+          "revenue": 250365377
+        },
+        "September": {
+          "cpus": 235,
+          "ue": 279,
+          "revenue": 507241899
+        }
+      }
+    },
+    {
+      "sa": "FICKY",
+      "cpus": 2294,
+      "ue": 2569,
+      "revenue": 3799836350,
+      "tcare": 1374,
+      "sbe": 1552,
+      "monthly": {
+        "April": {
+          "cpus": 244,
+          "ue": 277,
+          "revenue": 397893303
+        },
+        "August": {
+          "cpus": 233,
+          "ue": 261,
+          "revenue": 437000596
+        },
+        "February": {
+          "cpus": 246,
+          "ue": 263,
+          "revenue": 358099766
+        },
+        "January": {
+          "cpus": 234,
+          "ue": 263,
+          "revenue": 374244015
+        },
+        "July": {
+          "cpus": 246,
+          "ue": 269,
+          "revenue": 425682929
+        },
+        "June": {
+          "cpus": 227,
+          "ue": 259,
+          "revenue": 393057449
+        },
+        "March": {
+          "cpus": 249,
+          "ue": 290,
+          "revenue": 409876540
+        },
+        "May": {
+          "cpus": 219,
+          "ue": 248,
+          "revenue": 357202373
+        },
+        "October": {
+          "cpus": 148,
+          "ue": 161,
+          "revenue": 252086835
+        },
+        "September": {
+          "cpus": 248,
+          "ue": 278,
+          "revenue": 394692544
+        }
+      }
+    }
+  ],
+  "ws_matrix_rows": [
+    {
+      "row_idx": 7,
+      "no": "1",
+      "kpi": "Unit Entry",
+      "satuan": "Unit",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        826,
+        795,
+        882,
+        824,
+        810,
+        813,
+        829,
+        808,
+        836,
+        485,
+        0,
+        0
+      ],
+      "total": 7908,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 8,
+      "no": "2",
+      "kpi": "CPUS (PKB)",
+      "satuan": "Unit",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        725,
+        697,
+        784,
+        707,
+        694,
+        707,
+        706,
+        696,
+        722,
+        427,
+        0,
+        0
+      ],
+      "total": 6865,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 9,
+      "no": "3",
+      "kpi": "CPUS Composition",
+      "satuan": "%",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        0.893462469733656,
+        0.886792452830189,
+        0.954648526077097,
+        0.934466019417476,
+        0.933418693982074,
+        0.934809348093481,
+        0.939686369119421,
+        0.943069306930693,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 0.927874351936566,
+      "nas_tunas": 0.937223050876983,
+      "target": null
+    },
+    {
+      "row_idx": 10,
+      "no": "4",
+      "kpi": "Service Share",
+      "satuan": "%",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        0.524709390667655,
+        0.551048831678713,
+        0.808638052732541,
+        0.629574123240676,
+        0.620869432085103,
+        0.658191128842525,
+        0.59101371069875,
+        0.623568864398517,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0.646573853073329,
+      "nas_tunas": 0.602729625018822,
+      "target": null
+    },
+    {
+      "row_idx": 11,
+      "no": "5",
+      "kpi": "Unit SBE Total",
+      "satuan": "Unit",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        380,
+        377,
+        426,
+        445,
+        438,
+        400,
+        415,
+        409,
+        397,
+        262,
+        0,
+        0
+      ],
+      "total": 3949,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 12,
+      "no": "6",
+      "kpi": "SBE/CPUS",
+      "satuan": "%",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        0.533875338753388,
+        0.541843971631206,
+        0.510688836104513,
+        0.577922077922078,
+        0.578875171467764,
+        0.528947368421053,
+        0.535301668806162,
+        0.541994750656168,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 0.543138866064092,
+      "nas_tunas": 0.600426332725393,
+      "target": null
+    },
+    {
+      "row_idx": 13,
+      "no": "7",
+      "kpi": "SBE Tcare",
+      "satuan": "Unit",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        304,
+        304,
+        312,
+        349,
+        346,
+        308,
+        308,
+        334,
+        295,
+        207,
+        0,
+        0
+      ],
+      "total": 3067,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 14,
+      "no": "8",
+      "kpi": "SBE Tcare Composition",
+      "satuan": "%",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        0.8,
+        0.8064,
+        0.7324,
+        0.7843,
+        0.79,
+        0.77,
+        0.7422,
+        0.8166,
+        0.7431,
+        0.7901,
+        null,
+        null
+      ],
+      "total": 0.77125567322239,
+      "nas_tunas": 0.682180066361622,
+      "target": null
+    },
+    {
+      "row_idx": 15,
+      "no": "9",
+      "kpi": "SBE Non Tcare",
+      "satuan": "Unit",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        0.2,
+        0.1936,
+        0.2676,
+        0.2157,
+        0.21,
+        0.23,
+        0.2578,
+        0.1834,
+        0.2569,
+        0.2099,
+        null,
+        null
+      ],
+      "total": 0.22874432677761,
+      "nas_tunas": 0.317819933638378,
+      "target": null
+    },
+    {
+      "row_idx": 16,
+      "no": "10",
+      "kpi": "GR Unit",
+      "satuan": "Unit",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        291,
+        274,
+        293,
+        212,
+        206,
+        252,
+        245,
+        244,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 2017,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 17,
+      "no": "11",
+      "kpi": "GO Unit",
+      "satuan": "Unit",
+      "category": "VOLUME & SERVIS",
+      "months": [
+        40,
+        41,
+        61,
+        50,
+        42,
+        51,
+        44,
+        38,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 367,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 18,
+      "no": "12",
+      "kpi": "Revenue Total",
+      "satuan": "Rp",
+      "category": "REVENUE & SALES/UNIT",
+      "months": [
+        1130438.652,
+        1090099.517,
+        1241002.667,
+        1298247.57,
+        1237620.606,
+        1238102.193,
+        1179388.566,
+        1187046.805,
+        1204409.566,
+        784209.791,
+        0,
+        0
+      ],
+      "total": 11590565.932999998,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 19,
+      "no": "13",
+      "kpi": "Jasa",
+      "satuan": "Rp",
+      "category": "REVENUE & SALES/UNIT",
+      "months": [
+        471079.145,
+        435201.658,
+        427000.345,
+        472292.386,
+        432888.918,
+        483432.068,
+        475104.085,
+        435807.666,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 3632806.271,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 20,
+      "no": "14",
+      "kpi": "Jasa/Unit",
+      "satuan": "Rp",
+      "category": "REVENUE & SALES/UNIT",
+      "months": [
+        570.313734866828,
+        547.42346918239,
+        484.127375283447,
+        573.170371359223,
+        554.275183098592,
+        594.627389913899,
+        573.105048250905,
+        539.365923267327,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 553.950331046051,
+      "nas_tunas": 591.432816122114,
+      "target": null
+    },
+    {
+      "row_idx": 21,
+      "no": "15",
+      "kpi": "Part",
+      "satuan": "Rp",
+      "category": "REVENUE & SALES/UNIT",
+      "months": [
+        317124.799,
+        331478.595,
+        370590.768,
+        348105.43,
+        337259.929,
+        336719.982,
+        346324.542,
+        348002.692,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 2735606.737,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 22,
+      "no": "16",
+      "kpi": "Part/Unit",
+      "satuan": "Rp",
+      "category": "REVENUE & SALES/UNIT",
+      "months": [
+        383.928328087167,
+        416.95420754717,
+        420.17093877551,
+        422.458046116505,
+        431.830895006402,
+        414.169719557196,
+        417.761811821472,
+        430.696400990099,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 417.14039905459,
+      "nas_tunas": 432.628082875154,
+      "target": null
+    },
+    {
+      "row_idx": 23,
+      "no": "17",
+      "kpi": "Mat",
+      "satuan": "Rp",
+      "category": "REVENUE & SALES/UNIT",
+      "months": [
+        80772.774,
+        79079.553,
+        109666.592,
+        109384.752,
+        103002.804,
+        112097.405,
+        119995.335,
+        113748.841,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 827748.056,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 24,
+      "no": "18",
+      "kpi": "Mat/Unit",
+      "satuan": "Rp",
+      "category": "REVENUE & SALES/UNIT",
+      "months": [
+        97.7878619854722,
+        99.4711358490566,
+        124.33853968254,
+        132.748485436893,
+        131.885792573624,
+        137.88118696187,
+        144.747086851628,
+        140.778268564356,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 126.21958767917,
+      "nas_tunas": 161.199074720465,
+      "target": null
+    },
+    {
+      "row_idx": 25,
+      "no": "19",
+      "kpi": "Oli",
+      "satuan": "Rp",
+      "category": "REVENUE & SALES/UNIT",
+      "months": [
+        265528.098,
+        245937.941,
+        232655.996,
+        251038.162,
+        232394.84,
+        288862.197,
+        300448.484,
+        272861.557,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 2089727.275,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 26,
+      "no": "20",
+      "kpi": "Oli/Unit",
+      "satuan": "Rp",
+      "category": "REVENUE & SALES/UNIT",
+      "months": [
+        321.462588377724,
+        309.355900628931,
+        263.782308390023,
+        304.657963592233,
+        297.560614596671,
+        355.304055350553,
+        362.422779252111,
+        337.699946782178,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 318.653137389448,
+      "nas_tunas": 337.584307134536,
+      "target": null
+    },
+    {
+      "row_idx": 27,
+      "no": "21",
+      "kpi": "Sales/Unit",
+      "satuan": "Rp",
+      "category": "REVENUE & SALES/UNIT",
+      "months": [
+        1373.49251331719,
+        1373.20471320755,
+        1292.41916213152,
+        1433.03486650485,
+        1415.55248527529,
+        1501.98235178352,
+        1498.03672617612,
+        1448.54053960396,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 1415.96345516926,
+      "nas_tunas": 1522.84428085227,
+      "target": null
+    },
+    {
+      "row_idx": 28,
+      "no": "22",
+      "kpi": "GP Jasa",
+      "satuan": "Rp",
+      "category": "GROSS PROFIT (GP)",
+      "months": [
+        326452.1781,
+        284882.09603,
+        273483.53197,
+        293206.72046,
+        273216.87016,
+        323333.24169,
+        310758.19943,
+        276135.63027,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 2361468.46811,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 29,
+      "no": "23",
+      "kpi": "GP Part",
+      "satuan": "Rp",
+      "category": "GROSS PROFIT (GP)",
+      "months": [
+        58106.6805,
+        55338.10597,
+        54439.21858,
+        55748.05795,
+        43998.00843,
+        52416.27565,
+        58267.84616,
+        57742.03396,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 436056.2272,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 30,
+      "no": "24",
+      "kpi": "GP Mat",
+      "satuan": "Rp",
+      "category": "GROSS PROFIT (GP)",
+      "months": [
+        25816.29136,
+        24790.92817,
+        33244.28788,
+        30773.52666,
+        30682.74898,
+        29912.1304,
+        38757.97756,
+        33895.68385,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 247873.57486,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 31,
+      "no": "25",
+      "kpi": "GP Oli",
+      "satuan": "Rp",
+      "category": "GROSS PROFIT (GP)",
+      "months": [
+        95077.96305,
+        84598.16212,
+        77174.10827,
+        87365.71946,
+        79472.21792,
+        99466.35095,
+        94626.20927,
+        85052.85108,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 702833.58212,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 32,
+      "no": "26",
+      "kpi": "Total GP Bengkel",
+      "satuan": "Rp",
+      "category": "GROSS PROFIT (GP)",
+      "months": [
+        505453.11301,
+        449609.29229,
+        438341.1467,
+        467094.02453,
+        427369.84549,
+        505127.99869,
+        502410.23242,
+        452826.19916,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 3748231.85229,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 33,
+      "no": "27",
+      "kpi": "GP Jasa ( 60% )",
+      "satuan": "%",
+      "category": "GROSS PROFIT (GP)",
+      "months": [
+        0.692987965111468,
+        0.654597910631122,
+        0.640476138186727,
+        0.620816107037559,
+        0.631147758233903,
+        0.668828700230122,
+        0.654084461155496,
+        0.633618111412478,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 0.650039746672195,
+      "nas_tunas": 0.668246620210907,
+      "target": null
+    },
+    {
+      "row_idx": 34,
+      "no": "28",
+      "kpi": "GP Part ( 18% )",
+      "satuan": "%",
+      "category": "GROSS PROFIT (GP)",
+      "months": [
+        0.183229695953233,
+        0.166943225911767,
+        0.146898474761789,
+        0.160147050708172,
+        0.130457266478284,
+        0.155667256034719,
+        0.168246367478052,
+        0.16592410141471,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 0.159400187644735,
+      "nas_tunas": 0.167792881651181,
+      "target": null
+    },
+    {
+      "row_idx": 35,
+      "no": "29",
+      "kpi": "GP Mat ( 30% )",
+      "satuan": "%",
+      "category": "GROSS PROFIT (GP)",
+      "months": [
+        0.319616252872533,
+        0.313493529357709,
+        0.30313960955402,
+        0.28133287407371,
+        0.297882657446879,
+        0.266840524988067,
+        0.322995702791279,
+        0.297987070039685,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 0.29945533917388,
+      "nas_tunas": 0.286669692944589,
+      "target": null
+    },
+    {
+      "row_idx": 36,
+      "no": "30",
+      "kpi": "GP Oli ( 30% )",
+      "satuan": "%",
+      "category": "GROSS PROFIT (GP)",
+      "months": [
+        0.35807119384405,
+        0.343981745053318,
+        0.331709088082131,
+        0.348017682905119,
+        0.341970664753142,
+        0.344338414590124,
+        0.314949864316839,
+        0.31170697702938,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 0.336327898155993,
+      "nas_tunas": 0.335961501673295,
+      "target": null
+    },
+    {
+      "row_idx": 37,
+      "no": "31",
+      "kpi": "Total GP(41%)",
+      "satuan": "%",
+      "category": "GROSS PROFIT (GP)",
+      "months": [
+        0.44552751639443,
+        0.41184411484363,
+        0.384538887738134,
+        0.395567263228856,
+        0.386568858902922,
+        0.413662418061997,
+        0.404558643714364,
+        0.386891805223591,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 0.40364817187686,
+      "nas_tunas": 0.412019220266201,
+      "target": null
+    },
+    {
+      "row_idx": 38,
+      "no": "32",
+      "kpi": "Opex Bengkel",
+      "satuan": "Rp",
+      "category": "OPEX & PROFITABILITY (PBT)",
+      "months": [
+        -213036.90343,
+        -270432.5221,
+        -241271.86217,
+        -232215.9579,
+        -242322.60491,
+        -190881.89332,
+        -212096.73377,
+        -225767.44003,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": -1828025.91763,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 39,
+      "no": "33",
+      "kpi": "Opex Ratio ( Opex Bengkel / Revenue ) 18%",
+      "satuan": "%",
+      "category": "OPEX & PROFITABILITY (PBT)",
+      "months": [
+        -0.187779637799263,
+        -0.247717395078585,
+        -0.211658007056448,
+        -0.196656403466088,
+        -0.219188072941927,
+        -0.156318132750076,
+        -0.170787857040513,
+        -0.19289425522628,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": -0.196860639595722,
+      "nas_tunas": -0.162679012861792,
+      "target": null
+    },
+    {
+      "row_idx": 40,
+      "no": "34",
+      "kpi": "PBT",
+      "satuan": "Rp",
+      "category": "OPEX & PROFITABILITY (PBT)",
+      "months": [
+        292357.44964,
+        179117.59929,
+        196962.76668,
+        234759.22139,
+        185304.00067,
+        314222.73411,
+        290190.30705,
+        227015.01837,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 1919929.0972,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 41,
+      "no": "35",
+      "kpi": "PBT Ratio ( PBT / Revenue ) 20%",
+      "satuan": "%",
+      "category": "OPEX & PROFITABILITY (PBT)",
+      "months": [
+        0.257696085126182,
+        0.164072518957026,
+        0.172787436897383,
+        0.198810213460599,
+        0.16761303317275,
+        0.257325145981,
+        0.233671588402405,
+        0.193960178172028,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 0.20675771957503,
+      "nas_tunas": 0.20675771957503,
+      "target": null
+    },
+    {
+      "row_idx": 42,
+      "no": "36",
+      "kpi": "NPS",
+      "satuan": "Point",
+      "category": "KEPUASAN & RETENSI PELANGGAN",
+      "months": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": null,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 43,
+      "no": "37",
+      "kpi": "Cust Composition - RETAIL",
+      "satuan": "%",
+      "category": "KEPUASAN & RETENSI PELANGGAN",
+      "months": [
+        0.589588377723971,
+        0.581132075471698,
+        0.68140589569161,
+        0.62378640776699,
+        0.599231754161332,
+        0.61869618696187,
+        0.617611580217129,
+        0.621287128712871,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0.616592425838434,
+      "nas_tunas": 0.630223054986065,
+      "target": null
+    },
+    {
+      "row_idx": 44,
+      "no": "38",
+      "kpi": "Cust Composition - FLEET",
+      "satuan": "%",
+      "category": "KEPUASAN & RETENSI PELANGGAN",
+      "months": [
+        0.410411622276029,
+        0.418867924528302,
+        0.31859410430839,
+        0.37621359223301,
+        0.400768245838668,
+        0.38130381303813,
+        0.382388419782871,
+        0.378712871287129,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0.383407574161566,
+      "nas_tunas": 0.369776945013935,
+      "target": null
+    },
+    {
+      "row_idx": 45,
+      "no": "39",
+      "kpi": "Jumlah Stall Produktif",
+      "satuan": "Stall",
+      "category": "PRODUKTIVITAS STALL, SA & MEKANIK",
+      "months": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "total": 10,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 46,
+      "no": "40",
+      "kpi": "Stall Productyvity (3,5 /day )",
+      "satuan": "Unit",
+      "category": "PRODUKTIVITAS STALL, SA & MEKANIK",
+      "months": [
+        3.67111111111111,
+        3.78571428571429,
+        4.76756756756757,
+        3.58260869565217,
+        3.80975609756098,
+        3.69545454545455,
+        3.316,
+        3.94146341463415,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 3.7907514450867,
+      "nas_tunas": 3.48143655832465,
+      "target": 3.5
+    },
+    {
+      "row_idx": 47,
+      "no": "41",
+      "kpi": "Jumlah SA",
+      "satuan": "Man Power",
+      "category": "PRODUKTIVITAS STALL, SA & MEKANIK",
+      "months": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": null,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 48,
+      "no": "42",
+      "kpi": "Prod SA ( 9 Unit/day )",
+      "satuan": "Unit",
+      "category": "PRODUKTIVITAS STALL, SA & MEKANIK",
+      "months": [
+        12.237037037037,
+        12.6190476190476,
+        15.8918918918919,
+        11.9420289855072,
+        12.6991869918699,
+        12.3181818181818,
+        11.0533333333333,
+        13.1382113821138,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 12.7373648823728,
+      "nas_tunas": 11.1458502967138,
+      "target": 9
+    },
+    {
+      "row_idx": 49,
+      "no": "43",
+      "kpi": "Jumlah Mekanik",
+      "satuan": "Man Power",
+      "category": "PRODUKTIVITAS STALL, SA & MEKANIK",
+      "months": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        11,
+        11,
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": null,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 50,
+      "no": "44",
+      "kpi": "Prod Mekanik  - RUM ( 3,5 Unit/day )",
+      "satuan": "Unit",
+      "category": "PRODUKTIVITAS STALL, SA & MEKANIK",
+      "months": [
+        3.67111111111111,
+        3.78571428571429,
+        4.76756756756757,
+        3.58260869565217,
+        3.80975609756098,
+        3.3595041322314,
+        3.01454545454545,
+        3.58314855875831,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 3.69674448789266,
+      "nas_tunas": 3.69674448789266,
+      "target": 3.5
+    },
+    {
+      "row_idx": 51,
+      "no": "45",
+      "kpi": "OC Level",
+      "satuan": "Status",
+      "category": "KUALITAS & ABSORPTION",
+      "months": [
+        "Stable",
+        "Practitioner",
+        "Practitioner",
+        "Practitioner",
+        "Stable",
+        "Stable",
+        "Stable",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": null,
+      "nas_tunas": null,
+      "target": null
+    },
+    {
+      "row_idx": 52,
+      "no": "46",
+      "kpi": "Absorbtion Rate",
+      "satuan": "%",
+      "category": "KUALITAS & ABSORPTION",
+      "months": [
+        0.77,
+        0.55,
+        0.57,
+        0.63,
+        0.58,
+        0.75,
+        0.74,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": null,
+      "nas_tunas": null,
+      "target": null
+    }
+  ]
+}

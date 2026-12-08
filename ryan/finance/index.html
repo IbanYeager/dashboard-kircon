@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Tim Ryan • Piutang Penjualan Unit — Tunas Toyota Kiara Condong</title>
+  <link rel="icon" type="image/png" href="../assets/img/tunas_toyota_official.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261125_ar_v1">
+  <style>
+    body { background: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; color: #0f172a; margin: 0; padding: 24px; }
+    .workspace-wrapper { max-width: 1560px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <main class="workspace-wrapper">
+    <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;">
+      <a href="../" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #2563eb; font-weight: 700; font-size: 13px;">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard Utama Ryan
+      </a>
+      <span style="font-size: 12px; color: #64748b; font-weight: 600;">Dealer Tunas Toyota #146 • Supervisi Tim Ryan (Feryanto)</span>
+    </div>
+
+    <!-- AR Tim Ryan Container -->
+    <!-- TAB 13: AR TIM RYAN (PIUTANG SHOWROOM SUPERVISOR FERYANTO) -->
+    <div id="pane-finance" class="tab-pane-container active">
+      
+      <!-- AR Ryan Header Toolbar -->
+      <div style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); border-radius: 14px; padding: 20px 24px; color: #ffffff; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(37,99,235,0.2);">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 22px;">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #ffffff;">AR Tim Ryan • Piutang Penjualan Unit Kendaraan Baru</h2>
+              <span style="background: rgba(255,255,255,0.2); color: #ffffff; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;">Live Google Sheets</span>
+              <span style="background: #dcfce7; color: #15803d; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;">Supervisi: Feryanto</span>
+            </div>
+            <p style="margin: 4px 0 0; font-size: 12px; color: #bfdbfe;">
+              Monitoring saldo invoice piutang unit, pelunasan leasing pembiayaan, jatuh tempo tagihan, dan status penagihan khusus Tim Wiraniaga Ryan.
+            </p>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=1304926310"
+            target="_blank" rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; color: #1e3a8a; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Buka Sheet AR Showroom
+          </a>
+          <button type="button" id="ar-ryan-btn-export"
+            style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #1e293b; color: #ffffff; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;">
+            <i class="fa-solid fa-download"></i>
+            Export CSV
+          </button>
+          <button type="button" id="ar-ryan-btn-sync"
+            style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #059669; color: #ffffff; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;">
+            <i class="fa-solid fa-rotate"></i>
+            Sinkronkan AR
+          </button>
+        </div>
+      </div>
+
+      <!-- AR Ryan 4 KPI Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px;">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL NILAI INVOICE RYAN</div>
+          <div style="font-size: 24px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-ryan-kpi-inv">Rp 3.210.234.364</div>
+          <div style="font-size: 11px; color: #64748b;">Akumulasi nilai invoice penjualan Tim Ryan</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(37,99,235,0.06);">
+          <div style="font-size: 11px; font-weight: 700; color: #1d4ed8; text-transform: uppercase;">SISA PIUTANG LEASING</div>
+          <div style="font-size: 24px; font-weight: 800; color: #1d4ed8; margin: 6px 0 2px;" id="ar-ryan-kpi-leasing-bal">Rp 5.493.730.636</div>
+          <div style="font-size: 11px; color: #2563eb; font-weight: 600;">Outstanding tagihan ke lembaga pembiayaan</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">SISA PIUTANG KONSUMEN / CASH</div>
+          <div style="font-size: 24px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-ryan-kpi-bal">Rp 1.400.000.000</div>
+          <div style="font-size: 11px; color: #64748b;">Sisa piutang langsung customer</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(22,163,74,0.06);">
+          <div style="font-size: 11px; font-weight: 700; color: #166534; text-transform: uppercase;">TOTAL TRANSAKSI AR</div>
+          <div style="font-size: 24px; font-weight: 800; color: #166534; margin: 6px 0 2px;" id="ar-ryan-kpi-count">25 Unit</div>
+          <div style="font-size: 11px; color: #15803d; font-weight: 600;">Jumlah invoice unit outstanding Tim Ryan</div>
+        </div>
+      </div>
+
+      <!-- AR Ryan Table Card -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+        <!-- Table Toolbar -->
+        <div style="padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; max-width: 650px;">
+            <input type="text" id="ar-ryan-filter-search" placeholder="Cari No Invoice, Customer, Sales, DO, Keterangan..."
+              style="padding: 7px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; min-width: 200px;">
+            <select id="ar-ryan-filter-sales" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+              <option value="all">Semua Wiraniaga Ryan</option>
+            </select>
+            <select id="ar-ryan-filter-leasing" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+              <option value="all">Semua Leasing</option>
+            </select>
+            <button type="button" id="ar-ryan-btn-reset" style="padding: 7px 12px; font-size: 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; color: #64748b;">Reset</button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 11.5px; color: #64748b;">Tampilkan:</span>
+            <select id="ar-ryan-page-size" style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+              <option value="10">10</option>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="all">Semua</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
+            <thead>
+              <tr style="background: #f1f5f9; border-bottom: 1.5px solid #cbd5e1; color: #475569; font-size: 11.5px; text-transform: uppercase;">
+                <th style="padding: 11px 14px; text-align: center; width: 40px;">No</th>
+                <th style="padding: 11px 14px;">No Invoice</th>
+                <th style="padding: 11px 14px;">Tgl Transaksi</th>
+                <th style="padding: 11px 14px;">Jatuh Tempo</th>
+                <th style="padding: 11px 14px;">No DO</th>
+                <th style="padding: 11px 14px;">Customer</th>
+                <th style="padding: 11px 14px;">Wiraniaga</th>
+                <th style="padding: 11px 14px;">Leasing</th>
+                <th style="padding: 11px 14px; text-align: right;">Nilai Invoice</th>
+                <th style="padding: 11px 14px; text-align: right;">Sisa Piutang Leasing</th>
+                <th style="padding: 11px 14px;">Status / Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="ar-ryan-table-tbody">
+              <!-- Rendered via assets/js/ar_ryan.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Pagination Footer -->
+        <div style="padding: 12px 18px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+          <div style="font-size: 12px; color: #64748b;" id="ar-ryan-pagination-info">Menampilkan 0 data</div>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" id="ar-ryan-btn-prev" style="padding: 6px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600;">&larr; Sebelumnya</button>
+            <button type="button" id="ar-ryan-btn-next" style="padding: 6px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600;">Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../assets/js/ar_ryan.js?v=20261125_ar_v1"></script>
+</body>
+</html>

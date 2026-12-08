@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance &amp; Profit Loss (Epicor 2026) — Tunas Toyota Kiara Condong</title>
+  <link rel="icon" type="image/png" href="../favicon.png?v=20261202">
+  <link rel="apple-touch-icon" href="../favicon.png?v=20261202">
+
+  <!-- Core Google Fonts & Icons matching Dealer and Bengkel Dashboards -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Shared Enterprise Corporate CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261130_tbp_dist_v2">
+  <link rel="stylesheet" href="../assets/css/spm.css?v=20261123">
+  
+  <!-- Chart.js 4.4.0 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* Portal Subnav Switcher (Identik dengan Dealer & Bengkel) */
+    .portal-subnav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light, #e2e8f0);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .portal-subnav-container {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 9px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .portal-subnav-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .portal-subnav-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .portal-subnav-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .portal-subnav-actions {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      gap: 4px;
+    }
+    .portal-pill-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      text-decoration: none;
+      background: transparent;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      white-space: nowrap;
+    }
+    .portal-pill-tab:hover {
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .portal-pill-tab.active.finance {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
+    .portal-pill-tab.active.finance svg {
+      stroke: #ffffff;
+    }
+    .portal-pill-tab.ao-report:hover {
+      color: #059669;
+    }
+
+    /* Floating Portal Switcher Button */
+    .floating-portal-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25), 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+    }
+    .floating-portal-btn:hover {
+      transform: translateY(-2px);
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    /* Finance KPI Grid (6 Columns Identical to Reference) */
+    .fin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    /* Corporate KPI Card Customizations for Finance */
+    .fin-kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light, #e2e8f0);
+      border-radius: var(--radius-md, 8px);
+      padding: 18px 18px 14px;
+      box-shadow: var(--shadow-subtle, 0 1px 3px rgba(15, 23, 42, 0.04));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 148px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .fin-kpi-card:hover {
+      border-color: var(--border-medium, #cbd5e1);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Blue Bottom Bar for Benchmark TUNAS */
+    .fin-tunas-bar {
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-align: center;
+      padding: 6px 0;
+      text-transform: uppercase;
+      margin: 12px -18px -14px -18px;
+    }
+
+    /* Solid Red Cards (Total Penjualan & Tunai/Credit) */
+    .fin-kpi-card-red {
+      background: #dc2626;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      border: 1px solid #b91c1c;
+      border-radius: var(--radius-md, 8px);
+      padding: 18px 18px 14px;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 148px;
+      color: #ffffff;
+    }
+    .fin-kpi-card-red .kpi-main-label {
+      color: #fef08a !important;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+    .fin-kpi-card-red .kpi-giant-number {
+      color: #ffffff !important;
+      font-weight: 800;
+    }
+    .fin-kpi-card-red .kpi-description {
+      color: #fef08a !important;
+      opacity: 0.95;
+    }
+
+    /* Responsive Grid */
+    @media (max-width: 1280px) {
+      .fin-kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .fin-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Main Corporate Header (Identik dengan Dealer & Bengkel) -->
+  <header class="main-navbar">
+    <div class="navbar-inner">
+      <div class="brand-corporate-cluster">
+        <div class="logotype-wrap">
+          <img src="../assets/img/tunas_toyota_official.png" alt="Tunas Toyota Logo" class="brand-official-logo">
+        </div>
+        <div class="brand-separator-line"></div>
+        <div class="branch-meta-block">
+          <div class="branch-title-row">
+            <h1 class="branch-name-title">FINANCE KIARACONDONG</h1>
+            <span class="branch-code-badge">BRANCH #146</span>
+            <span class="branch-code-badge" style="background: #eef2ff; color: #1e3a8a; border-color: #c7d2fe;" title="Kepala Cabang Tunas Toyota Kiaracondong">Kepala Cabang: Dendi Holius</span>
+          </div>
+          <span class="branch-subtext">Executive Financial Statement &amp; P&amp;L Analysis (Epicor KC 2026)</span>
+        </div>
+      </div>
+
+      <div class="navbar-right-controls">
+        <div class="source-status-badge" title="Sumber Data: Rekap Epicor KC 2026 &amp; Dashboard SR">
+          <span class="pulse-dot"></span>
+          <span class="source-status-full" id="source-status-label">Data Terverifikasi Excel Epicor</span>
+          <span class="source-status-compact">Live</span>
+        </div>
+
+        <button type="button" class="btn-corporate-sync" onclick="location.reload()" title="Muat Ulang Data Finansial">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.3">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+          </svg>
+          <span class="btn-sync-text">Segarkan Data</span>
+        </button>
+
+        <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=1267605544" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Spreadsheet Master di Google Sheets">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>Buka Master Spreadsheet</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Dedicated Sub-Header Dashboard Switcher Bar -->
+  <nav class="portal-subnav-bar" aria-label="Pilih Dashboard Utama Cabang">
+    <div class="portal-subnav-container">
+      <div class="portal-subnav-meta">
+        <span class="portal-subnav-badge">MULTI-PORTAL DASHBOARD</span>
+        <span class="portal-subnav-title">Toyota Kiara Condong Integrated Executive Intelligence</span>
+      </div>
+      <div class="portal-subnav-actions">
+        <a href="../" class="portal-pill-tab dealer" title="Pindah ke Dashboard Sales (Penjualan Unit, SPK, Leasing, &amp; Follow Up)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>SALES</span>
+        </a>
+        <a href="../bengkel/" class="portal-pill-tab bengkel" title="Pindah ke Dashboard Bengkel (Aftersales)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+          <span>AFTERSALES</span>
+        </a>
+        <a href="./" class="portal-pill-tab active finance" title="Dashboard Finance Aktif">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span>FINANCE</span>
+        </a>
+        <a href="../cr/" class="portal-pill-tab cr" title="Pindah ke Dashboard Customer Relations (NPS &amp; Kepuasan Pelanggan)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>CR</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3. Main Workspace Viewport (Identik dengan Dealer & Bengkel) -->
+  <main class="workspace-wrapper">
+
+    <!-- Filter Toolbar Panel (Identik dengan Dealer & Bengkel) -->
+    <section class="filter-toolbar-panel" aria-label="Filter Kontrol Finansial Cabang">
+      <div class="filter-selects-cluster">
+        
+        <!-- Stream Filter -->
+        <div class="filter-input-unit">
+          <span class="filter-caption">Unit Bisnis</span>
+          <div class="select-box-wrap">
+            <select id="filter-fin-stream-select" class="corporate-select" onchange="window.setFinanceStream(this.value)">
+              <option value="total" selected>Total Cabang (Gabungan)</option>
+              <option value="showroom">Showroom (Vehicle)</option>
+              <option value="workshop">Bengkel (Workshop)</option>
+            </select>
+            <svg class="select-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Month Filter -->
+        <div class="filter-input-unit">
+          <span class="filter-caption">Bulan Buku</span>
+          <div class="select-box-wrap">
+            <select id="filter-fin-month" class="corporate-select">
+              <option value="all" selected>Semua Bulan (YTD 2026)</option>
+              <option value="Jan">Januari 2026</option>
+              <option value="Feb">Februari 2026</option>
+              <option value="Mar">Maret 2026</option>
+              <option value="Apr">April 2026</option>
+              <option value="Mei">Mei 2026</option>
+              <option value="Jun">Juni 2026</option>
+              <option value="Juli">Juli 2026</option>
+              <option value="Ags">Agustus 2026</option>
+              <option value="Sep">September 2026</option>
+              <option value="Okt">Oktober 2026</option>
+            </select>
+            <svg class="select-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scope Badge & Quick Stream Switcher (Identik dengan SPV Pills) -->
+      <div class="period-status-box">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="scope-pill" id="fin-active-period-badge">Total Cabang • Jan - Okt 2026 (YTD)</div>
+          <span class="tag-badge blue" style="font-weight: 700;">EPICOR KC 2026</span>
+        </div>
+
+        <!-- Stream Quick Selector Buttons -->
+        <div class="segment-pills-cluster" id="fin-stream-pills-group">
+          <button type="button" class="btn-seg-pill active fin-stream-btn" data-stream="total" onclick="window.setFinanceStream('total')">
+            🏢 Total Cabang
+          </button>
+          <button type="button" class="btn-seg-pill fin-stream-btn" data-stream="showroom" onclick="window.setFinanceStream('showroom')">
+            <span class="seg-dot" style="background: #2563eb;"></span>
+            🚗 Showroom
+          </button>
+          <button type="button" class="btn-seg-pill fin-stream-btn" data-stream="workshop" onclick="window.setFinanceStream('workshop')">
+            <span class="seg-dot" style="background: #10b981;"></span>
+            🔧 Bengkel
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Sub-Navigation: Laba Rugi vs AR Showroom vs AR Bengkel -->
+    <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px 16px; margin: 18px 0 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 4px;">PILIH MODUL KEUANGAN:</span>
+        <button type="button" id="btn-subnav-pl" onclick="window.switchFinanceView('pl')"
+          style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 8px; font-size: 12.5px; font-weight: 800; border: none; cursor: pointer; background: #1e293b; color: #ffffff; box-shadow: 0 2px 6px rgba(30,41,59,0.2); transition: all 0.2s;">
+          <i class="fa-solid fa-chart-pie"></i>
+          Laporan Laba Rugi (P&L)
+        </button>
+        <button type="button" id="btn-subnav-showroom" onclick="window.switchFinanceView('showroom')"
+          style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 8px; font-size: 12.5px; font-weight: 800; border: 1px solid #cbd5e1; cursor: pointer; background: #ffffff; color: #1e40af; transition: all 0.2s;">
+          <i class="fa-solid fa-car"></i>
+          AR Showroom (Piutang Unit)
+          <span style="background: #eff6ff; color: #2563eb; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;">51 Tagihan</span>
+        </button>
+        <button type="button" id="btn-subnav-bengkel" onclick="window.switchFinanceView('bengkel')"
+          style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 8px; font-size: 12.5px; font-weight: 800; border: 1px solid #cbd5e1; cursor: pointer; background: #ffffff; color: #047857; transition: all 0.2s;">
+          <i class="fa-solid fa-wrench"></i>
+          AR Bengkel (Piutang Servis)
+          <span style="background: #f0fdf4; color: #16a34a; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;">481 Faktur</span>
+        </button>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" id="ar-btn-sync-all"
+          style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 700; border: 1px solid #93c5fd; background: #eff6ff; color: #1d4ed8; cursor: pointer; transition: all 0.2s;">
+          <i class="fa-solid fa-rotate"></i>
+          Sinkronkan AR dari Google Sheets
+        </button>
+      </div>
+    </div>
+
+    <!-- WRAPPER #sec-fin-pl -->
+    <div id="sec-fin-pl">
+    <!-- 4. 6 HERO KPI CARDS MATCHING OFFICIAL USER PHOTO & DASHBOARD SR -->
+    <section class="fin-kpi-grid" aria-label="Indikator Finansial Utama">
+
+      <!-- CARD 1: REVENUE -->
+      <div class="fin-kpi-card">
+        <div>
+          <div class="kpi-main-label">REVENUE</div>
+          <div class="kpi-giant-number" id="fin-kpi-revenue" style="margin: 10px 0 4px;">Rp 268,03 M</div>
+        </div>
+        <div class="kpi-description" id="fin-kpi-revenue-sub" style="font-size: 11px;">
+          Nominal: Rp 268.029.189.604
+        </div>
+      </div>
+
+      <!-- CARD 2: GP UNIT (WITH BLUE 'TUNAS' BENCHMARK BOTTOM BAR) -->
+      <div class="fin-kpi-card">
+        <div>
+          <div class="kpi-main-label" id="fin-kpi-gp-label">GROSS PROFIT</div>
+          <div class="kpi-giant-number" id="fin-kpi-gp" style="margin: 10px 0 4px;">Rp 16,70 M</div>
+          <div id="fin-kpi-gp-ratio" style="font-size: 11.5px; font-weight: 700; color: #0284c7;">Ratio GP: 6.23%</div>
+        </div>
+        <div class="fin-tunas-bar" id="fin-kpi-gp-tunas">
+          TUNAS 5,76%
+        </div>
+      </div>
+
+      <!-- CARD 3: OPEX (WITH BLUE 'TUNAS' BENCHMARK BOTTOM BAR) -->
+      <div class="fin-kpi-card">
+        <div>
+          <div class="kpi-main-label">OPEX</div>
+          <div class="kpi-giant-number" id="fin-kpi-opex" style="margin: 10px 0 4px;">-Rp 7,87 M</div>
+          <div id="fin-kpi-opex-ratio" style="font-size: 11.5px; font-weight: 700; color: #0284c7;">Ratio Opex: -2.94%</div>
+        </div>
+        <div class="fin-tunas-bar" id="fin-kpi-opex-tunas">
+          TUNAS -3,61%
+        </div>
+      </div>
+
+      <!-- CARD 4: PBT (WITH BLUE 'TUNAS' BENCHMARK BOTTOM BAR) -->
+      <div class="fin-kpi-card">
+        <div>
+          <div class="kpi-main-label">PBT</div>
+          <div class="kpi-giant-number" id="fin-kpi-ebt" style="margin: 10px 0 4px;">Rp 10,20 M</div>
+          <div id="fin-kpi-ebt-ratio" style="font-size: 11.5px; font-weight: 700; color: #0284c7;">Ratio PBT: 3.81%</div>
+        </div>
+        <div class="fin-tunas-bar" id="fin-kpi-ebt-tunas">
+          TUNAS 3,77%
+        </div>
+      </div>
+
+      <!-- CARD 5: TOTAL PENJUALAN (SOLID RED CARD WITH YELLOW TEXT) -->
+      <div class="fin-kpi-card-red">
+        <div>
+          <div class="kpi-main-label">TOTAL PENJUALAN</div>
+          <div class="kpi-giant-number" id="fin-kpi-vol" style="margin: 10px 0 4px; color: #fef08a !important;">769 Unit</div>
+        </div>
+        <div class="kpi-description" id="fin-kpi-gross-sales" style="font-size: 11.5px; font-weight: 700;">
+          Revenue: Rp 268,03 M
+        </div>
+      </div>
+
+      <!-- CARD 6: TUNAI / CREDIT (SOLID RED CARD WITH YELLOW TEXT) -->
+      <div class="fin-kpi-card-red" style="justify-content: center; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed rgba(254, 240, 138, 0.4); padding-bottom: 8px;">
+          <span id="fin-kpi-cash-label" style="font-size: 12.5px; font-weight: 900; color: #fef08a; letter-spacing: 0.5px;">SHOWROOM</span>
+          <span id="fin-kpi-cash" style="font-size: 14px; font-weight: 900; color: #ffffff;">157 (20.4%)</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px;">
+          <span id="fin-kpi-credit-label" style="font-size: 12.5px; font-weight: 900; color: #fef08a; letter-spacing: 0.5px;">AFTERSALES</span>
+          <span id="fin-kpi-credit" style="font-size: 14px; font-weight: 900; color: #ffffff;">612 (79.6%)</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 5. RANGKUMAN RASIO PROFITABILITAS (SESUAI RUMUS) -->
+    <div class="period-status-box" style="margin-bottom: 24px; padding: 12px 20px; border-radius: var(--radius-md); background: #ffffff; border: 1px solid var(--border-light);">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 12px; font-weight: 800; color: var(--text-title); text-transform: uppercase; letter-spacing: 0.5px;">
+          📊 Rangkuman Rasio Profitabilitas:
+        </span>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+        <span class="tag-badge blue" style="font-size: 11.5px; padding: 4px 10px;">
+          Ratio GP: <strong id="fin-ratio-gp" style="margin-left: 4px;">6.23%</strong>
+        </span>
+        <span class="tag-badge green" style="font-size: 11.5px; padding: 4px 10px;">
+          Ratio PBT: <strong id="fin-ratio-pbt" style="margin-left: 4px;">3.81%</strong>
+        </span>
+        <span class="tag-badge red" style="font-size: 11.5px; padding: 4px 10px;">
+          Ratio Opex: <strong id="fin-ratio-opex" style="margin-left: 4px;">-2.94%</strong>
+        </span>
+        <span class="tag-badge" style="font-size: 11.5px; padding: 4px 10px; background: #f0fdfa; color: #0d9488; border: 1px solid #99f6e4;">
+          Ratio Other Income: <strong id="fin-ratio-oi" style="margin-left: 4px;">0.51%</strong>
+        </span>
+      </div>
+    </div>
+
+    <!-- 6. DUA PANEL GRAFIK TREN (2 COLUMNS) -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+      
+      <!-- Panel 1: Tren Bulanan Revenue, GP & PBT -->
+      <div class="executive-panel">
+        <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3>Tren Bulanan Revenue, Gross Profit, &amp; PBT</h3>
+            <p>Aktual kinerja finansial bulanan Rekap Epicor KC 2026 (Januari - Desember)</p>
+          </div>
+          <span class="tag-badge blue">Monthly Performance</span>
+        </div>
+        <div class="chart-canvas-shell">
+          <canvas id="chart-fin-trend"></canvas>
+        </div>
+      </div>
+
+      <!-- Panel 2: Aktual vs Budget Revenue -->
+      <div class="executive-panel">
+        <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3>Perbandingan Aktual vs Budget Revenue Bulanan</h3>
+            <p>Pencapaian penjualan bersih terhadap target budget operasional 2026</p>
+          </div>
+          <span class="tag-badge green">Budget Achievement</span>
+        </div>
+        <div class="chart-canvas-shell">
+          <canvas id="chart-fin-budget"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 7. LAPORAN LABA RUGI KOMPREHENSIF (PROFIT & LOSS STATEMENT TABLE) -->
+    <div class="table-viewport-card" style="margin-bottom: 24px;">
+      <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
+        <div class="panel-title-block" style="margin-bottom: 0;">
+          <h3 style="margin-bottom: 2px;">Laporan Laba Rugi Komprehensif (Profit &amp; Loss Statement)</h3>
+          <p style="margin: 0;">Perhitungan resmi: GP = Revenue - COGS | PBT = GP + OI - Opex - OE (Satuan: Miliar Rp / %)</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=1267605544" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Sheet 7_LK_PROFIT_AND_LOSS di Google Sheets">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Sheet Profit &amp; Loss
+          </a>
+          <span class="tag-badge green" style="font-weight: 700;">
+            <i class="fa-solid fa-file-invoice-dollar" style="margin-right: 4px;"></i> Sumber: OM EPICOR KC 2026
+          </span>
+        </div>
+      </div>
+      <div class="table-scroller">
+        <table class="corporate-data-table" id="fin-pl-table">
+          <thead>
+            <tr>
+              <th style="padding: 10px 14px; text-align: left; min-width: 250px;">Komponen Laba Rugi (P&amp;L)</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Jan</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Feb</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Mar</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Apr</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Mei</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Jun</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Jul</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Ags</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Sep</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Okt</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Nov</th>
+              <th style="padding: 10px 8px; text-align: right; width: 55px;">Des</th>
+              <th style="padding: 10px 12px; text-align: right; width: 95px; background: #f1f5f9; font-weight: 800; border-left: 2px solid var(--border-medium);">YTD 2026</th>
+              <th style="padding: 10px 10px; text-align: right; width: 90px; background: #f8fafc; font-weight: 700;">Budget</th>
+              <th style="padding: 10px 10px; text-align: center; width: 75px; background: #eff6ff; font-weight: 800; color: #1d4ed8;">Achv %</th>
+            </tr>
+          </thead>
+          <tbody id="fin-pl-table-tbody">
+            <!-- Populated via assets/js/finance.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 8. OPERATING EXPENSES BREAKDOWN & DONUT CHART -->
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px;">
+      
+      <!-- OPEX Table -->
+      <div class="table-viewport-card">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <h3 style="margin-bottom: 2px;">Rincian Biaya Operasional (Operating Expenses Breakdown)</h3>
+            <p style="margin: 0;">17 Kategori Beban Operasional YTD 2026 vs Anggaran Budget</p>
+          </div>
+          <span class="tag-badge red" style="font-weight: 700;">Beban Cabang</span>
+        </div>
+        <div class="table-scroller" style="max-height: 420px; overflow-y: auto;">
+          <table class="corporate-data-table" id="fin-opex-table">
+            <thead>
+              <tr>
+                <th style="width: 45px; text-align: center; padding: 8px;">No</th>
+                <th style="padding: 8px 12px; text-align: left;">Kategori Beban</th>
+                <th style="padding: 8px 12px; text-align: right; width: 120px;">Aktual (YTD)</th>
+                <th style="padding: 8px 12px; text-align: right; width: 110px;">Budget</th>
+                <th style="padding: 8px 12px; text-align: right; width: 110px;">Deviasi</th>
+                <th style="padding: 8px 12px; text-align: center; width: 75px;">Dev %</th>
+              </tr>
+            </thead>
+            <tbody id="fin-opex-table-tbody">
+              <!-- Populated via assets/js/finance.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- OPEX Donut Chart Panel -->
+      <div class="executive-panel">
+        <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3>Komposisi 6 Beban Terbesar</h3>
+            <p>Proporsi pengeluaran biaya operasional cabang</p>
+          </div>
+          <span class="tag-badge blue">Top Expenses</span>
+        </div>
+        <div class="chart-canvas-shell" style="height: 350px;">
+          <canvas id="chart-fin-opex"></canvas>
+        </div>
+      </div>
+
+    
+      </div>
+
+      <!-- Evaluasi Biaya Investasi & Benefit Program Kaizen Cabang (Cost & Benefit ROI) -->
+      <div class="table-viewport-card" style="margin-top: 22px; margin-bottom: 10px;">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h3 style="margin-bottom: 0;">Evaluasi Biaya Investasi &amp; Benefit Program Kaizen Cabang</h3>
+              <span class="tag-badge green" id="fin-tbp-roi-badge">ROI 29.1x</span>
+            </div>
+            <p style="margin-top: 3px;">Perbandingan biaya tahunan sistem/aktivitas (Rp 26 Juta) vs tambahan Revenue &amp; Gross Profit Sales serta Aftersales</p>
+          </div>
+          <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=227870091" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Buka Sheet Data TBP
+          </a>
+        </div>
+        <div style="padding: 16px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+          <div class="table-scroller">
+            <h4 style="margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: #b91c1c;">Biaya Investasi Program (Cost)</h4>
+            <table class="corporate-data-table" style="font-size: 12px;">
+              <thead>
+                <tr>
+                  <th style="text-align: center;">No</th>
+                  <th>Item Program</th>
+                  <th class="numeric">Qty</th>
+                  <th class="numeric">Biaya (Rp)</th>
+                  <th>Periode</th>
+                </tr>
+              </thead>
+              <tbody id="fin-tbp-roi-cost-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-scroller">
+            <h4 style="margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: #047857;">Revenue &amp; Gross Profit Dihasilkan (Benefit)</h4>
+            <table class="corporate-data-table" style="font-size: 12px;">
+              <thead>
+                <tr>
+                  <th style="text-align: center;">No</th>
+                  <th>Sumber Revenue</th>
+                  <th class="numeric">Revenue</th>
+                  <th class="numeric">GP %</th>
+                  <th class="numeric">Gross Profit</th>
+                </tr>
+              </thead>
+              <tbody id="fin-tbp-roi-benefit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- END #sec-fin-pl -->
+
+    <!-- ======================================================== -->
+    <!-- SECTION 2: AR SHOWROOM (PIUTANG PENJUALAN UNIT) -->
+    <!-- ======================================================== -->
+    <div id="sec-ar-showroom" style="display: none; margin-bottom: 30px;">
+      
+      <!-- Showroom Header Toolbar -->
+      <div style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); border-radius: 14px; padding: 20px 24px; color: #ffffff; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(37,99,235,0.2);">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 22px;">
+            <i class="fa-solid fa-car-side"></i>
+          </div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #ffffff;">AR Showroom • Piutang Penjualan Unit Kendaraan Baru</h2>
+              <span style="background: rgba(255,255,255,0.2); color: #ffffff; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;">Live Google Sheets</span>
+            </div>
+            <p style="margin: 4px 0 0; font-size: 12px; color: #bfdbfe;">
+              Monitoring saldo invoice piutang unit, pelunasan leasing pembiayaan, jatuh tempo tagihan, dan status penagihan showroom cabang.
+            </p>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=1304926310"
+            target="_blank" rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; color: #1e3a8a; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Buka Sheet AR Showroom
+          </a>
+        </div>
+      </div>
+
+      <!-- Showroom 4 KPI Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL NILAI INVOICE</div>
+          <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-sr-kpi-inv">Rp 0</div>
+          <div style="font-size: 11px; color: #64748b;">Akumulasi nilai invoice penjualan</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(37,99,235,0.06);">
+          <div style="font-size: 11px; font-weight: 700; color: #1d4ed8; text-transform: uppercase;">SISA PIUTANG LEASING</div>
+          <div style="font-size: 22px; font-weight: 800; color: #1d4ed8; margin: 6px 0 2px;" id="ar-sr-kpi-leasing">Rp 0</div>
+          <div style="font-size: 11px; color: #2563eb; font-weight: 600;">Outstanding tagihan ke leasing</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">SISA PIUTANG KONSUMEN / CASH</div>
+          <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-sr-kpi-bal">Rp 0</div>
+          <div style="font-size: 11px; color: #64748b;">Sisa piutang langsung customer</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL TRANSAKSI AR</div>
+          <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-sr-kpi-count">0 Unit</div>
+          <div style="font-size: 11px; color: #64748b;">Jumlah invoice unit outstanding</div>
+        </div>
+      </div>
+
+      <!-- SPV Breakdown Mini Row -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+        <span style="font-size: 12px; font-weight: 800; color: #334155;">RINGKASAN PIUTANG PER TIM SPV:</span>
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 7px;">
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: #16a34a;"></span>
+            <span style="font-size: 12px; color: #475569;">Tim Ryan (Feryanto):</span>
+            <span id="ar-sr-spv-ryan" style="font-size: 12px; color: #166534; font-weight: 700;">-</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 7px;">
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: #2563eb;"></span>
+            <span style="font-size: 12px; color: #475569;">Tim Alvin:</span>
+            <span id="ar-sr-spv-alvin" style="font-size: 12px; color: #1e40af; font-weight: 700;">-</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 7px;">
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: #d97706;"></span>
+            <span style="font-size: 12px; color: #475569;">Tim Riva:</span>
+            <span id="ar-sr-spv-riva" style="font-size: 12px; color: #854d0e; font-weight: 700;">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Showroom Table Card -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+        <!-- Table Toolbar -->
+        <div style="padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; max-width: 650px;">
+            <input type="text" id="ar-sr-filter-search" placeholder="Cari No Invoice, Customer, Sales, DO, Keterangan..."
+              style="padding: 7px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; min-width: 200px;">
+            <select id="ar-sr-filter-spv" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+              <option value="all">Semua Supervisor</option>
+              <option value="FERYANTO">Tim Ryan (Feryanto)</option>
+              <option value="ALVIN">Tim Alvin</option>
+              <option value="RIVA">Tim Riva</option>
+            </select>
+            <select id="ar-sr-filter-leasing" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+              <option value="all">Semua Leasing</option>
+            </select>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 11.5px; color: #64748b;">Tampilkan:</span>
+            <select id="ar-sr-page-size" style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+              <option value="10">10</option>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="all">Semua</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
+            <thead>
+              <tr style="background: #f1f5f9; border-bottom: 1.5px solid #cbd5e1; color: #475569; font-size: 11.5px; text-transform: uppercase;">
+                <th style="padding: 10px 12px; text-align: center; width: 40px;">No</th>
+                <th style="padding: 10px 12px;">No Invoice</th>
+                <th style="padding: 10px 12px;">Tgl Transaksi</th>
+                <th style="padding: 10px 12px;">Jatuh Tempo</th>
+                <th style="padding: 10px 12px;">No DO</th>
+                <th style="padding: 10px 12px;">Customer</th>
+                <th style="padding: 10px 12px;">Wiraniaga (SPV)</th>
+                <th style="padding: 10px 12px;">Leasing</th>
+                <th style="padding: 10px 12px; text-align: right;">Nilai Invoice</th>
+                <th style="padding: 10px 12px; text-align: right;">Sisa Piutang Leasing</th>
+                <th style="padding: 10px 12px;">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="ar-sr-table-tbody">
+              <!-- Rendered via assets/js/ar_finance.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Pagination Footer -->
+        <div style="padding: 12px 18px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+          <div style="font-size: 12px; color: #64748b;" id="ar-sr-pagination-info">Menampilkan 0 data</div>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" id="ar-sr-btn-prev" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">&larr; Sebelumnya</button>
+            <button type="button" id="ar-sr-btn-next" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 3: AR BENGKEL (PIUTANG SERVIS & SPAREPART) -->
+    <!-- ======================================================== -->
+    <div id="sec-ar-bengkel" style="display: none; margin-bottom: 30px;">
+      
+      <!-- Bengkel Header Toolbar -->
+      <div style="background: linear-gradient(135deg, #065f46 0%, #10b981 100%); border-radius: 14px; padding: 20px 24px; color: #ffffff; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(16,185,129,0.2);">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 22px;">
+            <i class="fa-solid fa-wrench"></i>
+          </div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #ffffff;">AR Bengkel • Piutang Servis &amp; Suku Cadang (Workshop)</h2>
+              <span style="background: rgba(255,255,255,0.2); color: #ffffff; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;">Live Google Sheets</span>
+            </div>
+            <p style="margin: 4px 0 0; font-size: 12px; color: #d1fae5;">
+              Monitoring saldo piutang servis pelanggan/fleet/asuransi, status overdue aging piutang, dan penagihan kasir bengkel.
+            </p>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=812990235"
+            target="_blank" rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; color: #065f46; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Buka Sheet AR Bengkel
+          </a>
+        </div>
+      </div>
+
+      <!-- Bengkel 4 KPI Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
+        <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(16,185,129,0.06);">
+          <div style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;">TOTAL PIUTANG BENGKEL (BALANCE)</div>
+          <div style="font-size: 22px; font-weight: 800; color: #047857; margin: 6px 0 2px;" id="ar-bk-kpi-bal">Rp 0</div>
+          <div style="font-size: 11px; color: #059669; font-weight: 600;">Sisa saldo belum tertagih</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL NILAI INVOICE</div>
+          <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-bk-kpi-inv">Rp 0</div>
+          <div style="font-size: 11px; color: #64748b;">Total invoice servis terbit</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">JUMLAH FAKTUR PIUTANG</div>
+          <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-bk-kpi-count">0 Faktur</div>
+          <div style="font-size: 11px; color: #64748b;">Total transaksi belum lunas</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #fecaca; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(220,38,38,0.06);">
+          <div style="font-size: 11px; font-weight: 700; color: #dc2626; text-transform: uppercase;">TAGIHAN OVERDUE (JATUH TEMPO)</div>
+          <div style="font-size: 22px; font-weight: 800; color: #dc2626; margin: 6px 0 2px;" id="ar-bk-kpi-overdue-count">0 Faktur</div>
+          <div style="font-size: 11px; color: #ef4444; font-weight: 600;">Tagihan melewati tanggal jatuh tempo</div>
+        </div>
+      </div>
+
+      <!-- Bengkel Table Card -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+        <!-- Table Toolbar -->
+        <div style="padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; max-width: 650px;">
+            <input type="text" id="ar-bk-filter-search" placeholder="Cari No Polisi, Customer, No Invoice, Remark..."
+              style="padding: 7px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; min-width: 200px;">
+            <select id="ar-bk-filter-aging" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+              <option value="all">Semua Status Aging</option>
+              <option value="not_overdue">Not Overdue (Belum Jatuh Tempo)</option>
+              <option value="overdue">Semua Overdue</option>
+              <option value="1-7">Overdue 1-7 Hari</option>
+              <option value="8-14">Overdue 8-14 Hari</option>
+              <option value="15-30">Overdue 15-30 Hari</option>
+              <option value="31-45">Overdue 31-45 Hari</option>
+              <option value="46-90">Overdue 46-90 Hari</option>
+              <option value="91-180">Overdue 91-180 Hari</option>
+              <option value="gt30">Semua Overdue &gt; 30 Hari</option>
+            </select>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 11.5px; color: #64748b;">Tampilkan:</span>
+            <select id="ar-bk-page-size" style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+              <option value="10">10</option>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="all">Semua</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
+            <thead>
+              <tr style="background: #f1f5f9; border-bottom: 1.5px solid #cbd5e1; color: #475569; font-size: 11.5px; text-transform: uppercase;">
+                <th style="padding: 10px 12px; text-align: center; width: 40px;">No</th>
+                <th style="padding: 10px 12px;">No Invoice</th>
+                <th style="padding: 10px 12px;">Tgl Transaksi</th>
+                <th style="padding: 10px 12px;">Jatuh Tempo</th>
+                <th style="padding: 10px 12px;">No Polisi</th>
+                <th style="padding: 10px 12px;">Customer</th>
+                <th style="padding: 10px 12px; text-align: right;">Nilai Invoice</th>
+                <th style="padding: 10px 12px; text-align: right;">Sisa Piutang (Balance)</th>
+                <th style="padding: 10px 12px; text-align: center;">Kategori Aging</th>
+                <th style="padding: 10px 12px;">Remark / Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="ar-bk-table-tbody">
+              <!-- Rendered via assets/js/ar_finance.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Pagination Footer -->
+        <div style="padding: 12px 18px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+          <div style="font-size: 12px; color: #64748b;" id="ar-bk-pagination-info">Menampilkan 0 data</div>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" id="ar-bk-btn-prev" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">&larr; Sebelumnya</button>
+            <button type="button" id="ar-bk-btn-next" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Floating Quick-Switch to Dealer Button -->
+  <a href="../" class="floating-portal-btn" title="Kembali ke Dashboard Dealer (Unit Sales)">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.3">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+    </svg>
+    <span>Buka Dashboard Dealer &rarr;</span>
+  </a>
+
+  <!-- Scripts -->
+  <script src="../assets/js/finance_data.js?v=20261120_tunas_benchmarks_v6"></script>
+  <script src="../assets/js/finance.js?v=20261120_tunas_benchmarks_v6"></script>
+  <script src="../assets/js/ar_finance.js?v=20261204_ar_aging_v1"></script>
+  <script src="../assets/js/tbp_kontes.js?v=20261130_tbp_dist_v2"></script>
+
+  <script>
+    window.switchFinanceView = function(view) {
+      const secPl = document.getElementById('sec-fin-pl');
+      const secSr = document.getElementById('sec-ar-showroom');
+      const secBk = document.getElementById('sec-ar-bengkel');
+
+      const btnPl = document.getElementById('btn-subnav-pl');
+      const btnSr = document.getElementById('btn-subnav-showroom');
+      const btnBk = document.getElementById('btn-subnav-bengkel');
+
+      if (view === 'pl') {
+        if (secPl) secPl.style.display = 'block';
+        if (secSr) secSr.style.display = 'none';
+        if (secBk) secBk.style.display = 'none';
+
+        if (btnPl) { btnPl.style.background = '#1e293b'; btnPl.style.color = '#fff'; }
+        if (btnSr) { btnSr.style.background = '#fff'; btnSr.style.color = '#1e40af'; }
+        if (btnBk) { btnBk.style.background = '#fff'; btnBk.style.color = '#047857'; }
+      } else if (view === 'showroom') {
+        if (secPl) secPl.style.display = 'none';
+        if (secSr) secSr.style.display = 'block';
+        if (secBk) secBk.style.display = 'none';
+
+        if (btnPl) { btnPl.style.background = '#fff'; btnPl.style.color = '#475569'; }
+        if (btnSr) { btnSr.style.background = '#2563eb'; btnSr.style.color = '#fff'; }
+        if (btnBk) { btnBk.style.background = '#fff'; btnBk.style.color = '#047857'; }
+        if (window.initArFinanceModule) window.initArFinanceModule(false);
+      } else if (view === 'bengkel') {
+        if (secPl) secPl.style.display = 'none';
+        if (secSr) secSr.style.display = 'none';
+        if (secBk) secBk.style.display = 'block';
+
+        if (btnPl) { btnPl.style.background = '#fff'; btnPl.style.color = '#475569'; }
+        if (btnSr) { btnSr.style.background = '#fff'; btnSr.style.color = '#1e40af'; }
+        if (btnBk) { btnBk.style.background = '#10b981'; btnBk.style.color = '#fff'; }
+        if (window.initArFinanceModule) window.initArFinanceModule(false);
+      }
+    };
+  </script>
+
+</body>
+</html>

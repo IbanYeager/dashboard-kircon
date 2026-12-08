@@ -1,0 +1,362 @@
+﻿[
+    {
+        "row":  93,
+        "name":  "Tunas Toyota Cimindi",
+        "ytdUnits2026":  "624",
+        "ytdUnits2025":  "575",
+        "vsLY":  "8,5%",
+        "ytdContrib2026":  "8,4%",
+        "ytdRank2026":  "3",
+        "aug":  {
+                    "units":  "73",
+                    "contrib":  "10,1%",
+                    "rank":  "3"
+                },
+        "sep":  {
+                    "units":  "68",
+                    "contrib":  "7,2%",
+                    "rank":  "7"
+                },
+        "oct":  {
+                    "units":  "80",
+                    "contrib":  "10,6%",
+                    "rank":  "3"
+                }
+    },
+    {
+        "row":  94,
+        "name":  "Tunas Toyota Gatot Subroto",
+        "ytdUnits2026":  "595",
+        "ytdUnits2025":  "544",
+        "vsLY":  "9,4%",
+        "ytdContrib2026":  "8,0%",
+        "ytdRank2026":  "5",
+        "aug":  {
+                    "units":  "56",
+                    "contrib":  "7,7%",
+                    "rank":  "6"
+                },
+        "sep":  {
+                    "units":  "70",
+                    "contrib":  "7,4%",
+                    "rank":  "5"
+                },
+        "oct":  {
+                    "units":  "67",
+                    "contrib":  "8,9%",
+                    "rank":  "4"
+                }
+    },
+    {
+        "row":  95,
+        "name":  "Tunas Toyota Kiara Condong",
+        "ytdUnits2026":  "769",
+        "ytdUnits2025":  "702",
+        "vsLY":  "9,5%",
+        "ytdContrib2026":  "10,3%",
+        "ytdRank2026":  "2",
+        "aug":  {
+                    "units":  "91",
+                    "contrib":  "12,6%",
+                    "rank":  "1"
+                },
+        "sep":  {
+                    "units":  "87",
+                    "contrib":  "9,2%",
+                    "rank":  "4"
+                },
+        "oct":  {
+                    "units":  "87",
+                    "contrib":  "11,5%",
+                    "rank":  "2"
+                }
+    },
+    {
+        "row":  96,
+        "name":  "AUTO2000 Pasteur",
+        "ytdUnits2026":  "598",
+        "ytdUnits2025":  "612",
+        "vsLY":  "-2,3%",
+        "ytdContrib2026":  "8,0%",
+        "ytdRank2026":  "4",
+        "aug":  {
+                    "units":  "56",
+                    "contrib":  "7,7%",
+                    "rank":  "6"
+                },
+        "sep":  {
+                    "units":  "103",
+                    "contrib":  "10,9%",
+                    "rank":  "1"
+                },
+        "oct":  {
+                    "units":  "46",
+                    "contrib":  "6,1%",
+                    "rank":  "7"
+                }
+    },
+    {
+        "row":  97,
+        "name":  "AUTO2000 Soekarno Hatta",
+        "ytdUnits2026":  "567",
+        "ytdUnits2025":  "792",
+        "vsLY":  "-28,4%",
+        "ytdContrib2026":  "7,6%",
+        "ytdRank2026":  "7",
+        "aug":  {
+                    "units":  "40",
+                    "contrib":  "5,5%",
+                    "rank":  "9"
+                },
+        "sep":  {
+                    "units":  "98",
+                    "contrib":  "10,4%",
+                    "rank":  "2"
+                },
+        "oct":  {
+                    "units":  "59",
+                    "contrib":  "7,8%",
+                    "rank":  "5"
+                }
+    },
+    {
+        "row":  98,
+        "name":  "AUTO2000 Bandung Suci",
+        "ytdUnits2026":  "336",
+        "ytdUnits2025":  "297",
+        "vsLY":  "13,1%",
+        "ytdContrib2026":  "4,5%",
+        "ytdRank2026":  "13",
+        "aug":  {
+                    "units":  "27",
+                    "contrib":  "3,7%",
+                    "rank":  "13"
+                },
+        "sep":  {
+                    "units":  "58",
+                    "contrib":  "6,1%",
+                    "rank":  "9"
+                },
+        "oct":  {
+                    "units":  "27",
+                    "contrib":  "3,6%",
+                    "rank":  "14"
+                }
+    },
+    {
+        "row":  99,
+        "name":  "AUTO2000 Cibiru",
+        "ytdUnits2026":  "583",
+        "ytdUnits2025":  "479",
+        "vsLY":  "21,7%",
+        "ytdContrib2026":  "7,8%",
+        "ytdRank2026":  "6",
+        "aug":  {
+                    "units":  "56",
+                    "contrib":  "7,7%",
+                    "rank":  "6"
+                },
+        "sep":  {
+                    "units":  "68",
+                    "contrib":  "7,2%",
+                    "rank":  "7"
+                },
+        "oct":  {
+                    "units":  "48",
+                    "contrib":  "6,4%",
+                    "rank":  "6"
+                }
+    },
+    {
+        "row":  100,
+        "name":  "AUTO2000 Asia Afrika",
+        "ytdUnits2026":  "366",
+        "ytdUnits2025":  "364",
+        "vsLY":  "0,5%",
+        "ytdContrib2026":  "4,9%",
+        "ytdRank2026":  "11",
+        "aug":  {
+                    "units":  "32",
+                    "contrib":  "4,4%",
+                    "rank":  "11"
+                },
+        "sep":  {
+                    "units":  "54",
+                    "contrib":  "5,7%",
+                    "rank":  "10"
+                },
+        "oct":  {
+                    "units":  "33",
+                    "contrib":  "4,4%",
+                    "rank":  "12"
+                }
+    },
+    {
+        "row":  101,
+        "name":  "AUTO2000 Setiabudi",
+        "ytdUnits2026":  "368",
+        "ytdUnits2025":  "375",
+        "vsLY":  "-1,9%",
+        "ytdContrib2026":  "5,0%",
+        "ytdRank2026":  "10",
+        "aug":  {
+                    "units":  "25",
+                    "contrib":  "3,5%",
+                    "rank":  "14"
+                },
+        "sep":  {
+                    "units":  "66",
+                    "contrib":  "7,0%",
+                    "rank":  "8"
+                },
+        "oct":  {
+                    "units":  "45",
+                    "contrib":  "6,0%",
+                    "rank":  "8"
+                }
+    },
+    {
+        "row":  102,
+        "name":  "AUTO2000 Rancaekek",
+        "ytdUnits2026":  "345",
+        "ytdUnits2025":  "396",
+        "vsLY":  "-12,9%",
+        "ytdContrib2026":  "4,6%",
+        "ytdRank2026":  "12",
+        "aug":  {
+                    "units":  "35",
+                    "contrib":  "4,8%",
+                    "rank":  "10"
+                },
+        "sep":  {
+                    "units":  "48",
+                    "contrib":  "5,1%",
+                    "rank":  "11"
+                },
+        "oct":  {
+                    "units":  "42",
+                    "contrib":  "5,6%",
+                    "rank":  "10"
+                }
+    },
+    {
+        "row":  103,
+        "name":  "Plaza Toyota Bandung",
+        "ytdUnits2026":  "828",
+        "ytdUnits2025":  "738",
+        "vsLY":  "12,2%",
+        "ytdContrib2026":  "11,1%",
+        "ytdRank2026":  "1",
+        "aug":  {
+                    "units":  "86",
+                    "contrib":  "11,9%",
+                    "rank":  "2"
+                },
+        "sep":  {
+                    "units":  "92",
+                    "contrib":  "9,7%",
+                    "rank":  "3"
+                },
+        "oct":  {
+                    "units":  "100",
+                    "contrib":  "13,2%",
+                    "rank":  "1"
+                }
+    },
+    {
+        "row":  104,
+        "name":  "Wijaya Toyota Dago",
+        "ytdUnits2026":  "503",
+        "ytdUnits2025":  "530",
+        "vsLY":  "-5,1%",
+        "ytdContrib2026":  "6,8%",
+        "ytdRank2026":  "8",
+        "aug":  {
+                    "units":  "48",
+                    "contrib":  "6,6%",
+                    "rank":  "7"
+                },
+        "sep":  {
+                    "units":  "46",
+                    "contrib":  "4,9%",
+                    "rank":  "12"
+                },
+        "oct":  {
+                    "units":  "41",
+                    "contrib":  "5,4%",
+                    "rank":  "11"
+                }
+    },
+    {
+        "row":  105,
+        "name":  "Wijaya Toyota A. Yani",
+        "ytdUnits2026":  "392",
+        "ytdUnits2025":  "555",
+        "vsLY":  "-29,4%",
+        "ytdContrib2026":  "5,3%",
+        "ytdRank2026":  "9",
+        "aug":  {
+                    "units":  "45",
+                    "contrib":  "6,2%",
+                    "rank":  "8"
+                },
+        "sep":  {
+                    "units":  "27",
+                    "contrib":  "2,9%",
+                    "rank":  "14"
+                },
+        "oct":  {
+                    "units":  "27",
+                    "contrib":  "3,6%",
+                    "rank":  "14"
+                }
+    },
+    {
+        "row":  106,
+        "name":  "Wijaya Toyota Padalarang",
+        "ytdUnits2026":  "300",
+        "ytdUnits2025":  "369",
+        "vsLY":  "-18,7%",
+        "ytdContrib2026":  "4,0%",
+        "ytdRank2026":  "14",
+        "aug":  {
+                    "units":  "31",
+                    "contrib":  "4,3%",
+                    "rank":  "12"
+                },
+        "sep":  {
+                    "units":  "37",
+                    "contrib":  "3,9%",
+                    "rank":  "13"
+                },
+        "oct":  {
+                    "units":  "42",
+                    "contrib":  "5,6%",
+                    "rank":  "10"
+                }
+    },
+    {
+        "row":  107,
+        "name":  "Wijaya Toyota Subang",
+        "ytdUnits2026":  "258",
+        "ytdUnits2025":  "392",
+        "vsLY":  "-34,2%",
+        "ytdContrib2026":  "3,5%",
+        "ytdRank2026":  "15",
+        "aug":  {
+                    "units":  "23",
+                    "contrib":  "3,2%",
+                    "rank":  "15"
+                },
+        "sep":  {
+                    "units":  "24",
+                    "contrib":  "2,5%",
+                    "rank":  "15"
+                },
+        "oct":  {
+                    "units":  "11",
+                    "contrib":  "1,5%",
+                    "rank":  "15"
+                }
+    }
+]

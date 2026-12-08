@@ -1,0 +1,442 @@
+/* ==========================================================================
+   AO REPORT 2026 - Bespoke Excel Sheet Viewer Styling
+   Tunas Toyota Kiaracondong Dashboard
+   ========================================================================== */
+
+.ao-report-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+/* Header & Controls Panel */
+.ao-report-header-panel {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ao-header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ao-title-cluster {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ao-excel-badge-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+  flex-shrink: 0;
+}
+
+.ao-titles h2 {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ao-titles p {
+  font-size: 12.5px;
+  color: #64748b;
+  margin: 3px 0 0 0;
+  font-weight: 500;
+}
+
+.ao-meta-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ao-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+.ao-meta-pill.emerald {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.ao-meta-pill.blue {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+/* Month Selector Section */
+.ao-month-selector-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-top: 14px;
+}
+
+.ao-section-subcaption {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ao-month-pills-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ao-month-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  cursor: pointer;
+  transition: all 0.18s ease-in-out;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.ao-month-pill-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+  transform: translateY(-1px);
+}
+
+.ao-month-pill-btn.active {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  border-color: #047857;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+}
+
+.ao-month-pill-btn.active .ao-month-dot {
+  background: #a7f3d0;
+}
+
+.ao-month-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94a3b8;
+  transition: background 0.2s;
+}
+
+/* Secondary Actions Toolbar */
+.ao-toolbar-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #f8fafc;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.ao-actions-group-left,
+.ao-actions-group-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ao-btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.ao-btn-action:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.ao-btn-action.primary {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #059669;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+}
+
+.ao-btn-action.primary:hover {
+  background: #059669;
+  color: #ffffff;
+}
+
+/* Zoom Controls */
+.ao-zoom-cluster {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.ao-zoom-btn {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #475569;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ao-zoom-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.ao-zoom-val {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  padding: 0 8px;
+  min-width: 44px;
+  text-align: center;
+}
+
+/* Excel Sheet Tabs Bar */
+.ao-sheet-tabs-container {
+  background: #e2e8f0;
+  border-top: 1.5px solid #cbd5e1;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding: 6px 12px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+
+.ao-sheet-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px 6px 14px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  position: relative;
+  bottom: -1px;
+}
+
+.ao-sheet-tab-btn:hover {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.ao-sheet-tab-btn.active {
+  background: #ffffff;
+  color: #047857;
+  font-weight: 800;
+  border-color: #cbd5e1;
+  border-top: 3px solid #10b981;
+  padding-top: 5px;
+  z-index: 2;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.ao-sheet-tab-btn.active i {
+  color: #10b981;
+}
+
+/* Main Excel Spreadsheet Frame Wrapper */
+.ao-spreadsheet-viewport {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  min-height: 820px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ao-iframe-wrapper {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 800px;
+  background: #ffffff;
+  overflow: auto;
+}
+
+#ao-excel-frame {
+  width: 100%;
+  height: 820px;
+  border: none;
+  display: block;
+  background: #ffffff;
+  transition: transform 0.2s ease, zoom 0.2s ease;
+}
+
+/* Loading Overlay for Frame */
+.ao-frame-loader {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 50;
+  transition: opacity 0.2s ease;
+}
+
+.ao-frame-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ao-loader-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.ao-loader-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* Fullscreen Mode */
+.ao-spreadsheet-viewport.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+  border-radius: 0;
+  border: none;
+  min-height: 100vh;
+}
+
+.ao-spreadsheet-viewport.is-fullscreen #ao-excel-frame {
+  height: calc(100vh - 90px);
+}
+
+.ao-spreadsheet-viewport.is-fullscreen .ao-fullscreen-exit-bar {
+  display: flex !important;
+}
+
+.ao-fullscreen-exit-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+
+@media (max-width: 768px) {
+  .ao-header-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ao-toolbar-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ao-actions-group-left,
+  .ao-actions-group-right {
+    justify-content: space-between;
+  }
+
+  #ao-excel-frame {
+    height: 600px;
+  }
+}

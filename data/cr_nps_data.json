@@ -1,0 +1,4701 @@
+{
+  "meta": {
+    "source": "TUNAS_TOYOTA_-_KIARACONDONG_(VSP)-202610-YTD.xlsx",
+    "branch": "TUNAS TOYOTA - KIARACONDONG (VSP)",
+    "branchCode": "TUT001356 / BRANCH #146",
+    "period": "YTD Oktober 2026",
+    "extractedAt": "2026-11-24T08:23:43.388Z"
+  },
+  "kpi": {
+    "branchNps": 100,
+    "salesNps": 100,
+    "grNps": 100,
+    "bpNps": 100,
+    "promoterRate": 100,
+    "passiveRate": 0,
+    "detractorRate": 0,
+    "recommendationYes": 100,
+    "recommendationNo": 0,
+    "salesSuccessRate": 100,
+    "grSuccessRate": 100,
+    "totalSurveys": 393
+  },
+  "monthlyNps": [
+    {
+      "month": "January",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "February",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "March",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "April",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "May",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "June",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "July",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "August",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "September",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "October",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "November",
+      "branch": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      },
+      "gr": {
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
+      }
+    },
+    {
+      "month": "December",
+      "branch": {
+        "detractors": null,
+        "passives": null,
+        "promoters": null,
+        "nps": null
+      },
+      "recommendation": {
+        "yes": 100,
+        "no": 0
+      },
+      "sales": {
+        "detractors": null,
+        "passives": null,
+        "promoters": null,
+        "nps": null
+      },
+      "gr": {
+        "detractors": null,
+        "passives": null,
+        "promoters": null,
+        "nps": null
+      }
+    }
+  ],
+  "factors": {
+    "weak": [
+      {
+        "function": "Sales",
+        "factor": "Proses Administrasi",
+        "score_kc": 0.000502765208647562,
+        "factor_tunas": "Proses Administrasi",
+        "score_tunas": 0.000502765208647562,
+        "factor_bandung": "Penjelasan Salesman mengenai fitur, keuntungan, dan manfaat kendaraan serta demonstrasi kendaraan",
+        "score_bandung": 0.00109409190371991
+      },
+      {
+        "function": "",
+        "factor": "Penjelasan Salesman mengenai fitur, keuntungan, dan manfaat kendaraan serta demonstrasi kendaraan",
+        "score_kc": 0.000502765208647562,
+        "factor_tunas": "Penjelasan Salesman mengenai fitur, keuntungan, dan manfaat kendaraan serta demonstrasi kendaraan",
+        "score_tunas": 0.000502765208647562,
+        "factor_bandung": "",
+        "score_bandung": 0
+      },
+      {
+        "function": "GR",
+        "factor": "Pelayanan Petugas Bengkel",
+        "score_kc": 0.00107507615122738,
+        "factor_tunas": "Pelayanan Petugas Bengkel",
+        "score_tunas": 0.00107507615122738,
+        "factor_bandung": "Pelayanan Petugas Bengkel",
+        "score_bandung": 0.00285103349964362
+      },
+      {
+        "function": "",
+        "factor": "Estimasi biaya service",
+        "score_kc": 0.000716717434151586,
+        "factor_tunas": "Estimasi biaya service",
+        "score_tunas": 0.000716717434151586,
+        "factor_bandung": "Estimasi biaya service",
+        "score_bandung": 0.00142551674982181
+      },
+      {
+        "function": "",
+        "factor": "Lama waktu service",
+        "score_kc": 0.000358358717075793,
+        "factor_tunas": "Lama waktu service",
+        "score_tunas": 0.000358358717075793,
+        "factor_bandung": "Kemudahan menghubungi Bengkel",
+        "score_bandung": 0.00106913756236636
+      }
+    ],
+    "strength": [
+      {
+        "function": "Sales",
+        "factor": "Kemudahan mendapatkan informasi mengenai Toyota",
+        "score_kc": 0.413533834586466,
+        "factor_tunas": "Penjelasan Salesman mengenai fitur, keuntungan, dan manfaat kendaraan serta demonstrasi kendaraan",
+        "score_tunas": 0.261437908496732,
+        "factor_bandung": "Penjelasan Salesman mengenai fitur, keuntungan, dan manfaat kendaraan serta demonstrasi kendaraan",
+        "score_bandung": 0.265864332603939
+      },
+      {
+        "function": "",
+        "factor": "Jawaban Salesman &amp; Penjelasan pertanyaan pelanggan",
+        "score_kc": 0.383458646616541,
+        "factor_tunas": "Jawaban Salesman &amp; Penjelasan pertanyaan pelanggan",
+        "score_tunas": 0.225741578682755,
+        "factor_bandung": "Kemudahan mendapatkan informasi mengenai Toyota",
+        "score_bandung": 0.224288840262582
+      },
+      {
+        "function": "",
+        "factor": "Penjelasan Salesman mengenai fitur, keuntungan, dan manfaat kendaraan serta demonstrasi kendaraan",
+        "score_kc": 0.120300751879699,
+        "factor_tunas": "Kemudahan mendapatkan informasi mengenai Toyota",
+        "score_tunas": 0.220211161387632,
+        "factor_bandung": "Jawaban Salesman &amp; Penjelasan pertanyaan pelanggan",
+        "score_bandung": 0.222100656455142
+      },
+      {
+        "function": "GR",
+        "factor": "Kemudahan menghubungi Bengkel",
+        "score_kc": 0.28125,
+        "factor_tunas": "Estimasi biaya service",
+        "score_tunas": 0.283820103924028,
+        "factor_bandung": "Kemudahan mendapatkan jadwal service",
+        "score_bandung": 0.258018531717748
+      },
+      {
+        "function": "",
+        "factor": "Estimasi biaya service",
+        "score_kc": 0.25,
+        "factor_tunas": "Kemudahan mendapatkan jadwal service",
+        "score_tunas": 0.247805052857911,
+        "factor_bandung": "Estimasi biaya service",
+        "score_bandung": 0.250890947968639
+      },
+      {
+        "function": "",
+        "factor": "Kemudahan mendapatkan jadwal service",
+        "score_kc": 0.165178571428571,
+        "factor_tunas": "Kemudahan menghubungi Bengkel",
+        "score_tunas": 0.144239383623007,
+        "factor_bandung": "Pelayanan Petugas Bengkel",
+        "score_bandung": 0.150035637918746
+      },
+      {
+        "function": "BP",
+        "factor": "Kualitas perbaikan kendaraan Toyota",
+        "score_kc": 0,
+        "factor_tunas": "Kualitas perbaikan kendaraan Toyota",
+        "score_tunas": 0.26984126984127,
+        "factor_bandung": "Kualitas perbaikan kendaraan Toyota",
+        "score_bandung": 0.444444444444444
+      },
+      {
+        "function": "",
+        "factor": "Pelayanan SA",
+        "score_kc": 0,
+        "factor_tunas": "Pelayanan SA",
+        "score_tunas": 0.203174603174603,
+        "factor_bandung": "Others",
+        "score_bandung": 0.333333333333333
+      },
+      {
+        "function": "",
+        "factor": "Others",
+        "score_kc": 0,
+        "factor_tunas": "Others",
+        "score_tunas": 0.193650793650794,
+        "factor_bandung": "Pelayanan SA",
+        "score_bandung": 0.166666666666667
+      }
+    ]
+  },
+  "statusSales": [
+    {
+      "month": "Month",
+      "kuota": null,
+      "dataFaktur": null,
+      "dealerSend": null,
+      "labelSentBersih": null,
+      "databaseBersih": null,
+      "outgoingCall": null,
+      "called": null,
+      "contacted": null,
+      "suksesInterview": null,
+      "kontakValid": null,
+      "successRate": null
+    },
+    {
+      "month": "Januari",
+      "kuota": 600,
+      "dataFaktur": 71,
+      "dealerSend": 60,
+      "labelSentBersih": 60,
+      "databaseBersih": 58,
+      "outgoingCall": 58,
+      "called": 17,
+      "contacted": 17,
+      "suksesInterview": 17,
+      "kontakValid": 17,
+      "successRate": 100
+    },
+    {
+      "month": "Februari",
+      "kuota": 600,
+      "dataFaktur": 94,
+      "dealerSend": 84,
+      "labelSentBersih": 79,
+      "databaseBersih": 56,
+      "outgoingCall": 54,
+      "called": 10,
+      "contacted": 10,
+      "suksesInterview": 10,
+      "kontakValid": 10,
+      "successRate": 100
+    },
+    {
+      "month": "Maret",
+      "kuota": 600,
+      "dataFaktur": 62,
+      "dealerSend": 51,
+      "labelSentBersih": 51,
+      "databaseBersih": 51,
+      "outgoingCall": 51,
+      "called": 16,
+      "contacted": 16,
+      "suksesInterview": 16,
+      "kontakValid": 16,
+      "successRate": 100
+    },
+    {
+      "month": "April",
+      "kuota": 600,
+      "dataFaktur": 65,
+      "dealerSend": 74,
+      "labelSentBersih": 65,
+      "databaseBersih": 60,
+      "outgoingCall": 57,
+      "called": 15,
+      "contacted": 15,
+      "suksesInterview": 15,
+      "kontakValid": 15,
+      "successRate": 100
+    },
+    {
+      "month": "Mei",
+      "kuota": 600,
+      "dataFaktur": 68,
+      "dealerSend": 61,
+      "labelSentBersih": 55,
+      "databaseBersih": 52,
+      "outgoingCall": 50,
+      "called": 12,
+      "contacted": 12,
+      "suksesInterview": 12,
+      "kontakValid": 12,
+      "successRate": 100
+    },
+    {
+      "month": "Juni",
+      "kuota": 600,
+      "dataFaktur": 87,
+      "dealerSend": 77,
+      "labelSentBersih": 76,
+      "databaseBersih": 76,
+      "outgoingCall": 75,
+      "called": 20,
+      "contacted": 20,
+      "suksesInterview": 20,
+      "kontakValid": 20,
+      "successRate": 100
+    },
+    {
+      "month": "Juli",
+      "kuota": 600,
+      "dataFaktur": 71,
+      "dealerSend": 48,
+      "labelSentBersih": 48,
+      "databaseBersih": 48,
+      "outgoingCall": 45,
+      "called": 13,
+      "contacted": 13,
+      "suksesInterview": 13,
+      "kontakValid": 13,
+      "successRate": 100
+    },
+    {
+      "month": "Agustus",
+      "kuota": 600,
+      "dataFaktur": 74,
+      "dealerSend": 67,
+      "labelSentBersih": 67,
+      "databaseBersih": 64,
+      "outgoingCall": 63,
+      "called": 12,
+      "contacted": 12,
+      "suksesInterview": 12,
+      "kontakValid": 12,
+      "successRate": 100
+    },
+    {
+      "month": "September",
+      "kuota": 600,
+      "dataFaktur": 92,
+      "dealerSend": 88,
+      "labelSentBersih": 88,
+      "databaseBersih": 70,
+      "outgoingCall": 66,
+      "called": 18,
+      "contacted": 18,
+      "suksesInterview": 18,
+      "kontakValid": 18,
+      "successRate": 100
+    },
+    {
+      "month": "Oktober",
+      "kuota": 600,
+      "dataFaktur": 0,
+      "dealerSend": 83,
+      "labelSentBersih": 82,
+      "databaseBersih": 79,
+      "outgoingCall": 76,
+      "called": 14,
+      "contacted": 14,
+      "suksesInterview": 14,
+      "kontakValid": 14,
+      "successRate": 100
+    }
+  ],
+  "statusGr": [
+    {
+      "month": "Month",
+      "kuota": null,
+      "dataCpus": null,
+      "dealerSend": null,
+      "labelSentBersih": null,
+      "databaseBersih": null,
+      "outgoingCall": null,
+      "called": null,
+      "contacted": null,
+      "suksesInterview": null,
+      "kontakValid": null,
+      "successRate": null
+    },
+    {
+      "month": "Januari",
+      "kuota": 600,
+      "dataCpus": 757,
+      "dealerSend": 828,
+      "labelSentBersih": 823,
+      "databaseBersih": 603,
+      "outgoingCall": 480,
+      "called": 19,
+      "contacted": 19,
+      "suksesInterview": 19,
+      "kontakValid": 19,
+      "successRate": 100
+    },
+    {
+      "month": "Februari",
+      "kuota": 600,
+      "dataCpus": 742,
+      "dealerSend": 634,
+      "labelSentBersih": 630,
+      "databaseBersih": 432,
+      "outgoingCall": 338,
+      "called": 23,
+      "contacted": 23,
+      "suksesInterview": 23,
+      "kontakValid": 23,
+      "successRate": 100
+    },
+    {
+      "month": "Maret",
+      "kuota": 600,
+      "dataCpus": 811,
+      "dealerSend": 932,
+      "labelSentBersih": 916,
+      "databaseBersih": 751,
+      "outgoingCall": 625,
+      "called": 22,
+      "contacted": 22,
+      "suksesInterview": 22,
+      "kontakValid": 22,
+      "successRate": 100
+    },
+    {
+      "month": "April",
+      "kuota": 600,
+      "dataCpus": 785,
+      "dealerSend": 796,
+      "labelSentBersih": 777,
+      "databaseBersih": 453,
+      "outgoingCall": 376,
+      "called": 33,
+      "contacted": 33,
+      "suksesInterview": 33,
+      "kontakValid": 33,
+      "successRate": 100
+    },
+    {
+      "month": "Mei",
+      "kuota": 600,
+      "dataCpus": 690,
+      "dealerSend": 797,
+      "labelSentBersih": 786,
+      "databaseBersih": 564,
+      "outgoingCall": 466,
+      "called": 26,
+      "contacted": 26,
+      "suksesInterview": 26,
+      "kontakValid": 26,
+      "successRate": 100
+    },
+    {
+      "month": "Juni",
+      "kuota": 600,
+      "dataCpus": 785,
+      "dealerSend": 808,
+      "labelSentBersih": 780,
+      "databaseBersih": 361,
+      "outgoingCall": 293,
+      "called": 21,
+      "contacted": 21,
+      "suksesInterview": 21,
+      "kontakValid": 21,
+      "successRate": 100
+    },
+    {
+      "month": "Juli",
+      "kuota": 600,
+      "dataCpus": 801,
+      "dealerSend": 794,
+      "labelSentBersih": 740,
+      "databaseBersih": 544,
+      "outgoingCall": 428,
+      "called": 23,
+      "contacted": 23,
+      "suksesInterview": 23,
+      "kontakValid": 23,
+      "successRate": 100
+    },
+    {
+      "month": "Agustus",
+      "kuota": 600,
+      "dataCpus": 693,
+      "dealerSend": 771,
+      "labelSentBersih": 762,
+      "databaseBersih": 637,
+      "outgoingCall": 518,
+      "called": 35,
+      "contacted": 35,
+      "suksesInterview": 35,
+      "kontakValid": 35,
+      "successRate": 100
+    },
+    {
+      "month": "September",
+      "kuota": 600,
+      "dataCpus": 806,
+      "dealerSend": 853,
+      "labelSentBersih": 824,
+      "databaseBersih": 617,
+      "outgoingCall": 447,
+      "called": 22,
+      "contacted": 22,
+      "suksesInterview": 22,
+      "kontakValid": 22,
+      "successRate": 100
+    },
+    {
+      "month": "Oktober",
+      "kuota": 600,
+      "dataCpus": 0,
+      "dealerSend": 655,
+      "labelSentBersih": 648,
+      "databaseBersih": 535,
+      "outgoingCall": 422,
+      "called": 22,
+      "contacted": 22,
+      "suksesInterview": 22,
+      "kontakValid": 22,
+      "successRate": 100
+    }
+  ],
+  "customers": [
+    {
+      "id": 1,
+      "custCode": "1220290101",
+      "date": "02/01/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1743VBY",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 2,
+      "custCode": "1220290102",
+      "date": "10/01/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1139UBW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 3,
+      "custCode": "1220290103",
+      "date": "09/01/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1081AMG",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 4,
+      "custCode": "1220290104",
+      "date": "10/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1434YCY",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 5,
+      "custCode": "1220290105",
+      "date": "10/01/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1705AJR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 6,
+      "custCode": "1220290106",
+      "date": "08/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1324UBW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 7,
+      "custCode": "1220290107",
+      "date": "08/01/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1293ACM",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 8,
+      "custCode": "1220290108",
+      "date": "20/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1224FLY",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 9,
+      "custCode": "1220290109",
+      "date": "21/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1367VDT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 10,
+      "custCode": "1220290110",
+      "date": "16/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1742YCQ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 11,
+      "custCode": "1220290111",
+      "date": "15/01/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1598XHN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 12,
+      "custCode": "1220290112",
+      "date": "20/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1198DAS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 13,
+      "custCode": "1220290113",
+      "date": "19/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D7079YD",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 14,
+      "custCode": "1220290114",
+      "date": "20/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1490AKB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 15,
+      "custCode": "1220290115",
+      "date": "16/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1249ALK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 16,
+      "custCode": "1220290116",
+      "date": "17/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B2100TYP",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 17,
+      "custCode": "1220290117",
+      "date": "17/01/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1704XXX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 18,
+      "custCode": "1220290118",
+      "date": "17/01/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "E1185ED",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 19,
+      "custCode": "1220290119",
+      "date": "14/01/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1454AGK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 20,
+      "custCode": "1220290201",
+      "date": "02/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1137AKM",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 21,
+      "custCode": "1220290202",
+      "date": "07/02/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1617AKC",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 22,
+      "custCode": "1220290203",
+      "date": "07/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1824GZ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 23,
+      "custCode": "1220290204",
+      "date": "08/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1120ADX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 24,
+      "custCode": "1220290205",
+      "date": "12/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1524AEI",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 25,
+      "custCode": "1220290206",
+      "date": "07/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "Z1074AY",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 26,
+      "custCode": "1220290207",
+      "date": "10/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1501LW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 27,
+      "custCode": "1220290208",
+      "date": "11/02/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1339VDS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 28,
+      "custCode": "1220290209",
+      "date": "07/02/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1189AKC",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 29,
+      "custCode": "1220290210",
+      "date": "11/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "Z1473EN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 30,
+      "custCode": "1220290211",
+      "date": "07/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1215PAS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 31,
+      "custCode": "1220290212",
+      "date": "14/02/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1811ALV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 32,
+      "custCode": "1220290213",
+      "date": "17/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1750YCT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 33,
+      "custCode": "1220290214",
+      "date": "14/02/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "B1690ROI",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 34,
+      "custCode": "1220290215",
+      "date": "16/02/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1470YCM",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 35,
+      "custCode": "1220290216",
+      "date": "17/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1787AGV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 36,
+      "custCode": "1220290217",
+      "date": "17/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1366TQ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 37,
+      "custCode": "1220290218",
+      "date": "14/02/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1199TA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 38,
+      "custCode": "1220290219",
+      "date": "14/02/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1295AKY",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 39,
+      "custCode": "1220290220",
+      "date": "14/02/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1121AJR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 40,
+      "custCode": "1220290221",
+      "date": "20/02/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1767YCX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 41,
+      "custCode": "1220290222",
+      "date": "17/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1715YCE",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 42,
+      "custCode": "1220290223",
+      "date": "24/02/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1708NAA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 43,
+      "custCode": "1220290301",
+      "date": "03/03/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1676UBJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 44,
+      "custCode": "1220290302",
+      "date": "01/03/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1243AKT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 45,
+      "custCode": "1220290303",
+      "date": "01/03/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1310ALK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 46,
+      "custCode": "1220290304",
+      "date": "10/03/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1763AKX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 47,
+      "custCode": "1220290305",
+      "date": "07/03/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1646ACR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 48,
+      "custCode": "1220290306",
+      "date": "09/03/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D8270UK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 49,
+      "custCode": "1220290307",
+      "date": "10/03/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1530AMB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 50,
+      "custCode": "1220290308",
+      "date": "10/03/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "B2142PKR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 51,
+      "custCode": "1220290309",
+      "date": "13/03/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B8354NV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 52,
+      "custCode": "1220290310",
+      "date": "16/03/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1707HC",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 53,
+      "custCode": "1220290311",
+      "date": "17/03/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1432AAO",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 54,
+      "custCode": "1220290312",
+      "date": "18/03/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "T1482CC",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 55,
+      "custCode": "1220290313",
+      "date": "17/03/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1563AKB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 56,
+      "custCode": "1220290314",
+      "date": "16/03/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1809ALO",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 57,
+      "custCode": "1220290315",
+      "date": "15/03/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1884ALV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 58,
+      "custCode": "1220290316",
+      "date": "14/03/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "Z1191AT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 59,
+      "custCode": "1220290317",
+      "date": "16/03/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1882HJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 60,
+      "custCode": "1220290318",
+      "date": "16/03/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1787AKT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 61,
+      "custCode": "1220290319",
+      "date": "10/03/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1562AHP",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 62,
+      "custCode": "1220290320",
+      "date": "18/03/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1295AJJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 63,
+      "custCode": "1220290321",
+      "date": "26/03/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1565YCS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 64,
+      "custCode": "1220290322",
+      "date": "25/03/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B1766TZW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 65,
+      "custCode": "1220290401",
+      "date": "01/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B1073HZG",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 66,
+      "custCode": "1220290402",
+      "date": "01/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "L1050CF",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 67,
+      "custCode": "1220290403",
+      "date": "01/04/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1538AMB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 68,
+      "custCode": "1220290404",
+      "date": "02/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1227ALO",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 69,
+      "custCode": "1220290405",
+      "date": "02/04/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "T1283CB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 70,
+      "custCode": "1220290406",
+      "date": "01/04/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "B2958PZM",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 71,
+      "custCode": "1220290407",
+      "date": "01/04/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1797VDS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 72,
+      "custCode": "1220290408",
+      "date": "03/04/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1325AIZ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 73,
+      "custCode": "1220290409",
+      "date": "02/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1651AKG",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 74,
+      "custCode": "1220290410",
+      "date": "05/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1526AHD",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 75,
+      "custCode": "1220290411",
+      "date": "05/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1749UAE",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 76,
+      "custCode": "1220290412",
+      "date": "10/04/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1326AMK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 77,
+      "custCode": "1220290413",
+      "date": "16/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D888CIL",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 78,
+      "custCode": "1220290414",
+      "date": "14/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1084UBU",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 79,
+      "custCode": "1220290415",
+      "date": "16/04/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1835VDS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 80,
+      "custCode": "1220290416",
+      "date": "14/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1594UBW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 81,
+      "custCode": "1220290417",
+      "date": "14/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1288YCZ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 82,
+      "custCode": "1220290418",
+      "date": "14/04/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1649AKF",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 83,
+      "custCode": "1220290419",
+      "date": "14/04/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1870VDF",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 84,
+      "custCode": "1220290420",
+      "date": "15/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1368AMK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 85,
+      "custCode": "1220290421",
+      "date": "14/04/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "T1180CE",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 86,
+      "custCode": "1220290422",
+      "date": "14/04/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1601AMK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 87,
+      "custCode": "1220290423",
+      "date": "14/04/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1714AEB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 88,
+      "custCode": "1220290424",
+      "date": "14/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "F1254ZW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 89,
+      "custCode": "1220290425",
+      "date": "14/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1513VDR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 90,
+      "custCode": "1220290426",
+      "date": "14/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1543ALR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 91,
+      "custCode": "1220290427",
+      "date": "21/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1054ALA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 92,
+      "custCode": "1220290428",
+      "date": "18/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1676AKJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 93,
+      "custCode": "1220290429",
+      "date": "18/04/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1177RIN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 94,
+      "custCode": "1220290430",
+      "date": "18/04/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1217YCV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 95,
+      "custCode": "1220290431",
+      "date": "25/04/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1101YCX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 96,
+      "custCode": "1220290432",
+      "date": "25/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1672OU",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 97,
+      "custCode": "1220290433",
+      "date": "25/04/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "F1621TX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 98,
+      "custCode": "1220290501",
+      "date": "07/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1227YCY",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 99,
+      "custCode": "1220290502",
+      "date": "04/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1720ADO",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 100,
+      "custCode": "1220290503",
+      "date": "06/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1602AKF",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 101,
+      "custCode": "1220290504",
+      "date": "05/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1857ALB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 102,
+      "custCode": "1220290505",
+      "date": "02/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B123DH",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 103,
+      "custCode": "1220290506",
+      "date": "07/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D8111FT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 104,
+      "custCode": "1220290507",
+      "date": "06/05/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1192AIS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 105,
+      "custCode": "1220290508",
+      "date": "02/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1443ALD",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 106,
+      "custCode": "1220290509",
+      "date": "05/05/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1208ALG",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 107,
+      "custCode": "1220290510",
+      "date": "03/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1557VDN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 108,
+      "custCode": "1220290511",
+      "date": "05/05/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1798AJN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 109,
+      "custCode": "1220290512",
+      "date": "04/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B2359STE",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 110,
+      "custCode": "1220290513",
+      "date": "06/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B1166SAY",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 111,
+      "custCode": "1220290514",
+      "date": "03/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1128C",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 112,
+      "custCode": "1220290515",
+      "date": "09/05/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1237ALN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 113,
+      "custCode": "1220290516",
+      "date": "14/05/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1186ALZ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 114,
+      "custCode": "1220290517",
+      "date": "16/05/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1068AHA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 115,
+      "custCode": "1220290518",
+      "date": "19/05/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1794ALR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 116,
+      "custCode": "1220290519",
+      "date": "16/05/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1208AGJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 117,
+      "custCode": "1220290520",
+      "date": "16/05/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "A1585VRA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 118,
+      "custCode": "1220290521",
+      "date": "19/05/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1179ZJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 119,
+      "custCode": "1220290522",
+      "date": "25/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1140AHL",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 120,
+      "custCode": "1220290523",
+      "date": "26/05/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D238XV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 121,
+      "custCode": "1220290524",
+      "date": "19/05/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1079AMA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 122,
+      "custCode": "1220290525",
+      "date": "20/05/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1560ALT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 123,
+      "custCode": "1220290526",
+      "date": "23/05/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1173UAN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 124,
+      "custCode": "1220290601",
+      "date": "05/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1605ALP",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 125,
+      "custCode": "1220290602",
+      "date": "04/06/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1191BR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 126,
+      "custCode": "1220290603",
+      "date": "04/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1020UBZ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 127,
+      "custCode": "1220290604",
+      "date": "01/06/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1732UBU",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 128,
+      "custCode": "1220290605",
+      "date": "04/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1843AJN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 129,
+      "custCode": "1220290606",
+      "date": "03/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1244XXX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 130,
+      "custCode": "1220290607",
+      "date": "05/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "Z1280BB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 131,
+      "custCode": "1220290608",
+      "date": "03/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1012AJK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 132,
+      "custCode": "1220290609",
+      "date": "01/06/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1841PQ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 133,
+      "custCode": "1220290610",
+      "date": "05/06/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1087AMF",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 134,
+      "custCode": "1220290611",
+      "date": "05/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1459VDS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 135,
+      "custCode": "1220290612",
+      "date": "06/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "E1833WQ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 136,
+      "custCode": "1220290613",
+      "date": "06/06/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "Z1396EK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 137,
+      "custCode": "1220290614",
+      "date": "15/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1076VBL",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 138,
+      "custCode": "1220290615",
+      "date": "17/06/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1730SBA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 139,
+      "custCode": "1220290616",
+      "date": "15/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1636AFQ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 140,
+      "custCode": "1220290617",
+      "date": "13/06/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1682VDN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 141,
+      "custCode": "1220290618",
+      "date": "13/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1367VDT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 142,
+      "custCode": "1220290619",
+      "date": "20/06/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1827MMR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 143,
+      "custCode": "1220290620",
+      "date": "23/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1291XXX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 144,
+      "custCode": "1220290621",
+      "date": "27/06/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1650B",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 145,
+      "custCode": "1220290701",
+      "date": "04/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B1382DOB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 146,
+      "custCode": "1220290702",
+      "date": "03/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1752AGF",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 147,
+      "custCode": "1220290703",
+      "date": "04/07/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "B1387RZI",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 148,
+      "custCode": "1220290704",
+      "date": "11/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1656AMA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 149,
+      "custCode": "1220290705",
+      "date": "13/07/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1149AKE",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 150,
+      "custCode": "1220290706",
+      "date": "11/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1274NH",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 151,
+      "custCode": "1220290707",
+      "date": "11/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1673AAQ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 152,
+      "custCode": "1220290708",
+      "date": "11/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1161ALA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 153,
+      "custCode": "1220290709",
+      "date": "13/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1022SAO",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 154,
+      "custCode": "1220290710",
+      "date": "11/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1188DLA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 155,
+      "custCode": "1220290711",
+      "date": "11/07/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1639VDT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 156,
+      "custCode": "1220290712",
+      "date": "11/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1550ALJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 157,
+      "custCode": "1220290713",
+      "date": "11/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1276OI",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 158,
+      "custCode": "1220290714",
+      "date": "11/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1035SBB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 159,
+      "custCode": "1220290715",
+      "date": "11/07/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1863AMI",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 160,
+      "custCode": "1220290716",
+      "date": "14/07/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1326AMK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 161,
+      "custCode": "1220290717",
+      "date": "26/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "A1839CN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 162,
+      "custCode": "1220290718",
+      "date": "27/07/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1185ACK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 163,
+      "custCode": "1220290719",
+      "date": "29/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1021ALA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 164,
+      "custCode": "1220290720",
+      "date": "29/07/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1688RSA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 165,
+      "custCode": "1220290721",
+      "date": "23/07/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1648VDT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 166,
+      "custCode": "1220290722",
+      "date": "25/07/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1276ABH",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 167,
+      "custCode": "1220290723",
+      "date": "27/07/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1595AKL",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 168,
+      "custCode": "1220290801",
+      "date": "03/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1533AGI",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 169,
+      "custCode": "1220290802",
+      "date": "05/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B1038HZN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 170,
+      "custCode": "1220290803",
+      "date": "04/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1177PAS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 171,
+      "custCode": "1220290804",
+      "date": "04/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1094AMJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 172,
+      "custCode": "1220290805",
+      "date": "03/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1215PAS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 173,
+      "custCode": "1220290806",
+      "date": "08/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1418UBZ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 174,
+      "custCode": "1220290807",
+      "date": "11/08/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1680MME",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 175,
+      "custCode": "1220290808",
+      "date": "08/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1730AKY",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 176,
+      "custCode": "1220290809",
+      "date": "11/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D7209AU",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 177,
+      "custCode": "1220290810",
+      "date": "08/08/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1207ALG",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 178,
+      "custCode": "1220290811",
+      "date": "21/08/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1464ALQ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 179,
+      "custCode": "1220290812",
+      "date": "14/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1130VDT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 180,
+      "custCode": "1220290813",
+      "date": "15/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1096VDV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 181,
+      "custCode": "1220290814",
+      "date": "13/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1730VR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 182,
+      "custCode": "1220290815",
+      "date": "14/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1050ALA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 183,
+      "custCode": "1220290816",
+      "date": "19/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1517ALX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 184,
+      "custCode": "1220290817",
+      "date": "18/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1239ALN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 185,
+      "custCode": "1220290818",
+      "date": "14/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D7709MJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 186,
+      "custCode": "1220290819",
+      "date": "14/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1684ACS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 187,
+      "custCode": "1220290820",
+      "date": "18/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1086AMP",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 188,
+      "custCode": "1220290821",
+      "date": "15/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1304UBW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 189,
+      "custCode": "1220290822",
+      "date": "21/08/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "L1931IM",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 190,
+      "custCode": "1220290823",
+      "date": "14/08/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1269AJL",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 191,
+      "custCode": "1220290824",
+      "date": "13/08/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1141AMI",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 192,
+      "custCode": "1220290825",
+      "date": "23/08/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1249ALK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 193,
+      "custCode": "1220290826",
+      "date": "23/08/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1607VDP",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 194,
+      "custCode": "1220290827",
+      "date": "22/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "B2010RDS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 195,
+      "custCode": "1220290828",
+      "date": "22/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1025VBN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 196,
+      "custCode": "1220290829",
+      "date": "24/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1024VDU",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 197,
+      "custCode": "1220290830",
+      "date": "23/08/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1446VBO",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 198,
+      "custCode": "1220290831",
+      "date": "27/08/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1104YX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 199,
+      "custCode": "1220290832",
+      "date": "25/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1310ALK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 200,
+      "custCode": "1220290833",
+      "date": "25/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D84BUN",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 201,
+      "custCode": "1220290834",
+      "date": "29/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1132SBB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 202,
+      "custCode": "1220290835",
+      "date": "28/08/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1877YVW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 203,
+      "custCode": "1220290901",
+      "date": "03/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B1138ROV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 204,
+      "custCode": "1220290902",
+      "date": "02/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1685ALC",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 205,
+      "custCode": "1220290903",
+      "date": "09/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D7425NV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 206,
+      "custCode": "1220290904",
+      "date": "05/09/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1658AMD",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 207,
+      "custCode": "1220290905",
+      "date": "08/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B1138DKO",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 208,
+      "custCode": "1220290906",
+      "date": "06/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1416VBW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 209,
+      "custCode": "1220290907",
+      "date": "07/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B828YSK",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 210,
+      "custCode": "1220290908",
+      "date": "05/09/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1329VF",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 211,
+      "custCode": "1220290909",
+      "date": "09/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1470YCM",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 212,
+      "custCode": "1220290910",
+      "date": "12/09/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1141ALG",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 213,
+      "custCode": "1220290911",
+      "date": "13/09/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1484ALC",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 214,
+      "custCode": "1220290912",
+      "date": "12/09/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1543VDP",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 215,
+      "custCode": "1220290913",
+      "date": "14/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D7094YD",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 216,
+      "custCode": "1220290914",
+      "date": "13/09/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1549ALE",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 217,
+      "custCode": "1220290915",
+      "date": "14/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1235LG",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 218,
+      "custCode": "1220290916",
+      "date": "14/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "T1180CE",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 219,
+      "custCode": "1220290917",
+      "date": "25/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1096ALX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 220,
+      "custCode": "1220290918",
+      "date": "21/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1423AIV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 221,
+      "custCode": "1220290919",
+      "date": "26/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1825YCW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 222,
+      "custCode": "1220290920",
+      "date": "29/09/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B2904SRF",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 223,
+      "custCode": "1220290921",
+      "date": "29/09/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1521BY",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 224,
+      "custCode": "1220290922",
+      "date": "27/09/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1390AEV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 225,
+      "custCode": "1220291001",
+      "date": "05/10/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1794ALR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 226,
+      "custCode": "1220291002",
+      "date": "10/10/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1326AGA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 227,
+      "custCode": "1220291003",
+      "date": "13/10/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1811ALT",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 228,
+      "custCode": "1220291004",
+      "date": "11/10/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1613YCZ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 229,
+      "custCode": "1220291005",
+      "date": "13/10/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1892ALE",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 230,
+      "custCode": "1220291006",
+      "date": "11/10/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1605YCW",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 231,
+      "custCode": "1220291007",
+      "date": "13/10/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1101YCX",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 232,
+      "custCode": "1220291008",
+      "date": "11/10/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1308AMS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 233,
+      "custCode": "1220291009",
+      "date": "14/10/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "B1224DOJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 234,
+      "custCode": "1220291010",
+      "date": "15/10/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1393VDU",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 235,
+      "custCode": "1220291011",
+      "date": "19/10/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1130VDS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 236,
+      "custCode": "1220291012",
+      "date": "20/10/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1706YDA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 237,
+      "custCode": "1220291013",
+      "date": "22/10/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1104AMJ",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 238,
+      "custCode": "1220291014",
+      "date": "14/10/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1882XY",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 239,
+      "custCode": "1220291015",
+      "date": "30/10/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "AD1285ZO",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 240,
+      "custCode": "1220291016",
+      "date": "26/10/2026",
+      "staff": "DIDIN",
+      "model": "-",
+      "nopol": "D1884ALV",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 241,
+      "custCode": "1220291017",
+      "date": "22/10/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1436VCB",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 242,
+      "custCode": "1220291018",
+      "date": "24/10/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1188VLA",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 243,
+      "custCode": "1220291019",
+      "date": "26/10/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "B1136ROS",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 244,
+      "custCode": "1220291020",
+      "date": "28/10/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1810ALR",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 245,
+      "custCode": "1220291021",
+      "date": "24/10/2026",
+      "staff": "ACEP SUKANDAR",
+      "model": "-",
+      "nopol": "D1076ABD",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 246,
+      "custCode": "1220291022",
+      "date": "29/10/2026",
+      "staff": "FICKY SETIYADI KUSMAYADI",
+      "model": "-",
+      "nopol": "D1539NC",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 247,
+      "custCode": "1220290101",
+      "date": "07/01/2026",
+      "staff": "AGUS SUPARMAN",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 248,
+      "custCode": "1220290102",
+      "date": "08/01/2026",
+      "staff": "AGUS SUPARMAN",
+      "model": "INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 249,
+      "custCode": "1220290103",
+      "date": "08/01/2026",
+      "staff": "LUVITA DAMAYANTI",
+      "model": "INNOVA ZENIX 2.0 G HV CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 250,
+      "custCode": "1220290104",
+      "date": "08/01/2026",
+      "staff": "JAJANG NURJAMAN",
+      "model": "INNOVA ZENIX 2.0 V CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 251,
+      "custCode": "1220290105",
+      "date": "12/01/2026",
+      "staff": "DENI ALFIAN",
+      "model": "AVANZA 1.3 E M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 252,
+      "custCode": "1220290106",
+      "date": "10/01/2026",
+      "staff": "DENI ALFIAN",
+      "model": "AGYA 1.2 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 253,
+      "custCode": "1220290107",
+      "date": "21/01/2026",
+      "staff": "GALIH HARISTIANTO",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 254,
+      "custCode": "1220290108",
+      "date": "23/01/2026",
+      "staff": "HINGKI ZULFIKAR",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 255,
+      "custCode": "1220290109",
+      "date": "23/01/2026",
+      "staff": "JUARNA KARMAN PUTRA",
+      "model": "AVANZA 1.3 E M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 256,
+      "custCode": "1220290110",
+      "date": "22/01/2026",
+      "staff": "GIYONO",
+      "model": "HIACE COMMUTER M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 257,
+      "custCode": "1220290111",
+      "date": "19/01/2026",
+      "staff": "AGUS SUPARMAN",
+      "model": "INNOVA ZENIX 2.0 V CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 258,
+      "custCode": "1220290112",
+      "date": "20/01/2026",
+      "staff": "RAHMAWATI",
+      "model": "INNOVA ZENIX 2.0 V HV CVT MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 259,
+      "custCode": "1220290113",
+      "date": "27/01/2026",
+      "staff": "GR",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 260,
+      "custCode": "1220290114",
+      "date": "26/01/2026",
+      "staff": "GR",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 261,
+      "custCode": "1220290115",
+      "date": "29/01/2026",
+      "staff": "GR",
+      "model": "AVANZA 1.5 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 262,
+      "custCode": "1220290116",
+      "date": "31/01/2026",
+      "staff": "GR",
+      "model": "AVANZA 1.5 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 263,
+      "custCode": "1220290117",
+      "date": "29/01/2026",
+      "staff": "GR",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 264,
+      "custCode": "1220290201",
+      "date": "06/02/2026",
+      "staff": "RAHMAWATI",
+      "model": "AVANZA 1.5 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 265,
+      "custCode": "1220290202",
+      "date": "12/02/2026",
+      "staff": "DEAN NUR IMAN",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 266,
+      "custCode": "1220290203",
+      "date": "09/02/2026",
+      "staff": "ERICK JANUAR LISAPALY",
+      "model": "HIACE 2.8 M/T PREMIO",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 267,
+      "custCode": "1220290204",
+      "date": "13/02/2026",
+      "staff": "INDAH PITALOKA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 268,
+      "custCode": "1220290205",
+      "date": "12/02/2026",
+      "staff": "REGYAWAN KURNIA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 269,
+      "custCode": "1220290206",
+      "date": "12/02/2026",
+      "staff": "AGUS SUPARMAN",
+      "model": "INNOVA ZENIX 2.0 G HV CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 270,
+      "custCode": "1220290207",
+      "date": "09/02/2026",
+      "staff": "RAHMAWATI",
+      "model": "AVANZA 1.5 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 271,
+      "custCode": "1220290208",
+      "date": "06/02/2026",
+      "staff": "REGYAWAN KURNIA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 272,
+      "custCode": "1220290209",
+      "date": "06/02/2026",
+      "staff": "DADAN DARMADI",
+      "model": "AVANZA 1.5 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 273,
+      "custCode": "1220290210",
+      "date": "28/02/2026",
+      "staff": "YENI",
+      "model": "AGYA STYLIX 1.2 G CVT WITH GR PARTS AERO PACKAGE",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 274,
+      "custCode": "1220290301",
+      "date": "03/03/2026",
+      "staff": "REGYAWAN KURNIA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 275,
+      "custCode": "1220290302",
+      "date": "07/03/2026",
+      "staff": "GIYONO",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 276,
+      "custCode": "1220290303",
+      "date": "07/03/2026",
+      "staff": "SYAFRIL AGUNG SEFILA",
+      "model": "HILUX 2.4 V DOUBLE CABIN 4X4 A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 277,
+      "custCode": "1220290304",
+      "date": "07/03/2026",
+      "staff": "DADI SOBARI",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 278,
+      "custCode": "1220290305",
+      "date": "17/03/2026",
+      "staff": "RAHMAWATI",
+      "model": "AVANZA 1.5 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 279,
+      "custCode": "1220290306",
+      "date": "14/03/2026",
+      "staff": "INDAH PITALOKA",
+      "model": "INNOVA ZENIX 2.0 V HV CVT MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 280,
+      "custCode": "1220290307",
+      "date": "18/03/2026",
+      "staff": "RAHMAWATI",
+      "model": "AVANZA 1.3 E CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 281,
+      "custCode": "1220290308",
+      "date": "16/03/2026",
+      "staff": "INDAH PITALOKA",
+      "model": "HIACE COMMUTER M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 282,
+      "custCode": "1220290309",
+      "date": "14/03/2026",
+      "staff": "INDAH PITALOKA",
+      "model": "VELOZ 1.5 V HYBRID  CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 283,
+      "custCode": "1220290310",
+      "date": "18/03/2026",
+      "staff": "JAJANG NURJAMAN",
+      "model": "VELOZ 1.5 Q HYBRID  CVT TSS MODELLISTA-PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 284,
+      "custCode": "1220290311",
+      "date": "17/03/2026",
+      "staff": "RAHMAWATI",
+      "model": "AGYA 1.2 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 285,
+      "custCode": "1220290312",
+      "date": "18/03/2026",
+      "staff": "YANI ANDRIYANI",
+      "model": "YARIS CROSS 1.5 S HV CVT TSS GR PACKAGE  NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 286,
+      "custCode": "1220290313",
+      "date": "14/03/2026",
+      "staff": "DADAN DARMADI",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 287,
+      "custCode": "1220290314",
+      "date": "18/03/2026",
+      "staff": "RAHMAWATI",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 288,
+      "custCode": "1220290315",
+      "date": "18/03/2026",
+      "staff": "DADAN DARMADI",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 289,
+      "custCode": "1220290316",
+      "date": "18/03/2026",
+      "staff": "JAJANG NURJAMAN",
+      "model": "INNOVA ZENIX 2.0 V HV CVT MODELISTA-PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 290,
+      "custCode": "1220290401",
+      "date": "06/04/2026",
+      "staff": "GIYONO",
+      "model": "INNOVA ZENIX 2.0 G HV CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 291,
+      "custCode": "1220290402",
+      "date": "04/04/2026",
+      "staff": "DADAN DARMADI",
+      "model": "KIJANG INNOVA 2.4 G M/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 292,
+      "custCode": "1220290403",
+      "date": "06/04/2026",
+      "staff": "RIDWAN DWI AZHARI",
+      "model": "INNOVA ZENIX 2.0 V HV CVT MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 293,
+      "custCode": "1220290404",
+      "date": "04/04/2026",
+      "staff": "DADI SOBARI",
+      "model": "HIACE 2.8 M/T PREMIO",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 294,
+      "custCode": "1220290405",
+      "date": "04/04/2026",
+      "staff": "SYAFRIL AGUNG SEFILA",
+      "model": "HILUX 2.4 V DOUBLE CABIN 4X4 A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 295,
+      "custCode": "1220290406",
+      "date": "07/04/2026",
+      "staff": "REGYAWAN KURNIA",
+      "model": "INNOVA ZENIX 2.0 G HV CVT-PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 296,
+      "custCode": "1220290407",
+      "date": "16/04/2026",
+      "staff": "GIYONO",
+      "model": "HIACE 2.8 M/T PREMIO",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 297,
+      "custCode": "1220290408",
+      "date": "15/04/2026",
+      "staff": "ERICK JANUAR LISAPALY",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 298,
+      "custCode": "1220290409",
+      "date": "16/04/2026",
+      "staff": "REGYAWAN KURNIA",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 299,
+      "custCode": "1220290410",
+      "date": "15/04/2026",
+      "staff": "DERI NURSANDI",
+      "model": "AVANZA 1.5 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 300,
+      "custCode": "1220290411",
+      "date": "17/04/2026",
+      "staff": "ANDRI JAYA LAKSANA",
+      "model": "AGYA STYLIX 1.2 G CVT WITH GR PARTS AERO PACKAGE",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 301,
+      "custCode": "1220290412",
+      "date": "11/04/2026",
+      "staff": "DENI ALFIAN",
+      "model": "RAIZE 1.0T G CVT - ONE TONE",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 302,
+      "custCode": "1220290413",
+      "date": "13/04/2026",
+      "staff": "RAHMAWATI",
+      "model": "AVANZA 1.5 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 303,
+      "custCode": "1220290414",
+      "date": "11/04/2026",
+      "staff": "DERI NURSANDI",
+      "model": "INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 304,
+      "custCode": "1220290415",
+      "date": "11/04/2026",
+      "staff": "RIDWAN EFENDI",
+      "model": "INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 305,
+      "custCode": "1220290501",
+      "date": "04/05/2026",
+      "staff": "RIDWAN MUSTOFA",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 306,
+      "custCode": "1220290502",
+      "date": "02/05/2026",
+      "staff": "AHMAD MAULANA",
+      "model": "INNOVA ZENIX 2.0 V CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 307,
+      "custCode": "1220290503",
+      "date": "08/05/2026",
+      "staff": "INDAH PITALOKA",
+      "model": "INNOVA ZENIX 2.0 G HV CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 308,
+      "custCode": "1220290504",
+      "date": "02/05/2026",
+      "staff": "ERICK JANUAR LISAPALY",
+      "model": "YARIS CROSS 1.5 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 309,
+      "custCode": "1220290505",
+      "date": "05/05/2026",
+      "staff": "AHMAD MAULANA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 310,
+      "custCode": "1220290506",
+      "date": "05/05/2026",
+      "staff": "INDAH PITALOKA",
+      "model": "FORTUNER 2.8 VRZ WITH GR PARTS AERO PACKAGE TSS 4X2 A/T - TWO TONE-PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 311,
+      "custCode": "1220290507",
+      "date": "05/05/2026",
+      "staff": "YANI ANDRIYANI",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 312,
+      "custCode": "1220290508",
+      "date": "07/05/2026",
+      "staff": "DEAN NUR IMAN",
+      "model": "AVANZA 1.5 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 313,
+      "custCode": "1220290509",
+      "date": "04/05/2026",
+      "staff": "DENO",
+      "model": "HILUX 2.4 V DOUBLE CABIN 4X4 A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 314,
+      "custCode": "1220290510",
+      "date": "18/05/2026",
+      "staff": "RIDWAN MUSTOFA",
+      "model": "RUSH 1.5 S M/T GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 315,
+      "custCode": "1220290511",
+      "date": "23/05/2026",
+      "staff": "RAHMAWATI",
+      "model": "RUSH 1.5 S M/T GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 316,
+      "custCode": "1220290512",
+      "date": "26/05/2026",
+      "staff": "ANDRI JAYA LAKSANA",
+      "model": "AGYA 1.2 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 317,
+      "custCode": "1220290601",
+      "date": "04/06/2026",
+      "staff": "SYAFRIL AGUNG SEFILA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 318,
+      "custCode": "1220290602",
+      "date": "03/06/2026",
+      "staff": "YENI",
+      "model": "RUSH 1.5 S M/T GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 319,
+      "custCode": "1220290603",
+      "date": "03/06/2026",
+      "staff": "DADAN DARMADI",
+      "model": "AVANZA 1.5 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 320,
+      "custCode": "1220290604",
+      "date": "05/06/2026",
+      "staff": "KHARISMA GALIH PUTRA",
+      "model": "VELOZ 1.5 V HYBRID  CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 321,
+      "custCode": "1220290605",
+      "date": "04/06/2026",
+      "staff": "ANDRI JAYA LAKSANA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 322,
+      "custCode": "1220290606",
+      "date": "06/06/2026",
+      "staff": "RAHMAWATI",
+      "model": "AVANZA 1.3 E M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 323,
+      "custCode": "1220290607",
+      "date": "05/06/2026",
+      "staff": "ARDIAN PURNAMA",
+      "model": "AVANZA 1.5 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 324,
+      "custCode": "1220290608",
+      "date": "08/06/2026",
+      "staff": "YANI ANDRIYANI",
+      "model": "RUSH 1.5 S AT GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 325,
+      "custCode": "1220290609",
+      "date": "17/06/2026",
+      "staff": "YENI",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 326,
+      "custCode": "1220290610",
+      "date": "12/06/2026",
+      "staff": "KHARISMA GALIH PUTRA",
+      "model": "AVANZA 1.3 E CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 327,
+      "custCode": "1220290611",
+      "date": "13/06/2026",
+      "staff": "DENO",
+      "model": "VELOZ 1.5 Q HYBRID  CVT MODELLISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 328,
+      "custCode": "1220290612",
+      "date": "13/06/2026",
+      "staff": "DERI NURSANDI",
+      "model": "CALYA 1.2 G A/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 329,
+      "custCode": "1220290613",
+      "date": "18/06/2026",
+      "staff": "DERI NURSANDI",
+      "model": "AVANZA 1.5 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 330,
+      "custCode": "1220290614",
+      "date": "17/06/2026",
+      "staff": "ANDRI JAYA LAKSANA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 331,
+      "custCode": "1220290615",
+      "date": "18/06/2026",
+      "staff": "KHARISMA GALIH PUTRA",
+      "model": "AVANZA 1.3 E M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 332,
+      "custCode": "1220290616",
+      "date": "20/06/2026",
+      "staff": "INDAH PITALOKA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 333,
+      "custCode": "1220290617",
+      "date": "20/06/2026",
+      "staff": "DENI ALFIAN",
+      "model": "AVANZA 1.3 E CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 334,
+      "custCode": "1220290618",
+      "date": "23/06/2026",
+      "staff": "REZA PAHLEVI PUTRA PRIBADI",
+      "model": "AVANZA 1.5 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 335,
+      "custCode": "1220290619",
+      "date": "20/06/2026",
+      "staff": "ANDRI JAYA LAKSANA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 336,
+      "custCode": "1220290620",
+      "date": "25/06/2026",
+      "staff": "SYAFRIL AGUNG SEFILA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 337,
+      "custCode": "1220290701",
+      "date": "01/07/2026",
+      "staff": "RIZAL SAEPUL ROHMAN",
+      "model": "INNOVA ZENIX 2.0 G HV CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 338,
+      "custCode": "1220290702",
+      "date": "03/07/2026",
+      "staff": "ARIEF PRABOWO",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 339,
+      "custCode": "1220290703",
+      "date": "01/07/2026",
+      "staff": "RIZKI RISMAWAN",
+      "model": "AVANZA 1.3 E M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 340,
+      "custCode": "1220290704",
+      "date": "04/07/2026",
+      "staff": "ARDIAN PURNAMA",
+      "model": "FORTUNER 2.8 VRZ WITH GR PARTS AERO PACKAGE TSS 4X2 A/T - ONE TONE-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 341,
+      "custCode": "1220290705",
+      "date": "10/07/2026",
+      "staff": "YANI ANDRIYANI",
+      "model": "VELOZ 1.5 Q HYBRID  CVT MODELLISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 342,
+      "custCode": "1220290706",
+      "date": "09/07/2026",
+      "staff": "RIZKI RISMAWAN",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 343,
+      "custCode": "1220290707",
+      "date": "06/07/2026",
+      "staff": "NOVA KHAIRUNNISA SUMARNA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 344,
+      "custCode": "1220290708",
+      "date": "04/07/2026",
+      "staff": "RIZAL SAEPUL ROHMAN",
+      "model": "RUSH 1.5 S AT GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 345,
+      "custCode": "1220290709",
+      "date": "07/07/2026",
+      "staff": "GALIH HARISTIANTO",
+      "model": "AVANZA 1.3 E M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 346,
+      "custCode": "1220290710",
+      "date": "10/07/2026",
+      "staff": "NOVA KHAIRUNNISA SUMARNA",
+      "model": "AGYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 347,
+      "custCode": "1220290711",
+      "date": "10/07/2026",
+      "staff": "ARDIAN PURNAMA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 348,
+      "custCode": "1220290712",
+      "date": "06/07/2026",
+      "staff": "FANI PERMANI",
+      "model": "RUSH 1.5 S AT GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 349,
+      "custCode": "1220290713",
+      "date": "04/07/2026",
+      "staff": "DADI SOBARI",
+      "model": "VELOZ 1.5 V HYBRID  CVT-PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 350,
+      "custCode": "1220290801",
+      "date": "13/08/2026",
+      "staff": "GALIH HARISTIANTO",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 351,
+      "custCode": "1220290802",
+      "date": "18/08/2026",
+      "staff": "DADI SOBARI",
+      "model": "RUSH 1.5 S AT GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 352,
+      "custCode": "1220290803",
+      "date": "20/08/2026",
+      "staff": "REGYAWAN KURNIA",
+      "model": "AVANZA 1.3 E M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 353,
+      "custCode": "1220290804",
+      "date": "19/08/2026",
+      "staff": "NOFIA NURIFAH",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 354,
+      "custCode": "1220290805",
+      "date": "18/08/2026",
+      "staff": "DERI NURSANDI",
+      "model": "HIACE 2.8 M/T PREMIO",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 355,
+      "custCode": "1220290806",
+      "date": "20/08/2026",
+      "staff": "SINTA MUSTIKA",
+      "model": "HIACE 2.8 M/T PREMIO",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 356,
+      "custCode": "1220290807",
+      "date": "19/08/2026",
+      "staff": "REGYAWAN KURNIA",
+      "model": "RUSH 1.5 S M/T GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 357,
+      "custCode": "1220290808",
+      "date": "18/08/2026",
+      "staff": "INDAH PITALOKA",
+      "model": "RAIZE 1.2 G CVT - ONE TONE",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 358,
+      "custCode": "1220290809",
+      "date": "27/08/2026",
+      "staff": "RIZKI RISMAWAN",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 359,
+      "custCode": "1220290810",
+      "date": "22/08/2026",
+      "staff": "RIDWAN MUSTOFA",
+      "model": "RUSH 1.5 S M/T GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 360,
+      "custCode": "1220290811",
+      "date": "31/08/2026",
+      "staff": "JAJANG NURJAMAN",
+      "model": "AVANZA 1.5 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 361,
+      "custCode": "1220290812",
+      "date": "29/08/2026",
+      "staff": "ISNA NURHAYATI",
+      "model": "KIJANG INNOVA 2.4 G M/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 362,
+      "custCode": "1220290901",
+      "date": "04/09/2026",
+      "staff": "RIDWAN MUSTOFA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 363,
+      "custCode": "1220290902",
+      "date": "07/09/2026",
+      "staff": "ARDIAN PURNAMA",
+      "model": "AGYA 1.2 G CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 364,
+      "custCode": "1220290903",
+      "date": "07/09/2026",
+      "staff": "REGYAWAN KURNIA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 365,
+      "custCode": "1220290904",
+      "date": "07/09/2026",
+      "staff": "DENO",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 366,
+      "custCode": "1220290905",
+      "date": "14/09/2026",
+      "staff": "NOFIA NURIFAH",
+      "model": "AVANZA 1.5 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 367,
+      "custCode": "1220290906",
+      "date": "13/09/2026",
+      "staff": "FANI PERMANI",
+      "model": "RANGGA-HILUX PICK UP 2.0 HIGH M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 368,
+      "custCode": "1220290907",
+      "date": "14/09/2026",
+      "staff": "YENI",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 369,
+      "custCode": "1220290908",
+      "date": "16/09/2026",
+      "staff": "RIZKI RISMAWAN",
+      "model": "CALYA 1.2 G A/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 370,
+      "custCode": "1220290909",
+      "date": "18/09/2026",
+      "staff": "RIZKI RISMAWAN",
+      "model": "INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA -PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 371,
+      "custCode": "1220290910",
+      "date": "17/09/2026",
+      "staff": "ANDRI JAYA LAKSANA",
+      "model": "AVANZA 1.5 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 372,
+      "custCode": "1220290911",
+      "date": "16/09/2026",
+      "staff": "RIZAL SAEPUL ROHMAN",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 373,
+      "custCode": "1220290912",
+      "date": "18/09/2026",
+      "staff": "RAHMAWATI",
+      "model": "RUSH 1.5 S M/T GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 374,
+      "custCode": "1220290913",
+      "date": "14/09/2026",
+      "staff": "GALIH HARISTIANTO",
+      "model": "INNOVA ZENIX 2.0 V HV CVT MODELISTA-PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 375,
+      "custCode": "1220290914",
+      "date": "15/09/2026",
+      "staff": "ERICK JANUAR LISAPALY",
+      "model": "RUSH 1.5 S M/T GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 376,
+      "custCode": "1220290915",
+      "date": "15/09/2026",
+      "staff": "DADI SOBARI",
+      "model": "KIJANG INNOVA 2.4 G A/T DSL",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 377,
+      "custCode": "1220290916",
+      "date": "13/09/2026",
+      "staff": "NOVA KHAIRUNNISA SUMARNA",
+      "model": "INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 378,
+      "custCode": "1220290917",
+      "date": "23/09/2026",
+      "staff": "JAJANG NURJAMAN",
+      "model": "FORTUNER 2.8 VRZ WITH GR PARTS AERO PACKAGE TSS 4X2 A/T - ONE TONE-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 379,
+      "custCode": "1220290918",
+      "date": "21/09/2026",
+      "staff": "RENI NURBAYANI",
+      "model": "RUSH 1.5 S AT GR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 380,
+      "custCode": "1220291001",
+      "date": "05/10/2026",
+      "staff": "YENI",
+      "model": "AGYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 381,
+      "custCode": "1220291002",
+      "date": "16/10/2026",
+      "staff": "DADI SOBARI",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 382,
+      "custCode": "1220291003",
+      "date": "20/10/2026",
+      "staff": "KHARISMA GALIH PUTRA",
+      "model": "AVANZA 1.3 E CVT",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 383,
+      "custCode": "1220291004",
+      "date": "22/10/2026",
+      "staff": "RIZAL SAEPUL ROHMAN",
+      "model": "VELOZ 1.5 Q HYBRID  CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 384,
+      "custCode": "1220291005",
+      "date": "20/10/2026",
+      "staff": "SHOVIA SYAFANY",
+      "model": "INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA -PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 385,
+      "custCode": "1220291006",
+      "date": "19/10/2026",
+      "staff": "NOFIA NURIFAH",
+      "model": "INNOVA ZENIX 2.0 V HV CVT MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 386,
+      "custCode": "1220291007",
+      "date": "21/10/2026",
+      "staff": "KHARISMA GALIH PUTRA",
+      "model": "INNOVA ZENIX 2.0 V HV CVT MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 387,
+      "custCode": "1220291008",
+      "date": "22/10/2026",
+      "staff": "RENI NURBAYANI",
+      "model": "VELOZ 1.5 Q HYBRID  CVT-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 388,
+      "custCode": "1220291009",
+      "date": "21/10/2026",
+      "staff": "ARDIAN PURNAMA",
+      "model": "INNOVA ZENIX 2.0 V HV CVT MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 389,
+      "custCode": "1220291010",
+      "date": "17/10/2026",
+      "staff": "NOFIA NURIFAH",
+      "model": "VELOZ 1.5 Q HYBRID  CVT-PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 390,
+      "custCode": "1220291011",
+      "date": "22/10/2026",
+      "staff": "ARDIAN PURNAMA",
+      "model": "CALYA 1.2 G A/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 391,
+      "custCode": "1220291012",
+      "date": "22/10/2026",
+      "staff": "ANDRI JAYA LAKSANA",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 392,
+      "custCode": "1220291013",
+      "date": "30/10/2026",
+      "staff": "YENI",
+      "model": "INNOVA ZENIX 2.0 V HV CVT MODELISTA-NON PREMIUM COLOR",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    },
+    {
+      "id": 393,
+      "custCode": "1220291014",
+      "date": "30/10/2026",
+      "staff": "RAHMAWATI",
+      "model": "CALYA 1.2 G M/T",
+      "nopol": "-",
+      "dealer": "TUT001356",
+      "interviewer": "tam_dealer"
+    }
+  ]
+}

@@ -1,0 +1,4237 @@
+{
+  "metadata": {
+    "title": "Model Favorit 8 Kecamatan FOA & 30 Kecamatan Kota Bandung",
+    "totalDistricts": 30,
+    "foaCount": 8,
+    "nonFoaCount": 22,
+    "generatedAt": "2026-11-24T05:51:39.110Z"
+  },
+  "districts": [
+    {
+      "id": "andir",
+      "name": "Andir",
+      "regency": "Kota Bandung",
+      "isFoa": true,
+      "foaBadge": "⭐ 8 FOKUS FOA",
+      "totalMarket": 1127,
+      "toyotaShare": 43.4,
+      "topCarOverall": {
+        "name": "Toyota Calya 1.2 G/E",
+        "merk": "TOYOTA",
+        "units": 259,
+        "share": 23,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Toyota Calya 1.2 G/E",
+        "units": 271,
+        "share": 59.6,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 259,
+          "share": 23,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.2 R MT (B401RS-GMZFJ)",
+          "merk": "DAIHATSU",
+          "units": 78,
+          "share": 6.9,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 50,
+          "share": 4.4,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 24,
+          "share": 2.1,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 20,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.2 R A/T (B401RS-GQZFJ)",
+          "merk": "DAIHATSU",
+          "units": 20,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 20,
+          "share": 1.8,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Mitsubishi Xpander Cross",
+          "rawType": "XPANDER CROSS 1.5L PLUS 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 19,
+          "share": 1.7,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Veloz 1.5 Q",
+          "rawType": "W101RE-LBVFJ 1.5 Q CVT",
+          "merk": "TOYOTA",
+          "units": 16,
+          "share": 1.4,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 14,
+          "share": 1.2,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": 13,
+      "foaDeliveries2026": 8,
+      "foaStatus": "ON PROGRESS",
+      "foaDominantSource": "Sumber Prospek",
+      "tunasKcTotalDeliveries": 23,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 5
+        },
+        {
+          "model": "INNOVA ZENIX Q",
+          "units": 3
+        },
+        {
+          "model": "INNOVA",
+          "units": 3
+        },
+        {
+          "model": "RUSH",
+          "units": 2
+        },
+        {
+          "model": "ALPHARD",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "antapani",
+      "name": "Antapani",
+      "regency": "Kota Bandung",
+      "isFoa": true,
+      "foaBadge": "⭐ 8 FOKUS FOA",
+      "totalMarket": 1567,
+      "toyotaShare": 29.7,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 118,
+        "share": 7.5,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Kijang Innova Reborn",
+        "units": 45,
+        "share": 13.3,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 118,
+          "share": 7.5,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 84,
+          "share": 5.4,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 37,
+          "share": 2.4,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 36,
+          "share": 2.3,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Honda BR-V 1.5 Prestige",
+          "rawType": "HONDA BR-V DG3 1.5L PRE CVT",
+          "merk": "HONDA",
+          "units": 30,
+          "share": 1.9,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 25,
+          "share": 1.6,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Kijang Innova Reborn",
+          "rawType": "KIJANG INNOVA 2.4 G A/T (GUN142R-MDTSXD)",
+          "merk": "TOYOTA",
+          "units": 25,
+          "share": 1.6,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Jaecoo J5 Ev Premium Long Range",
+          "rawType": "J5 EV PREMIUM LONG RANGE (4X2) A/T",
+          "merk": "JAECOO",
+          "units": 24,
+          "share": 1.5,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Hyundai Stargazer X",
+          "rawType": "STARGAZER PRIME (4X2) A/T",
+          "merk": "HYUNDAI",
+          "units": 22,
+          "share": 1.4,
+          "isToyota": false
+        },
+        {
+          "rank": 10,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E MT CKD",
+          "merk": "HONDA",
+          "units": 21,
+          "share": 1.3,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": 13,
+      "foaDeliveries2026": 19,
+      "foaStatus": "GROWTH",
+      "foaDominantSource": "Digital",
+      "tunasKcTotalDeliveries": 36,
+      "tunasKcTopModels": [
+        {
+          "model": "CALYA",
+          "units": 7
+        },
+        {
+          "model": "RUSH",
+          "units": 5
+        },
+        {
+          "model": "INNOVA",
+          "units": 4
+        },
+        {
+          "model": "AVANZA",
+          "units": 3
+        },
+        {
+          "model": "FORTUNER",
+          "units": 3
+        }
+      ]
+    },
+    {
+      "id": "arcamanik",
+      "name": "Arcamanik",
+      "regency": "Kota Bandung",
+      "isFoa": true,
+      "foaBadge": "⭐ 8 FOKUS FOA",
+      "totalMarket": 1412,
+      "toyotaShare": 27.4,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 95,
+        "share": 6.7,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Hiace Commuter/Premio",
+        "units": 31,
+        "share": 11.2,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 95,
+          "share": 6.7,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 60,
+          "share": 4.2,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 37,
+          "share": 2.6,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Hyundai Stargazer X",
+          "rawType": "STARGAZER ACTIVE (4X2) MT",
+          "merk": "HYUNDAI",
+          "units": 30,
+          "share": 2.1,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Jaecoo J5 Ev Premium Long Range",
+          "rawType": "J5 EV PREMIUM LONG RANGE (4X2) A/T",
+          "merk": "JAECOO",
+          "units": 27,
+          "share": 1.9,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Innova Zenix Hybrid V",
+          "rawType": "MAGH10R-BRXMBD 2.0 V HV CVT",
+          "merk": "TOYOTA",
+          "units": 26,
+          "share": 1.8,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Honda BR-V 1.5 Prestige",
+          "rawType": "HONDA BR-V DG3 1.5L PRE CVT",
+          "merk": "HONDA",
+          "units": 25,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Mitsubishi Xpander Cross",
+          "rawType": "XPANDER CROSS 1.5L PLUS 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 22,
+          "share": 1.6,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Hiace Commuter/Premio",
+          "rawType": "HIACE 2.8 M/T (GDH321R-EDFDYD)",
+          "merk": "TOYOTA",
+          "units": 22,
+          "share": 1.6,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Toyota Raize 1.0T GR/S",
+          "rawType": "A250RA-GBVVJ 1.0T S CVT",
+          "merk": "TOYOTA",
+          "units": 22,
+          "share": 1.6,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": 25,
+      "foaDeliveries2026": 22,
+      "foaStatus": "ON PROGRESS",
+      "foaDominantSource": "Referensi",
+      "tunasKcTotalDeliveries": 40,
+      "tunasKcTopModels": [
+        {
+          "model": "HIACE",
+          "units": 11
+        },
+        {
+          "model": "AVANZA",
+          "units": 8
+        },
+        {
+          "model": "INNOVA",
+          "units": 4
+        },
+        {
+          "model": "FORTUNER",
+          "units": 3
+        },
+        {
+          "model": "RAIZE",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "bojongloa_kidul",
+      "name": "Bojongloa Kidul",
+      "regency": "Kota Bandung",
+      "isFoa": true,
+      "foaBadge": "⭐ 8 FOKUS FOA",
+      "totalMarket": 1067,
+      "toyotaShare": 29.1,
+      "topCarOverall": {
+        "name": "Mitsubishi Xpander",
+        "merk": "MITSUBISHI",
+        "units": 67,
+        "share": 6.3,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Innova Zenix Hybrid V",
+        "units": 45,
+        "share": 18.1,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Mitsubishi Xpander",
+          "rawType": "XPANDER 1.5L GLS-L 4X2 M/T",
+          "merk": "MITSUBISHI",
+          "units": 67,
+          "share": 6.3,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Mitsubishi Xpander",
+          "rawType": "XPANDER 1.5L EXCEED-L 4X2 M/T",
+          "merk": "MITSUBISHI",
+          "units": 48,
+          "share": 4.5,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 46,
+          "share": 4.3,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 41,
+          "share": 3.8,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 29,
+          "share": 2.7,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Mitsubishi Xpander",
+          "rawType": "XPANDER 1.5L ULTIMATE-L 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 27,
+          "share": 2.5,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Fortuner 2.8 GR-S",
+          "rawType": "FORTUNER 2.8 VRZ 4X2 AT (GUN166R-SDTHXD)",
+          "merk": "TOYOTA",
+          "units": 26,
+          "share": 2.4,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Hyundai Stargazer X",
+          "rawType": "STARGAZER PRIME (4X2) A/T",
+          "merk": "HYUNDAI",
+          "units": 24,
+          "share": 2.2,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Innova Zenix Hybrid V",
+          "rawType": "MAGH10R-BRXLBD 2.0 G HV CVT",
+          "merk": "TOYOTA",
+          "units": 23,
+          "share": 2.2,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Innova Zenix Hybrid V",
+          "rawType": "MAGH10R-BRXMBD 2.0 V HV CVT",
+          "merk": "TOYOTA",
+          "units": 22,
+          "share": 2.1,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": 13,
+      "foaDeliveries2026": 23,
+      "foaStatus": "GROWTH",
+      "foaDominantSource": "Walk In",
+      "tunasKcTotalDeliveries": 27,
+      "tunasKcTopModels": [
+        {
+          "model": "CALYA",
+          "units": 7
+        },
+        {
+          "model": "AVANZA",
+          "units": 4
+        },
+        {
+          "model": "HIACE",
+          "units": 3
+        },
+        {
+          "model": "VELOZ HYBRID",
+          "units": 2
+        },
+        {
+          "model": "RUSH",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "buahbatu",
+      "name": "Buahbatu",
+      "regency": "Kota Bandung",
+      "isFoa": true,
+      "foaBadge": "⭐ 8 FOKUS FOA",
+      "totalMarket": 1821,
+      "toyotaShare": 32.5,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 87,
+        "share": 4.8,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Calya 1.2 G/E",
+        "units": 52,
+        "share": 12.5,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 87,
+          "share": 4.8,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 58,
+          "share": 3.2,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 34,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 4,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 34,
+          "share": 1.9,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Mitsubishi Canter Fe 71 N (4x2) M/t",
+          "rawType": "CANTER FE 71 N (4X2) M/T",
+          "merk": "MITSUBISHI",
+          "units": 33,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Jaecoo J5 Ev Premium Long Range",
+          "rawType": "J5 EV PREMIUM LONG RANGE (4X2) A/T",
+          "merk": "JAECOO",
+          "units": 33,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 32,
+          "share": 1.8,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W101RE-LMMFJ 1.5 G M/T",
+          "merk": "TOYOTA",
+          "units": 32,
+          "share": 1.8,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Mitsubishi Xpander Cross",
+          "rawType": "XPANDER CROSS 1.5L PLUS 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 30,
+          "share": 1.6,
+          "isToyota": false
+        },
+        {
+          "rank": 10,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 28,
+          "share": 1.5,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": 16,
+      "foaDeliveries2026": 23,
+      "foaStatus": "GROWTH",
+      "foaDominantSource": "Database",
+      "tunasKcTotalDeliveries": 45,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 9
+        },
+        {
+          "model": "CALYA",
+          "units": 7
+        },
+        {
+          "model": "INNOVA",
+          "units": 5
+        },
+        {
+          "model": "NEW AGYA",
+          "units": 5
+        },
+        {
+          "model": "RAIZE",
+          "units": 4
+        }
+      ]
+    },
+    {
+      "id": "cidadap",
+      "name": "Cidadap",
+      "regency": "Kota Bandung",
+      "isFoa": true,
+      "foaBadge": "⭐ 8 FOKUS FOA",
+      "totalMarket": 487,
+      "toyotaShare": 38.8,
+      "topCarOverall": {
+        "name": "Innova Zenix Hybrid Q TSS",
+        "merk": "TOYOTA",
+        "units": 19,
+        "share": 3.9,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Innova Zenix Hybrid V",
+        "units": 21,
+        "share": 14.2,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 19,
+          "share": 3.9,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 18,
+          "share": 3.7,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 18,
+          "share": 3.7,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Jaecoo J5 Ev Premium Long Range",
+          "rawType": "J5 EV PREMIUM LONG RANGE (4X2) A/T",
+          "merk": "JAECOO",
+          "units": 15,
+          "share": 3.1,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 14,
+          "share": 2.9,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Innova Zenix Hybrid V",
+          "rawType": "MAGH10R-BRXMBD 2.0 V HV CVT",
+          "merk": "TOYOTA",
+          "units": 12,
+          "share": 2.5,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Hyundai Ioniq 5 EV",
+          "rawType": "IONIQ 5 EV SIGNATURE EXN (4X2) A/T",
+          "merk": "HYUNDAI",
+          "units": 11,
+          "share": 2.3,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.2 R MT (B401RS-GMZFJ)",
+          "merk": "DAIHATSU",
+          "units": 11,
+          "share": 2.3,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GQZFJ (CALYA 1.2 G A/T)",
+          "merk": "TOYOTA",
+          "units": 11,
+          "share": 2.3,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Innova Zenix Hybrid V",
+          "rawType": "MAGH10R-BRXLBD 2.0 G HV CVT",
+          "merk": "TOYOTA",
+          "units": 9,
+          "share": 1.8,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": 3,
+      "foaDeliveries2026": 9,
+      "foaStatus": "GROWTH",
+      "foaDominantSource": "R.O",
+      "tunasKcTotalDeliveries": 11,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 4
+        },
+        {
+          "model": "CALYA",
+          "units": 2
+        },
+        {
+          "model": "RUSH",
+          "units": 1
+        },
+        {
+          "model": "NEW AGYA",
+          "units": 1
+        },
+        {
+          "model": "INNOVA",
+          "units": 1
+        }
+      ]
+    },
+    {
+      "id": "kiaracondong",
+      "name": "Kiaracondong",
+      "regency": "Kota Bandung",
+      "isFoa": true,
+      "foaBadge": "⭐ 8 FOKUS FOA",
+      "totalMarket": 845,
+      "toyotaShare": 35.6,
+      "topCarOverall": {
+        "name": "Toyota Hiace Commuter/Premio",
+        "merk": "TOYOTA",
+        "units": 61,
+        "share": 7.2,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Toyota Hiace Commuter/Premio",
+        "units": 71,
+        "share": 28,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Toyota Hiace Commuter/Premio",
+          "rawType": "HIACE COMMUTER M/T (KDH223R-LEMDY)",
+          "merk": "TOYOTA",
+          "units": 61,
+          "share": 7.2,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 42,
+          "share": 5,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 28,
+          "share": 3.3,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Mitsubishi Colt L300",
+          "rawType": "L300 CC (4X2) M/T",
+          "merk": "MITSUBISHI",
+          "units": 21,
+          "share": 2.5,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 21,
+          "share": 2.5,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Wuling Confero S",
+          "rawType": "CONFERO 1.5 N15A LV0-8F (4X2) M/T",
+          "merk": "WULING",
+          "units": 19,
+          "share": 2.2,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 17,
+          "share": 2,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Toyota Veloz 1.5 Q",
+          "rawType": "W101RE-LBVFJ 1.5 Q CVT",
+          "merk": "TOYOTA",
+          "units": 14,
+          "share": 1.7,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 14,
+          "share": 1.7,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Mitsubishi Xpander Cross",
+          "rawType": "XPANDER CROSS 1.5L PLUS 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 13,
+          "share": 1.5,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": 7,
+      "foaDeliveries2026": 20,
+      "foaStatus": "GROWTH",
+      "foaDominantSource": "Pameran",
+      "tunasKcTotalDeliveries": 26,
+      "tunasKcTopModels": [
+        {
+          "model": "CALYA",
+          "units": 6
+        },
+        {
+          "model": "HIACE",
+          "units": 3
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 3
+        },
+        {
+          "model": "AVANZA",
+          "units": 3
+        },
+        {
+          "model": "INNOVA",
+          "units": 3
+        }
+      ]
+    },
+    {
+      "id": "ujungberung",
+      "name": "Ujungberung",
+      "regency": "Kota Bandung",
+      "isFoa": true,
+      "foaBadge": "⭐ 8 FOKUS FOA",
+      "totalMarket": 756,
+      "toyotaShare": 24.6,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 60,
+        "share": 7.9,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Rush 1.5 GR Sport",
+        "units": 21,
+        "share": 14.4,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 60,
+          "share": 7.9,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.0 M MT (B400RS-GMDEJ)",
+          "merk": "DAIHATSU",
+          "units": 31,
+          "share": 4.1,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda BR-V 1.5 Prestige",
+          "rawType": "HONDA BR-V DG3 1.5L PRE CVT",
+          "merk": "HONDA",
+          "units": 18,
+          "share": 2.4,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Mitsubishi Canter Fe 71 N (4x2) M/t",
+          "rawType": "CANTER FE 71 N (4X2) M/T",
+          "merk": "MITSUBISHI",
+          "units": 15,
+          "share": 2,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.0 D MT (B400RS-GMLEJ)",
+          "merk": "DAIHATSU",
+          "units": 15,
+          "share": 2,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 14,
+          "share": 1.9,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 14,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E MT CKD",
+          "merk": "HONDA",
+          "units": 14,
+          "share": 1.9,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 13,
+          "share": 1.7,
+          "isToyota": false
+        },
+        {
+          "rank": 10,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 11,
+          "share": 1.5,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": 10,
+      "foaDeliveries2026": 15,
+      "foaStatus": "GROWTH",
+      "foaDominantSource": "",
+      "tunasKcTotalDeliveries": 22,
+      "tunasKcTopModels": [
+        {
+          "model": "NEW AGYA",
+          "units": 5
+        },
+        {
+          "model": "RAIZE",
+          "units": 5
+        },
+        {
+          "model": "INNOVA",
+          "units": 3
+        },
+        {
+          "model": "RUSH",
+          "units": 2
+        },
+        {
+          "model": "VELOZ HYBRID",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "astana_anyar",
+      "name": "Astana Anyar",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 908,
+      "toyotaShare": 29,
+      "topCarOverall": {
+        "name": "Daihatsu Sigra 1.2",
+        "merk": "DAIHATSU",
+        "units": 182,
+        "share": 20,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Hiace Commuter/Premio",
+        "units": 38,
+        "share": 17.4,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.2 R MT (B401RS-GMZFJ)",
+          "merk": "DAIHATSU",
+          "units": 182,
+          "share": 20,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 52,
+          "share": 5.7,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Toyota Hiace Commuter/Premio",
+          "rawType": "HIACE COMMUTER M/T (KDH223R-LEMDY)",
+          "merk": "TOYOTA",
+          "units": 33,
+          "share": 3.6,
+          "isToyota": true
+        },
+        {
+          "rank": 4,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 29,
+          "share": 3.2,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 21,
+          "share": 2.3,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 20,
+          "share": 2.2,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Wuling E230r Ev 30kw300lv2 (4x2",
+          "rawType": "E230R EV 30KW300LV2 (4X2) A/T",
+          "merk": "WULING",
+          "units": 18,
+          "share": 2,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Daihatsu S401rv-bmrejj Hf (blind ",
+          "rawType": "S401RV-BMREJJ HF (BLIND VAN)",
+          "merk": "DAIHATSU",
+          "units": 18,
+          "share": 2,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Innova Zenix Hybrid V",
+          "rawType": "MAGH10R-BRXMBD 2.0 V HV CVT",
+          "merk": "TOYOTA",
+          "units": 17,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 16,
+          "share": 1.8,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 24,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 7
+        },
+        {
+          "model": "VELLFIRE",
+          "units": 5
+        },
+        {
+          "model": "HIACE",
+          "units": 4
+        },
+        {
+          "model": "CALYA",
+          "units": 3
+        },
+        {
+          "model": "INNOVA ZENIX Q",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "babakan_ciparay",
+      "name": "Babakan Ciparay",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 1330,
+      "toyotaShare": 29.7,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 68,
+        "share": 5.1,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "units": 43,
+        "share": 13.4,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 68,
+          "share": 5.1,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 31,
+          "share": 2.3,
+          "isToyota": true
+        },
+        {
+          "rank": 3,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 30,
+          "share": 2.3,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Toyota Rush 1.5 GR Sport",
+          "rawType": "RUSH 1.5 S M/T  (F800RE-GMGFJ)",
+          "merk": "TOYOTA",
+          "units": 28,
+          "share": 2.1,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 27,
+          "share": 2,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Isuzu Nmr81u-layin4 4x2 M/t",
+          "rawType": "NMR81U-LAYIN4 4X2 M/T",
+          "merk": "ISUZU",
+          "units": 27,
+          "share": 2,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Kijang Innova Reborn",
+          "rawType": "KIJANG INNOVA 2.4 G A/T (GUN142R-MDTSXD)",
+          "merk": "TOYOTA",
+          "units": 23,
+          "share": 1.7,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 23,
+          "share": 1.7,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Veloz 1.5 Q",
+          "rawType": "W101RE-LBVFJ 1.5 Q CVT",
+          "merk": "TOYOTA",
+          "units": 22,
+          "share": 1.7,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Suzuki Aev415p Cx Type 2 (4x2) ",
+          "rawType": "AEV415P CX TYPE 2 (4X2) M/T",
+          "merk": "SUZUKI",
+          "units": 20,
+          "share": 1.5,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 36,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 8
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 7
+        },
+        {
+          "model": "INNOVA ZENIX Q",
+          "units": 5
+        },
+        {
+          "model": "VELOZ HYBRID",
+          "units": 3
+        },
+        {
+          "model": "INNOVA",
+          "units": 3
+        }
+      ]
+    },
+    {
+      "id": "bandung_kidul",
+      "name": "Bandung Kidul",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 2452,
+      "toyotaShare": 43.7,
+      "topCarOverall": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "merk": "TOYOTA",
+        "units": 143,
+        "share": 5.8,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "units": 407,
+        "share": 44,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W101RE-LMMFJ 1.5 G M/T",
+          "merk": "TOYOTA",
+          "units": 143,
+          "share": 5.8,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE-LMDFJ 1.3 E M/T",
+          "merk": "TOYOTA",
+          "units": 122,
+          "share": 5,
+          "isToyota": true
+        },
+        {
+          "rank": 3,
+          "name": "Daihatsu S403rv-bmrfjj Pz (blind ",
+          "rawType": "S403RV-BMRFJJ PZ (BLIND VAN)",
+          "merk": "DAIHATSU",
+          "units": 106,
+          "share": 4.3,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE-LBDFJ 1.3 E CVT",
+          "merk": "TOYOTA",
+          "units": 92,
+          "share": 3.8,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 87,
+          "share": 3.5,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 78,
+          "share": 3.2,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Maga10r-brxlbd 2.0 G Cvt",
+          "rawType": "MAGA10R-BRXLBD 2.0 G CVT",
+          "merk": "TOYOTA",
+          "units": 73,
+          "share": 3,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 59,
+          "share": 2.4,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Mitsubishi Xpander",
+          "rawType": "XPANDER 1.5L GLS-L 4X2 M/T",
+          "merk": "MITSUBISHI",
+          "units": 58,
+          "share": 2.4,
+          "isToyota": false
+        },
+        {
+          "rank": 10,
+          "name": "Innova Zenix Hybrid V",
+          "rawType": "MAGH10R-BRXLBD 2.0 G HV CVT",
+          "merk": "TOYOTA",
+          "units": 57,
+          "share": 2.3,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 121,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 59
+        },
+        {
+          "model": "INNOVA",
+          "units": 15
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 7
+        },
+        {
+          "model": "HIACE",
+          "units": 7
+        },
+        {
+          "model": "RAIZE",
+          "units": 6
+        }
+      ]
+    },
+    {
+      "id": "bandung_kulon",
+      "name": "Bandung Kulon",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 1374,
+      "toyotaShare": 31.6,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 80,
+        "share": 5.8,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "units": 54,
+        "share": 15.6,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 80,
+          "share": 5.8,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 39,
+          "share": 2.8,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W101RE-LMMFJ 1.5 G M/T",
+          "merk": "TOYOTA",
+          "units": 34,
+          "share": 2.5,
+          "isToyota": true
+        },
+        {
+          "rank": 4,
+          "name": "Mitsubishi Xpander Cross",
+          "rawType": "XPANDER CROSS 1.5L PLUS 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 31,
+          "share": 2.3,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Mitsubishi Xpander",
+          "rawType": "XPANDER 1.5L ULTIMATE-L 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 28,
+          "share": 2,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 27,
+          "share": 2,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 26,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Jaecoo J5 Ev Premium Long Range",
+          "rawType": "J5 EV PREMIUM LONG RANGE (4X2) A/T",
+          "merk": "JAECOO",
+          "units": 25,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Kijang Innova Reborn",
+          "rawType": "KIJANG INNOVA 2.4 G A/T (GUN142R-MDTSXD)",
+          "merk": "TOYOTA",
+          "units": 25,
+          "share": 1.8,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E MT CKD",
+          "merk": "HONDA",
+          "units": 23,
+          "share": 1.7,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 38,
+      "tunasKcTopModels": [
+        {
+          "model": "CALYA",
+          "units": 7
+        },
+        {
+          "model": "INNOVA",
+          "units": 6
+        },
+        {
+          "model": "AVANZA",
+          "units": 6
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 5
+        },
+        {
+          "model": "RAIZE",
+          "units": 3
+        }
+      ]
+    },
+    {
+      "id": "bandung_wetan",
+      "name": "Bandung Wetan",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 847,
+      "toyotaShare": 48.5,
+      "topCarOverall": {
+        "name": "Toyota Hiace Commuter/Premio",
+        "merk": "TOYOTA",
+        "units": 78,
+        "share": 9.2,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Toyota Hiace Commuter/Premio",
+        "units": 84,
+        "share": 25.4,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Toyota Hiace Commuter/Premio",
+          "rawType": "HIACE COMMUTER M/T (KDH223R-LEMDY)",
+          "merk": "TOYOTA",
+          "units": 78,
+          "share": 9.2,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE-LMDFJ 1.3 E M/T",
+          "merk": "TOYOTA",
+          "units": 49,
+          "share": 5.8,
+          "isToyota": true
+        },
+        {
+          "rank": 3,
+          "name": "Toyota Raize 1.2 G",
+          "rawType": "A251RA-GMXFJ 1.2 G M/T",
+          "merk": "TOYOTA",
+          "units": 43,
+          "share": 5.1,
+          "isToyota": true
+        },
+        {
+          "rank": 4,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 31,
+          "share": 3.7,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 26,
+          "share": 3.1,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 21,
+          "share": 2.5,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Foton Etruckmate Bj1031evja3 (",
+          "rawType": "ETRUCKMATE BJ1031EVJA3 (4X2) A/T",
+          "merk": "FOTON",
+          "units": 20,
+          "share": 2.4,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Isuzu Nmr81u-hayin45.8 4x2 Mt",
+          "rawType": "NMR81U-HAYIN45.8 4X2 MT",
+          "merk": "ISUZU",
+          "units": 20,
+          "share": 2.4,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Vios 1.5 G Cvt (ngc102r-",
+          "rawType": "VIOS 1.5 G CVT (NGC102R-TEXHK)",
+          "merk": "TOYOTA",
+          "units": 19,
+          "share": 2.2,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Toyota Corolla Cross Hybrid",
+          "rawType": "COROLLA ALTIS 1.8 V A/T (ZRE211R-GEXGKD)",
+          "merk": "TOYOTA",
+          "units": 13,
+          "share": 1.5,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 17,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 5
+        },
+        {
+          "model": "HIACE",
+          "units": 4
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 3
+        },
+        {
+          "model": "INNOVA",
+          "units": 3
+        },
+        {
+          "model": "YARIS CROSS",
+          "units": 1
+        }
+      ]
+    },
+    {
+      "id": "batununggal",
+      "name": "Batununggal",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 868,
+      "toyotaShare": 38.1,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 48,
+        "share": 5.5,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "units": 43,
+        "share": 15.8,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 48,
+          "share": 5.5,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Toyota Maga10r-brxlbd 2.0 G Cvt",
+          "rawType": "MAGA10R-BRXLBD 2.0 G CVT",
+          "merk": "TOYOTA",
+          "units": 28,
+          "share": 3.2,
+          "isToyota": true
+        },
+        {
+          "rank": 3,
+          "name": "Toyota Hilux Pick Up",
+          "rawType": "HILUX 2.4E DC 4X4 M/T (GUN125R-DTFLXD)",
+          "merk": "TOYOTA",
+          "units": 25,
+          "share": 2.9,
+          "isToyota": true
+        },
+        {
+          "rank": 4,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 23,
+          "share": 2.6,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 20,
+          "share": 2.3,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W101RE-LMMFJ 1.5 G M/T",
+          "merk": "TOYOTA",
+          "units": 20,
+          "share": 2.3,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Isuzu Ucs87r-gguid1t4 (4x4) A/",
+          "rawType": "UCS87R-GGUID1T4 (4X4) A/T",
+          "merk": "ISUZU",
+          "units": 18,
+          "share": 2.1,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E MT CKD",
+          "merk": "HONDA",
+          "units": 18,
+          "share": 2.1,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Veloz 1.5 Q",
+          "rawType": "W101RE-LBVFJ 1.5 Q CVT",
+          "merk": "TOYOTA",
+          "units": 17,
+          "share": 2,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Mitsubishi Xpander Cross",
+          "rawType": "XPANDER CROSS 1.5L PLUS 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 16,
+          "share": 1.8,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 33,
+      "tunasKcTopModels": [
+        {
+          "model": "FORTUNER",
+          "units": 5
+        },
+        {
+          "model": "RUSH",
+          "units": 5
+        },
+        {
+          "model": "CALYA",
+          "units": 5
+        },
+        {
+          "model": "INNOVA",
+          "units": 4
+        },
+        {
+          "model": "AVANZA",
+          "units": 3
+        }
+      ]
+    },
+    {
+      "id": "bojongloa_kaler",
+      "name": "Bojongloa Kaler",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 801,
+      "toyotaShare": 30.3,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 49,
+        "share": 6.1,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "units": 38,
+        "share": 19.4,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 49,
+          "share": 6.1,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Hino Fm8jn2d-xgj",
+          "rawType": "FM8JN2D-XGJ",
+          "merk": "HINO",
+          "units": 31,
+          "share": 3.9,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 22,
+          "share": 2.7,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "TRANSMOVER 1.3 M/T (W100RE-LMDFJ)",
+          "merk": "TOYOTA",
+          "units": 20,
+          "share": 2.5,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Mitsubishi Canter Fe 75 Shdx N (4x2",
+          "rawType": "CANTER FE 75 SHDX N (4X2) M/T",
+          "merk": "MITSUBISHI",
+          "units": 18,
+          "share": 2.2,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 17,
+          "share": 2.1,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GQZFJ (CALYA 1.2 G A/T)",
+          "merk": "TOYOTA",
+          "units": 17,
+          "share": 2.1,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Isuzu Nlr85u-hayin1 (4x2) M/t",
+          "rawType": "NLR85U-HAYIN1 (4X2) M/T",
+          "merk": "ISUZU",
+          "units": 16,
+          "share": 2,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 16,
+          "share": 2,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Toyota Veloz 1.5 Q",
+          "rawType": "W101RE-LBVFJ 1.5 Q CVT",
+          "merk": "TOYOTA",
+          "units": 14,
+          "share": 1.7,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 22,
+      "tunasKcTopModels": [
+        {
+          "model": "HIACE",
+          "units": 7
+        },
+        {
+          "model": "INNOVA",
+          "units": 4
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 3
+        },
+        {
+          "model": "VELOZ HYBRID",
+          "units": 3
+        },
+        {
+          "model": "CALYA",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "cibeunying_kaler",
+      "name": "Cibeunying Kaler",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 778,
+      "toyotaShare": 25.7,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 48,
+        "share": 6.2,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Innova Zenix Hybrid V",
+        "units": 21,
+        "share": 12.7,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 48,
+          "share": 6.2,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 39,
+          "share": 5,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Daihatsu S401rv-bmrejj Hf (blind ",
+          "rawType": "S401RV-BMREJJ HF (BLIND VAN)",
+          "merk": "DAIHATSU",
+          "units": 27,
+          "share": 3.5,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Daihatsu All New Xenia",
+          "rawType": "ALL NEW XENIA 1.3 X M/T (W100RG-LMDFJ)",
+          "merk": "DAIHATSU",
+          "units": 25,
+          "share": 3.2,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Daihatsu Terios R",
+          "rawType": "TERIOS 1.5 X A/T (F800RG-GQDFJ)",
+          "merk": "DAIHATSU",
+          "units": 24,
+          "share": 3.1,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 19,
+          "share": 2.4,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Hyundai Stargazer X",
+          "rawType": "STARGAZER PRIME (4X2) A/T",
+          "merk": "HYUNDAI",
+          "units": 16,
+          "share": 2.1,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Daihatsu All New Xenia",
+          "rawType": "ALL NEW XENIA 1.3 X CVT (W100RG-LBDFJ)",
+          "merk": "DAIHATSU",
+          "units": 16,
+          "share": 2.1,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Suzuki Gc415v 4x2 Mt Blind Van ",
+          "rawType": "GC415V 4X2 MT BLIND VAN PS",
+          "merk": "SUZUKI",
+          "units": 15,
+          "share": 1.9,
+          "isToyota": false
+        },
+        {
+          "rank": 10,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 15,
+          "share": 1.9,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 13,
+      "tunasKcTopModels": [
+        {
+          "model": "RAIZE",
+          "units": 3
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 3
+        },
+        {
+          "model": "FORTUNER",
+          "units": 2
+        },
+        {
+          "model": "AVANZA",
+          "units": 2
+        },
+        {
+          "model": "INNOVA",
+          "units": 1
+        }
+      ]
+    },
+    {
+      "id": "cibeunying_kidul",
+      "name": "Cibeunying Kidul",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 838,
+      "toyotaShare": 30,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 68,
+        "share": 8.1,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "units": 43,
+        "share": 19.9,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 68,
+          "share": 8.1,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 32,
+          "share": 3.8,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Daihatsu S401rv-bmrejj Hf (blind ",
+          "rawType": "S401RV-BMREJJ HF (BLIND VAN)",
+          "merk": "DAIHATSU",
+          "units": 29,
+          "share": 3.5,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE-LBDFJ 1.3 E CVT",
+          "merk": "TOYOTA",
+          "units": 26,
+          "share": 3.1,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Byd Me-7 (4x2) A/t",
+          "rawType": "ME-7 (4X2) A/T",
+          "merk": "BYD",
+          "units": 25,
+          "share": 3,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 20,
+          "share": 2.4,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Fortuner 2.8 GR-S",
+          "rawType": "FORTUNER 2.8 VRZ 4X2 AT (GUN166R-SDTHXD)",
+          "merk": "TOYOTA",
+          "units": 16,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Kijang Innova Reborn",
+          "rawType": "KIJANG INNOVA 2.4 G A/T (GUN142R-MDTSXD)",
+          "merk": "TOYOTA",
+          "units": 16,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Honda BR-V 1.5 Prestige",
+          "rawType": "HONDA BR-V DG3 1.5L PRE CVT",
+          "merk": "HONDA",
+          "units": 15,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 10,
+          "name": "Honda BR-V 1.5 Prestige",
+          "rawType": "HONDA BR-V DG3 1.5L E CVT",
+          "merk": "HONDA",
+          "units": 15,
+          "share": 1.8,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 36,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 7
+        },
+        {
+          "model": "INNOVA",
+          "units": 6
+        },
+        {
+          "model": "CALYA",
+          "units": 5
+        },
+        {
+          "model": "VELOZ",
+          "units": 4
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 3
+        }
+      ]
+    },
+    {
+      "id": "cibiru",
+      "name": "Cibiru",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 513,
+      "toyotaShare": 29.4,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 41,
+        "share": 8,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Calya 1.2 G/E",
+        "units": 20,
+        "share": 17.1,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 41,
+          "share": 8,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.0 D MT (B400RS-GMLEJ)",
+          "merk": "DAIHATSU",
+          "units": 18,
+          "share": 3.5,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Daihatsu S401rv-bmrejj Hf (blind ",
+          "rawType": "S401RV-BMREJJ HF (BLIND VAN)",
+          "merk": "DAIHATSU",
+          "units": 17,
+          "share": 3.3,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 15,
+          "share": 2.9,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Mitsubishi Xpander Cross",
+          "rawType": "XPANDER CROSS 1.5L PLUS 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 15,
+          "share": 2.9,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Honda BR-V 1.5 Prestige",
+          "rawType": "HONDA BR-V DG3 1.5L PRE CVT",
+          "merk": "HONDA",
+          "units": 14,
+          "share": 2.7,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 13,
+          "share": 2.5,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Toyota Agya 1.2 G",
+          "rawType": "A351RA-GBEFJ 1.2 G CVT",
+          "merk": "TOYOTA",
+          "units": 12,
+          "share": 2.3,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 12,
+          "share": 2.3,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Suzuki Aev415p Cx Type 2 (4x2) ",
+          "rawType": "AEV415P CX TYPE 2 (4X2) M/T",
+          "merk": "SUZUKI",
+          "units": 10,
+          "share": 1.9,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 9,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 4
+        },
+        {
+          "model": "HIACE",
+          "units": 2
+        },
+        {
+          "model": "CALYA",
+          "units": 2
+        },
+        {
+          "model": "INNOVA ZENIX Q",
+          "units": 1
+        }
+      ]
+    },
+    {
+      "id": "cicendo",
+      "name": "Cicendo",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 993,
+      "toyotaShare": 33.5,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 69,
+        "share": 6.9,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Kijang Innova Reborn",
+        "units": 33,
+        "share": 12.2,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 69,
+          "share": 6.9,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 50,
+          "share": 5,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 29,
+          "share": 2.9,
+          "isToyota": true
+        },
+        {
+          "rank": 4,
+          "name": "Kijang Innova Reborn",
+          "rawType": "KIJANG INNOVA 2.4 G A/T (GUN142R-MDTSXD)",
+          "merk": "TOYOTA",
+          "units": 26,
+          "share": 2.6,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 24,
+          "share": 2.4,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Toyota Hiace Commuter/Premio",
+          "rawType": "HIACE COMMUTER M/T (KDH223R-LEMDY)",
+          "merk": "TOYOTA",
+          "units": 18,
+          "share": 1.8,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W101RE-LMMFJ 1.5 G M/T",
+          "merk": "TOYOTA",
+          "units": 18,
+          "share": 1.8,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Wuling E230r Ev 30kw300lv2 (4x2",
+          "rawType": "E230R EV 30KW300LV2 (4X2) A/T",
+          "merk": "WULING",
+          "units": 17,
+          "share": 1.7,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Fortuner 2.8 GR-S",
+          "rawType": "FORTUNER 2.8 VRZ 4X2 AT (GUN166R-SDTHXD)",
+          "merk": "TOYOTA",
+          "units": 17,
+          "share": 1.7,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.0 D MT (B400RS-GMLEJ)",
+          "merk": "DAIHATSU",
+          "units": 16,
+          "share": 1.6,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 22,
+      "tunasKcTopModels": [
+        {
+          "model": "INNOVA ZENIX",
+          "units": 5
+        },
+        {
+          "model": "AVANZA",
+          "units": 3
+        },
+        {
+          "model": "RUSH",
+          "units": 3
+        },
+        {
+          "model": "HIACE",
+          "units": 2
+        },
+        {
+          "model": "YARIS CROSS",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "cinambo",
+      "name": "Cinambo",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 1252,
+      "toyotaShare": 54.6,
+      "topCarOverall": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "merk": "TOYOTA",
+        "units": 312,
+        "share": 24.9,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "units": 450,
+        "share": 70,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE",
+          "merk": "TOYOTA",
+          "units": 312,
+          "share": 24.9,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE-LBDFJ 1.3 E CVT",
+          "merk": "TOYOTA",
+          "units": 94,
+          "share": 7.5,
+          "isToyota": true
+        },
+        {
+          "rank": 3,
+          "name": "Daihatsu S401rv-bmrejj Hf (blind ",
+          "rawType": "S401RV-BMREJJ HF (BLIND VAN)",
+          "merk": "DAIHATSU",
+          "units": 87,
+          "share": 6.9,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 62,
+          "share": 5,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Daihatsu S401rv-zmdejj Hj",
+          "rawType": "S401RV-ZMDEJJ HJ",
+          "merk": "DAIHATSU",
+          "units": 39,
+          "share": 3.1,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.0 M MT (B400RS-GMDEJ)",
+          "merk": "DAIHATSU",
+          "units": 37,
+          "share": 3,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.2 R MT (B401RS-GMZFJ)",
+          "merk": "DAIHATSU",
+          "units": 27,
+          "share": 2.2,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GQZFJ (CALYA 1.2 G A/T)",
+          "merk": "TOYOTA",
+          "units": 27,
+          "share": 2.2,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W101RE-LMMFJ 1.5 G M/T",
+          "merk": "TOYOTA",
+          "units": 24,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Isuzu Nmr81u-layin4 4x2 M/t",
+          "rawType": "NMR81U-LAYIN4 4X2 M/T",
+          "merk": "ISUZU",
+          "units": 23,
+          "share": 1.8,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 17,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 6
+        },
+        {
+          "model": "VELOZ HYBRID",
+          "units": 2
+        },
+        {
+          "model": "HILUX RANGGA PICK UP",
+          "units": 2
+        },
+        {
+          "model": "CALYA",
+          "units": 2
+        },
+        {
+          "model": "FORTUNER",
+          "units": 1
+        }
+      ]
+    },
+    {
+      "id": "coblong",
+      "name": "Coblong",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 1383,
+      "toyotaShare": 37.2,
+      "topCarOverall": {
+        "name": "Toyota Calya 1.2 G/E",
+        "merk": "TOYOTA",
+        "units": 130,
+        "share": 9.4,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Toyota Calya 1.2 G/E",
+        "units": 142,
+        "share": 32.9,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 130,
+          "share": 9.4,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 75,
+          "share": 5.4,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Mitsubishi Colt L300",
+          "rawType": "L300 CC (4X2) M/T",
+          "merk": "MITSUBISHI",
+          "units": 69,
+          "share": 5,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Mitsubishi Canter Fe 71 N (4x2) M/t",
+          "rawType": "CANTER FE 71 N (4X2) M/T",
+          "merk": "MITSUBISHI",
+          "units": 44,
+          "share": 3.2,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Daihatsu S401rv-bmrejj Hf (blind ",
+          "rawType": "S401RV-BMREJJ HF (BLIND VAN)",
+          "merk": "DAIHATSU",
+          "units": 42,
+          "share": 3,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 34,
+          "share": 2.5,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE-LMDFJ 1.3 E M/T",
+          "merk": "TOYOTA",
+          "units": 33,
+          "share": 2.4,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 29,
+          "share": 2.1,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 26,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Isuzu Gvr34u-jdyin4 (tractor H",
+          "rawType": "GVR34U-JDYIN4 (TRACTOR HEAD) 4X2 MT",
+          "merk": "ISUZU",
+          "units": 23,
+          "share": 1.7,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 25,
+      "tunasKcTopModels": [
+        {
+          "model": "INNOVA",
+          "units": 7
+        },
+        {
+          "model": "CALYA",
+          "units": 5
+        },
+        {
+          "model": "VELOZ HYBRID",
+          "units": 3
+        },
+        {
+          "model": "INNOVA ZENIX Q",
+          "units": 2
+        },
+        {
+          "model": "RAIZE",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "gedebage",
+      "name": "Gedebage",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 735,
+      "toyotaShare": 35.4,
+      "topCarOverall": {
+        "name": "Toyota Hiace Commuter/Premio",
+        "merk": "TOYOTA",
+        "units": 48,
+        "share": 6.5,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Toyota Hiace Commuter/Premio",
+        "units": 59,
+        "share": 29.4,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Toyota Hiace Commuter/Premio",
+          "rawType": "HIACE 2.8 M/T (GDH321R-EDFDYD)",
+          "merk": "TOYOTA",
+          "units": 48,
+          "share": 6.5,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 41,
+          "share": 5.6,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 23,
+          "share": 3.1,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Toyota Veloz 1.5 Q",
+          "rawType": "W101RE-LBVFJ 1.5 Q CVT",
+          "merk": "TOYOTA",
+          "units": 17,
+          "share": 2.3,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Honda BR-V 1.5 Prestige",
+          "rawType": "HONDA BR-V DG3 1.5L PRE CVT",
+          "merk": "HONDA",
+          "units": 13,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 13,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Honda Brio RS",
+          "rawType": "BRIO RS 1.2 CVT CKD",
+          "merk": "HONDA",
+          "units": 12,
+          "share": 1.6,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E MT CKD",
+          "merk": "HONDA",
+          "units": 12,
+          "share": 1.6,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Mitsubishi Xpander Cross",
+          "rawType": "XPANDER CROSS 1.5L PLUS 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 11,
+          "share": 1.5,
+          "isToyota": false
+        },
+        {
+          "rank": 10,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 11,
+          "share": 1.5,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 25,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 4
+        },
+        {
+          "model": "FORTUNER",
+          "units": 3
+        },
+        {
+          "model": "RAIZE",
+          "units": 3
+        },
+        {
+          "model": "HIACE",
+          "units": 3
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "lengkong",
+      "name": "Lengkong",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 1840,
+      "toyotaShare": 40.2,
+      "topCarOverall": {
+        "name": "Toyota Avanza 1.5 G",
+        "merk": "TOYOTA",
+        "units": 113,
+        "share": 6.1,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "units": 139,
+        "share": 21.2,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 113,
+          "share": 6.1,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 108,
+          "share": 5.9,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE-LMDFJ 1.3 E M/T",
+          "merk": "TOYOTA",
+          "units": 88,
+          "share": 4.8,
+          "isToyota": true
+        },
+        {
+          "rank": 4,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 47,
+          "share": 2.6,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Daihatsu S401rv-bmrejj Hf (blind ",
+          "rawType": "S401RV-BMREJJ HF (BLIND VAN)",
+          "merk": "DAIHATSU",
+          "units": 46,
+          "share": 2.5,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 40,
+          "share": 2.2,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Veloz 1.5 Q",
+          "rawType": "W101RE-LBVFJ 1.5 Q CVT",
+          "merk": "TOYOTA",
+          "units": 40,
+          "share": 2.2,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 39,
+          "share": 2.1,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 38,
+          "share": 2.1,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Toyota Maga10r-brxlbd 2.0 G Cvt",
+          "rawType": "MAGA10R-BRXLBD 2.0 G CVT",
+          "merk": "TOYOTA",
+          "units": 37,
+          "share": 2,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 36,
+      "tunasKcTopModels": [
+        {
+          "model": "INNOVA ZENIX",
+          "units": 6
+        },
+        {
+          "model": "AVANZA",
+          "units": 6
+        },
+        {
+          "model": "HIACE",
+          "units": 5
+        },
+        {
+          "model": "RAIZE",
+          "units": 4
+        },
+        {
+          "model": "INNOVA ZENIX Q",
+          "units": 3
+        }
+      ]
+    },
+    {
+      "id": "mandalajati",
+      "name": "Mandalajati",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 591,
+      "toyotaShare": 31,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 34,
+        "share": 5.8,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Agya 1.2 G",
+        "units": 14,
+        "share": 10.9,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 34,
+          "share": 5.8,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Mitsubishi Canter Fe 74 Hd N (4x2) ",
+          "rawType": "CANTER FE 74 HD N (4X2) M/T",
+          "merk": "MITSUBISHI",
+          "units": 31,
+          "share": 5.2,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Mitsubishi Xpander Cross",
+          "rawType": "XPANDER CROSS 1.5L PLUS 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 18,
+          "share": 3,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 18,
+          "share": 3,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Kijang Innova Reborn",
+          "rawType": "KIJANG INNOVA 2.4 G A/T (GUN142R-MDTSXD)",
+          "merk": "TOYOTA",
+          "units": 12,
+          "share": 2,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 12,
+          "share": 2,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Agya 1.2 G",
+          "rawType": "A351RA-GBEFJ 1.2 G CVT",
+          "merk": "TOYOTA",
+          "units": 11,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.0 D MT (B400RS-GMLEJ)",
+          "merk": "DAIHATSU",
+          "units": 11,
+          "share": 1.9,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 10,
+          "share": 1.7,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 9,
+          "share": 1.5,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 13,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 3
+        },
+        {
+          "model": "INNOVA",
+          "units": 2
+        },
+        {
+          "model": "VELOZ",
+          "units": 1
+        },
+        {
+          "model": "VIOS",
+          "units": 1
+        },
+        {
+          "model": "HILUX RANGGA PICK UP",
+          "units": 1
+        }
+      ]
+    },
+    {
+      "id": "panyileukan",
+      "name": "Panyileukan",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 994,
+      "toyotaShare": 39.3,
+      "topCarOverall": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "merk": "TOYOTA",
+        "units": 55,
+        "share": 5.5,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "units": 100,
+        "share": 30.8,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE-LMDFJ 1.3 E M/T",
+          "merk": "TOYOTA",
+          "units": 55,
+          "share": 5.5,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 48,
+          "share": 4.8,
+          "isToyota": true
+        },
+        {
+          "rank": 3,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 48,
+          "share": 4.8,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE-LBDFJ 1.3 E CVT",
+          "merk": "TOYOTA",
+          "units": 32,
+          "share": 3.2,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Mitsubishi Colt L300",
+          "rawType": "L300 CC (4X2) M/T",
+          "merk": "MITSUBISHI",
+          "units": 30,
+          "share": 3,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 26,
+          "share": 2.6,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Isuzu Nlr85u-eayin1 (4x2) M/t",
+          "rawType": "NLR85U-EAYIN1 (4X2) M/T",
+          "merk": "ISUZU",
+          "units": 20,
+          "share": 2,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Toyota Maga10r-brxlbd 2.0 G Cvt",
+          "rawType": "MAGA10R-BRXLBD 2.0 G CVT",
+          "merk": "TOYOTA",
+          "units": 19,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.0 M MT (B400RS-GMDEJ)",
+          "merk": "DAIHATSU",
+          "units": 17,
+          "share": 1.7,
+          "isToyota": false
+        },
+        {
+          "rank": 10,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 16,
+          "share": 1.6,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 26,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 6
+        },
+        {
+          "model": "INNOVA",
+          "units": 5
+        },
+        {
+          "model": "NEW AGYA",
+          "units": 3
+        },
+        {
+          "model": "RUSH",
+          "units": 2
+        },
+        {
+          "model": "RAIZE",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "rancasari",
+      "name": "Rancasari",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 1284,
+      "toyotaShare": 26.9,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 95,
+        "share": 7.4,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.5 G",
+        "units": 31,
+        "share": 11.5,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 95,
+          "share": 7.4,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 49,
+          "share": 3.8,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 31,
+          "share": 2.4,
+          "isToyota": true
+        },
+        {
+          "rank": 4,
+          "name": "Mitsubishi Xpander Cross",
+          "rawType": "XPANDER CROSS 1.5L PLUS 4X2 A/T",
+          "merk": "MITSUBISHI",
+          "units": 27,
+          "share": 2.1,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Mitsubishi Pajero Sport Dakar",
+          "rawType": "PAJERO SPORT 2.4L DAKAR-L 4X2 8 A/T",
+          "merk": "MITSUBISHI",
+          "units": 23,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 6,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 23,
+          "share": 1.8,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Jaecoo J5 Ev Premium Long Range",
+          "rawType": "J5 EV PREMIUM LONG RANGE (4X2) A/T",
+          "merk": "JAECOO",
+          "units": 23,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Hyundai Stargazer X",
+          "rawType": "STARGAZER PRIME (4X2) A/T",
+          "merk": "HYUNDAI",
+          "units": 23,
+          "share": 1.8,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Rush 1.5 GR Sport",
+          "rawType": "RUSH 1.5 S A/T  (F800RE-GQGFJ)",
+          "merk": "TOYOTA",
+          "units": 23,
+          "share": 1.8,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 21,
+          "share": 1.6,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 79,
+      "tunasKcTopModels": [
+        {
+          "model": "AVANZA",
+          "units": 22
+        },
+        {
+          "model": "VELOZ HYBRID",
+          "units": 19
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 6
+        },
+        {
+          "model": "RAIZE",
+          "units": 5
+        },
+        {
+          "model": "INNOVA",
+          "units": 5
+        }
+      ]
+    },
+    {
+      "id": "regol",
+      "name": "Regol",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 1215,
+      "toyotaShare": 32.5,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 98,
+        "share": 8.1,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Calya 1.2 G/E",
+        "units": 33,
+        "share": 10.3,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 98,
+          "share": 8.1,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 46,
+          "share": 3.8,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 32,
+          "share": 2.6,
+          "isToyota": true
+        },
+        {
+          "rank": 4,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 27,
+          "share": 2.2,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Toyota Agya 1.2 G",
+          "rawType": "A351RA-GBEFJ 1.2 G CVT",
+          "merk": "TOYOTA",
+          "units": 24,
+          "share": 2,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Toyota Veloz 1.5 Q",
+          "rawType": "W101RE-LBVFJ 1.5 Q CVT",
+          "merk": "TOYOTA",
+          "units": 23,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Nyc200r-dhxhbd 1.5 S Hv ",
+          "rawType": "NYC200R-DHXHBD 1.5 S HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 23,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Mitsubishi Canter Fe 71 N (4x2) M/t",
+          "rawType": "CANTER FE 71 N (4X2) M/T",
+          "merk": "MITSUBISHI",
+          "units": 21,
+          "share": 1.7,
+          "isToyota": false
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 21,
+          "share": 1.7,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GQZFJ (CALYA 1.2 G A/T)",
+          "merk": "TOYOTA",
+          "units": 20,
+          "share": 1.6,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 42,
+      "tunasKcTopModels": [
+        {
+          "model": "HIACE",
+          "units": 8
+        },
+        {
+          "model": "CALYA",
+          "units": 6
+        },
+        {
+          "model": "INNOVA ZENIX Q",
+          "units": 5
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 5
+        },
+        {
+          "model": "INNOVA",
+          "units": 4
+        }
+      ]
+    },
+    {
+      "id": "sukajadi",
+      "name": "Sukajadi",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 1037,
+      "toyotaShare": 37,
+      "topCarOverall": {
+        "name": "Honda Brio Satya",
+        "merk": "HONDA",
+        "units": 48,
+        "share": 4.6,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Toyota Calya 1.2 G/E",
+        "units": 48,
+        "share": 15.2,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 48,
+          "share": 4.6,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 39,
+          "share": 3.8,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 33,
+          "share": 3.2,
+          "isToyota": true
+        },
+        {
+          "rank": 4,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 25,
+          "share": 2.4,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GQZFJ (CALYA 1.2 G A/T)",
+          "merk": "TOYOTA",
+          "units": 25,
+          "share": 2.4,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Toyota Calya 1.2 G/E",
+          "rawType": "B401RA-GMZFJ (CALYA 1.2 G M/T)",
+          "merk": "TOYOTA",
+          "units": 23,
+          "share": 2.2,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Toyota Hiace Commuter/Premio",
+          "rawType": "HIACE COMMUTER M/T (KDH223R-LEMDY)",
+          "merk": "TOYOTA",
+          "units": 22,
+          "share": 2.1,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Toyota Veloz 1.5 Q",
+          "rawType": "W101RE-LBVFJ 1.5 Q CVT",
+          "merk": "TOYOTA",
+          "units": 22,
+          "share": 2.1,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Kijang Innova Reborn",
+          "rawType": "KIJANG INNOVA 2.4 G A/T (GUN142R-MDTSXD)",
+          "merk": "TOYOTA",
+          "units": 21,
+          "share": 2,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 20,
+          "share": 1.9,
+          "isToyota": true
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 18,
+      "tunasKcTopModels": [
+        {
+          "model": "HIACE",
+          "units": 4
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 2
+        },
+        {
+          "model": "CALYA",
+          "units": 2
+        },
+        {
+          "model": "RAIZE",
+          "units": 2
+        },
+        {
+          "model": "INNOVA ZENIX Q",
+          "units": 2
+        }
+      ]
+    },
+    {
+      "id": "sukasari",
+      "name": "Sukasari",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 1352,
+      "toyotaShare": 29.1,
+      "topCarOverall": {
+        "name": "Daihatsu Sigra 1.2",
+        "merk": "DAIHATSU",
+        "units": 141,
+        "share": 10.4,
+        "isToyota": false
+      },
+      "topToyotaCar": {
+        "name": "Innova Zenix Hybrid Q TSS",
+        "units": 37,
+        "share": 12.2,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Daihatsu Sigra 1.2",
+          "rawType": "SIGRA 1.0 M MT (B400RS-GMDEJ)",
+          "merk": "DAIHATSU",
+          "units": 141,
+          "share": 10.4,
+          "isToyota": false
+        },
+        {
+          "rank": 2,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 60,
+          "share": 4.4,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda HR-V 1.5 SE",
+          "rawType": "HONDA HR-V 1.5L SE CVT",
+          "merk": "HONDA",
+          "units": 44,
+          "share": 3.3,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 37,
+          "share": 2.7,
+          "isToyota": true
+        },
+        {
+          "rank": 5,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 26,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Innova Zenix Hybrid V",
+          "rawType": "MAGH10R-BRXMBD 2.0 V HV CVT",
+          "merk": "TOYOTA",
+          "units": 26,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 7,
+          "name": "Honda WR-V 1.5 RS/E",
+          "rawType": "DG48 1.5 RS CVT",
+          "merk": "HONDA",
+          "units": 26,
+          "share": 1.9,
+          "isToyota": false
+        },
+        {
+          "rank": 8,
+          "name": "Kijang Innova Reborn",
+          "rawType": "KIJANG INNOVA 2.4 G A/T (GUN142R-MDTSXD)",
+          "merk": "TOYOTA",
+          "units": 24,
+          "share": 1.8,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Hyundai Stargazer X",
+          "rawType": "STARGAZER PRIME (4X2) A/T",
+          "merk": "HYUNDAI",
+          "units": 23,
+          "share": 1.7,
+          "isToyota": false
+        },
+        {
+          "rank": 10,
+          "name": "Jaecoo J5 Ev Premium Long Range",
+          "rawType": "J5 EV PREMIUM LONG RANGE (4X2) A/T",
+          "merk": "JAECOO",
+          "units": 21,
+          "share": 1.6,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 34,
+      "tunasKcTopModels": [
+        {
+          "model": "RAIZE",
+          "units": 7
+        },
+        {
+          "model": "CALYA",
+          "units": 6
+        },
+        {
+          "model": "INNOVA",
+          "units": 4
+        },
+        {
+          "model": "INNOVA ZENIX",
+          "units": 4
+        },
+        {
+          "model": "AVANZA",
+          "units": 4
+        }
+      ]
+    },
+    {
+      "id": "sumur_bandung",
+      "name": "Sumur Bandung",
+      "regency": "Kota Bandung",
+      "isFoa": false,
+      "foaBadge": "KOTA BANDUNG",
+      "totalMarket": 4780,
+      "toyotaShare": 32.5,
+      "topCarOverall": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "merk": "TOYOTA",
+        "units": 333,
+        "share": 7,
+        "isToyota": true
+      },
+      "topToyotaCar": {
+        "name": "Toyota Avanza 1.3/1.5",
+        "units": 406,
+        "share": 31.9,
+        "rank": 1
+      },
+      "topModels": [
+        {
+          "rank": 1,
+          "name": "Toyota Avanza 1.3/1.5",
+          "rawType": "W100RE-LBDFJ 1.3 E CVT",
+          "merk": "TOYOTA",
+          "units": 333,
+          "share": 7,
+          "isToyota": true
+        },
+        {
+          "rank": 2,
+          "name": "Jaecoo J5 Ev Premium Long Range",
+          "rawType": "J5 EV PREMIUM LONG RANGE (4X2) A/T",
+          "merk": "JAECOO",
+          "units": 325,
+          "share": 6.8,
+          "isToyota": false
+        },
+        {
+          "rank": 3,
+          "name": "Honda Brio Satya",
+          "rawType": "BRIO SATYA 1.2 E CVT CKD",
+          "merk": "HONDA",
+          "units": 155,
+          "share": 3.2,
+          "isToyota": false
+        },
+        {
+          "rank": 4,
+          "name": "Byd Eq-std-1 (4x2) A/t",
+          "rawType": "EQ-STD-1 (4X2) A/T",
+          "merk": "BYD",
+          "units": 135,
+          "share": 2.8,
+          "isToyota": false
+        },
+        {
+          "rank": 5,
+          "name": "Innova Zenix Hybrid Q TSS",
+          "rawType": "MAGH10R-BPXHBD 2.0 Q HV CVT TSS",
+          "merk": "TOYOTA",
+          "units": 102,
+          "share": 2.1,
+          "isToyota": true
+        },
+        {
+          "rank": 6,
+          "name": "Byd Eq-etd-1 (4x2) A/t",
+          "rawType": "EQ-ETD-1 (4X2) A/T",
+          "merk": "BYD",
+          "units": 101,
+          "share": 2.1,
+          "isToyota": false
+        },
+        {
+          "rank": 7,
+          "name": "Kijang Innova Reborn",
+          "rawType": "KIJANG INNOVA 2.4 G A/T (GUN142R-MDTSXD)",
+          "merk": "TOYOTA",
+          "units": 92,
+          "share": 1.9,
+          "isToyota": true
+        },
+        {
+          "rank": 8,
+          "name": "Innova Zenix Hybrid V",
+          "rawType": "MAGH10R-BRXMBD 2.0 V HV CVT",
+          "merk": "TOYOTA",
+          "units": 78,
+          "share": 1.6,
+          "isToyota": true
+        },
+        {
+          "rank": 9,
+          "name": "Toyota Avanza 1.5 G",
+          "rawType": "W101RE-LBMFJ 1.5 G CVT",
+          "merk": "TOYOTA",
+          "units": 75,
+          "share": 1.6,
+          "isToyota": true
+        },
+        {
+          "rank": 10,
+          "name": "Daihatsu S401rv-bmrejj Hf (blind ",
+          "rawType": "S401RV-BMREJJ HF (BLIND VAN)",
+          "merk": "DAIHATSU",
+          "units": 68,
+          "share": 1.4,
+          "isToyota": false
+        }
+      ],
+      "foaDeliveries2025": null,
+      "foaDeliveries2026": null,
+      "foaStatus": null,
+      "foaDominantSource": null,
+      "tunasKcTotalDeliveries": 25,
+      "tunasKcTopModels": [
+        {
+          "model": "RUSH",
+          "units": 10
+        },
+        {
+          "model": "AVANZA",
+          "units": 5
+        },
+        {
+          "model": "NEW AGYA",
+          "units": 2
+        },
+        {
+          "model": "INNOVA",
+          "units": 2
+        },
+        {
+          "model": "FORTUNER",
+          "units": 2
+        }
+      ]
+    }
+  ]
+}
