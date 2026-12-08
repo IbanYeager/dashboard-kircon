@@ -2623,38 +2623,30 @@
       'Yaris Cross Hybrid': 0
     };
 
-    if (String(STATE.year || '2026') === '2026' && fokusModelData && Array.isArray(fokusModelData.records)) {
-      const qMonths = { '1': ['Jan', 'Feb', 'Mar'], '2': ['Apr', 'May', 'Jun'], '3': ['Jul', 'Aug', 'Sep'], '4': ['Oct', 'Nov', 'Dec'] };
-      fokusModelData.records.forEach(r => {
-        if (STATE.spv && STATE.spv !== 'all') {
-          const spvU = (r.spv || '').toUpperCase();
-          if (!spvU.includes(STATE.spv.toUpperCase())) return;
-        }
-        if (STATE.month && STATE.month !== 'all' && r.month && r.month !== STATE.month) return;
-        if (STATE.quarter && STATE.quarter !== 'all' && r.month && !(qMonths[STATE.quarter] || []).includes(r.month)) return;
-        if (hybridMap[r.model] !== undefined) hybridMap[r.model]++;
-      });
-    } else {
-      txs.forEach(t => {
-        const m = (t.model || '').toUpperCase().trim();
-        const v = (t.variant || '').toUpperCase().trim();
-        const full = `${m} ${v}`;
+    // Gunakan sumber data transaksi yang sama persis (txs / Total DO 2026) agar sinkron dengan grafik Penjualan Per Model
+    txs.forEach(t => {
+      const m = (t.model || '').toUpperCase().trim();
+      const v = (t.variant || '').toUpperCase().trim();
+      const full = `${m} ${v}`;
+      const q = (t.qty !== undefined ? t.qty : 1);
+      const norm = (typeof normalizeChartModel === 'function')
+        ? normalizeChartModel(t.model, t.variant)
+        : m;
 
-        if (full.includes('RANGGA')) {
-          hybridMap['Hilux Rangga']++;
-        } else if ((m.includes('INNOVA') || m.includes('REBORN')) && !m.includes('ZENIX')) {
-          hybridMap['Innova Reborn']++;
-        } else if (m.includes('ZENIX')) {
-          hybridMap['Innova Zenix Hybrid']++;
-        } else if (m.includes('VELOZ')) {
-          hybridMap['Veloz Hybrid (HV)']++;
-        } else if (m.includes('YARIS')) {
-          hybridMap['Yaris Cross Hybrid']++;
-        } else if (m.includes('FORTUNER') || full.includes('FORTUNER')) {
-          hybridMap['Fortuner']++;
-        }
-      });
-    }
+      if (full.includes('RANGGA')) {
+        hybridMap['Hilux Rangga'] += q;
+      } else if (norm === 'INNOVA REBORN') {
+        hybridMap['Innova Reborn'] += q;
+      } else if (norm === 'INNOVA ZENIX HYBRID') {
+        hybridMap['Innova Zenix Hybrid'] += q;
+      } else if (norm === 'VELOZ') {
+        hybridMap['Veloz Hybrid (HV)'] += q;
+      } else if (norm === 'YARIS CROSS HYBRID') {
+        hybridMap['Yaris Cross Hybrid'] += q;
+      } else if (norm === 'FORTUNER' || full.includes('FORTUNER')) {
+        hybridMap['Fortuner'] += q;
+      }
+    });
 
     const hybridActual = hybridLabels.map(l => hybridMap[l]);
     const hybridTarget = hybridLabels.map(l => {
