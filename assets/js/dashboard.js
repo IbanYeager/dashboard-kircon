@@ -3199,16 +3199,16 @@
 
       const isFeryantoTeam = STATE.spv.toUpperCase() === 'FERYANTO';
       const FERYANTO_ROSTER = [
-        { key: 'REGY', match: ['REGY'], label: 'Regy' },
-        { key: 'RAHMA', match: ['RAHMA'], label: 'Rahma' },
-        { key: 'ERICK', match: ['ERICK'], label: 'Erick' },
-        { key: 'YANI', match: ['YANI'], label: 'Yani' },
-        { key: 'JAJANG', match: ['JAJANG'], label: 'Jajang' },
-        { key: 'INDAH', match: ['INDAH'], label: 'Indah' },
-        { key: 'RIZKI', match: ['RIZKI', 'RIZKY'], label: 'Rizki' },
-        { key: 'DENO', match: ['DENO'], label: 'Deno (Magang)' },
-        { key: 'ISNA', match: ['ISNA'], label: 'Isna (Magang)' },
-        { key: 'FIA', match: ['NOFIA', 'FIA'], label: 'Fia (Magang)' }
+        { key: 'REGY', match: ['REGY'], label: 'REGYAWAN KURNIA' },
+        { key: 'RAHMA', match: ['RAHMA'], label: 'RAHMAWATI' },
+        { key: 'ERICK', match: ['ERICK'], label: 'ERICK JANUAR LISAPALY' },
+        { key: 'YANI', match: ['YANI'], label: 'YANI ANDRIYANI' },
+        { key: 'JAJANG', match: ['JAJANG'], label: 'JAJANG NURJAMAN' },
+        { key: 'INDAH', match: ['INDAH'], label: 'INDAH PITALOKA' },
+        { key: 'RIZKI', match: ['RIZKI', 'RIZKY'], label: 'RIZKI RISMAWAN' },
+        { key: 'DENO', match: ['DENO'], label: 'DENO (Magang)' },
+        { key: 'ISNA', match: ['ISNA'], label: 'ISNA NURHAYATI (Magang)' },
+        { key: 'FIA', match: ['NOFIA', 'FIA'], label: 'NOFIA NURIFAH (Magang)' }
       ];
 
       if (isFeryantoTeam) {
@@ -3237,9 +3237,9 @@
           if (normalizeSpvCode(t.spv) === 'FERYANTO') return;
           const spRaw = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
           if (spRaw.includes('INDAH')) {
-            rosterCounts['Indah'] += (t.qty !== undefined ? t.qty : 1);
+            rosterCounts['INDAH PITALOKA'] += (t.qty !== undefined ? t.qty : 1);
           } else if (spRaw.includes('RIZKI') || spRaw.includes('RIZKY')) {
-            rosterCounts['Rizki'] += (t.qty !== undefined ? t.qty : 1);
+            rosterCounts['RIZKI RISMAWAN'] += (t.qty !== undefined ? t.qty : 1);
           }
         });
 
@@ -4340,17 +4340,17 @@
     const isFeryantoLeaderboard = normalizeSpvCode(STATE.spv) === 'FERYANTO';
     const formatFeryantoDisplayName = (raw) => {
       const u = (raw || '').toUpperCase().trim();
-      if (u.includes('REGY')) return 'Regy';
-      if (u.includes('RAHMA')) return 'Rahma';
-      if (u.includes('ERICK')) return 'Erick';
-      if (u.includes('YANI')) return 'Yani';
-      if (u.includes('JAJANG')) return 'Jajang';
-      if (u.includes('INDAH')) return 'Indah';
-      if (u.includes('RIZKI') || u.includes('RIZKY')) return 'Rizki';
-      if (u.includes('DENO')) return 'Deno (Magang)';
-      if (u.includes('ISNA')) return 'Isna (Magang)';
-      if (u.includes('NOFIA') || u.includes('FIA')) return 'Fia (Magang)';
-      return raw;
+      if (u.includes('REGY')) return 'REGYAWAN KURNIA';
+      if (u.includes('RAHMA')) return 'RAHMAWATI';
+      if (u.includes('ERICK')) return 'ERICK JANUAR LISAPALY';
+      if (u.includes('YANI')) return 'YANI ANDRIYANI';
+      if (u.includes('JAJANG')) return 'JAJANG NURJAMAN';
+      if (u.includes('INDAH')) return 'INDAH PITALOKA';
+      if (u.includes('RIZKI') || u.includes('RIZKY')) return 'RIZKI RISMAWAN';
+      if (u.includes('DENO')) return 'DENO (Magang)';
+      if (u.includes('ISNA')) return 'ISNA NURHAYATI (Magang)';
+      if (u.includes('NOFIA') || u.includes('FIA')) return 'NOFIA NURIFAH (Magang)';
+      return 'Lainnya (Ex-Sales)';
     };
 
     const spMap = {};
@@ -4396,8 +4396,8 @@
         if (!isYearInFilter(t.year) || !isMonthInFilter(t.month) || !isPaymentInFilter(t.mop)) return;
         if (normalizeSpvCode(t.spv) === 'FERYANTO') return;
         const rawSp = (t.sales_person || '').toUpperCase().trim();
-        if (rawSp.includes('INDAH')) addTxToSpMap(t, 'Indah');
-        else if (rawSp.includes('RIZKI') || rawSp.includes('RIZKY')) addTxToSpMap(t, 'Rizki');
+        if (rawSp.includes('INDAH')) addTxToSpMap(t, 'INDAH PITALOKA');
+        else if (rawSp.includes('RIZKI') || rawSp.includes('RIZKY')) addTxToSpMap(t, 'RIZKI RISMAWAN');
       });
     }
 
