@@ -3231,12 +3231,14 @@
 
         const teamTotalUnits = txs.reduce((s, t) => s + (t.qty !== undefined ? t.qty : 1), 0);
 
-        // Sertakan histori Feb-Okt Indah & Rizki untuk tampilan tanpa mengubah total penjualan Tim Feryanto
+        // Sertakan histori Jan-Okt Rahmawati, Indah & Rizki untuk tampilan tanpa mengubah total penjualan Tim Feryanto
         allTransactions.forEach(t => {
           if (!isYearInFilter(t.year) || !isMonthInFilter(t.month) || !isPaymentInFilter(t.mop)) return;
           if (normalizeSpvCode(t.spv) === 'FERYANTO') return;
           const spRaw = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
-          if (spRaw.includes('INDAH')) {
+          if (spRaw.includes('RAHMAWATI') || spRaw === 'RAHMA') {
+            rosterCounts['RAHMAWATI'] += (t.qty !== undefined ? t.qty : 1);
+          } else if (spRaw.includes('INDAH')) {
             rosterCounts['INDAH PITALOKA'] += (t.qty !== undefined ? t.qty : 1);
           } else if (spRaw.includes('RIZKI') || spRaw.includes('RIZKY')) {
             rosterCounts['RIZKI RISMAWAN'] += (t.qty !== undefined ? t.qty : 1);
@@ -4396,7 +4398,8 @@
         if (!isYearInFilter(t.year) || !isMonthInFilter(t.month) || !isPaymentInFilter(t.mop)) return;
         if (normalizeSpvCode(t.spv) === 'FERYANTO') return;
         const rawSp = (t.sales_person || '').toUpperCase().trim();
-        if (rawSp.includes('INDAH')) addTxToSpMap(t, 'INDAH PITALOKA');
+        if (rawSp.includes('RAHMAWATI') || rawSp === 'RAHMA') addTxToSpMap(t, 'RAHMAWATI');
+        else if (rawSp.includes('INDAH')) addTxToSpMap(t, 'INDAH PITALOKA');
         else if (rawSp.includes('RIZKI') || rawSp.includes('RIZKY')) addTxToSpMap(t, 'RIZKI RISMAWAN');
       });
     }
