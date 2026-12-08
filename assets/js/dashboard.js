@@ -3061,7 +3061,8 @@
 
     const topModelsShell = document.getElementById('chart-top-models-shell');
     if (topModelsShell) {
-      topModelsShell.style.height = Math.max(340, displayModels.length * 28 + 52) + 'px';
+      topModelsShell.style.height = '';
+      topModelsShell.style.minHeight = Math.max(360, displayModels.length * 28 + 52) + 'px';
     }
 
     const top10Target = displayModels.map(m => {

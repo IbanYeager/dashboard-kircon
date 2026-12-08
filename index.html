@@ -1149,7 +1149,7 @@
       <div class="chart-panels-duo">
 
         <!-- Semua Model / Top 10 Model Terlaris vs Target (Dual Bars) -->
-        <div class="executive-panel">
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
           <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
             <div>
               <h3 id="chart-top-models-title">PENJUALAN PER MODEL VS TARGET 2026</h3>
@@ -1175,7 +1175,7 @@
               </a>
             </div>
           </div>
-          <div class="chart-canvas-shell" id="chart-top-models-shell" style="height: 540px;">
+          <div class="chart-canvas-shell" id="chart-top-models-shell" style="flex: 1; min-height: 360px;">
             <canvas id="chart-top-models-bar"></canvas>
           </div>
         </div>
@@ -1201,6 +1201,29 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- KATEGORI SEGMEN KENDARAAN (MPV, SUV, KOMERSIAL, HATCHBACK) -->
+      <div class="chart-panels-duo" style="margin-top: 24px;">
+        <div class="executive-panel" style="grid-column: 1 / -1;">
+          <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
+            <div>
+              <h3>KATEGORI SEGMEN MOBIL VS TARGET</h3>
+              <p>Proporsi Kendaraan: MPV, SUV, Commercial, Hatchback vs Target Segmen 2026</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="chart-badge-total" id="total-category-badge">Unit Segmen</span>
+              <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=162597759"
+                target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm"
+                title="Buka Sheet Target Per Model di Google Sheets"><i
+                  class="fa-solid fa-arrow-up-right-from-square"></i> Sheet Target</a>
+            </div>
+          </div>
+          <div id="legend-category-comp" class="op-comp-legend"></div>
+          <div class="chart-canvas-shell" style="height: 230px;">
+            <canvas id="chart-category-doughnut"></canvas>
+          </div>
+        </div>
       </div>
 
       <!-- TABEL TARGET VS AKTUAL PER MODEL (DIRECTLY UNDER MODEL CHARTS) -->
