@@ -3197,37 +3197,85 @@
       if (headingSpvEl) headingSpvEl.textContent = 'KONTRIBUSI WIRANIAGA TIM ' + spvDisplayName.toUpperCase();
       if (subheadingSpvEl) subheadingSpvEl.textContent = 'Pangsa Penjualan Tiap Wiraniaga di Tim ' + spvDisplayName;
 
-      const salesCounts = {};
-      txs.forEach(t => {
-        const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || 'Lainnya').trim();
-        salesCounts[sp] = (salesCounts[sp] || 0) + (t.qty !== undefined ? t.qty : 1);
-      });
+      const isFeryantoTeam = STATE.spv.toUpperCase() === 'FERYANTO';
+      const FERYANTO_ROSTER = [
+        { key: 'REGY', match: ['REGY'], label: 'Regy' },
+        { key: 'RAHMA', match: ['RAHMA'], label: 'Rahma' },
+        { key: 'ERICK', match: ['ERICK'], label: 'Erick' },
+        { key: 'YANI', match: ['YANI'], label: 'Yani' },
+        { key: 'JAJANG', match: ['JAJANG'], label: 'Jajang' },
+        { key: 'INDAH', match: ['INDAH'], label: 'Indah' },
+        { key: 'RIZKI', match: ['RIZKI', 'RIZKY'], label: 'Rizki' },
+        { key: 'DENO', match: ['DENO'], label: 'Deno (Magang)' },
+        { key: 'ISNA', match: ['ISNA'], label: 'Isna (Magang)' },
+        { key: 'FIA', match: ['NOFIA', 'FIA'], label: 'Fia (Magang)' }
+      ];
 
-      const sortedSales = Object.entries(salesCounts).sort((a, b) => b[1] - a[1]);
-      const totalUnits = sortedSales.reduce((sum, item) => sum + item[1], 0);
+      if (isFeryantoTeam) {
+        const rosterCounts = {};
+        FERYANTO_ROSTER.forEach(r => { rosterCounts[r.label] = 0; });
+        let othersSum = 0;
+        const otherNames = new Set();
 
-      if (sortedSales.length <= 8) {
-        spvLabels = sortedSales.map(s => s[0]);
-        spvData = sortedSales.map(s => s[1]);
-        spvColors = sortedSales.map((_, idx) => WIRANIAGA_PALETTE[idx % WIRANIAGA_PALETTE.length]);
-      } else {
-        // Take top 7, group rest into 'Wiraniaga Lainnya'
-        const top7 = sortedSales.slice(0, 7);
-        const others = sortedSales.slice(7);
-        const othersSum = others.reduce((sum, item) => sum + item[1], 0);
+        txs.forEach(t => {
+          const spRaw = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
+          const qty = (t.qty !== undefined ? t.qty : 1);
+          const matched = FERYANTO_ROSTER.find(r => r.match.some(m => spRaw.includes(m)));
+          if (matched) {
+            rosterCounts[matched.label] += qty;
+          } else {
+            othersSum += qty;
+            if (spRaw) otherNames.add(spRaw);
+          }
+        });
 
-        spvLabels = top7.map(s => s[0]);
-        spvData = top7.map(s => s[1]);
-        spvColors = top7.map((_, idx) => WIRANIAGA_PALETTE[idx % WIRANIAGA_PALETTE.length]);
+        const sortedRoster = Object.entries(rosterCounts).sort((a, b) => b[1] - a[1]);
+        const totalUnits = sortedRoster.reduce((s, item) => s + item[1], 0) + othersSum;
+
+        spvLabels = sortedRoster.map(s => s[0]);
+        spvData = sortedRoster.map(s => s[1]);
+        spvColors = sortedRoster.map((s, idx) => s[0].includes('(Magang)') ? '#f59e0b' : WIRANIAGA_PALETTE[idx % WIRANIAGA_PALETTE.length]);
 
         if (othersSum > 0) {
-          spvLabels.push(`Lainnya (${others.length} Sales)`);
+          spvLabels.push(`Lainnya (${otherNames.size} Ex-Sales)`);
           spvData.push(othersSum);
           spvColors.push('#94a3b8');
         }
-      }
 
-      if (totalSpvEl) totalSpvEl.textContent = `${sortedSales.length} Wiraniaga (${formatNum(totalUnits)} Unit)`;
+        if (totalSpvEl) totalSpvEl.textContent = `10 Wiraniaga (${formatNum(totalUnits)} Unit)`;
+      } else {
+        const salesCounts = {};
+        txs.forEach(t => {
+          const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || 'Lainnya').trim();
+          salesCounts[sp] = (salesCounts[sp] || 0) + (t.qty !== undefined ? t.qty : 1);
+        });
+
+        const sortedSales = Object.entries(salesCounts).sort((a, b) => b[1] - a[1]);
+        const totalUnits = sortedSales.reduce((sum, item) => sum + item[1], 0);
+
+        if (sortedSales.length <= 8) {
+          spvLabels = sortedSales.map(s => s[0]);
+          spvData = sortedSales.map(s => s[1]);
+          spvColors = sortedSales.map((_, idx) => WIRANIAGA_PALETTE[idx % WIRANIAGA_PALETTE.length]);
+        } else {
+          // Take top 7, group rest into 'Wiraniaga Lainnya'
+          const top7 = sortedSales.slice(0, 7);
+          const others = sortedSales.slice(7);
+          const othersSum = others.reduce((sum, item) => sum + item[1], 0);
+
+          spvLabels = top7.map(s => s[0]);
+          spvData = top7.map(s => s[1]);
+          spvColors = top7.map((_, idx) => WIRANIAGA_PALETTE[idx % WIRANIAGA_PALETTE.length]);
+
+          if (othersSum > 0) {
+            spvLabels.push(`Lainnya (${others.length} Sales)`);
+            spvData.push(othersSum);
+            spvColors.push('#94a3b8');
+          }
+        }
+
+        if (totalSpvEl) totalSpvEl.textContent = `${sortedSales.length} Wiraniaga (${formatNum(totalUnits)} Unit)`;
+      }
     }
 
     if (legendSpvEl) {
@@ -4275,12 +4323,29 @@
     });
 
     // Aggregate by Sales Person
+    const isFeryantoLeaderboard = normalizeSpvCode(STATE.spv) === 'FERYANTO';
+    const formatFeryantoDisplayName = (raw) => {
+      const u = (raw || '').toUpperCase().trim();
+      if (u.includes('REGY')) return 'Regy';
+      if (u.includes('RAHMA')) return 'Rahma';
+      if (u.includes('ERICK')) return 'Erick';
+      if (u.includes('YANI')) return 'Yani';
+      if (u.includes('JAJANG')) return 'Jajang';
+      if (u.includes('INDAH')) return 'Indah';
+      if (u.includes('RIZKI') || u.includes('RIZKY')) return 'Rizki';
+      if (u.includes('DENO')) return 'Deno (Magang)';
+      if (u.includes('ISNA')) return 'Isna (Magang)';
+      if (u.includes('NOFIA') || u.includes('FIA')) return 'Fia (Magang)';
+      return raw;
+    };
+
     const spMap = {};
     sourceTxs.forEach(t => {
-      const sp = (t.sales_person || 'SALES').toUpperCase().trim();
+      const rawSp = (t.sales_person || 'SALES').toUpperCase().trim();
+      const sp = isFeryantoLeaderboard ? formatFeryantoDisplayName(rawSp) : rawSp;
       const txSpv = normalizeSpvCode(t.spv);
       if (!spMap[sp]) {
-        let spvName = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (CURRENT_SALES_SPV_MAP[sp] || txSpv));
+        let spvName = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (CURRENT_SALES_SPV_MAP[rawSp] || txSpv));
 
         spMap[sp] = {
           name: sp,
