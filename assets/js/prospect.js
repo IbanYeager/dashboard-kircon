@@ -332,6 +332,7 @@
       });
       const months = allMonths.slice(0, maxMonthNum);
       const wonData = new Array(maxMonthNum).fill(0);
+      const spkData = new Array(maxMonthNum).fill(0);
       const inProgData = new Array(maxMonthNum).fill(0);
       const dropData = new Array(maxMonthNum).fill(0);
 
@@ -339,8 +340,10 @@
         const mIdx = p.month_num ? p.month_num - 1 : 0;
         if (mIdx >= 0 && mIdx < maxMonthNum) {
           const st = (p.status || '').toLowerCase();
-          if (st === 'won' || st === 'out-sold') wonData[mIdx]++;
-          else if (st === 'in progress') inProgData[mIdx]++;
+          const sr = (p.status_reason || '').toLowerCase();
+          if (sr === 'spk') spkData[mIdx]++;
+          else if (st === 'won' || st === 'out-sold' || sr === 'won') wonData[mIdx]++;
+          else if (st === 'in progress' || sr === 'in progress') inProgData[mIdx]++;
           else dropData[mIdx]++;
         }
       });
@@ -351,9 +354,16 @@
           labels: months,
           datasets: [
             {
-              label: 'Won (Deal / SPK)',
+              label: 'Won (Deal)',
               data: wonData,
               backgroundColor: '#16a34a',
+              borderRadius: 4,
+              stack: 'status'
+            },
+            {
+              label: 'SPK',
+              data: spkData,
+              backgroundColor: '#f59e0b',
               borderRadius: 4,
               stack: 'status'
             },
