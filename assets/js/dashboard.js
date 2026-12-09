@@ -1497,54 +1497,86 @@
       });
 
       const barColors = monthlyUnits.map((u, i) => u >= targets[i] ? '#2563eb' : '#ef4444');
-      const MONTHLY_MARKET_ISSUES_2026 = {
+      const DEFAULT_MONTHLY_ISSUES_2026 = {
         Jan: {
           label: 'Januari 2026',
-          title: 'Normalisasi Awal Tahun Pasca Promo Akhir Tahun',
-          desc: 'Menurut data Gaikindo, penjualan retail nasional Januari 2026 terkoreksi -28,7% MoM sebagai siklus normal pasca kejar target & promo besar Desember 2025.',
-          source: 'Gaikindo / Kumparan'
+          title: 'Pasar Masih Sepi Pasca Promo Akhir Tahun',
+          desc: 'Penjualan di awal tahun cenderung melambat karena banyak konsumen sudah membeli kendaraan saat promo besar di akhir tahun sebelumnya.'
         },
         Feb: {
           label: 'Februari 2026',
-          title: 'Penyesuaian Awal Tahun & Persiapan Jelang Ramadan',
-          desc: 'Pasar otomotif masih beradaptasi pada periode awal kuartal I menjelang bulan Ramadan dengan sebagian konsumen menahan pembelian.',
-          source: 'Gaikindo'
+          title: 'Konsumen Menahan Pembelian Jelang Ramadan',
+          desc: 'Sebagian calon pembeli memilih menunda transaksi sambil menunggu program promo menjelang bulan Ramadan.'
         },
         Mar: {
           label: 'Maret 2026',
-          title: 'Libur Panjang & Cuti Bersama Lebaran (Idul Fitri)',
-          desc: 'Gaikindo mencatat hari kerja efektif berkurang drastis akibat libur panjang & cuti bersama Idul Fitri Maret 2026 (retail nasional turun -14,8% MoM).',
-          source: 'Gaikindo / Kompas'
+          title: 'Libur Panjang & Cuti Bersama Lebaran',
+          desc: 'Banyaknya tanggal merah dan cuti bersama Idul Fitri membuat hari kerja efektif dan aktivitas transaksi berkurang cukup signifikan.'
         },
         Apr: {
           label: 'April 2026',
-          title: 'Transisi Pemulihan Logistik Pasca-Lebaran',
-          desc: 'Aktivitas dealer, pabrik, dan distribusi logistik baru mulai kembali normal setelah libur Lebaran, disertai kehati-hatian daya beli.',
-          source: 'Gaikindo / Otoplus'
+          title: 'Masa Pemulihan Aktivitas Pasca-Lebaran',
+          desc: 'Aktivitas dealer, pengiriman unit, dan minat belanja konsumen baru mulai berjalan normal kembali secara bertahap setelah libur Lebaran.'
         },
         May: {
           label: 'Mei 2026',
-          title: 'Ricuh Aksi May Day Bandung, Libur Nasional & Sikap Wait and See',
-          desc: 'Aksi May Day 1 Mei di Bandung (Simpang Dago–Tamansari) sempat berujung ricuh, ditambah banyaknya libur nasional, fluktuasi rupiah, dan penyesuaian harga BBM (retail nasional -5,1% MoM).',
-          source: 'Liputan6 / Kompas / Gaikindo'
+          title: 'Banyak Libur Nasional & Sikap Menunggu Konsumen',
+          desc: 'Banyaknya hari libur nasional serta situasi di lapangan yang sempat kurang kondusif di awal bulan membuat konsumen lebih berhati-hati dan memilih menunggu.'
         },
         Jun: {
           label: 'Juni 2026',
-          title: 'Gelombang Aksi Mahasiswa di Bandung & Isu Kenaikan BBM',
-          desc: 'Diwarnai gelombang aksi unjuk rasa mahasiswa di Bandung terkait pelemahan rupiah, harga bahan pokok, dan isu BBM nonsubsidi.',
-          source: 'Kompas / BandungBergerak'
+          title: 'Kehati-hatian Daya Beli Konsumen',
+          desc: 'Situasi ekonomi dan kekhawatiran soal kenaikan biaya kebutuhan membuat sebagian konsumen lebih selektif sebelum membeli mobil.'
         }
       };
       const curYr = String(STATE.year || '2026');
-      const MONTHLY_MARKET_ISSUES_2025 = {
+      const DEFAULT_MONTHLY_ISSUES_2025 = {
         Sep: {
           label: 'September 2025',
-          title: 'Pelemahan Daya Beli & Koreksi Retail Nasional',
-          desc: 'Menurut Gaikindo, penjualan retail nasional September 2025 turun -4,2% MoM (63.723 unit) dan anjlok -12,2% YoY akibat tekanan ekonomi & melemahnya daya beli masyarakat.',
-          source: 'Gaikindo / Kabarbisnis / CNN'
+          title: 'Daya Beli Konsumen Sedang Melemah',
+          desc: 'Minat pembelian di bulan ini melambat karena tekanan ekonomi membuat konsumen menahan pengeluaran untuk pembelian kendaraan.'
         }
       };
-      const activeIssuesByYear = curYr === '2025' ? MONTHLY_MARKET_ISSUES_2025 : (curYr === '2026' ? MONTHLY_MARKET_ISSUES_2026 : {});
+
+      const ISSUE_STORAGE_KEY = 'kircon_custom_market_issues_v1';
+      function loadCustomIssuesStore() {
+        try {
+          const raw = localStorage.getItem(ISSUE_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+      function saveCustomIssuesStore(store) {
+        try {
+          localStorage.setItem(ISSUE_STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {
+          console.warn('Gagal menyimpan issue ke localStorage:', e);
+        }
+      }
+
+      const customStore = loadCustomIssuesStore();
+      const customYearData = customStore[curYr] || { quarterly: {}, monthly: {} };
+
+      const baseMonthly = curYr === '2025'
+        ? DEFAULT_MONTHLY_ISSUES_2025
+        : (curYr === '2026' ? DEFAULT_MONTHLY_ISSUES_2026 : {});
+      const activeIssuesByYear = {};
+      Object.keys(baseMonthly).forEach(k => { activeIssuesByYear[k] = { ...baseMonthly[k] }; });
+      if (customYearData.monthly) {
+        Object.keys(customYearData.monthly).forEach(mKey => {
+          const cm = customYearData.monthly[mKey];
+          if (cm && (cm.title || cm.desc)) {
+            const mIdx = MONTHS.indexOf(mKey);
+            const mFull = mIdx >= 0 ? FULL_MONTHS_ID[mIdx] : mKey;
+            activeIssuesByYear[mKey] = {
+              label: `${mFull} ${curYr}`,
+              title: cm.title || (activeIssuesByYear[mKey] && activeIssuesByYear[mKey].title) || `Catatan ${mFull}`,
+              desc: cm.desc || ''
+            };
+          }
+        });
+      }
 
       charts.salesMonthly = new Chart(ctxSalesMonthly, {
         type: 'bar',
@@ -1604,7 +1636,7 @@
                   const tgt = targets[idx];
                   const issue = activeIssuesByYear[mKey];
                   if (u > 0 && u < tgt && issue) {
-                    return ['', 'Issue Pasar: ' + issue.title, issue.desc + ' (' + issue.source + ')'];
+                    return ['', 'Issue: ' + issue.title, issue.desc];
                   }
                   return [];
                 }
@@ -1634,29 +1666,25 @@
             q: 'Q1',
             label: 'Q1 (Jan–Mar)',
             months: ['Jan', 'Feb', 'Mar'],
-            issue: 'Normalisasi awal tahun pasca promo Desember (retail nasional Jan -28,7% MoM) & libur panjang/cuti bersama Idul Fitri di Maret yang memangkas hari kerja efektif (retail nasional Mar -14,8% MoM).',
-            source: 'Gaikindo / Kompas'
+            issue: 'Awal tahun biasanya lebih sepi karena konsumen baru saja belanja di promo akhir tahun, ditambah di bulan Maret hari kerja efektif berkurang karena libur panjang dan cuti bersama Lebaran.'
           },
           {
             q: 'Q2',
             label: 'Q2 (Apr–Jun)',
             months: ['Apr', 'May', 'Jun'],
-            issue: 'Transisi pemulihan logistik pasca-Lebaran (Apr), ricuh aksi May Day 1 Mei di Bandung, banyak libur nasional Mei, fluktuasi rupiah & penyesuaian BBM (retail Mei -5,1% MoM), lalu rebound kuat di Juni.',
-            source: 'Gaikindo / Liputan6 / Kompas'
+            issue: 'Setelah Lebaran aktivitas dealer dan pengiriman sempat butuh waktu untuk pulih, ditambah aksi May Day di Bandung dan beberapa libur nasional di bulan Mei, sebelum akhirnya penjualan membaik kembali di Juni.'
           },
           {
             q: 'Q3',
             label: 'Q3 (Jul–Sep)',
             months: ['Jul', 'Aug', 'Sep'],
-            issue: 'Didorong momentum pameran GIIAS 2026 (akhir Jul–Agu) & peluncuran model EV/Hybrid baru yang mencetak puncak penjualan YTD di Agustus (83.422 retail nasional), meski September terkoreksi tipis -2,6% MoM.',
-            source: 'Gaikindo / Bisnis / Detik'
+            issue: 'Penjualan terdorong kuat berkat ramainya pameran otomotif dan hadirnya pilihan model baru yang membuat minat beli konsumen meningkat sepanjang kuartal ini.'
           },
           {
             q: 'Q4',
             label: 'Q4 (Okt–Des)',
             months: ['Oct', 'Nov', 'Dec'],
-            issue: 'Tren akhir tahun solid ditopang pameran Gaikindo Auto Week (GAW) 2026 November & promo tutup tahun; akumulasi nasional Jan–Nov mencapai 99,48% dari target tahunan 850 ribu unit.',
-            source: 'Gaikindo / Bisnis / Detik'
+            issue: 'Permintaan akhir tahun terjaga dengan baik berkat dorongan pameran otomotif di bulan November serta program promo tutup tahun yang menarik minat pembeli.'
           }
         ];
 
@@ -1665,31 +1693,33 @@
             q: 'Q1',
             label: 'Q1 (Jan–Mar)',
             months: ['Jan', 'Feb', 'Mar'],
-            issue: 'Tekanan ekonomi awal tahun & pelemahan daya beli membuat penjualan nasional terkoreksi sekitar -4,7% YoY (210.766 unit retail nasional).',
-            source: 'Gaikindo / Oto'
+            issue: 'Kondisi ekonomi di awal tahun membuat daya beli masyarakat agak melambat sehingga konsumen lebih berhati-hati dalam membeli kendaraan.'
           },
           {
             q: 'Q2',
             label: 'Q2 (Apr–Jun)',
             months: ['Apr', 'May', 'Jun'],
-            issue: 'Perlambatan penjualan nasional pasca-Lebaran akibat pergeseran prioritas pengeluaran masyarakat (182.012 unit retail nasional).',
-            source: 'Gaikindo / Indo-Drive'
+            issue: 'Setelah musim Lebaran selesai, pengeluaran rumah tangga bergeser ke kebutuhan lain sehingga laju penjualan ikut melambat.'
           },
           {
             q: 'Q3',
             label: 'Q3 (Jul–Sep)',
             months: ['Jul', 'Aug', 'Sep'],
-            issue: 'Mulai membaik lewat stimulus GIIAS 2025, namun September terkoreksi -4,2% MoM (-12,2% YoY retail nasional) akibat tekanan daya beli.',
-            source: 'Gaikindo / Kabarbisnis / CNN'
+            issue: 'Pasar mulai terbantu oleh momentum pameran otomotif pertengahan tahun, meskipun di bulan September minat beli sempat kembali melemah.'
           },
           {
             q: 'Q4',
             label: 'Q4 (Okt–Des)',
             months: ['Oct', 'Nov', 'Dec'],
-            issue: 'Lonjakan tertinggi tahun 2025 (247.766 unit retail nasional) didorong pameran GJAW 2025 & promo akhir tahun Desember.',
-            source: 'Gaikindo / Detik / Kontan'
+            issue: 'Penjualan kembali naik di akhir tahun berkat adanya pameran otomotif besar serta berbagai penawaran promo akhir tahun.'
           }
         ];
+
+        const escHtml = (str) => String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
 
         const monthActMap = {};
         const monthTgtMap = {};
@@ -1699,7 +1729,16 @@
         });
 
         let quarterlyHtml = '';
-        const qListForYear = curYr === '2025' ? QUARTERLY_ISSUES_2025 : (curYr === '2026' ? QUARTERLY_ISSUES_2026 : []);
+        const qListRaw = curYr === '2025' ? QUARTERLY_ISSUES_2025 : (curYr === '2026' ? QUARTERLY_ISSUES_2026 : []);
+        const qListForYear = qListRaw.map(qItem => {
+          const override = customYearData.quarterly && customYearData.quarterly[qItem.q];
+          return override ? { ...qItem, issue: override } : qItem;
+        });
+
+        const hasCustomForYear =
+          (customYearData.quarterly && Object.keys(customYearData.quarterly).length > 0) ||
+          (customYearData.monthly && Object.keys(customYearData.monthly).length > 0);
+
         if (qListForYear.length > 0) {
           const qCards = qListForYear.map(qInfo => {
             const activeMs = qInfo.months.filter(m => (monthActMap[m] || 0) > 0);
@@ -1723,12 +1762,18 @@
               <div style="background:${bg}; border:1px solid ${border}; border-left:3.5px solid ${leftBorder}; border-radius:8px; padding:7px 9px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;">
                   <span style="font-size:11px; font-weight:800; color:${titleColor};">${qInfo.label}${ytdNote}</span>
-                  <span style="font-size:10px; font-weight:800; background:${badgeBg}; color:${badgeColor}; padding:1px 7px; border-radius:10px; white-space:nowrap;">
-                    ${statusText} &bull; ${qAct}/${qTgt} (${qPct}%, ${qGap >= 0 ? '+' : ''}${qGap})
-                  </span>
+                  <div style="display:flex; align-items:center; gap:4px;">
+                    <span style="font-size:10px; font-weight:800; background:${badgeBg}; color:${badgeColor}; padding:1px 7px; border-radius:10px; white-space:nowrap;">
+                      ${statusText} &bull; ${qAct}/${qTgt} (${qPct}%, ${qGap >= 0 ? '+' : ''}${qGap})
+                    </span>
+                    <button type="button" class="btn-edit-issue" data-kind="quarterly" data-key="${qInfo.q}" title="Edit catatan ${qInfo.q}"
+                      style="border:1px solid ${border}; background:#ffffff; color:${titleColor}; border-radius:5px; padding:1px 5px; font-size:9.5px; cursor:pointer;">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                  </div>
                 </div>
-                <p style="margin:0; font-size:10.5px; color:#334155; line-height:1.4;">
-                  ${qInfo.issue} <span style="color:${titleColor}; font-weight:700;">[${qInfo.source}]</span>
+                <p style="margin:0; font-size:10.5px; color:#334155; line-height:1.45;">
+                  ${escHtml(qInfo.issue)}
                 </p>
               </div>
             `;
@@ -1737,8 +1782,17 @@
           if (qCards) {
             quarterlyHtml = `
               <div style="margin-bottom: 8px;">
-                <div style="font-size:10.5px; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:5px;">
-                  <i class="fa-solid fa-layer-group" style="margin-right:4px; color:#0284c7;"></i>Capaian &amp; Issue Per Kuartal (Q1–Q4 ${curYr})
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
+                  <div style="font-size:10.5px; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:0.3px;">
+                    <i class="fa-solid fa-layer-group" style="margin-right:4px; color:#0284c7;"></i>Capaian &amp; Issue Per Kuartal (Q1–Q4 ${curYr})
+                  </div>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <button type="button" id="btn-open-issue-editor"
+                      style="border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; border-radius:6px; padding:2px 8px; font-size:10px; font-weight:700; cursor:pointer;">
+                      <i class="fa-solid fa-pen-to-square" style="margin-right:3px; color:#2563eb;"></i>Input / Edit Issue
+                    </button>
+                    ${hasCustomForYear ? `<button type="button" id="btn-reset-custom-issues" style="border:1px solid #fecaca; background:#fef2f2; color:#dc2626; border-radius:6px; padding:2px 8px; font-size:10px; font-weight:700; cursor:pointer;">Reset Default</button>` : ''}
+                  </div>
                 </div>
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:6px;">
                   ${qCards}
@@ -1762,14 +1816,20 @@
               <div style="background: #fef2f2; border: 1px solid #fecaca; border-left: 3.5px solid #dc2626; border-radius: 8px; padding: 7px 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px;">
                   <span style="font-size: 11px; font-weight: 800; color: #991b1b;">
-                    <i class="fa-solid fa-triangle-exclamation" style="margin-right: 4px;"></i>${info.label}: ${info.title}
+                    <i class="fa-solid fa-triangle-exclamation" style="margin-right: 4px;"></i>${escHtml(info.label)}: ${escHtml(info.title)}
                   </span>
-                  <span style="font-size: 10px; font-weight: 800; color: #dc2626; background: #fee2e2; padding: 1px 6px; border-radius: 10px; white-space: nowrap;">
-                    ${item.u} / ${item.tgt} Unit (${gap})
-                  </span>
+                  <div style="display:flex; align-items:center; gap:4px;">
+                    <span style="font-size: 10px; font-weight: 800; color: #dc2626; background: #fee2e2; padding: 1px 6px; border-radius: 10px; white-space: nowrap;">
+                      ${item.u} / ${item.tgt} Unit (${gap})
+                    </span>
+                    <button type="button" class="btn-edit-issue" data-kind="monthly" data-key="${item.m}" title="Edit issue ${escHtml(info.label)}"
+                      style="border:1px solid #fecaca; background:#ffffff; color:#991b1b; border-radius:5px; padding:1px 5px; font-size:9.5px; cursor:pointer;">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                  </div>
                 </div>
-                <p style="margin: 0; font-size: 10.5px; color: #7f1d1d; line-height: 1.4;">
-                  ${info.desc} <span style="color: #991b1b; font-weight: 700;">[${info.source}]</span>
+                <p style="margin: 0; font-size: 10.5px; color: #7f1d1d; line-height: 1.45;">
+                  ${escHtml(info.desc)}
                 </p>
               </div>
             `;
@@ -1787,7 +1847,134 @@
           }
         }
 
-        issuesBox.innerHTML = quarterlyHtml + monthlyHtml;
+        const editorHtml = `
+          <div id="manual-issue-editor-panel" style="display:none; margin-top:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:11.5px; font-weight:800; color:#0f172a;">
+                <i class="fa-solid fa-pen-to-square" style="color:#2563eb; margin-right:5px;"></i>Input / Edit Issue Manual (${curYr})
+              </span>
+              <button type="button" id="btn-close-issue-editor" style="border:none; background:transparent; color:#64748b; font-size:13px; cursor:pointer;">&times;</button>
+            </div>
+            <div style="display:grid; grid-template-columns: 140px 150px 1fr; gap:8px; margin-bottom:8px;">
+              <div>
+                <label style="display:block; font-size:10px; font-weight:700; color:#475569; margin-bottom:3px;">Kategori</label>
+                <select id="issue-editor-kind" style="width:100%; padding:5px 7px; font-size:11px; border:1px solid #cbd5e1; border-radius:6px; background:#fff;">
+                  <option value="monthly">Bulanan</option>
+                  <option value="quarterly">Kuartal (Q1–Q4)</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:10px; font-weight:700; color:#475569; margin-bottom:3px;">Periode</label>
+                <select id="issue-editor-key" style="width:100%; padding:5px 7px; font-size:11px; border:1px solid #cbd5e1; border-radius:6px; background:#fff;"></select>
+              </div>
+              <div id="issue-editor-title-wrap">
+                <label style="display:block; font-size:10px; font-weight:700; color:#475569; margin-bottom:3px;">Judul Singkat Issue</label>
+                <input type="text" id="issue-editor-title" placeholder="Contoh: Libur panjang & cuti bersama..."
+                  style="width:100%; padding:5px 8px; font-size:11px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;" />
+              </div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <label style="display:block; font-size:10px; font-weight:700; color:#475569; margin-bottom:3px;">Penjelasan / Catatan Issue</label>
+              <textarea id="issue-editor-desc" rows="2" placeholder="Tulis alasan atau kendala penjualan di periode ini..."
+                style="width:100%; padding:6px 8px; font-size:11px; border:1px solid #cbd5e1; border-radius:6px; resize:vertical; box-sizing:border-box;"></textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:6px;">
+              <button type="button" id="btn-cancel-issue-editor" style="border:1px solid #cbd5e1; background:#fff; color:#475569; border-radius:6px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer;">Batal</button>
+              <button type="button" id="btn-save-issue-editor" style="border:none; background:#2563eb; color:#fff; border-radius:6px; padding:4px 12px; font-size:10.5px; font-weight:700; cursor:pointer;">Simpan Issue</button>
+            </div>
+          </div>
+        `;
+
+        issuesBox.innerHTML = quarterlyHtml + monthlyHtml + editorHtml;
+
+        const editorPanel = document.getElementById('manual-issue-editor-panel');
+        const kindSel = document.getElementById('issue-editor-kind');
+        const keySel = document.getElementById('issue-editor-key');
+        const titleWrap = document.getElementById('issue-editor-title-wrap');
+        const titleInp = document.getElementById('issue-editor-title');
+        const descInp = document.getElementById('issue-editor-desc');
+
+        const populateEditorPeriods = (kind, preferredKey) => {
+          if (!keySel) return;
+          if (kind === 'quarterly') {
+            keySel.innerHTML = ['Q1', 'Q2', 'Q3', 'Q4'].map(q => `<option value="${q}">${q}</option>`).join('');
+            if (preferredKey) keySel.value = preferredKey;
+            if (titleWrap) titleWrap.style.display = 'none';
+            const qFound = qListForYear.find(x => x.q === keySel.value);
+            if (descInp) descInp.value = qFound ? qFound.issue : '';
+          } else {
+            keySel.innerHTML = MONTHS.map((m, idx) => `<option value="${m}">${FULL_MONTHS_ID[idx]} ${curYr}</option>`).join('');
+            if (preferredKey) keySel.value = preferredKey;
+            else if (belowMonths[0]) keySel.value = belowMonths[0].m;
+            if (titleWrap) titleWrap.style.display = 'block';
+            const mFound = activeIssuesByYear[keySel.value];
+            if (titleInp) titleInp.value = mFound ? mFound.title : '';
+            if (descInp) descInp.value = mFound ? mFound.desc : '';
+          }
+        };
+
+        const openEditor = (kind = 'monthly', key = '') => {
+          if (!editorPanel || !kindSel) return;
+          kindSel.value = kind;
+          populateEditorPeriods(kind, key);
+          editorPanel.style.display = 'block';
+          editorPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+
+        const btnOpen = document.getElementById('btn-open-issue-editor');
+        if (btnOpen) btnOpen.addEventListener('click', () => openEditor('monthly', belowMonths[0]?.m || 'Jan'));
+
+        issuesBox.querySelectorAll('.btn-edit-issue').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openEditor(btn.getAttribute('data-kind') || 'monthly', btn.getAttribute('data-key') || '');
+          });
+        });
+
+        if (kindSel) {
+          kindSel.addEventListener('change', () => populateEditorPeriods(kindSel.value, ''));
+        }
+        if (keySel) {
+          keySel.addEventListener('change', () => populateEditorPeriods(kindSel.value, keySel.value));
+        }
+
+        const closeEditor = () => { if (editorPanel) editorPanel.style.display = 'none'; };
+        const btnClose = document.getElementById('btn-close-issue-editor');
+        const btnCancel = document.getElementById('btn-cancel-issue-editor');
+        if (btnClose) btnClose.addEventListener('click', closeEditor);
+        if (btnCancel) btnCancel.addEventListener('click', closeEditor);
+
+        const btnSave = document.getElementById('btn-save-issue-editor');
+        if (btnSave) {
+          btnSave.addEventListener('click', () => {
+            const k = kindSel ? kindSel.value : 'monthly';
+            const pKey = keySel ? keySel.value : '';
+            const descVal = (descInp ? descInp.value : '').trim();
+            const titleVal = (titleInp ? titleInp.value : '').trim();
+            if (!pKey || !descVal) return;
+
+            const store = loadCustomIssuesStore();
+            if (!store[curYr]) store[curYr] = { quarterly: {}, monthly: {} };
+            if (k === 'quarterly') {
+              store[curYr].quarterly[pKey] = descVal;
+            } else {
+              const mIdx = MONTHS.indexOf(pKey);
+              const fallbackTitle = mIdx >= 0 ? `Catatan ${FULL_MONTHS_ID[mIdx]}` : 'Catatan Bulan Ini';
+              store[curYr].monthly[pKey] = { title: titleVal || fallbackTitle, desc: descVal };
+            }
+            saveCustomIssuesStore(store);
+            renderCharts();
+          });
+        }
+
+        const btnReset = document.getElementById('btn-reset-custom-issues');
+        if (btnReset) {
+          btnReset.addEventListener('click', () => {
+            const store = loadCustomIssuesStore();
+            delete store[curYr];
+            saveCustomIssuesStore(store);
+            renderCharts();
+          });
+        }
       }
     }
 
