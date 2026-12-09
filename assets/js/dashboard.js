@@ -101,11 +101,13 @@
     'AGYA': 14, 'RAIZE': 12, 'FORTUNER': 2, 'YARIS CROSS GAS': 15
   };
 
-  // Radar 8 Pillars
+  // Radar 10 Pillars
   const RADAR_PILLARS = [
     { key: 'target_ach', label: 'TARGET UNIT', benchmark: 'Target (250 / 210)' },
     { key: 'credit_share', label: 'PENETRASI KREDIT', benchmark: '75% Share Pembiayaan' },
     { key: 'one_account', label: 'ONE ACCOUNT ID', benchmark: '80% Terdaftar Digital' },
+    { key: 'foa_ach', label: 'PENETRASI FOA', benchmark: 'Target FOA Kota Bandung' },
+    { key: 'pma_share', label: 'WILAYAH PMA', benchmark: '85% Share 4 Wilayah PMA' },
     { key: 'mpv_share', label: 'SEGMEN MPV', benchmark: '55% Bauran Model MPV' },
     { key: 'suv_share', label: 'SEGMEN SUV', benchmark: '15% Bauran Model SUV' },
     { key: 'comm_share', label: 'KOMERSIAL', benchmark: '10% Komersial/Fleet' },
@@ -4175,14 +4177,44 @@
         ? spvAll
         : spvAll.filter(t => t.month === STATE.month);
 
-      function getPillarStats(list, totalTarget) {
+      function getPillarStats(list, totalTarget, monthFilter) {
         const count = list.length;
         if (count === 0) {
-          return { target_ach: 0, credit_share: 0, one_account: 0, mpv_share: 0, suv_share: 0, comm_share: 0, hybrid_share: 0, retail_share: 0 };
+          return {
+            target_ach: 0, credit_share: 0, one_account: 0, foa_ach: 0, pma_share: 0,
+            mpv_share: 0, suv_share: 0, comm_share: 0, hybrid_share: 0, retail_share: 0
+          };
         }
 
         const credit = list.filter(t => t.mop === 'KREDIT').length;
-        const oneAcc = list.filter(t => t.one_account_status === 'TERDAFTAR').length;
+        let oneAccRate = 0;
+        if (typeof oneAccountData !== 'undefined' && oneAccountData && Array.isArray(oneAccountData.records) && oneAccountData.records.length > 0) {
+          let oaRecs = oneAccountData.records.filter(r => getOaRecordSpv(r) === spvName);
+          if (monthFilter && monthFilter !== 'all') {
+            oaRecs = oaRecs.filter(r => r.month === monthFilter);
+          }
+          if (oaRecs.length > 0) {
+            const oaReg = oaRecs.filter(r => (r.status || '').toUpperCase() === 'TERDAFTAR').length;
+            oneAccRate = oaReg / oaRecs.length;
+          }
+        }
+        if (oneAccRate === 0) {
+          const oneAccFallback = list.filter(t => t.one_account_status === 'TERDAFTAR').length;
+          oneAccRate = oneAccFallback / count;
+        }
+
+        const foaUnits = list.filter(t => ((t.owner_city || t.city || '').toUpperCase().trim() === 'KOTA BANDUNG')).length;
+        const foaBaseTgtMap = { 'FERYANTO': 233, 'ALVIN': 167, 'RIVA': 156 };
+        const foaSpvTgtFull = foaBaseTgtMap[spvName] || Math.round(totalTarget * 0.78);
+        const foaPeriodTgt = (monthFilter && monthFilter !== 'all')
+          ? Math.max(1, Math.round(foaSpvTgtFull / 11))
+          : foaSpvTgtFull;
+
+        const pmaUnits = list.filter(t => {
+          const oc = (t.owner_city || t.city || '').toUpperCase().trim();
+          return oc === 'KOTA BANDUNG' || oc.includes('BANDUNG') || oc.includes('CIMAHI');
+        }).length;
+
         const mpv = list.filter(t => ['AVANZA', 'CALYA', 'INNOVA', 'VELOZ', 'ZENIX'].some(m => (t.model || '').toUpperCase().includes(m))).length;
         const suv = list.filter(t => ['RUSH', 'RAIZE', 'FORTUNER', 'YARIS CROSS'].some(m => (t.model || '').toUpperCase().includes(m))).length;
         const comm = list.filter(t => ['HILUX', 'HIACE', 'RANGGA'].some(m => (t.model || '').toUpperCase().includes(m))).length;
@@ -4192,7 +4224,9 @@
         return {
           target_ach: totalTarget > 0 ? Math.min(150, Math.round((count / totalTarget) * 100)) : 100,
           credit_share: Math.min(150, Math.round(((credit / count) / 0.75) * 100)),
-          one_account: Math.min(150, Math.round(((oneAcc / count) / 0.80) * 100)),
+          one_account: Math.min(150, Math.round((oneAccRate / 0.80) * 100)),
+          foa_ach: foaPeriodTgt > 0 ? Math.min(150, Math.round((foaUnits / foaPeriodTgt) * 100)) : 100,
+          pma_share: Math.min(150, Math.round(((pmaUnits / count) / 0.85) * 100)),
           mpv_share: Math.min(150, Math.round(((mpv / count) / 0.55) * 100)),
           suv_share: Math.min(150, Math.round(((suv / count) / 0.15) * 100)),
           comm_share: Math.min(150, Math.round(((comm / count) / 0.10) * 100)),
@@ -4201,11 +4235,11 @@
         };
       }
 
-      const ytdStats = getPillarStats(spvAll, SPV_TARGETS_YTD[spvName]);
+      const ytdStats = getPillarStats(spvAll, SPV_TARGETS_YTD[spvName], 'all');
       const periodTarget = STATE.month === 'all'
         ? SPV_TARGETS_YTD[spvName]
         : (SPV_TARGETS_MONTHLY[spvName]?.[STATE.month] || Math.round(SPV_TARGETS_YTD[spvName] / 10));
-      const periodStats = getPillarStats(spvPeriod, periodTarget);
+      const periodStats = getPillarStats(spvPeriod, periodTarget, STATE.month);
 
       const periodValues = RADAR_PILLARS.map(p => periodStats[p.key]);
       const ytdValues = RADAR_PILLARS.map(p => ytdStats[p.key]);
@@ -4414,6 +4448,20 @@
               pointRadius: 4,
               pointHoverRadius: 6,
               fill: false
+            },
+            {
+              label: 'Target (100%)',
+              data: new Array(spokeLabels.length).fill(100),
+              borderColor: '#dc2626',
+              backgroundColor: 'rgba(220, 38, 38, 0.04)',
+              borderWidth: 1.8,
+              borderDash: [4, 4],
+              pointBackgroundColor: '#dc2626',
+              pointBorderColor: '#ffffff',
+              pointBorderWidth: 1,
+              pointRadius: 2.5,
+              pointHoverRadius: 4,
+              fill: false
             }
           ]
         },
@@ -4465,7 +4513,7 @@
         const isAllMonth = STATE.month === 'all';
         highlightsEl.innerHTML = `
           <div style="font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;">
-            <span>Pencapaian 8 Pilar Sales (${periodLabel}):</span>
+            <span>Pencapaian 10 Pilar Sales (${periodLabel}):</span>
             ${isAllMonth ? '<span style="font-size: 9.5px; color: #64748b; font-weight: 500;">(Semua Bulan: Nilai Periode = YTD sehingga garis berimpit)</span>' : ''}
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 5px;">
@@ -4531,6 +4579,17 @@
             pointBackgroundColor: '#f59e0b',
             pointBorderColor: '#ffffff',
             pointRadius: 4
+          },
+          {
+            label: 'Target (100%)',
+            data: new Array(spokeLabels.length).fill(100),
+            borderColor: '#dc2626',
+            backgroundColor: 'rgba(220, 38, 38, 0.04)',
+            borderWidth: 1.8,
+            borderDash: [4, 4],
+            pointBackgroundColor: '#dc2626',
+            pointRadius: 2.5,
+            fill: false
           }
         ]
       },
