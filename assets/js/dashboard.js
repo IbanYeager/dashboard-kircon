@@ -1557,6 +1557,19 @@
           console.warn('Gagal menyimpan issue ke localStorage:', e);
         }
       }
+      if (!window.__kirconIssuesSynced) {
+        window.__kirconIssuesSynced = true;
+        fetch('/api/market-issues')
+          .then(r => r.ok ? r.json() : null)
+          .then(res => {
+            if (res && res.success && res.data && typeof res.data === 'object' && Object.keys(res.data).length > 0) {
+              const merged = { ...loadCustomIssuesStore(), ...res.data };
+              saveCustomIssuesStore(merged);
+              if (typeof renderCharts === 'function') renderCharts();
+            }
+          })
+          .catch(() => {});
+      }
 
       const customStore = loadCustomIssuesStore();
       const customYearData = customStore[curYr] || { quarterly: {}, monthly: {} };
@@ -1789,7 +1802,11 @@
                   <div style="font-size:10.5px; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:0.3px;">
                     <i class="fa-solid fa-layer-group" style="margin-right:4px; color:#0284c7;"></i>Capaian &amp; Issue Per Kuartal (Q1–Q4 ${curYr})
                   </div>
-                  <div style="display:flex; align-items:center; gap:6px;">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <button type="button" id="btn-add-month-issue"
+                      style="border:1px solid #bfdbfe; background:#eff6ff; color:#1d4ed8; border-radius:6px; padding:2px 8px; font-size:10px; font-weight:700; cursor:pointer;">
+                      <i class="fa-solid fa-plus" style="margin-right:3px;"></i>Tambah Issue Bulan
+                    </button>
                     <button type="button" id="btn-open-issue-editor"
                       style="border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; border-radius:6px; padding:2px 8px; font-size:10px; font-weight:700; cursor:pointer;">
                       <i class="fa-solid fa-pen-to-square" style="margin-right:3px; color:#2563eb;"></i>Input / Edit Issue
@@ -1809,29 +1826,53 @@
           .map((m, idx) => ({ m, u: monthlyUnits[idx], tgt: targets[idx] }))
           .filter(item => item.u > 0 && item.u < item.tgt);
 
+        const customMonthlyKeys = (customYearData.monthly && typeof customYearData.monthly === 'object')
+          ? Object.keys(customYearData.monthly)
+          : [];
+        const belowMonthSet = new Set(belowMonths.map(x => x.m));
+        const extraCustomMonths = periodMonths
+          .map((m, idx) => ({ m, u: monthlyUnits[idx], tgt: targets[idx] }))
+          .filter(item => customMonthlyKeys.includes(item.m) && !belowMonthSet.has(item.m));
+        const displayIssueMonths = [...belowMonths, ...extraCustomMonths];
+
         let monthlyHtml = '';
-        if (belowMonths.length > 0 && Object.keys(activeIssuesByYear).length > 0) {
-          const cardsHtml = belowMonths.map(item => {
+        if (displayIssueMonths.length > 0 && Object.keys(activeIssuesByYear).length > 0) {
+          const cardsHtml = displayIssueMonths.map(item => {
             const info = activeIssuesByYear[item.m];
             if (!info) return '';
+            const isBelow = item.u > 0 && item.u < item.tgt;
+            const isCustomAdded = customMonthlyKeys.includes(item.m);
             const gap = item.u - item.tgt;
+            const gapStr = gap >= 0 ? `+${gap}` : `${gap}`;
+            const bgCol = isBelow ? '#fef2f2' : '#eff6ff';
+            const borderCol = isBelow ? '#fecaca' : '#bfdbfe';
+            const leftCol = isBelow ? '#dc2626' : '#2563eb';
+            const titleCol = isBelow ? '#991b1b' : '#1e40af';
+            const badgeBg = isBelow ? '#fee2e2' : '#dbeafe';
+            const badgeCol = isBelow ? '#dc2626' : '#1d4ed8';
+            const descCol = isBelow ? '#7f1d1d' : '#1e3a8a';
+            const iconCls = isBelow ? 'fa-triangle-exclamation' : 'fa-note-sticky';
             return `
-              <div style="background: #fef2f2; border: 1px solid #fecaca; border-left: 3.5px solid #dc2626; border-radius: 8px; padding: 7px 10px;">
+              <div style="background: ${bgCol}; border: 1px solid ${borderCol}; border-left: 3.5px solid ${leftCol}; border-radius: 8px; padding: 7px 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px;">
-                  <span style="font-size: 11px; font-weight: 800; color: #991b1b;">
-                    <i class="fa-solid fa-triangle-exclamation" style="margin-right: 4px;"></i>${escHtml(info.label)}: ${escHtml(info.title)}
+                  <span style="font-size: 11px; font-weight: 800; color: ${titleCol};">
+                    <i class="fa-solid ${iconCls}" style="margin-right: 4px;"></i>${escHtml(info.label)}: ${escHtml(info.title)}
                   </span>
                   <div style="display:flex; align-items:center; gap:4px;">
-                    <span style="font-size: 10px; font-weight: 800; color: #dc2626; background: #fee2e2; padding: 1px 6px; border-radius: 10px; white-space: nowrap;">
-                      ${item.u} / ${item.tgt} Unit (${gap})
+                    <span style="font-size: 10px; font-weight: 800; color: ${badgeCol}; background: ${badgeBg}; padding: 1px 6px; border-radius: 10px; white-space: nowrap;">
+                      ${item.u} / ${item.tgt} Unit (${gapStr})
                     </span>
                     <button type="button" class="btn-edit-issue" data-kind="monthly" data-key="${item.m}" title="Edit issue ${escHtml(info.label)}"
-                      style="border:1px solid #fecaca; background:#ffffff; color:#991b1b; border-radius:5px; padding:1px 5px; font-size:9.5px; cursor:pointer;">
+                      style="border:1px solid ${borderCol}; background:#ffffff; color:${titleCol}; border-radius:5px; padding:1px 5px; font-size:9.5px; cursor:pointer;">
                       <i class="fa-solid fa-pen"></i>
                     </button>
+                    ${isCustomAdded ? `<button type="button" class="btn-delete-custom-issue" data-kind="monthly" data-key="${item.m}" title="Hapus issue ${escHtml(info.label)}"
+                      style="border:1px solid #fecaca; background:#ffffff; color:#dc2626; border-radius:5px; padding:1px 5px; font-size:9.5px; cursor:pointer;">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>` : ''}
                   </div>
                 </div>
-                <p style="margin: 0; font-size: 10.5px; color: #7f1d1d; line-height: 1.45;">
+                <p style="margin: 0; font-size: 10.5px; color: ${descCol}; line-height: 1.45;">
                   ${escHtml(info.desc)}
                 </p>
               </div>
@@ -1842,7 +1883,7 @@
             monthlyHtml = `
               <div>
                 <div style="font-size:10.5px; font-weight:800; color:#991b1b; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:5px;">
-                  <i class="fa-solid fa-calendar-xmark" style="margin-right:4px;"></i>Detail Issue Bulan Di Bawah Target
+                  <i class="fa-solid fa-calendar-xmark" style="margin-right:4px;"></i>Detail Issue &amp; Catatan Bulanan
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px;">${cardsHtml}</div>
               </div>
@@ -1888,7 +1929,7 @@
           </div>
         `;
 
-        issuesBox.innerHTML = quarterlyHtml + monthlyHtml + editorHtml;
+        issuesBox.innerHTML = editorHtml + quarterlyHtml + monthlyHtml;
 
         const editorPanel = document.getElementById('manual-issue-editor-panel');
         const kindSel = document.getElementById('issue-editor-kind');
@@ -1922,14 +1963,43 @@
           populateEditorPeriods(kind, key);
           editorPanel.style.display = 'block';
           editorPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          if (descInp) setTimeout(() => descInp.focus(), 120);
         };
 
         const btnOpen = document.getElementById('btn-open-issue-editor');
         if (btnOpen) btnOpen.addEventListener('click', () => openEditor('monthly', belowMonths[0]?.m || 'Jan'));
+        const btnAddMonth = document.getElementById('btn-add-month-issue');
+        if (btnAddMonth) {
+          btnAddMonth.addEventListener('click', () => {
+            const firstEmptyMonth = MONTHS.find(m => !activeIssuesByYear[m]) || MONTHS[new Date().getMonth()] || 'Jan';
+            openEditor('monthly', firstEmptyMonth);
+          });
+        }
 
         issuesBox.querySelectorAll('.btn-edit-issue').forEach(btn => {
           btn.addEventListener('click', () => {
             openEditor(btn.getAttribute('data-kind') || 'monthly', btn.getAttribute('data-key') || '');
+          });
+        });
+
+        issuesBox.querySelectorAll('.btn-delete-custom-issue').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const dk = btn.getAttribute('data-kind') || 'monthly';
+            const dpKey = btn.getAttribute('data-key') || '';
+            if (!dpKey) return;
+            const store = loadCustomIssuesStore();
+            if (store[curYr] && store[curYr][dk]) {
+              delete store[curYr][dk][dpKey];
+              saveCustomIssuesStore(store);
+            }
+            try {
+              await fetch('/api/market-issues', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'delete', year: curYr, kind: dk, key: dpKey })
+              });
+            } catch (e) {}
+            renderCharts();
           });
         });
 
@@ -1948,33 +2018,64 @@
 
         const btnSave = document.getElementById('btn-save-issue-editor');
         if (btnSave) {
-          btnSave.addEventListener('click', () => {
+          btnSave.addEventListener('click', async () => {
             const k = kindSel ? kindSel.value : 'monthly';
             const pKey = keySel ? keySel.value : '';
             const descVal = (descInp ? descInp.value : '').trim();
             const titleVal = (titleInp ? titleInp.value : '').trim();
-            if (!pKey || !descVal) return;
+            if (!pKey || !descVal) {
+              if (descInp) descInp.focus();
+              return;
+            }
+
+            btnSave.disabled = true;
+            btnSave.textContent = 'Menyimpan...';
+
+            const mIdx = MONTHS.indexOf(pKey);
+            const fallbackTitle = mIdx >= 0 ? `Catatan ${FULL_MONTHS_ID[mIdx]}` : 'Catatan Bulan Ini';
+            const finalTitle = titleVal || fallbackTitle;
 
             const store = loadCustomIssuesStore();
             if (!store[curYr]) store[curYr] = { quarterly: {}, monthly: {} };
             if (k === 'quarterly') {
               store[curYr].quarterly[pKey] = descVal;
             } else {
-              const mIdx = MONTHS.indexOf(pKey);
-              const fallbackTitle = mIdx >= 0 ? `Catatan ${FULL_MONTHS_ID[mIdx]}` : 'Catatan Bulan Ini';
-              store[curYr].monthly[pKey] = { title: titleVal || fallbackTitle, desc: descVal };
+              store[curYr].monthly[pKey] = { title: finalTitle, desc: descVal };
             }
             saveCustomIssuesStore(store);
+
+            try {
+              await fetch('/api/market-issues', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  action: 'save',
+                  year: curYr,
+                  kind: k,
+                  key: pKey,
+                  title: finalTitle,
+                  desc: descVal
+                })
+              });
+            } catch (e) {}
+
             renderCharts();
           });
         }
 
         const btnReset = document.getElementById('btn-reset-custom-issues');
         if (btnReset) {
-          btnReset.addEventListener('click', () => {
+          btnReset.addEventListener('click', async () => {
             const store = loadCustomIssuesStore();
             delete store[curYr];
             saveCustomIssuesStore(store);
+            try {
+              await fetch('/api/market-issues', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'reset', year: curYr })
+              });
+            } catch (e) {}
             renderCharts();
           });
         }
