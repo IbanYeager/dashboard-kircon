@@ -2,30 +2,30 @@
   "source": "Google Spreadsheet Live (Trade-In OLX)",
   "sheet_id": "1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4",
   "gid": "1623989443",
-  "updated_at": "2026-11-25T15:48:01.069Z",
+  "updated_at": "2026-12-09T02:26:04.836Z",
   "kpi": {
-    "total_deal_ytd": 46,
-    "total_deal_alvin": 18,
-    "total_deal_ryan": 26,
+    "total_deal_ytd": 47,
+    "total_deal_alvin": 20,
+    "total_deal_ryan": 25,
     "total_deal_riva": 2,
     "spv_monthly_target": 2,
     "branch_monthly_target": 6,
     "target_start_month": "Maret",
-    "target_months_count": 9,
-    "score_alvin": 3,
-    "score_ryan": 5,
-    "score_riva": -9,
+    "target_months_count": 10,
+    "score_alvin": 2,
+    "score_ryan": 4,
+    "score_riva": -10,
     "alvin_met_count": 6,
     "ryan_met_count": 7,
     "riva_met_count": 0,
-    "cabang_met_count": 3,
-    "cabang_target_period": 44,
-    "cabang_total_target": 54,
-    "total_appraisals_sheet": 158,
-    "deals_in_sheet": 46,
-    "win_rate_sheet": 29.1,
-    "total_deal_value_sheet": 9382000000,
-    "avg_deal_value_sheet": 203956522
+    "cabang_met_count": 4,
+    "cabang_target_period": 45,
+    "cabang_total_target": 60,
+    "total_appraisals_sheet": 166,
+    "deals_in_sheet": 47,
+    "win_rate_sheet": 28.3,
+    "total_deal_value_sheet": 9665000000,
+    "avg_deal_value_sheet": 205638298
   },
   "monthly_trend": [
     {
@@ -62,11 +62,11 @@
     },
     {
       "bulan": "Maret",
-      "alvin": 1,
-      "ryan": 1,
+      "alvin": 0,
+      "ryan": 0,
       "riva": 0,
       "other": 0,
-      "total": 2,
+      "total": 0,
       "appraisals": 11,
       "target_spv": 2,
       "target_cabang": 6,
@@ -190,27 +190,43 @@
     },
     {
       "bulan": "November",
-      "alvin": 2,
+      "alvin": 5,
       "ryan": 3,
       "riva": 0,
       "other": 0,
-      "total": 5,
-      "appraisals": 17,
+      "total": 8,
+      "appraisals": 22,
       "target_spv": 2,
       "target_cabang": 6,
       "score_alvin": 1,
       "score_ryan": 1,
+      "score_riva": -1,
+      "cabang_status": "tercapai",
+      "is_pre_target": false
+    },
+    {
+      "bulan": "Desember",
+      "alvin": 0,
+      "ryan": 0,
+      "riva": 0,
+      "other": 0,
+      "total": 0,
+      "appraisals": 3,
+      "target_spv": 2,
+      "target_cabang": 6,
+      "score_alvin": -1,
+      "score_ryan": -1,
       "score_riva": -1,
       "cabang_status": "kurang",
       "is_pre_target": false
     }
   ],
   "brand_counts": {
-    "TOYOTA": 82,
-    "HYUNDAI": 6,
-    "DAIHATSU": 17,
+    "TOYOTA": 86,
+    "HYUNDAI": 7,
+    "DAIHATSU": 18,
     "NISSAN": 9,
-    "HONDA": 26,
+    "HONDA": 28,
     "MITSUBISHI": 9,
     "MAZDA": 2,
     "SUZUKI": 4,
@@ -218,10 +234,21 @@
     "KIA": 1
   },
   "status_counts": {
-    "Harge Tidak Masuk": 66,
-    "Cancel": 5,
-    "Deal": 46,
-    "Harga Tidak Masuk": 41
+    "Masih Nego": 38,
+    "Deal": 47,
+    "Tidak deal": 2,
+    "Tidak Deal": 1,
+    "Cek Unit": 14,
+    "Done Inpeksi (Nego Harga)": 1,
+    "Masih nego": 26,
+    "Cek unit": 12,
+    "Cek": 1,
+    "Nego Harga": 1,
+    "Nego harga": 8,
+    "Masih belum masuk": 4,
+    "Masih nego harga": 3,
+    "Selisih tidak masuk": 5,
+    "masih nego harga": 3
   },
   "items": [
     {
@@ -238,9 +265,9 @@
       "harga_formatted": "Rp 450.000.000",
       "km": "85 RB",
       "pajak": "Apr 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Mau jual sendiri",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -257,9 +284,9 @@
       "harga_formatted": "Rp 285.000.000",
       "km": "25 RB",
       "pajak": "Mei 2026",
-      "status": "Masih Nego",
-      "hasil": "Cancel",
-      "keterangan": "Tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Cancel",
       "is_deal": false
     },
     {
@@ -276,9 +303,9 @@
       "harga_formatted": "Rp 190.000.000",
       "km": "90 RB",
       "pajak": "Mar 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Mau jual sendiri",
+      "status": "Tidak",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -295,9 +322,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "70 RB",
       "pajak": "Agustus 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah harga sm pedagang",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -314,9 +341,9 @@
       "harga_formatted": "Rp 110.000.000",
       "km": "85 RB",
       "pajak": "Jun 2026",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "SPK AVANZA G CVT",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -333,9 +360,9 @@
       "harga_formatted": "Rp 95.000.000",
       "km": "125 RB",
       "pajak": "Nov 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual sendiri",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -352,9 +379,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "70 RB",
       "pajak": "Panjang 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Tidak",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -371,9 +398,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "85 RB",
       "pajak": "Juni 2027",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -390,9 +417,9 @@
       "harga_formatted": "Rp 170.000.000",
       "km": "30 RB",
       "pajak": "Jul 2026",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual ke temen nya",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -409,9 +436,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "40 RB",
       "pajak": "Sept 2026",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Kalah harga sm pedagang",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -428,9 +455,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "45 RB",
       "pajak": "Okt 2026",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "DEAL KE SHOWROOM",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -447,9 +474,9 @@
       "harga_formatted": "Rp 240.000.000",
       "km": "50 RB",
       "pajak": "Jun 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "SPK VELOZ V HV",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -466,9 +493,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "89 RB",
       "pajak": "Apr 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah harga sm pedagang",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -485,9 +512,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "82 RB",
       "pajak": "Panjang 2027",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "SPK  VELOZ Q HV",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -504,9 +531,9 @@
       "harga_formatted": "Rp 350.000.000",
       "km": "80 RB",
       "pajak": "Panjang 2027",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "SPK Zenix q",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -523,9 +550,9 @@
       "harga_formatted": "Rp 285.000.000",
       "km": "15 RB",
       "pajak": "Panjang 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "SPK YARIS CROSS",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -542,9 +569,9 @@
       "harga_formatted": "Rp 120.000.000",
       "km": "124 RB",
       "pajak": "Panjang 2027",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Deal ke Pedagang Showroom",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -561,9 +588,9 @@
       "harga_formatted": "Rp 180.000.000",
       "km": "80 RB",
       "pajak": "Mei 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah harga sm pedagang",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -580,9 +607,9 @@
       "harga_formatted": "Rp 425.000.000",
       "km": "89 RB",
       "pajak": "Mei 2026",
-      "status": "Tidak deal",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Tidak jd jual",
+      "status": "Tidak",
+      "hasil": "Tidak deal",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -599,9 +626,9 @@
       "harga_formatted": "Rp 370.000.000",
       "km": "110 RB",
       "pajak": "Panjang 2027",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "SPK Zenix V HV",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -618,9 +645,9 @@
       "harga_formatted": "Rp 140.000.000",
       "km": "60 RB",
       "pajak": "Jan 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual sendiri",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -637,9 +664,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "85 RB",
       "pajak": "Juni 2026",
-      "status": "Tidak deal",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah harga sm pedagang",
+      "status": "Sudah",
+      "hasil": "Tidak deal",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -656,9 +683,9 @@
       "harga_formatted": "Rp 235.000.000",
       "km": "7 RB",
       "pajak": "Panjang 2027",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual ke temen",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -675,9 +702,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "45 RB",
       "pajak": "Feb 2027",
-      "status": "Tidak Deal",
-      "hasil": "Cancel",
-      "keterangan": "Tdk jadi jual",
+      "status": "Tidak",
+      "hasil": "Tidak Deal",
+      "keterangan": "Cancel",
       "is_deal": false
     },
     {
@@ -694,9 +721,9 @@
       "harga_formatted": "Rp 130.000.000",
       "km": "180 RB",
       "pajak": "Panjang 2027",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "SPK Yaris Cross HV",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -713,9 +740,9 @@
       "harga_formatted": "Rp 550.000.000",
       "km": "49 RB",
       "pajak": "Jan 2027",
-      "status": "Cek Unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual ke temen nya",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -732,10 +759,10 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "29 RB",
       "pajak": "Mar 2027",
-      "status": "Done Inpeksi (Nego Harga)",
-      "hasil": "Deal",
-      "keterangan": "SPK RAIZE",
-      "is_deal": true
+      "status": "Sudah",
+      "hasil": "Done Inpeksi (Nego Harga)",
+      "keterangan": "Deal",
+      "is_deal": false
     },
     {
       "id": 28,
@@ -751,9 +778,9 @@
       "harga_formatted": "Rp 170.000.000",
       "km": "75 RB",
       "pajak": "Apr 2027",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Minta jual sendiri ke pemakai",
+      "status": "Tidak",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -770,9 +797,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "45 RB",
       "pajak": "Agt 2026",
-      "status": "Cek Unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual sendiri",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -789,9 +816,9 @@
       "harga_formatted": "Rp 130.000.000",
       "km": "80 rb",
       "pajak": "Des 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah harga sm showroom luar",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -808,10 +835,10 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "28 RB",
       "pajak": "Nov 2026",
-      "status": "Cek Unit",
-      "hasil": "Deal",
-      "keterangan": "SPK Zenix G HV",
-      "is_deal": true
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Deal",
+      "is_deal": false
     },
     {
       "id": 32,
@@ -827,9 +854,9 @@
       "harga_formatted": "Rp 420.000.000",
       "km": "87 RB",
       "pajak": "Mei 2026",
-      "status": "Cek Unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Minta jual sendiri ke pemakai",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -846,9 +873,9 @@
       "harga_formatted": "Rp 100.000.000",
       "km": "146 RB",
       "pajak": "Feb 2027",
-      "status": "Masih Nego",
-      "hasil": "Cancel",
-      "keterangan": "Tidak jadi jual",
+      "status": "Tidak",
+      "hasil": "Masih Nego",
+      "keterangan": "Cancel",
       "is_deal": false
     },
     {
@@ -865,9 +892,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "95 RB",
       "pajak": "Jan 2027",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Kalah harga sm showroom luar",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -884,9 +911,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "108 RB",
       "pajak": "Jul 2026",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -903,9 +930,9 @@
       "harga_formatted": "Rp 190.000.000",
       "km": "95 RB",
       "pajak": "Jun 2026",
-      "status": "Cek Unit",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual ssendiri",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -922,9 +949,9 @@
       "harga_formatted": "Rp 370.000.000",
       "km": "74 RB",
       "pajak": "Mar 2027",
-      "status": "Masih Nego",
-      "hasil": "Cancel",
-      "keterangan": "Cancel jual",
+      "status": "Tidak",
+      "hasil": "Masih Nego",
+      "keterangan": "Cancel",
       "is_deal": false
     },
     {
@@ -941,9 +968,9 @@
       "harga_formatted": "Rp 240.000.000",
       "km": "85 RB",
       "pajak": "Des 2026",
-      "status": "Cek Unit",
-      "hasil": "Cancel",
-      "keterangan": "Jual sendiri",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Cancel",
       "is_deal": false
     },
     {
@@ -960,9 +987,9 @@
       "harga_formatted": "Rp 350.000.000",
       "km": "45 RB",
       "pajak": "AGT 2026",
-      "status": "Cek Unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "tdk jd jual tp spk ke Reborn G AT",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -979,9 +1006,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "87 RB",
       "pajak": "Juni 2027",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "SPK Avanza G CVT",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -998,9 +1025,9 @@
       "harga_formatted": "Rp 475.000.000",
       "km": "55 RB",
       "pajak": "Des 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Lose ke showroom lain",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1017,9 +1044,9 @@
       "harga_formatted": "Rp 195.000.000",
       "km": "125 RB",
       "pajak": "Maret 2027",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Cancel jua",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1036,9 +1063,9 @@
       "harga_formatted": "Rp 165.000.000",
       "km": "90 rb",
       "pajak": "Jul 2026",
-      "status": "Cek unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual ke temen nya",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1055,9 +1082,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "35 RB",
       "pajak": "April 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "SPK YARIS CROSS",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1074,9 +1101,9 @@
       "harga_formatted": "Rp 165.000.000",
       "km": "105 rb",
       "pajak": "Mar 2026",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Kalah harga tapi SPK Veloz v hv",
+      "status": "Tidak",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1093,9 +1120,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "45 RB",
       "pajak": "Apr 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "SPK RAIZE GR T",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1112,9 +1139,9 @@
       "harga_formatted": "Rp 130.000.000",
       "km": "76 RB",
       "pajak": "Mei 2027",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual ke sodara nya",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1131,9 +1158,9 @@
       "harga_formatted": "Rp 180.000.000",
       "km": "45 RB",
       "pajak": "Mei 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "SPK VELOZ HV",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1150,9 +1177,9 @@
       "harga_formatted": "Rp 220.000.000",
       "km": "65 RB",
       "pajak": "Jun 2026",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "SPK VELOZ Q HV",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1169,9 +1196,9 @@
       "harga_formatted": "Rp 240.000.000",
       "km": "105 RB",
       "pajak": "Agt 2026",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual sendiri",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1188,9 +1215,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "78 RB",
       "pajak": "Mei 2027",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Mau coba jual sendiri",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1207,9 +1234,9 @@
       "harga_formatted": "Rp 390.000.000",
       "km": "80 RB",
       "pajak": "Jan2027",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Cancel jua",
+      "status": "Tidak",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1226,9 +1253,9 @@
       "harga_formatted": "Rp 225.000.000",
       "km": "42 RB",
       "pajak": "Agt 2027",
-      "status": "Cek Unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1245,9 +1272,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "108 RB",
       "pajak": "Mei 2027",
-      "status": "Cek unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1264,9 +1291,9 @@
       "harga_formatted": "Rp 380.000.000",
       "km": "85 RB",
       "pajak": "Mar 2027",
-      "status": "Cek unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1283,9 +1310,9 @@
       "harga_formatted": "Rp 170.000.000",
       "km": "25 RB",
       "pajak": "Des 2026",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "SPK ZENIX V HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1302,9 +1329,9 @@
       "harga_formatted": "Rp 215.000.000",
       "km": "45 RB",
       "pajak": "Okt 2026",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "SPK VELOZ Q HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1321,9 +1348,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "75 RB",
       "pajak": "Jun 27",
-      "status": "Masih nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Mau jual sendiri",
+      "status": "Tidak",
+      "hasil": "Masih nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1340,9 +1367,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "84 RB",
       "pajak": "Mei 2027",
-      "status": "Masih nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "tidak jadi jual",
+      "status": "Tidak",
+      "hasil": "Masih nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1359,9 +1386,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "48 RB",
       "pajak": "Sept 2026",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "SPK Yaris CROSS",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1378,9 +1405,9 @@
       "harga_formatted": "Rp 240.000.000",
       "km": "35 RB",
       "pajak": "Des 2026",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "SPK Veloz Q HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1397,9 +1424,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "23 RB",
       "pajak": "Feb 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "Tukar Innova 2.4 G AT",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1416,9 +1443,9 @@
       "harga_formatted": "Rp 185.000.000",
       "km": "48 RB",
       "pajak": "Jan 2027",
-      "status": "Masih nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah harga sama pedagang",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1435,9 +1462,9 @@
       "harga_formatted": "Rp 400.000.000",
       "km": "65 RB",
       "pajak": "Feb 2027",
-      "status": "Cek unit",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual ke sodara",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1454,9 +1481,9 @@
       "harga_formatted": "Rp 330.000.000",
       "km": "50 RB",
       "pajak": "Nov 2026",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "Tukar zenix v hv",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1473,9 +1500,9 @@
       "harga_formatted": "Rp 475.000.000",
       "km": "84 RB",
       "pajak": "Okt 2026",
-      "status": "Cek",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual sendiri SPK Fortuner",
+      "status": "Sudah",
+      "hasil": "Cek",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1492,9 +1519,9 @@
       "harga_formatted": "Rp 250.000.000",
       "km": "110 RB",
       "pajak": "Sept 2026",
-      "status": "Cek unit",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Lose ke pedagang luar",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1511,9 +1538,9 @@
       "harga_formatted": "Rp 225.000.000",
       "km": "70 RB",
       "pajak": "Des 2026",
-      "status": "Cek unit",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Kalah harga sama pedagang",
+      "status": "Tidak",
+      "hasil": "Cek unit",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1530,9 +1557,9 @@
       "harga_formatted": "Rp 165.000.000",
       "km": "40 RB",
       "pajak": "Mar 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "Ganti veloz q hv",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1549,9 +1576,9 @@
       "harga_formatted": "Rp 350.000.000",
       "km": "51 RB",
       "pajak": "Panjang 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Zenix Q HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1568,9 +1595,9 @@
       "harga_formatted": "Rp 255.000.000",
       "km": "11,757",
       "pajak": "Panjang 2027",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Cancel jual",
+      "status": "Tidak",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1587,9 +1614,9 @@
       "harga_formatted": "Rp 190.000.000",
       "km": "65 RB",
       "pajak": "Panjang 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT ke Zenix v hv",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1606,9 +1633,9 @@
       "harga_formatted": "Rp 180.000.000",
       "km": "80 RB",
       "pajak": "Mei 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah sm pedagang luar",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1625,9 +1652,9 @@
       "harga_formatted": "Rp 410.000.000",
       "km": "77 RB",
       "pajak": "Mei 2026",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "SPK Zenix Q HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1644,9 +1671,9 @@
       "harga_formatted": "Rp 320.000.000",
       "km": "140 RB",
       "pajak": "Panjang 2027",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "SPK zenox g hv",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1663,9 +1690,9 @@
       "harga_formatted": "Rp 125.000.000",
       "km": "17 RB",
       "pajak": "Panjang 2026",
-      "status": "Masih Nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "tidak jadi TT",
+      "status": "Tidak",
+      "hasil": "Masih Nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1682,9 +1709,9 @@
       "harga_formatted": "Rp 235.000.000",
       "km": "75 RB",
       "pajak": "Juni 2026",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Innova 2.4",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1701,9 +1728,9 @@
       "harga_formatted": "Rp 225.000.000",
       "km": "27 RB",
       "pajak": "Panjang 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Veloz Q HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1720,9 +1747,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "20 RB",
       "pajak": "Panjang 2027",
-      "status": "Masih Nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Coba jual ke temen",
+      "status": "Sudah",
+      "hasil": "Masih Nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1739,9 +1766,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "90 RB",
       "pajak": "Panjang 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Raize GR",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1758,9 +1785,9 @@
       "harga_formatted": "Rp 175.000.000",
       "km": "29 RB",
       "pajak": "Panjang 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Veloz HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1777,9 +1804,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "42 RB",
       "pajak": "Mei 2027",
-      "status": "Nego Harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah harga sama pedagang",
+      "status": "Tidak",
+      "hasil": "Nego Harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1796,9 +1823,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "82 RB",
       "pajak": "Panjang 2027",
-      "status": "Cek Unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "TT Veloz V HV",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1815,9 +1842,9 @@
       "harga_formatted": "Rp 410.000.000",
       "km": "56 rb",
       "pajak": "Jan 2027",
-      "status": "Cek Unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Ga jadi jual",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1834,9 +1861,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "40 RB",
       "pajak": "Panjang 2027",
-      "status": "Cek Unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual sendiri",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1853,9 +1880,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "36 RB",
       "pajak": "Feb 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Innova 2.4 G AT",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1872,9 +1899,9 @@
       "harga_formatted": "Rp 120.000.000",
       "km": "18 RB",
       "pajak": "Mar 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Agya G Stylix",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1891,9 +1918,9 @@
       "harga_formatted": "Rp 100.000.000",
       "km": "146 RB",
       "pajak": "ON",
-      "status": "Cek Unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "jual sendiri aja",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1910,9 +1937,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "108",
       "pajak": "Jun 2027",
-      "status": "Cek Unit",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual sendiri SPK Veloz hv",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1929,9 +1956,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "64 RB",
       "pajak": "Apr 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT ke Reborn 2.4 G AT",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -1948,9 +1975,9 @@
       "harga_formatted": "Rp 146.000.000",
       "km": "25 RB",
       "pajak": "Mei 2027",
-      "status": "Cek Unit",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "Cek Unit",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1967,9 +1994,9 @@
       "harga_formatted": "Rp 310.000.000",
       "km": "6O RB",
       "pajak": "Jun 2027",
-      "status": "Nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Coba jual ke pemakai",
+      "status": "Sudah",
+      "hasil": "Nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -1986,9 +2013,9 @@
       "harga_formatted": "Rp 425.500.000",
       "km": "30 RB",
       "pajak": "Des 2026",
-      "status": "Masih belum masuk",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah harga sm showroom",
+      "status": "Sudah",
+      "hasil": "Masih belum masuk",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2005,9 +2032,9 @@
       "harga_formatted": "Rp 350.000.000",
       "km": "10 RB",
       "pajak": "AGT 2026",
-      "status": "Nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual sendiri",
+      "status": "Tidak",
+      "hasil": "Nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2024,9 +2051,9 @@
       "harga_formatted": "Rp 215.000.000",
       "km": "125 RB",
       "pajak": "Juni 2027",
-      "status": "Nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Tidak",
+      "hasil": "Nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2043,9 +2070,9 @@
       "harga_formatted": "Rp 225.000.000",
       "km": "65 RB",
       "pajak": "Des 2026",
-      "status": "Masih belum masuk",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual sendiri TT Veloz",
+      "status": "Sudah",
+      "hasil": "Masih belum masuk",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2062,9 +2089,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "120 RB",
       "pajak": "Maret 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "TT Reborn g at",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2081,9 +2108,9 @@
       "harga_formatted": "Rp 220.000.000",
       "km": "125 RB",
       "pajak": "Juni 2027",
-      "status": "Masih belum masuk",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Tidak",
+      "hasil": "Masih belum masuk",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2100,9 +2127,9 @@
       "harga_formatted": "Rp 140.000.000",
       "km": "30 RB",
       "pajak": "April 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "TT AGYA STYLIX",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2119,9 +2146,9 @@
       "harga_formatted": "Rp 85.000.000",
       "km": "120 RB",
       "pajak": "Mar 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "TT RAIZE G 1.2",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2138,9 +2165,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "50 RB",
       "pajak": "Apr 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Coba jual ke pemakai",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2157,9 +2184,9 @@
       "harga_formatted": "Rp 110.000.000",
       "km": "68 RB",
       "pajak": "Jul 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "TT Raize G 1.2",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2176,9 +2203,9 @@
       "harga_formatted": "Rp 220.000.000",
       "km": "120 RB",
       "pajak": "Jul 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Kalah harga sm showroom",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2195,9 +2222,9 @@
       "harga_formatted": "Rp 125.000.000",
       "km": "25 RB",
       "pajak": "Mei 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "TT Avanza G CVT",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2214,9 +2241,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "45 RB",
       "pajak": "Jun 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Coba jual ke pemakai",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2233,9 +2260,9 @@
       "harga_formatted": "Rp 195.000.000",
       "km": "55 RB",
       "pajak": "Jul 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual sendiri TT Avanza G CVT",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2252,9 +2279,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "42 RB",
       "pajak": "Sept 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual sendiri TT Calya g at",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2271,9 +2298,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "31 Rb",
       "pajak": "Juli 2027",
-      "status": "Masih nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Tidak jadi",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2290,9 +2317,9 @@
       "harga_formatted": "Rp 125.000.000",
       "km": "115 Rb",
       "pajak": "Apr 2027",
-      "status": "Cek unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual sendiri TT Calya g mt",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2309,9 +2336,9 @@
       "harga_formatted": "Rp 480.000.000",
       "km": "126 Rb",
       "pajak": "Des 26",
-      "status": "Masih nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah harga sm showroom",
+      "status": "Tidak",
+      "hasil": "Masih nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2328,9 +2355,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "8 Rb",
       "pajak": "Okt 26",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Avanza G MT",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2347,9 +2374,9 @@
       "harga_formatted": "Rp 205.000.000",
       "km": "40 Rb",
       "pajak": "Okt 26",
-      "status": "Cek unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2366,9 +2393,9 @@
       "harga_formatted": "Rp 245.000.000",
       "km": "28 Rb",
       "pajak": "Jun 27",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Zenix Q HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2385,9 +2412,9 @@
       "harga_formatted": "Rp 110.000.000",
       "km": "90 Rb",
       "pajak": "Sept 2027",
-      "status": "Masih nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "TT Raize G 1.2 Jual sendiri bekasnya",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2404,9 +2431,9 @@
       "harga_formatted": "Rp 140.000.000",
       "km": "40 Rb",
       "pajak": "Sept 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Zenix V HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2423,9 +2450,9 @@
       "harga_formatted": "Rp 170.000.000",
       "km": "30 Rb",
       "pajak": "Des 2026",
-      "status": "Masih nego",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual ke temen TT Calya g at",
+      "status": "Tidak",
+      "hasil": "Masih nego",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2442,9 +2469,9 @@
       "harga_formatted": "Rp 230.000.000",
       "km": "18 Rb",
       "pajak": "Agt 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Avanza G CVT",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2461,9 +2488,9 @@
       "harga_formatted": "Rp 190.000.000",
       "km": "40 Rb",
       "pajak": "Jul 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Yaris cross",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2480,9 +2507,9 @@
       "harga_formatted": "Rp 100.000.000",
       "km": "150 Rb",
       "pajak": "Mei 2027",
-      "status": "Cek unit",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual sendiri TT Veloz q hv",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2499,9 +2526,9 @@
       "harga_formatted": "Rp 195.000.000",
       "km": "43 Rb",
       "pajak": "Nov 2026",
-      "status": "Nego harga",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "Nego harga",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2518,9 +2545,9 @@
       "harga_formatted": "Rp 500.000.000",
       "km": "55 RB",
       "pajak": "Okt 2026",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2537,9 +2564,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "155 Rb",
       "pajak": "Sept 2027",
-      "status": "Cek unit",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Mau jual ke pemakai",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2556,9 +2583,9 @@
       "harga_formatted": "Rp 180.000.000",
       "km": "170 Rb",
       "pajak": "Okt 26",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual sendiri",
+      "status": "Tidak",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2575,9 +2602,9 @@
       "harga_formatted": "Rp 135.000.000",
       "km": "54 Rb",
       "pajak": "Jan 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Kalah harga sm showroom",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2594,9 +2621,9 @@
       "harga_formatted": "Rp 140.000.000",
       "km": "40 Rb",
       "pajak": "Sept",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT RAIZE GR",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2613,9 +2640,9 @@
       "harga_formatted": "Rp 115.000.000",
       "km": "57 Rb",
       "pajak": "Agustus",
-      "status": "Masih nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Coba jual sendiri",
+      "status": "Sudah",
+      "hasil": "Masih nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2632,9 +2659,9 @@
       "harga_formatted": "Rp 105.000.000",
       "km": "125 RB",
       "pajak": "Mei",
-      "status": "Masih nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah sama showroom",
+      "status": "Sudah",
+      "hasil": "Masih nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2651,9 +2678,9 @@
       "harga_formatted": "Rp 800.000.000",
       "km": "29 Rb",
       "pajak": "April",
-      "status": "Masih nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Coba jual sendiri ke pemakai",
+      "status": "Sudah",
+      "hasil": "Masih nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2670,9 +2697,9 @@
       "harga_formatted": "Rp 178.000.000",
       "km": "40 Rb",
       "pajak": "Agustus",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT VELOZ V HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2689,9 +2716,9 @@
       "harga_formatted": "Rp 170.000.000",
       "km": "14 Rb",
       "pajak": "July",
-      "status": "Selisih tidak masuk",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual sendiri TT Avanza g cvt",
+      "status": "Tidak",
+      "hasil": "Selisih tidak masuk",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2708,9 +2735,9 @@
       "harga_formatted": "Rp 115.000.000",
       "km": "70 Rb",
       "pajak": "Jun",
-      "status": "masih nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "masih nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2727,9 +2754,9 @@
       "harga_formatted": "Rp 400.000.000",
       "km": "16 Rb",
       "pajak": "Maret",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Fortuner GR 4X4",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2746,9 +2773,9 @@
       "harga_formatted": "Rp 70.000.000",
       "km": "200 Rb",
       "pajak": "Mei",
-      "status": "Selisih tidak masuk",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah sama showroom",
+      "status": "Tidak",
+      "hasil": "Selisih tidak masuk",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2765,9 +2792,9 @@
       "harga_formatted": "Rp 100.000.000",
       "km": "170 Rb",
       "pajak": "Aprl",
-      "status": "Selisih tidak masuk",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah sama showroom",
+      "status": "Sudah",
+      "hasil": "Selisih tidak masuk",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2784,9 +2811,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "147 Rb",
       "pajak": "Mei",
-      "status": "masih nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Tiadk jadi jual",
+      "status": "Sudah",
+      "hasil": "masih nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2803,9 +2830,9 @@
       "harga_formatted": "Rp 110.000.000",
       "km": "116 Rb",
       "pajak": "Mei",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Avanza E CVT",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2822,9 +2849,9 @@
       "harga_formatted": "Rp 120.000.000",
       "km": "9 Rb",
       "pajak": "Jun",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Avanza G MT",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2841,9 +2868,9 @@
       "harga_formatted": "Rp 360.000.000",
       "km": "6 Rb",
       "pajak": "July",
-      "status": "Selisih tidak masuk",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual sendiri",
+      "status": "Tidak",
+      "hasil": "Selisih tidak masuk",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2860,9 +2887,9 @@
       "harga_formatted": "Rp 750.000.000",
       "km": "50 Rb",
       "pajak": "July",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT Alphard G HV",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -2879,9 +2906,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "45 Rb",
       "pajak": "Jun",
-      "status": "Selisih tidak masuk",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Tidak",
+      "hasil": "Selisih tidak masuk",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2898,9 +2925,9 @@
       "harga_formatted": "Rp 250.000.000",
       "km": "65 RB",
       "pajak": "Jun 2027",
-      "status": "masih nego harga",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Coba jual sendiri",
+      "status": "Sudah",
+      "hasil": "masih nego harga",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2917,9 +2944,9 @@
       "harga_formatted": "Rp 165.000.000",
       "km": "85 rb",
       "pajak": "Mar 2027",
-      "status": "Nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Coba jual sendiri",
+      "status": "Sudah",
+      "hasil": "Nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2936,9 +2963,9 @@
       "harga_formatted": "Rp 115.000.000",
       "km": "65 RB",
       "pajak": "Des 2026",
-      "status": "Nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual sendiri TT Calya g at",
+      "status": "Sudah",
+      "hasil": "Nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2955,17 +2982,17 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "34 RB",
       "pajak": "Nov 2027",
-      "status": "Nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah sama showroom",
+      "status": "Tidak",
+      "hasil": "Nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
       "id": 145,
       "bulan": "November",
       "sales": "Indah",
-      "spv": "ALVIN",
-      "spv_display": "Pak Alvin",
+      "spv": "RYAN",
+      "spv_display": "Pak Ryan",
       "merk": "TOYOTA",
       "type": "Raize 1.2 G CVT",
       "tahun": "2022",
@@ -2974,9 +3001,9 @@
       "harga_formatted": "Rp 175.000.000",
       "km": "36 RB",
       "pajak": "Jul 2027",
-      "status": "Nego harga",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "Nego harga",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -2993,9 +3020,9 @@
       "harga_formatted": "Rp 235.000.000",
       "km": "55 RB",
       "pajak": "Okt 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "TT Veloz Q TSS",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -3012,9 +3039,9 @@
       "harga_formatted": "Rp 285.000.000",
       "km": "75 RB",
       "pajak": "Apr 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "TT Zenix Q HV",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -3031,9 +3058,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "95 RB",
       "pajak": "Mar 2027",
-      "status": "Masih belum masuk",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Jual sendiri ke sodara",
+      "status": "Sudah",
+      "hasil": "Masih belum masuk",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -3050,9 +3077,9 @@
       "harga_formatted": "Rp 195.000.000",
       "km": "38 RB",
       "pajak": "Mei 2027",
-      "status": "Cek unit",
-      "hasil": "Harge Tidak Masuk",
-      "keterangan": "Kalah sama showroom",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harge Tidak Masuk",
       "is_deal": false
     },
     {
@@ -3069,9 +3096,9 @@
       "harga_formatted": "Rp 80.000.000",
       "km": "125 rb",
       "pajak": "Jun 2027",
-      "status": "Cek unit",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "Cek unit",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -3088,9 +3115,9 @@
       "harga_formatted": "Rp 250.000.000",
       "km": "60 RB",
       "pajak": "Apr 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual sendiri TT Zenix V HV",
+      "status": "Tidak",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -3107,9 +3134,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "45 RB",
       "pajak": "Jul 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "TT Avanza G CVT",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -3126,9 +3153,9 @@
       "harga_formatted": "Rp 180.000.000",
       "km": "99 RB",
       "pajak": "Jun 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Kalah sama showroom",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -3145,15 +3172,15 @@
       "harga_formatted": "Rp 175.000.000",
       "km": "47 rb",
       "pajak": "Feb 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
       "id": 155,
       "bulan": "November",
-      "sales": "Rizki",
+      "sales": "Fadil",
       "spv": "ALVIN",
       "spv_display": "Pak Alvin",
       "merk": "NISSAN",
@@ -3164,9 +3191,9 @@
       "harga_formatted": "Rp 90.000.000",
       "km": "55 rb",
       "pajak": "Sept 2027",
-      "status": "DEAL",
-      "hasil": "Deal",
-      "keterangan": "TT ke Agya G CVT",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
       "is_deal": true
     },
     {
@@ -3183,9 +3210,9 @@
       "harga_formatted": "Rp 235.000.000",
       "km": "82 RB",
       "pajak": "Jul 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Jual sendiri TT Avanza G CVT",
+      "status": "Tidak",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -3202,9 +3229,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "42 RB",
       "pajak": "Sept 2027",
-      "status": "Masih nego",
-      "hasil": "Harga Tidak Masuk",
-      "keterangan": "Tidak jadi jual",
+      "status": "Tidak",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
       "is_deal": false
     },
     {
@@ -3221,10 +3248,162 @@
       "harga_formatted": "Rp 219.000.000",
       "km": "50 RB",
       "pajak": "Agt 2027",
-      "status": "Deal",
+      "status": "Sudah",
       "hasil": "Deal",
-      "keterangan": "TT ke Avanza G CVT",
+      "keterangan": "Deal",
       "is_deal": true
+    },
+    {
+      "id": 159,
+      "bulan": "November",
+      "sales": "Revaldo",
+      "spv": "ALVIN",
+      "spv_display": "Pak Alvin",
+      "merk": "HONDA",
+      "type": "Jazz",
+      "tahun": "2012",
+      "warna": "Gray",
+      "harga": 80000000,
+      "harga_formatted": "Rp 80.000.000",
+      "km": "120 RB",
+      "pajak": "Jul 2027",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
+      "is_deal": true
+    },
+    {
+      "id": 160,
+      "bulan": "November",
+      "sales": "Rahma",
+      "spv": "RYAN",
+      "spv_display": "Pak Ryan",
+      "merk": "TOYOTA",
+      "type": "Avanza E MT",
+      "tahun": "2018",
+      "warna": "Hitam",
+      "harga": 130000000,
+      "harga_formatted": "Rp 130.000.000",
+      "km": "75 RB",
+      "pajak": "Agt 2027",
+      "status": "Tidak",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
+      "is_deal": false
+    },
+    {
+      "id": 161,
+      "bulan": "November",
+      "sales": "Topik",
+      "spv": "ALVIN",
+      "spv_display": "Pak Alvin",
+      "merk": "TOYOTA",
+      "type": "Rush GR MT",
+      "tahun": "2019",
+      "warna": "Hitam",
+      "harga": 163000000,
+      "harga_formatted": "Rp 163.000.000",
+      "km": "65 RB",
+      "pajak": "Mar 2027",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
+      "is_deal": true
+    },
+    {
+      "id": 162,
+      "bulan": "November",
+      "sales": "Reza",
+      "spv": "RYAN",
+      "spv_display": "Pak Ryan",
+      "merk": "DAIHATSU",
+      "type": "Xenia R",
+      "tahun": "2020",
+      "warna": "Hitam",
+      "harga": 150000000,
+      "harga_formatted": "Rp 150.000.000",
+      "km": "90 RB",
+      "pajak": "Jul 2027",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harga Tidak Masuk",
+      "is_deal": false
+    },
+    {
+      "id": 163,
+      "bulan": "November",
+      "sales": "Fadil",
+      "spv": "ALVIN",
+      "spv_display": "Pak Alvin",
+      "merk": "TOYOTA",
+      "type": "Zenix V HV",
+      "tahun": "2025",
+      "warna": "Putih",
+      "harga": 350000000,
+      "harga_formatted": "Rp 350.000.000",
+      "km": "55 rb",
+      "pajak": "Feb 2027",
+      "status": "Sudah",
+      "hasil": "DEAL",
+      "keterangan": "Deal",
+      "is_deal": true
+    },
+    {
+      "id": 164,
+      "bulan": "Desember",
+      "sales": "Fadil",
+      "spv": "ALVIN",
+      "spv_display": "Pak Alvin",
+      "merk": "HYUNDAI",
+      "type": "Stargazer Prime",
+      "tahun": "2023",
+      "warna": "Putih",
+      "harga": 200000000,
+      "harga_formatted": "Rp 200.000.000",
+      "km": "50 RB",
+      "pajak": "Sept 2027",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harge Tidak Masuk",
+      "is_deal": false
+    },
+    {
+      "id": 165,
+      "bulan": "Desember",
+      "sales": "Jajang",
+      "spv": "RYAN",
+      "spv_display": "Pak Ryan",
+      "merk": "TOYOTA",
+      "type": "Calya g mt",
+      "tahun": "2022",
+      "warna": "Hitam",
+      "harga": 135000000,
+      "harga_formatted": "Rp 135.000.000",
+      "km": "80 RB",
+      "pajak": "Agt 2027",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harge Tidak Masuk",
+      "is_deal": false
+    },
+    {
+      "id": 166,
+      "bulan": "Desember",
+      "sales": "Topik",
+      "spv": "ALVIN",
+      "spv_display": "Pak Alvin",
+      "merk": "HONDA",
+      "type": "Mobilio E CVT",
+      "tahun": "2016",
+      "warna": "Silver",
+      "harga": 140000000,
+      "harga_formatted": "Rp 140.000.000",
+      "km": "100 RB",
+      "pajak": "Jan 2027",
+      "status": "Sudah",
+      "hasil": "Masih nego",
+      "keterangan": "Harge Tidak Masuk",
+      "is_deal": false
     }
   ]
 }

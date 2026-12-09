@@ -3,7 +3,7 @@
     "source": "Google Spreadsheet Live (9_ONE_ACCOUNT_ID)",
     "sheet_id": "1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4",
     "gid": "1065438983",
-    "last_updated": "2026-12-02T06:40:35.379Z",
+    "last_updated": "2026-12-09T02:26:06.284Z",
     "total_records": 763
   },
   "summary": {
@@ -14,10 +14,10 @@
   },
   "monthly": {
     "Jan": {
-      "total_delivery": 106,
-      "registered": 76,
-      "pending": 30,
-      "rate_percent": 71.7
+      "total_delivery": 37,
+      "registered": 9,
+      "pending": 28,
+      "rate_percent": 24.3
     },
     "Feb": {
       "total_delivery": 87,
@@ -54,6 +54,12 @@
       "registered": 71,
       "pending": 5,
       "rate_percent": 93.4
+    },
+    "Aug": {
+      "total_delivery": 69,
+      "registered": 67,
+      "pending": 2,
+      "rate_percent": 97.1
     },
     "Sep": {
       "total_delivery": 90,
@@ -6343,7 +6349,7 @@
     },
     {
       "id": "483",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0087",
       "spk": "KC-26-000492",
       "chassis": "MHFAA8GS1T0938377",
@@ -6356,7 +6362,7 @@
     },
     {
       "id": "484",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0086",
       "spk": "KC-26-000549",
       "chassis": "JTF2A9CP2T6014753",
@@ -6369,7 +6375,7 @@
     },
     {
       "id": "485",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0063",
       "spk": "KC-26-000457",
       "chassis": "MHFJB8EM7T1199074",
@@ -6382,7 +6388,7 @@
     },
     {
       "id": "486",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0085",
       "spk": "KC-26-000534",
       "chassis": "MHKE8FB3JTK122298",
@@ -6395,7 +6401,7 @@
     },
     {
       "id": "487",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0001",
       "spk": "KC-26-000536",
       "chassis": "MHKA6GJ6JTJ231132",
@@ -6408,7 +6414,7 @@
     },
     {
       "id": "488",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0081",
       "spk": "KC-26-000474",
       "chassis": "MR0AC9EA7T0101009",
@@ -6421,7 +6427,7 @@
     },
     {
       "id": "489",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0005",
       "spk": "KC-26-000537",
       "chassis": "MHFAA8GS3T0937053",
@@ -6434,7 +6440,7 @@
     },
     {
       "id": "490",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0004",
       "spk": "KC-26-000506",
       "chassis": "MHFJB8EMXT1199733",
@@ -6447,7 +6453,7 @@
     },
     {
       "id": "491",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0003",
       "spk": "KC-26-000450",
       "chassis": "MHFBA3FS1T1176610",
@@ -6460,7 +6466,7 @@
     },
     {
       "id": "492",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0082",
       "spk": "KC-26-000483",
       "chassis": "MHKA6GK6JTJ092789",
@@ -6473,7 +6479,7 @@
     },
     {
       "id": "493",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0006",
       "spk": "KC-26-000563",
       "chassis": "MHKE8FB3JTK123034",
@@ -6486,7 +6492,7 @@
     },
     {
       "id": "494",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0065",
       "spk": "KC-26-000530",
       "chassis": "MHFJB8EM6T1198997",
@@ -6499,7 +6505,7 @@
     },
     {
       "id": "495",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0002",
       "spk": "KC-26-000526",
       "chassis": "JTF2A9CP2T6014770",
@@ -6512,7 +6518,7 @@
     },
     {
       "id": "496",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0008",
       "spk": "KC-26-000472",
       "chassis": "MHKA6GK6JTJ092913",
@@ -6525,7 +6531,7 @@
     },
     {
       "id": "497",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0007",
       "spk": "KC-26-000521",
       "chassis": "MHFA71BY6T0009402",
@@ -6538,7 +6544,7 @@
     },
     {
       "id": "498",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0010",
       "spk": "KC-26-000541",
       "chassis": "MHKAA1BA3TJ195366",
@@ -6551,7 +6557,7 @@
     },
     {
       "id": "499",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0015",
       "spk": "KC-26-000539",
       "chassis": "MHKAB1BA6TJ172984",
@@ -6564,7 +6570,7 @@
     },
     {
       "id": "500",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0066",
       "spk": "KC-26-000491",
       "chassis": "MHFAA8GS1T0938170",
@@ -6577,7 +6583,7 @@
     },
     {
       "id": "501",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0018",
       "spk": "KC-26-000400",
       "chassis": "MHKE8FA2JTK026366",
@@ -6590,7 +6596,7 @@
     },
     {
       "id": "502",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0019",
       "spk": "KC-26-000395",
       "chassis": "MHKE8FA2JTK026418",
@@ -6603,7 +6609,7 @@
     },
     {
       "id": "503",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0020",
       "spk": "KC-26-000301",
       "chassis": "MHKE8FA2JTK026463",
@@ -6616,7 +6622,7 @@
     },
     {
       "id": "504",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0021",
       "spk": "KC-26-000599",
       "chassis": "MHKAB1BY1TJ025369",
@@ -6629,7 +6635,7 @@
     },
     {
       "id": "505",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2607-0072",
       "spk": "KC-26-000408",
       "chassis": "MHFJB8EM2T1199080",
@@ -6642,7 +6648,7 @@
     },
     {
       "id": "506",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0024",
       "spk": "KC-26-000569",
       "chassis": "MHKAB1BY8TJ024509",
@@ -6655,7 +6661,7 @@
     },
     {
       "id": "507",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0019",
       "spk": "KC-26-000550",
       "chassis": "MHFABBAA4T0475113",
@@ -6668,7 +6674,7 @@
     },
     {
       "id": "508",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0022",
       "spk": "KC-26-000567",
       "chassis": "MHFABAAAXT0056533",
@@ -6681,7 +6687,7 @@
     },
     {
       "id": "509",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0018",
       "spk": "KC-26-000544",
       "chassis": "JTF2A9CP4T6014771",
@@ -6694,7 +6700,7 @@
     },
     {
       "id": "510",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0026",
       "spk": "KC-26-000580",
       "chassis": "MHKA6GJ6JTJ231978",
@@ -6707,7 +6713,7 @@
     },
     {
       "id": "511",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0016",
       "spk": "KC-26-000562",
       "chassis": "MR0AWAAA2T0844515",
@@ -6720,7 +6726,7 @@
     },
     {
       "id": "512",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0025",
       "spk": "KC-26-000581",
       "chassis": "MHFJB8EM1T1194811",
@@ -6733,7 +6739,7 @@
     },
     {
       "id": "513",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0011",
       "spk": "KC-26-000556",
       "chassis": "MHKA6GJ6JTJ230585",
@@ -6746,7 +6752,7 @@
     },
     {
       "id": "514",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0012",
       "spk": "KC-26-000269",
       "chassis": "MHKAB1BY9TJ024924",
@@ -6759,7 +6765,7 @@
     },
     {
       "id": "515",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0027",
       "spk": "KC-26-000520",
       "chassis": "MR0HA3AV5T1004329",
@@ -6772,7 +6778,7 @@
     },
     {
       "id": "516",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0028",
       "spk": "KC-26-000485",
       "chassis": "MHKA6GJ6JTJ231975",
@@ -6785,7 +6791,7 @@
     },
     {
       "id": "517",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0029",
       "spk": "KC-26-000606",
       "chassis": "MHKAA1BA5TJ196793",
@@ -6798,7 +6804,7 @@
     },
     {
       "id": "518",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0031",
       "spk": "KC-26-000548",
       "chassis": "MHKA6GK6JTJ093307",
@@ -6811,7 +6817,7 @@
     },
     {
       "id": "519",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0030",
       "spk": "KC-26-000604",
       "chassis": "MHKA6GJ6JTJ232085",
@@ -6824,7 +6830,7 @@
     },
     {
       "id": "520",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0034",
       "spk": "KC-26-000608",
       "chassis": "MHKAB1BA1TJ175727",
@@ -6837,7 +6843,7 @@
     },
     {
       "id": "521",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0017",
       "spk": "KC-26-000430",
       "chassis": "MHKE8FA3JTK146897",
@@ -6850,7 +6856,7 @@
     },
     {
       "id": "522",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0035",
       "spk": "KC-26-000616",
       "chassis": "MHFJB8EM1T1203930",
@@ -6863,7 +6869,7 @@
     },
     {
       "id": "523",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0037",
       "spk": "KC-26-000662",
       "chassis": "JTF2A9CP7T6015297",
@@ -6876,7 +6882,7 @@
     },
     {
       "id": "524",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0040",
       "spk": "KC-26-000551",
       "chassis": "MHKAA1BY8TJ020205",
@@ -6889,7 +6895,7 @@
     },
     {
       "id": "525",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0049",
       "spk": "KC-26-000649",
       "chassis": "MHFA71BY7T0015242",
@@ -6902,7 +6908,7 @@
     },
     {
       "id": "526",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0048",
       "spk": "KC-26-000646",
       "chassis": "MHFJB8EM8T1204069",
@@ -6915,7 +6921,7 @@
     },
     {
       "id": "527",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0046",
       "spk": "KC-26-000637",
       "chassis": "MHKE8FA3JTK148637",
@@ -6928,7 +6934,7 @@
     },
     {
       "id": "528",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0041",
       "spk": "KC-26-000636",
       "chassis": "MHFA71BY7T0011661",
@@ -6941,7 +6947,7 @@
     },
     {
       "id": "529",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0009",
       "spk": "KC-26-000561",
       "chassis": "MHFJB8EM6T1199101",
@@ -6954,7 +6960,7 @@
     },
     {
       "id": "530",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0043",
       "spk": "KC-26-000576",
       "chassis": "MHFABAAA2T0056901",
@@ -6967,7 +6973,7 @@
     },
     {
       "id": "531",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0056",
       "spk": "KC-26-000621",
       "chassis": "MHKA6GJ6JTJ232105",
@@ -6980,7 +6986,7 @@
     },
     {
       "id": "532",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0054",
       "spk": "KC-26-000558",
       "chassis": "MHKA6GJ6JTJ232050",
@@ -6993,7 +6999,7 @@
     },
     {
       "id": "533",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0052",
       "spk": "KC-26-000652",
       "chassis": "MHFA71BY5T0011156",
@@ -7006,7 +7012,7 @@
     },
     {
       "id": "534",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0057",
       "spk": "KC-26-000645",
       "chassis": "MHKAB1BY6TJ026095",
@@ -7019,7 +7025,7 @@
     },
     {
       "id": "535",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0058",
       "spk": "KC-26-000644",
       "chassis": "MHFJB8EM1T1203992",
@@ -7032,7 +7038,7 @@
     },
     {
       "id": "536",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0039",
       "spk": "KC-26-000624",
       "chassis": "MHFJB8EM6T1199888",
@@ -7045,7 +7051,7 @@
     },
     {
       "id": "537",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0038",
       "spk": "KC-26-000618",
       "chassis": "MHKA6GJ6JTJ232479",
@@ -7058,7 +7064,7 @@
     },
     {
       "id": "538",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0059",
       "spk": "KC-26-000630",
       "chassis": "MHKAB1BY9TJ026768",
@@ -7071,7 +7077,7 @@
     },
     {
       "id": "539",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0047",
       "spk": "KC-26-000602",
       "chassis": "MHKAB1BY2TJ026403",
@@ -7084,7 +7090,7 @@
     },
     {
       "id": "540",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0061",
       "spk": "KC-26-000656",
       "chassis": "MR0HA3AV9T1004933",
@@ -7097,7 +7103,7 @@
     },
     {
       "id": "541",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0032",
       "spk": "KC-26-000620",
       "chassis": "MR0EA8AR5T0750577",
@@ -7110,7 +7116,7 @@
     },
     {
       "id": "542",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0044",
       "spk": "KC-26-000600",
       "chassis": "MHFABAAA1T0056405",
@@ -7123,7 +7129,7 @@
     },
     {
       "id": "543",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0036",
       "spk": "KC-26-000638",
       "chassis": "JTF2A9CP5T6014925",
@@ -7136,7 +7142,7 @@
     },
     {
       "id": "544",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0033",
       "spk": "KC-26-000578",
       "chassis": "MHKA6GK6JTJ093258",
@@ -7149,7 +7155,7 @@
     },
     {
       "id": "545",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0045",
       "spk": "KC-26-000629",
       "chassis": "MHKAB1BC0TJ090962",
@@ -7162,7 +7168,7 @@
     },
     {
       "id": "546",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0020",
       "spk": "KC-26-000498",
       "chassis": "MHKA6GJ6JTJ231845",
@@ -7175,7 +7181,7 @@
     },
     {
       "id": "547",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0064",
       "spk": "KC-26-000666",
       "chassis": "JTFST22P4T0056122",
@@ -7188,7 +7194,7 @@
     },
     {
       "id": "548",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0069",
       "spk": "KC-26-000672",
       "chassis": "JTFST22P3T0056211",
@@ -7201,7 +7207,7 @@
     },
     {
       "id": "549",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0055",
       "spk": "KC-26-000613",
       "chassis": "MHFJB8EM8T1188603",
@@ -7214,7 +7220,7 @@
     },
     {
       "id": "550",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0068",
       "spk": "KC-26-000639",
       "chassis": "MHFABAAAXT0056984",
@@ -7227,7 +7233,7 @@
     },
     {
       "id": "551",
-      "month": "Jan",
+      "month": "Aug",
       "vdo": "146VDO2608-0066",
       "spk": "KC-26-000632",
       "chassis": "MHKAB1BY5TJ025987",
