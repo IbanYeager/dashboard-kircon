@@ -2956,14 +2956,13 @@
       charts.modelsDoughnut = createHorizontalComparisonBar(ctxModelDoughnut, hybridLabels, hybridActual, hybridTarget, '#2563eb');
     }
 
-    // 2. PMA (Primary Market Area) & Others vs Target (Dinamis mengikuti filter + Summary 2026)
-    const pmaLabels = ['KOTA BANDUNG', 'KAB. BANDUNG', 'KAB. BANDUNG BARAT', 'KOTA CIMAHI', 'OTHERS (LUAR PMA)'];
+    // 2. PMA (Primary Market Area) vs Target (Dinamis mengikuti filter + Summary 2026)
+    const pmaLabels = ['KOTA BANDUNG', 'KAB. BANDUNG', 'KAB. BANDUNG BARAT', 'KOTA CIMAHI'];
     const pmaMap = {
       'KOTA BANDUNG': 0,
       'KAB. BANDUNG': 0,
       'KAB. BANDUNG BARAT': 0,
-      'KOTA CIMAHI': 0,
-      'OTHERS (LUAR PMA)': 0
+      'KOTA CIMAHI': 0
     };
     const classifyPmaCity = (t) => {
       const oc = (t.owner_city || t.city || '').toUpperCase().trim();
@@ -2971,35 +2970,39 @@
       if (oc.includes('KAB. BANDUNG BARAT')) return 'KAB. BANDUNG BARAT';
       if (oc.includes('KAB. BANDUNG')) return 'KAB. BANDUNG';
       if (oc.includes('CIMAHI')) return 'KOTA CIMAHI';
-      return 'OTHERS (LUAR PMA)';
+      return null;
     };
+    let totalAllUnitsPmaCheck = 0;
     txs.forEach(t => {
       const q = (t.qty !== undefined ? t.qty : 1);
-      pmaMap[classifyPmaCity(t)] += q;
+      totalAllUnitsPmaCheck += q;
+      const pmaCity = classifyPmaCity(t);
+      if (pmaCity) pmaMap[pmaCity] += q;
     });
 
     let baseFoaTargets = [
       (s26 && s26.targetFoaUnits) || 556,
-      75, 35, 15, 24
+      75, 35, 15
     ];
     if (spvCode === 'FERYANTO') {
-      baseFoaTargets = [(s26 && s26.spvs?.FERYANTO?.foaTarget) || 233, 30, 14, 6, 10];
+      baseFoaTargets = [(s26 && s26.spvs?.FERYANTO?.foaTarget) || 233, 30, 14, 6];
     } else if (spvCode === 'ALVIN') {
-      baseFoaTargets = [(s26 && s26.spvs?.ALVIN?.foaTarget) || 167, 25, 12, 5, 8];
+      baseFoaTargets = [(s26 && s26.spvs?.ALVIN?.foaTarget) || 167, 25, 12, 5];
     } else if (spvCode === 'RIVA') {
-      baseFoaTargets = [(s26 && s26.spvs?.RIVA?.foaTarget) || 156, 20, 9, 4, 6];
+      baseFoaTargets = [(s26 && s26.spvs?.RIVA?.foaTarget) || 156, 20, 9, 4];
     }
 
     const foaTarget = baseFoaTargets.map(v => Math.max(1, Math.round(v * ytdPeriodScale)));
-    const tgtBandung = foaTarget[0];
     const pmaActual = pmaLabels.map(l => pmaMap[l]);
     const bandungAct = pmaMap['KOTA BANDUNG'];
-    const bandungAchPct = tgtBandung > 0 ? ((bandungAct / tgtBandung) * 100).toFixed(1) : '100.0';
+    const pmaCoreAct = pmaActual.reduce((a, b) => a + b, 0);
+    const pmaCoreTgt = foaTarget.reduce((a, b) => a + b, 0);
+    const pmaCorePct = pmaCoreTgt > 0 ? ((pmaCoreAct / pmaCoreTgt) * 100).toFixed(1) : '100.0';
 
     const totalCustAreaEl = document.getElementById('total-cust-area-badge');
     if (totalCustAreaEl) {
-      totalCustAreaEl.textContent = `${formatNum(bandungAct)} / ${formatNum(tgtBandung)} Unit (${bandungAchPct}%)`;
-      totalCustAreaEl.className = bandungAct >= tgtBandung ? 'chart-badge-total green' : 'chart-badge-total';
+      totalCustAreaEl.textContent = `${formatNum(pmaCoreAct)} / ${formatNum(pmaCoreTgt)} Unit (${pmaCorePct}%)`;
+      totalCustAreaEl.className = pmaCoreAct >= pmaCoreTgt ? 'chart-badge-total green' : 'chart-badge-total';
     }
 
     renderOperationalLegend(document.getElementById('legend-cities-comp'), pmaLabels, pmaActual, foaTarget, '#0284c7');
@@ -3012,13 +3015,8 @@
 
     const pmaFooter = document.getElementById('pma-summary-footer');
     if (pmaFooter) {
-      const pmaCoreAct = pmaMap['KOTA BANDUNG'] + pmaMap['KAB. BANDUNG'] + pmaMap['KAB. BANDUNG BARAT'] + pmaMap['KOTA CIMAHI'];
-      const pmaCoreTgt = foaTarget[0] + foaTarget[1] + foaTarget[2] + foaTarget[3];
-      const pmaCorePct = pmaCoreTgt > 0 ? ((pmaCoreAct / pmaCoreTgt) * 100).toFixed(1) : '0.0';
-      const luarPmaAct = pmaMap['OTHERS (LUAR PMA)'];
-      const grandAll = pmaCoreAct + luarPmaAct;
+      const grandAll = totalAllUnitsPmaCheck || pmaCoreAct;
       const pmaSharePct = grandAll > 0 ? ((pmaCoreAct / grandAll) * 100).toFixed(1) : '0.0';
-      const luarSharePct = grandAll > 0 ? ((luarPmaAct / grandAll) * 100).toFixed(1) : '0.0';
       const bdgSharePct = grandAll > 0 ? ((bandungAct / grandAll) * 100).toFixed(1) : '0.0';
 
       pmaFooter.innerHTML = `
@@ -3031,11 +3029,6 @@
           <div style="font-size:10px; font-weight:700; color:#475569; text-transform:uppercase;">Share Kota Bandung</div>
           <div style="font-size:14px; font-weight:900; color:#0f172a; margin-top:2px;">${formatNum(bandungAct)} Unit <span style="font-size:11px; font-weight:700; color:#059669;">(${bdgSharePct}%)</span></div>
           <div style="font-size:10px; color:#64748b; margin-top:2px;">Basis utama FOA 30 Kec</div>
-        </div>
-        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px 10px;">
-          <div style="font-size:10px; font-weight:700; color:#92400e; text-transform:uppercase;">Others (Luar PMA)</div>
-          <div style="font-size:14px; font-weight:900; color:#78350f; margin-top:2px;">${formatNum(luarPmaAct)} <span style="font-size:11px; font-weight:700; color:#d97706;">/ ${formatNum(foaTarget[4])} Unit</span></div>
-          <div style="font-size:10px; color:#92400e; margin-top:2px;">Kontribusi ${luarSharePct}% luar area</div>
         </div>
       `;
     }
