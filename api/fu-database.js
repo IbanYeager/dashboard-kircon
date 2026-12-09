@@ -406,6 +406,68 @@ module.exports = async (req, res) => {
     return res.status(200).end();
   }
 
+  if (req.query && req.query.action === 'sft_summary') {
+    try {
+      const [statsRaw, allAnalRaw, ryanAnalRaw, alvinAnalRaw, rivaAnalRaw] = await Promise.all([
+        fetchUrl('https://salesforcetunassft.com/api/api_followup.php?action=stats&_=' + Date.now()),
+        fetchUrl('https://salesforcetunassft.com/api/api_followup.php?action=dashboard_analytics&_=' + Date.now()),
+        fetchUrl('https://salesforcetunassft.com/api/api_followup.php?action=dashboard_analytics&spv=Pak%20Ryan&_=' + Date.now()),
+        fetchUrl('https://salesforcetunassft.com/api/api_followup.php?action=dashboard_analytics&spv=Pak%20Alvin&_=' + Date.now()),
+        fetchUrl('https://salesforcetunassft.com/api/api_followup.php?action=dashboard_analytics&spv=Pak%20Riva&_=' + Date.now())
+      ]);
+      const stJson = JSON.parse(statsRaw);
+      const allAnal = JSON.parse(allAnalRaw);
+      const spvDoMap = {
+        'Pak Ryan': JSON.parse(ryanAnalRaw)?.funnel?.do_unit ?? 65,
+        'Pak Alvin': JSON.parse(alvinAnalRaw)?.funnel?.do_unit ?? 38,
+        'Pak Riva': JSON.parse(rivaAnalRaw)?.funnel?.do_unit ?? 30
+      };
+      if (stJson && stJson.success && stJson.stats) {
+        const s = stJson.stats;
+        const spvList = (s.spvPerformance || []).map(spv => ({
+          ...spv,
+          do_count: spv.do_count !== undefined ? spv.do_count : (spvDoMap[spv.name] || 0)
+        }));
+        const totalDo = s.do_count !== undefined ? s.do_count : (allAnal?.funnel?.do_unit ?? 133);
+        res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=120');
+        return res.status(200).json({
+          success: true,
+          source: 'salesforcetunassft.com (Live)',
+          summary: {
+            total: s.total || 0,
+            unassigned_spv: s.unassigned_spv || 0,
+            byStatus: s.byStatus || {},
+            do_count: totalDo,
+            spvPerformance: spvList
+          }
+        });
+      }
+    } catch (e) {
+      console.warn('[FU API] SFT summary fetch failed:', e.message);
+    }
+    return res.status(200).json({
+      success: true,
+      source: 'Snapshot Terakhir SFT',
+      summary: {
+        total: 23764,
+        unassigned_spv: 456,
+        byStatus: {
+          'Belum Dihubungi': 2138,
+          'Menunggu Respon': 5334,
+          'Tertarik / Jadwal Servis': 319,
+          'Deal / Selesai': 155,
+          'Tidak Tertarik': 15818
+        },
+        do_count: 133,
+        spvPerformance: [
+          { name: 'Pak Ryan', sales_count: 24, total_allocated: 9606, processed_count: 8555, deal_count: 75, do_count: 65 },
+          { name: 'Pak Alvin', sales_count: 24, total_allocated: 9367, processed_count: 8936, deal_count: 45, do_count: 38 },
+          { name: 'Pak Riva', sales_count: 9, total_allocated: 4335, processed_count: 4135, deal_count: 35, do_count: 30 }
+        ]
+      }
+    });
+  }
+
   const forceRefresh = req.query && (req.query.refresh === '1' || req.query.force === '1' || req.query.sync === 'true');
   const now = Date.now();
 

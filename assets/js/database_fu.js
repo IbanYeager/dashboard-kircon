@@ -1108,6 +1108,7 @@
       return freshData;
     },
     renderDatabaseTab: function () {
+      loadAndRenderSftSummary();
       if (!rawDatabase || rawDatabase.length === 0) {
         initDatabaseTab().then(() => {
           setTimeout(() => {
@@ -1126,6 +1127,144 @@
     exportCsv: exportFilteredCsv
   };
 
+  async function loadAndRenderSftSummary() {
+    const mount = document.getElementById('fu-result-database-mount');
+    if (!mount) return;
+
+    const fallbackSummary = {
+      source: 'Snapshot Terakhir SFT',
+      summary: {
+        total: 23764,
+        unassigned_spv: 456,
+        byStatus: {
+          'Belum Dihubungi': 2138,
+          'Menunggu Respon': 5334,
+          'Tertarik / Jadwal Servis': 319,
+          'Deal / Selesai': 155,
+          'Tidak Tertarik': 15818
+        },
+        do_count: 133,
+        spvPerformance: [
+          { name: 'Pak Ryan', sales_count: 24, total_allocated: 9606, processed_count: 8555, deal_count: 75, do_count: 65 },
+          { name: 'Pak Alvin', sales_count: 24, total_allocated: 9367, processed_count: 8936, deal_count: 45, do_count: 38 },
+          { name: 'Pak Riva', sales_count: 9, total_allocated: 4335, processed_count: 4135, deal_count: 35, do_count: 30 }
+        ]
+      }
+    };
+
+    let payload = fallbackSummary;
+    try {
+      const res = await fetch('/api/fu-database?action=sft_summary&t=' + Date.now());
+      if (res.ok) {
+        const j = await res.json();
+        if (j && j.success && j.summary) payload = j;
+      }
+    } catch (e) {
+      console.warn('SFT summary API unavailable, using snapshot:', e.message);
+    }
+
+    const s = payload.summary;
+    const bs = s.byStatus || {};
+    const total = s.total || 0;
+    const belum = bs['Belum Dihubungi'] || 0;
+    const sudahFu = Math.max(0, total - belum);
+    const fuPct = total > 0 ? ((sudahFu / total) * 100).toFixed(1) : '0.0';
+    const menunggu = bs['Menunggu Respon'] || 0;
+    const hot = bs['Tertarik / Jadwal Servis'] || 0;
+    const spk = bs['Deal / Selesai'] || 0;
+    const doCnt = s.do_count || 0;
+    const fmt = n => Number(n || 0).toLocaleString('id-ID');
+
+    const spvSorted = [...(s.spvPerformance || [])].sort((a, b) => (b.deal_count || 0) - (a.deal_count || 0));
+    const spvColors = {
+      'Pak Ryan': { border: '#7c3aed', bg: '#f5f3ff', accent: '#6d28d9' },
+      'Pak Alvin': { border: '#16a34a', bg: '#f0fdf4', accent: '#15803d' },
+      'Pak Riva': { border: '#d97706', bg: '#fffbeb', accent: '#b45309' }
+    };
+
+    const spvCardsHtml = spvSorted.map(spv => {
+      const alloc = spv.total_allocated || 0;
+      const proc = spv.processed_count || 0;
+      const rem = Math.max(0, alloc - proc);
+      const pct = alloc > 0 ? ((proc / alloc) * 100).toFixed(1) : '0.0';
+      const c = spvColors[spv.name] || { border: '#2563eb', bg: '#eff6ff', accent: '#1d4ed8' };
+      return `
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-top:3.5px solid ${c.border}; border-radius:10px; padding:12px 14px; box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:13px; font-weight:800; color:#0f172a;">${spv.name}</span>
+            <span style="font-size:10.5px; font-weight:700; background:${c.bg}; color:${c.accent}; padding:2px 8px; border-radius:999px;">${spv.sales_count || 0} Sales</span>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; margin-bottom:8px; font-size:11px;">
+            <div style="background:#f8fafc; padding:6px 8px; border-radius:6px;">
+              <div style="color:#64748b; font-size:10px; font-weight:600;">Total DB</div>
+              <div style="color:#0f172a; font-weight:800; font-size:13px;">${fmt(alloc)}</div>
+            </div>
+            <div style="background:#eff6ff; padding:6px 8px; border-radius:6px;">
+              <div style="color:#1d4ed8; font-size:10px; font-weight:600;">Sudah Di-FU</div>
+              <div style="color:#1e40af; font-weight:800; font-size:13px;">${fmt(proc)}</div>
+            </div>
+            <div style="background:#fffbeb; padding:6px 8px; border-radius:6px;">
+              <div style="color:#b45309; font-size:10px; font-weight:600;">Belum FU</div>
+              <div style="color:#92400e; font-weight:800; font-size:13px;">${fmt(rem)}</div>
+            </div>
+          </div>
+          <div style="height:6px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:6px;">
+            <div style="width:${pct}%; height:100%; background:${c.border}; border-radius:999px;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569;">
+            <span>Progres FU: <strong style="color:${c.accent};">${pct}%</strong></span>
+            <span>SPK: <strong style="color:#16a34a;">${fmt(spv.deal_count || 0)}</strong> &bull; DO: <strong style="color:#0f766e;">${fmt(spv.do_count || 0)}</strong></span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    mount.innerHTML = `
+      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; padding:16px 18px; box-shadow:0 2px 6px rgba(15,23,42,0.04);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a;">Ringkasan Database &amp; Follow-Up Sales Force (Per SPV)</h3>
+            <p style="margin:2px 0 0; font-size:11px; color:#64748b;">Sinkronisasi ringkasan database cabang POV Kacab &bull; Pool Pusat belum dibagi: <strong>${fmt(s.unassigned_spv || 0)}</strong></p>
+          </div>
+          <span style="font-size:10.5px; font-weight:700; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:3px 10px; border-radius:999px;">
+            ${payload.source || 'Live Sales Force'}
+          </span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:14px;">
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase;">Total Database</div>
+            <div style="font-size:20px; font-weight:800; color:#0f172a; margin-top:2px;">${fmt(total)}</div>
+          </div>
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:10px; font-weight:700; color:#1d4ed8; text-transform:uppercase;">Sudah Di-Follow Up</div>
+            <div style="font-size:20px; font-weight:800; color:#1e40af; margin-top:2px;">${fmt(sudahFu)} <span style="font-size:11px; font-weight:700;">(${fuPct}%)</span></div>
+          </div>
+          <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:10px; font-weight:700; color:#b45309; text-transform:uppercase;">Belum Dihubungi</div>
+            <div style="font-size:20px; font-weight:800; color:#92400e; margin-top:2px;">${fmt(belum)}</div>
+          </div>
+          <div style="background:#ecfeff; border:1px solid #a5f3fc; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:10px; font-weight:700; color:#0e7490; text-transform:uppercase;">Menunggu Respon</div>
+            <div style="font-size:20px; font-weight:800; color:#155e75; margin-top:2px;">${fmt(menunggu)}</div>
+          </div>
+          <div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:10px; font-weight:700; color:#7e22ce; text-transform:uppercase;">Hot Prospek</div>
+            <div style="font-size:20px; font-weight:800; color:#6b21a8; margin-top:2px;">${fmt(hot)}</div>
+          </div>
+          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:10px; font-weight:700; color:#15803d; text-transform:uppercase;">SPK &amp; Hasil DO</div>
+            <div style="font-size:18px; font-weight:800; color:#166534; margin-top:2px;">${fmt(spk)} <span style="font-size:11px;">SPK</span> &bull; ${fmt(doCnt)} <span style="font-size:11px;">DO</span></div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:10px;">
+          ${spvCardsHtml}
+        </div>
+      </div>
+    `;
+  }
+
   // Expose on window for direct access
   window.initDatabaseTab = initDatabaseTab;
   window.renderDatabaseTab = window.DatabaseFU.renderDatabaseTab;
@@ -1135,6 +1274,7 @@
   async function ensureInitialized() {
     if (isInitialized) return;
     isInitialized = true;
+    loadAndRenderSftSummary();
     await initDatabaseTab();
   }
 
