@@ -639,38 +639,51 @@
       filters.priority === 'all' && filters.model === 'all' && !filters.search;
     window._fuDbFiltered = !isUnfiltered;
 
+    const sftNarrowFilter = (filters.model !== 'all') || (filters.priority !== 'all') || (filters.status !== 'all') || (filters.sales !== 'all') || Boolean((filters.search || '').trim()) || (typeof selectedRegionFilter !== 'undefined' && selectedRegionFilter !== 'all');
+    const activeSpvKey = (filters.globalSpv !== 'all' ? filters.globalSpv : (filters.spv !== 'all' ? filters.spv : 'all')).toUpperCase();
+    const sftFunnel = (!sftNarrowFilter && sftSummaryPayload?.summary)
+      ? (activeSpvKey !== 'ALL' && sftSummaryPayload.summary.spvFunnels?.[activeSpvKey]
+        ? sftSummaryPayload.summary.spvFunnels[activeSpvKey]
+        : sftSummaryPayload.summary.funnel)
+      : null;
+
+    const totalDisplay = sftFunnel ? (sftFunnel.potency || 0) : ((isUnfiltered && liveSummary?.funnel_all?.total_sheet) ? liveSummary.funnel_all.total_sheet : total);
+    const fuDisplay = sftFunnel ? (sftFunnel.cust_fu || 0) : ((isUnfiltered && liveSummary?.total_followed_up !== undefined) ? liveSummary.total_followed_up : followedUp);
+    const unFuDisplay = Math.max(0, totalDisplay - fuDisplay);
+    const connDisplay = sftFunnel ? (sftFunnel.connected || 0) : ((isUnfiltered && liveSummary?.total_connected !== undefined) ? liveSummary.total_connected : connected);
+    const contDisplay = sftFunnel ? (sftFunnel.contacted || 0) : ((isUnfiltered && liveSummary?.total_contacted !== undefined) ? liveSummary.total_contacted : contacted);
+    const hotDisplay = sftFunnel ? (sftFunnel.hot_prospect || 0) : ((isUnfiltered && liveSummary?.funnel_all?.hot !== undefined) ? liveSummary.funnel_all.hot : active.hot);
+    const spkDisplay = sftFunnel ? (sftFunnel.spk || 0) : ((isUnfiltered && liveSummary?.funnel_all?.spk !== undefined) ? liveSummary.funnel_all.spk : active.spk);
+    const doDisplay = sftFunnel ? (sftFunnel.do_unit || 0) : ((isUnfiltered && liveSummary?.funnel_all?.doCount !== undefined) ? liveSummary.funnel_all.doCount : active.doCount);
+
     if (window.Salesforce360 && typeof window.Salesforce360.updateFromSummary === 'function') {
-      if (isUnfiltered && liveSummary && liveSummary.funnel_all && liveSummary.funnel_8kec) {
-        window.Salesforce360.updateFromSummary(liveSummary);
-      } else {
-        window.Salesforce360.updateFromSummary({
-          funnel_all: {
-            hot: active.hot,
-            spk: active.spk,
-            doCount: active.doCount,
-            spkRate: `${active.spkPct}%`,
-            doRate: `${active.doPct}%`
-          },
-          funnel_8kec: {
+      const fAllHot = hotDisplay;
+      const fAllSpk = spkDisplay;
+      const fAllDo = doDisplay;
+      const fAllSpkRate = fAllHot > 0 ? ((fAllSpk / fAllHot) * 100).toFixed(1) + '%' : '0.0%';
+      const fAllDoRate = fAllSpk > 0 ? ((fAllDo / fAllSpk) * 100).toFixed(1) + '%' : '0.0%';
+
+      const f8 = (isUnfiltered && liveSummary && liveSummary.funnel_8kec)
+        ? liveSummary.funnel_8kec
+        : {
             hot: kec8Sub.hot,
             spk: kec8Sub.spk,
             doCount: kec8Sub.doCount,
             spkRate: `${kec8Sub.spkPct}%`,
             doRate: `${kec8Sub.doPct}%`
-          }
-        });
-      }
-    }
+          };
 
-    // Sinkronkan 100% dengan data Google Spreadsheet (tab Database) agar funnel & KPI identik
-    const totalDisplay = (isUnfiltered && liveSummary?.funnel_all?.total_sheet) ? liveSummary.funnel_all.total_sheet : total;
-    const fuDisplay = (isUnfiltered && liveSummary?.total_followed_up !== undefined) ? liveSummary.total_followed_up : followedUp;
-    const unFuDisplay = Math.max(0, totalDisplay - fuDisplay);
-    const connDisplay = (isUnfiltered && liveSummary?.total_connected !== undefined) ? liveSummary.total_connected : connected;
-    const contDisplay = (isUnfiltered && liveSummary?.total_contacted !== undefined) ? liveSummary.total_contacted : contacted;
-    const hotDisplay = (isUnfiltered && liveSummary?.funnel_all?.hot !== undefined) ? liveSummary.funnel_all.hot : active.hot;
-    const spkDisplay = (isUnfiltered && liveSummary?.funnel_all?.spk !== undefined) ? liveSummary.funnel_all.spk : active.spk;
-    const doDisplay = (isUnfiltered && liveSummary?.funnel_all?.doCount !== undefined) ? liveSummary.funnel_all.doCount : active.doCount;
+      window.Salesforce360.updateFromSummary({
+        funnel_all: {
+          hot: fAllHot,
+          spk: fAllSpk,
+          doCount: fAllDo,
+          spkRate: fAllSpkRate,
+          doRate: fAllDoRate
+        },
+        funnel_8kec: f8
+      });
+    }
 
     const connPct = fuDisplay > 0 ? ((connDisplay / fuDisplay) * 100).toFixed(1) : '0.0';
     const contPct = connDisplay > 0 ? ((contDisplay / connDisplay) * 100).toFixed(1) : '0.0';
