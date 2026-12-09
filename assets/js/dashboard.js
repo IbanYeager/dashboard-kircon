@@ -1217,12 +1217,13 @@
     } else if (STATE.year === '2024') {
       retailTarget = target;
       foaTarget = Math.round((350 / (STATE.month !== 'all' ? 12 : (STATE.quarter !== 'all' ? 4 : 1))) * spvShare2024_2025);
-      foaActual = (STATE.spv !== 'all' || STATE.month !== 'all' || STATE.quarter !== 'all') ? foaActualFiltered : 360;
+      foaActual = foaActual2026Filtered;
     } else if (STATE.year === 'all') {
       retailTarget = target;
-      const foaAllBase = 411 + 360 + allTransactions.filter(t => String(t.year) === '2026').filter(isFoa2026Tx).length;
+      const foa2024Base = allTransactions.filter(t => String(t.year) === '2024').filter(isFoa2026Tx).length;
+      const foaAllBase = 411 + foa2024Base + allTransactions.filter(t => String(t.year) === '2026').filter(isFoa2026Tx).length;
       foaTarget = Math.round((1322 / (STATE.month !== 'all' ? 12 : (STATE.quarter !== 'all' ? 4 : 1))) * spvShare2024_2025);
-      foaActual = (STATE.spv !== 'all' || STATE.month !== 'all' || STATE.quarter !== 'all') ? foaActualFiltered : foaAllBase;
+      foaActual = (STATE.spv !== 'all' || STATE.month !== 'all' || STATE.quarter !== 'all') ? foaActual2026Filtered : foaAllBase;
     } else {
       let baseFoaTarget = (s26 && s26.targetFoaUnits) ? s26.targetFoaUnits : 556;
       let ytdFoaActual = (s26 && s26.actualFoaUnits) ? s26.actualFoaUnits : foaActual2026Filtered;
