@@ -224,6 +224,8 @@ function buildFuPayload(rawCsv, doCsv = '') {
   const iStat = col('Status FU');
   const iRea = col('Reason Follow up');
   const iSales = col('Sales FU');
+  const iAllDo = hdr.findIndex(h => /^all\s*do$/i.test(h));
+  const iAllSpk = hdr.findIndex(h => /^all\s*spk$/i.test(h));
 
   const get = (r, idx) => (idx >= 0 && r[idx] !== undefined ? String(r[idx]).trim() : '');
 
@@ -260,13 +262,15 @@ function buildFuPayload(rawCsv, doCsv = '') {
     const connected = get(r, iConn).toUpperCase() === 'TRUE';
     const contacted = get(r, iCont).toUpperCase() === 'TRUE';
     const prospect = get(r, iPros).toUpperCase() === 'TRUE';
-    const spk = get(r, iSpk).toUpperCase() === 'TRUE';
-    const isDo = remUpper === 'SUDAH DO';
-    const isHot = isDo || spk || remUpper.includes('JANJIAN');
-    const isFollowedUp = !!(salesFu || statusFu || reasonFu || remarks || connected || contacted);
+    const allSpk = get(r, iAllSpk).toUpperCase();
+    const allDo = get(r, iAllDo).toUpperCase();
+    const spk = get(r, iSpk).toUpperCase() === 'TRUE' || remUpper.includes('SPK') || (allSpk && allSpk !== '-' && allSpk !== '0' && allSpk.includes('SPK'));
+    const isDo = (allDo && allDo !== '-' && allDo !== '0' && allDo.includes('DO')) || remUpper === 'SUDAH DO' || remUpper.includes('DO');
+    const isHot = isDo || spk || prospect || remUpper.includes('JANJIAN') || remUpper.includes('TERTARIK');
+    const isFollowedUp = !!(salesFu || statusFu || reasonFu || remarks || connected || contacted || prospect || spk || isDo);
 
     funnelAll.total_sheet++;
-    if (tahun === '2026' || isFollowedUp) funnelAll.total++;
+    funnelAll.total++;
     if (isFollowedUp) funnelAll.followed++;
     if (connected) funnelAll.connected++;
     if (contacted) funnelAll.contacted++;
@@ -277,7 +281,7 @@ function buildFuPayload(rawCsv, doCsv = '') {
 
     if (group === 'kec8') {
       funnel8.total_sheet++;
-      if (tahun === '2026' || isFollowedUp) funnel8.total++;
+      funnel8.total++;
       if (isFollowedUp) funnel8.followed++;
       if (connected) funnel8.connected++;
       if (contacted) funnel8.contacted++;

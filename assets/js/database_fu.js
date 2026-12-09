@@ -158,7 +158,7 @@
     const badgeEl = document.getElementById('fu-sync-status-badge');
     if (badgeEl && rawDatabase.length > 0) {
       const fuCount = liveSummary?.total_followed_up ?? rawDatabase.filter(r => r.isFollowedUp).length;
-      const totalLeads = liveSummary?.total_records ?? rawDatabase.length;
+      const totalLeads = liveSummary?.funnel_all?.total_sheet ?? liveSummary?.total_records ?? rawDatabase.length;
       badgeEl.innerHTML = `<span style="width: 7px; height: 7px; border-radius: 50%; background: #22c55e;"></span> Terkoneksi Live Spreadsheet (${fuCount.toLocaleString('id-ID')} FU &bull; ${totalLeads.toLocaleString('id-ID')} Leads)`;
     }
   }
@@ -505,12 +505,13 @@
   }
 
   function isDoRecord(r) {
-    return Boolean(r && (r.isDo || String(r.remarks || '').trim().toUpperCase() === 'SUDAH DO'));
+    return Boolean(r && (r.isDo || String(r.remarks || '').trim().toUpperCase().includes('DO')));
   }
 
   function isHotRecord(r) {
     if (!r) return false;
-    return Boolean(r.isHot || isDoRecord(r) || r.spk || String(r.remarks || '').toLowerCase().includes('janjian'));
+    const remLow = String(r.remarks || '').toLowerCase();
+    return Boolean(r.isHot || r.prospect || isDoRecord(r) || r.spk || remLow.includes('janjian') || remLow.includes('tertarik'));
   }
 
   function computeFunnelCounts(list) {
@@ -661,22 +662,15 @@
       }
     }
 
-    const sftNarrowFilter = (filters.model !== 'all') || (filters.priority !== 'all') || (filters.status !== 'all') || (filters.sales !== 'all') || Boolean((filters.search || '').trim()) || (typeof selectedRegionFilter !== 'undefined' && selectedRegionFilter !== 'all');
-    const activeSpvKey = (filters.globalSpv !== 'all' ? filters.globalSpv : (filters.spv !== 'all' ? filters.spv : 'all')).toUpperCase();
-    const sftFunnel = (!sftNarrowFilter && sftSummaryPayload?.summary)
-      ? (activeSpvKey !== 'ALL' && sftSummaryPayload.summary.spvFunnels?.[activeSpvKey]
-        ? sftSummaryPayload.summary.spvFunnels[activeSpvKey]
-        : sftSummaryPayload.summary.funnel)
-      : null;
-
-    const totalDisplay = sftFunnel ? (sftFunnel.potency || 0) : ((isUnfiltered && liveSummary?.total_records) ? liveSummary.total_records : total);
-    const fuDisplay = sftFunnel ? (sftFunnel.cust_fu || 0) : ((isUnfiltered && liveSummary?.total_followed_up) ? liveSummary.total_followed_up : followedUp);
+    // Sinkronkan 100% dengan data Google Spreadsheet (tab Database) agar funnel & KPI identik
+    const totalDisplay = (isUnfiltered && liveSummary?.funnel_all?.total_sheet) ? liveSummary.funnel_all.total_sheet : total;
+    const fuDisplay = (isUnfiltered && liveSummary?.total_followed_up !== undefined) ? liveSummary.total_followed_up : followedUp;
     const unFuDisplay = Math.max(0, totalDisplay - fuDisplay);
-    const connDisplay = sftFunnel ? (sftFunnel.connected || 0) : ((isUnfiltered && liveSummary?.total_connected) ? liveSummary.total_connected : connected);
-    const contDisplay = sftFunnel ? (sftFunnel.contacted || 0) : ((isUnfiltered && liveSummary?.total_contacted) ? liveSummary.total_contacted : contacted);
-    const hotDisplay = sftFunnel ? (sftFunnel.hot_prospect || 0) : active.hot;
-    const spkDisplay = sftFunnel ? (sftFunnel.spk || 0) : active.spk;
-    const doDisplay = sftFunnel ? (sftFunnel.do_unit || 0) : active.doCount;
+    const connDisplay = (isUnfiltered && liveSummary?.total_connected !== undefined) ? liveSummary.total_connected : connected;
+    const contDisplay = (isUnfiltered && liveSummary?.total_contacted !== undefined) ? liveSummary.total_contacted : contacted;
+    const hotDisplay = (isUnfiltered && liveSummary?.funnel_all?.hot !== undefined) ? liveSummary.funnel_all.hot : active.hot;
+    const spkDisplay = (isUnfiltered && liveSummary?.funnel_all?.spk !== undefined) ? liveSummary.funnel_all.spk : active.spk;
+    const doDisplay = (isUnfiltered && liveSummary?.funnel_all?.doCount !== undefined) ? liveSummary.funnel_all.doCount : active.doCount;
 
     const connPct = fuDisplay > 0 ? ((connDisplay / fuDisplay) * 100).toFixed(1) : '0.0';
     const contPct = connDisplay > 0 ? ((contDisplay / connDisplay) * 100).toFixed(1) : '0.0';
