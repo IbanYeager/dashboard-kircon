@@ -1541,6 +1541,7 @@
         }
       };
 
+      const FULL_MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
       const ISSUE_STORAGE_KEY = 'kircon_custom_market_issues_v1';
       function loadCustomIssuesStore() {
         try {
