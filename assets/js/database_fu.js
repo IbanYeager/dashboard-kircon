@@ -1114,6 +1114,8 @@
           setTimeout(() => {
             if (charts.salesPerf && typeof charts.salesPerf.resize === 'function') charts.salesPerf.resize();
             if (charts.reasons && typeof charts.reasons.resize === 'function') charts.reasons.resize();
+            if (charts.sftSpvProgress && typeof charts.sftSpvProgress.resize === 'function') charts.sftSpvProgress.resize();
+            if (charts.sftStatusDist && typeof charts.sftStatusDist.resize === 'function') charts.sftStatusDist.resize();
           }, 80);
         });
       } else {
@@ -1121,6 +1123,8 @@
         setTimeout(() => {
           if (charts.salesPerf && typeof charts.salesPerf.resize === 'function') charts.salesPerf.resize();
           if (charts.reasons && typeof charts.reasons.resize === 'function') charts.reasons.resize();
+          if (charts.sftSpvProgress && typeof charts.sftSpvProgress.resize === 'function') charts.sftSpvProgress.resize();
+          if (charts.sftStatusDist && typeof charts.sftStatusDist.resize === 'function') charts.sftStatusDist.resize();
         }, 80);
       }
     },
@@ -1128,7 +1132,7 @@
   };
 
   async function loadAndRenderSftSummary() {
-    const mount = document.getElementById('fu-result-database-mount');
+    const mount = document.getElementById('fu-sft-summary-mount');
     if (!mount) return;
 
     const fallbackSummary = {
@@ -1167,102 +1171,149 @@
     const bs = s.byStatus || {};
     const total = s.total || 0;
     const belum = bs['Belum Dihubungi'] || 0;
-    const sudahFu = Math.max(0, total - belum);
-    const fuPct = total > 0 ? ((sudahFu / total) * 100).toFixed(1) : '0.0';
     const menunggu = bs['Menunggu Respon'] || 0;
     const hot = bs['Tertarik / Jadwal Servis'] || 0;
     const spk = bs['Deal / Selesai'] || 0;
+    const tidakTertarik = bs['Tidak Tertarik'] || 0;
     const doCnt = s.do_count || 0;
+    const poolUnassigned = s.unassigned_spv || 0;
     const fmt = n => Number(n || 0).toLocaleString('id-ID');
 
     const spvSorted = [...(s.spvPerformance || [])].sort((a, b) => (b.deal_count || 0) - (a.deal_count || 0));
-    const spvColors = {
-      'Pak Ryan': { border: '#7c3aed', bg: '#f5f3ff', accent: '#6d28d9' },
-      'Pak Alvin': { border: '#16a34a', bg: '#f0fdf4', accent: '#15803d' },
-      'Pak Riva': { border: '#d97706', bg: '#fffbeb', accent: '#b45309' }
-    };
-
-    const spvCardsHtml = spvSorted.map(spv => {
-      const alloc = spv.total_allocated || 0;
-      const proc = spv.processed_count || 0;
-      const rem = Math.max(0, alloc - proc);
-      const pct = alloc > 0 ? ((proc / alloc) * 100).toFixed(1) : '0.0';
-      const c = spvColors[spv.name] || { border: '#2563eb', bg: '#eff6ff', accent: '#1d4ed8' };
-      return `
-        <div style="background:#ffffff; border:1px solid #e2e8f0; border-top:3.5px solid ${c.border}; border-radius:10px; padding:12px 14px; box-shadow:0 1px 3px rgba(15,23,42,0.04);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span style="font-size:13px; font-weight:800; color:#0f172a;">${spv.name}</span>
-            <span style="font-size:10.5px; font-weight:700; background:${c.bg}; color:${c.accent}; padding:2px 8px; border-radius:999px;">${spv.sales_count || 0} Sales</span>
-          </div>
-          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; margin-bottom:8px; font-size:11px;">
-            <div style="background:#f8fafc; padding:6px 8px; border-radius:6px;">
-              <div style="color:#64748b; font-size:10px; font-weight:600;">Total DB</div>
-              <div style="color:#0f172a; font-weight:800; font-size:13px;">${fmt(alloc)}</div>
-            </div>
-            <div style="background:#eff6ff; padding:6px 8px; border-radius:6px;">
-              <div style="color:#1d4ed8; font-size:10px; font-weight:600;">Sudah Di-FU</div>
-              <div style="color:#1e40af; font-weight:800; font-size:13px;">${fmt(proc)}</div>
-            </div>
-            <div style="background:#fffbeb; padding:6px 8px; border-radius:6px;">
-              <div style="color:#b45309; font-size:10px; font-weight:600;">Belum FU</div>
-              <div style="color:#92400e; font-weight:800; font-size:13px;">${fmt(rem)}</div>
-            </div>
-          </div>
-          <div style="height:6px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:6px;">
-            <div style="width:${pct}%; height:100%; background:${c.border}; border-radius:999px;"></div>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569;">
-            <span>Progres FU: <strong style="color:${c.accent};">${pct}%</strong></span>
-            <span>SPK: <strong style="color:#16a34a;">${fmt(spv.deal_count || 0)}</strong> &bull; DO: <strong style="color:#0f766e;">${fmt(spv.do_count || 0)}</strong></span>
-          </div>
-        </div>
-      `;
-    }).join('');
 
     mount.innerHTML = `
-      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; padding:16px 18px; box-shadow:0 2px 6px rgba(15,23,42,0.04);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <div class="executive-panel" style="padding: 18px 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px; border-bottom:1px solid #f1f5f9; padding-bottom:10px;">
           <div>
-            <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a;">Ringkasan Database &amp; Follow-Up Sales Force (Per SPV)</h3>
-            <p style="margin:2px 0 0; font-size:11px; color:#64748b;">Sinkronisasi ringkasan database cabang POV Kacab &bull; Pool Pusat belum dibagi: <strong>${fmt(s.unassigned_spv || 0)}</strong></p>
+            <h3 style="margin:0; font-size:14.5px; font-weight:800; color:#0f172a;">Grafik Ringkasan Database &amp; Follow-Up Sales Force (Per SPV)</h3>
+            <p style="margin:2px 0 0; font-size:11.5px; color:#64748b;">Total Database: <strong>${fmt(total)}</strong> &bull; Sudah Di-FU: <strong style="color:#2563eb;">${fmt(Math.max(0, total - belum))}</strong> &bull; Belum Dihubungi: <strong style="color:#d97706;">${fmt(belum)}</strong> &bull; Pool Pusat: <strong>${fmt(poolUnassigned)}</strong></p>
           </div>
           <span style="font-size:10.5px; font-weight:700; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:3px 10px; border-radius:999px;">
             ${payload.source || 'Live Sales Force'}
           </span>
         </div>
 
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:14px;">
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px;">
-            <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase;">Total Database</div>
-            <div style="font-size:20px; font-weight:800; color:#0f172a; margin-top:2px;">${fmt(total)}</div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:18px;">
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px;">
+            <div style="font-size:12.5px; font-weight:800; color:#1e293b; margin-bottom:2px;">Distribusi &amp; Progres Follow-Up per SPV</div>
+            <div style="font-size:11px; color:#64748b; margin-bottom:10px;">Perbandingan database yang sudah di-follow up vs belum dihubungi</div>
+            <div style="height:215px; position:relative;">
+              <canvas id="chart-sft-spv-progress"></canvas>
+            </div>
           </div>
-          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 12px;">
-            <div style="font-size:10px; font-weight:700; color:#1d4ed8; text-transform:uppercase;">Sudah Di-Follow Up</div>
-            <div style="font-size:20px; font-weight:800; color:#1e40af; margin-top:2px;">${fmt(sudahFu)} <span style="font-size:11px; font-weight:700;">(${fuPct}%)</span></div>
-          </div>
-          <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px;">
-            <div style="font-size:10px; font-weight:700; color:#b45309; text-transform:uppercase;">Belum Dihubungi</div>
-            <div style="font-size:20px; font-weight:800; color:#92400e; margin-top:2px;">${fmt(belum)}</div>
-          </div>
-          <div style="background:#ecfeff; border:1px solid #a5f3fc; border-radius:8px; padding:10px 12px;">
-            <div style="font-size:10px; font-weight:700; color:#0e7490; text-transform:uppercase;">Menunggu Respon</div>
-            <div style="font-size:20px; font-weight:800; color:#155e75; margin-top:2px;">${fmt(menunggu)}</div>
-          </div>
-          <div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:8px; padding:10px 12px;">
-            <div style="font-size:10px; font-weight:700; color:#7e22ce; text-transform:uppercase;">Hot Prospek</div>
-            <div style="font-size:20px; font-weight:800; color:#6b21a8; margin-top:2px;">${fmt(hot)}</div>
-          </div>
-          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:10px 12px;">
-            <div style="font-size:10px; font-weight:700; color:#15803d; text-transform:uppercase;">SPK &amp; Hasil DO</div>
-            <div style="font-size:18px; font-weight:800; color:#166534; margin-top:2px;">${fmt(spk)} <span style="font-size:11px;">SPK</span> &bull; ${fmt(doCnt)} <span style="font-size:11px;">DO</span></div>
-          </div>
-        </div>
 
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:10px;">
-          ${spvCardsHtml}
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px;">
+            <div style="font-size:12.5px; font-weight:800; color:#1e293b; margin-bottom:2px;">Komposisi Status Follow-Up &amp; Hasil SPK / DO</div>
+            <div style="font-size:11px; color:#64748b; margin-bottom:10px;">Distribusi status customer cabang &amp; perolehan SPK / DO per SPV</div>
+            <div style="height:175px; position:relative;">
+              <canvas id="chart-sft-status-dist"></canvas>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; justify-content:center;">
+              ${spvSorted.map(spv => `
+                <span style="font-size:10.5px; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:999px; padding:2px 9px; color:#334155;">
+                  ${spv.name}: <span style="color:#16a34a;">${fmt(spv.deal_count || 0)} SPK</span> &bull; <span style="color:#0f766e;">${fmt(spv.do_count || 0)} DO</span>
+                </span>
+              `).join('')}
+            </div>
+          </div>
         </div>
       </div>
     `;
+
+    if (typeof Chart === 'undefined') return;
+
+    const ctxSpv = document.getElementById('chart-sft-spv-progress');
+    if (ctxSpv) {
+      if (charts.sftSpvProgress) charts.sftSpvProgress.destroy();
+      const labels = [...spvSorted.map(x => x.name), 'Pool Pusat'];
+      const fuData = [...spvSorted.map(x => x.processed_count || 0), 0];
+      const belumData = [...spvSorted.map(x => Math.max(0, (x.total_allocated || 0) - (x.processed_count || 0))), poolUnassigned];
+
+      charts.sftSpvProgress = new Chart(ctxSpv, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Sudah Di-Follow Up',
+              data: fuData,
+              backgroundColor: '#2563eb',
+              borderRadius: 4,
+              stack: 'sft'
+            },
+            {
+              label: 'Belum Dihubungi',
+              data: belumData,
+              backgroundColor: '#f59e0b',
+              borderRadius: 4,
+              stack: 'sft'
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { boxWidth: 10, boxHeight: 10, font: { size: 10.5, weight: '700' } }
+            },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0]?.dataIndex;
+                  if (idx === undefined || idx >= spvSorted.length) return [];
+                  const spv = spvSorted[idx];
+                  const pct = spv.total_allocated > 0 ? ((spv.processed_count / spv.total_allocated) * 100).toFixed(1) : '0.0';
+                  return [
+                    `Total Alokasi: ${fmt(spv.total_allocated)} (${pct}% FU)`,
+                    `SPK: ${fmt(spv.deal_count || 0)} | DO: ${fmt(spv.do_count || 0)}`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { font: { size: 10 } } },
+            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11, weight: '700' }, color: '#0f172a' } }
+          }
+        }
+      });
+    }
+
+    const ctxStatus = document.getElementById('chart-sft-status-dist');
+    if (ctxStatus) {
+      if (charts.sftStatusDist) charts.sftStatusDist.destroy();
+      charts.sftStatusDist = new Chart(ctxStatus, {
+        type: 'bar',
+        data: {
+          labels: ['Selesai Kontak', 'Menunggu Respon', 'Belum Dihubungi', 'Hot Prospek', 'SPK', 'Hasil DO'],
+          datasets: [{
+            label: 'Jumlah Customer / Unit',
+            data: [tidakTertarik, menunggu, belum, hot, spk, doCnt],
+            backgroundColor: ['#64748b', '#06b6d4', '#f59e0b', '#8b5cf6', '#16a34a', '#0d9488'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${fmt(ctx.parsed.y)} Data`
+              }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' }, color: '#334155' } }
+          }
+        }
+      });
+    }
   }
 
   // Expose on window for direct access
