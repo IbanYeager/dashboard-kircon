@@ -382,26 +382,6 @@
       "ytd11": 148,
       "fullYear": 163
     },
-    "YARIS CROSS HYBRID": {
-      "name": "YARIS CROSS HYBRID",
-      "monthly": {
-        "jan": 2,
-        "feb": 2,
-        "mar": 2,
-        "apr": 2,
-        "mei": 2,
-        "jun": 2,
-        "jul": 2,
-        "agu": 2,
-        "sep": 2,
-        "okt": 2,
-        "nov": 2,
-        "des": 2
-      },
-      "ytd10": 20,
-      "ytd11": 22,
-      "fullYear": 24
-    },
     "HIACE_COMBINED": {
       "name": "HIACE",
       "monthly": {
@@ -469,6 +449,26 @@
         "nov": 2,
         "des": 3
       }
+    },
+    "YARIS CROSS GAS": {
+      "name": "YARIS CROSS GAS",
+      "monthly": {
+        "jan": 2,
+        "feb": 2,
+        "mar": 2,
+        "apr": 2,
+        "mei": 2,
+        "jun": 2,
+        "jul": 2,
+        "agu": 2,
+        "sep": 2,
+        "okt": 2,
+        "nov": 2,
+        "des": 2
+      },
+      "ytd10": 20,
+      "ytd11": 22,
+      "fullYear": 24
     }
   },
   "topModelTargets": {
@@ -4443,26 +4443,6 @@
           "ytd11": 57,
           "fullYear": 64
         },
-        "YARIS CROSS HYBRID": {
-          "name": "YARIS CROSS HYBRID",
-          "monthly": {
-            "jan": 0,
-            "feb": 2,
-            "mar": 0,
-            "apr": 0,
-            "mei": 0,
-            "jun": 0,
-            "jul": 0,
-            "agu": 2,
-            "sep": 0,
-            "okt": 0,
-            "nov": 0,
-            "des": 0
-          },
-          "ytd10": 4,
-          "ytd11": 4,
-          "fullYear": 4
-        },
         "HIACE_COMBINED": {
           "name": "HIACE",
           "monthly": {
@@ -4530,6 +4510,26 @@
             "nov": 1,
             "des": 1
           }
+        },
+        "YARIS CROSS GAS": {
+          "name": "YARIS CROSS GAS",
+          "monthly": {
+            "jan": 0,
+            "feb": 2,
+            "mar": 0,
+            "apr": 0,
+            "mei": 0,
+            "jun": 0,
+            "jul": 0,
+            "agu": 2,
+            "sep": 0,
+            "okt": 0,
+            "nov": 0,
+            "des": 0
+          },
+          "ytd10": 4,
+          "ytd11": 4,
+          "fullYear": 4
         }
       },
       "topModelTargets": {
@@ -4994,26 +4994,6 @@
           "ytd11": 50,
           "fullYear": 54
         },
-        "YARIS CROSS HYBRID": {
-          "name": "YARIS CROSS HYBRID",
-          "monthly": {
-            "jan": 1,
-            "feb": 0,
-            "mar": 0,
-            "apr": 2,
-            "mei": 0,
-            "jun": 0,
-            "jul": 0,
-            "agu": 0,
-            "sep": 0,
-            "okt": 0,
-            "nov": 0,
-            "des": 0
-          },
-          "ytd10": 3,
-          "ytd11": 3,
-          "fullYear": 3
-        },
         "HIACE_COMBINED": {
           "name": "HIACE",
           "monthly": {
@@ -5081,6 +5061,26 @@
             "nov": 1,
             "des": 1
           }
+        },
+        "YARIS CROSS GAS": {
+          "name": "YARIS CROSS GAS",
+          "monthly": {
+            "jan": 1,
+            "feb": 0,
+            "mar": 0,
+            "apr": 2,
+            "mei": 0,
+            "jun": 0,
+            "jul": 0,
+            "agu": 0,
+            "sep": 0,
+            "okt": 0,
+            "nov": 0,
+            "des": 0
+          },
+          "ytd10": 3,
+          "ytd11": 3,
+          "fullYear": 3
         }
       },
       "topModelTargets": {
@@ -5482,26 +5482,6 @@
           "ytd11": 49,
           "fullYear": 53
         },
-        "YARIS CROSS HYBRID": {
-          "name": "YARIS CROSS HYBRID",
-          "monthly": {
-            "jan": 1,
-            "feb": 0,
-            "mar": 2,
-            "apr": 0,
-            "mei": 2,
-            "jun": 2,
-            "jul": 2,
-            "agu": 2,
-            "sep": 2,
-            "okt": 2,
-            "nov": 2,
-            "des": 2
-          },
-          "ytd10": 15,
-          "ytd11": 17,
-          "fullYear": 19
-        },
         "HIACE_COMBINED": {
           "name": "HIACE",
           "monthly": {
@@ -5569,6 +5549,26 @@
             "nov": 0,
             "des": 1
           }
+        },
+        "YARIS CROSS GAS": {
+          "name": "YARIS CROSS GAS",
+          "monthly": {
+            "jan": 1,
+            "feb": 0,
+            "mar": 2,
+            "apr": 0,
+            "mei": 2,
+            "jun": 2,
+            "jul": 2,
+            "agu": 2,
+            "sep": 2,
+            "okt": 2,
+            "nov": 2,
+            "des": 2
+          },
+          "ytd10": 15,
+          "ytd11": 17,
+          "fullYear": 19
         }
       },
       "topModelTargets": {

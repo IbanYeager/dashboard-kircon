@@ -178,7 +178,7 @@ window.TARGET_CABANG_DATA = {
         "ytdActual": 23,
         "pct": 115.0
       },
-      "YARIS CROSS HYBRID": {
+      "YARIS CROSS GAS": {
         "ytdTarget": 20,
         "ytdActual": 13,
         "pct": 65
@@ -257,7 +257,7 @@ window.TARGET_CABANG_DATA = {
         "FORTUNER": {
           "ytdTarget": 7
         },
-        "YARIS CROSS HYBRID": {
+        "YARIS CROSS GAS": {
           "ytdTarget": 3
         },
         "INNOVA ZENIX GAS": {
@@ -323,7 +323,7 @@ window.TARGET_CABANG_DATA = {
         "FORTUNER": {
           "ytdTarget": 2
         },
-        "YARIS CROSS HYBRID": {
+        "YARIS CROSS GAS": {
           "ytdTarget": 15
         },
         "INNOVA ZENIX GAS": {
@@ -389,7 +389,7 @@ window.TARGET_CABANG_DATA = {
         "FORTUNER": {
           "ytdTarget": 13
         },
-        "YARIS CROSS HYBRID": {
+        "YARIS CROSS GAS": {
           "ytdTarget": 8
         },
         "INNOVA ZENIX GAS": {

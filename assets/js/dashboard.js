@@ -78,27 +78,27 @@
     'AVANZA': 112, 'CALYA': 107, 'VELOZ': 163, 'INNOVA ZENIX HYBRID': 84,
     'INNOVA REBORN': 59, 'INNOVA': 59, 'HIACE': 48, 'RUSH': 61, 'HILUX': 48,
     'AGYA': 37, 'RAIZE': 24, 'FORTUNER': 25, 'ALPHARD HYBRID': 24,
-    'YARIS CROSS HYBRID': 24, 'INNOVA ZENIX GAS': 24, 'LANDCRUISER 300': 12, 'VELLFIRE HYBRID': 11
+    'YARIS CROSS GAS': 24, 'INNOVA ZENIX GAS': 24, 'LANDCRUISER 300': 12, 'VELLFIRE HYBRID': 11
   };
 
   const RYAN_TOP_MODEL_TARGETS = {
     'AVANZA': 41, 'CALYA': 37, 'VELOZ': 52, 'INNOVA ZENIX HYBRID': 40,
     'INNOVA REBORN': 31, 'INNOVA': 31, 'HIACE': 21, 'RUSH': 25, 'HILUX': 19,
     'FORTUNER': 13, 'AGYA': 8, 'RAIZE': 4, 'INNOVA ZENIX GAS': 17,
-    'ALPHARD HYBRID': 18, 'YARIS CROSS HYBRID': 8, 'LANDCRUISER 300': 10, 'VELLFIRE HYBRID': 8
+    'ALPHARD HYBRID': 18, 'YARIS CROSS GAS': 8, 'LANDCRUISER 300': 10, 'VELLFIRE HYBRID': 8
   };
 
   const ALVIN_TOP_MODEL_TARGETS = {
     'AVANZA': 30, 'CALYA': 30, 'VELOZ': 47, 'INNOVA ZENIX HYBRID': 19,
     'INNOVA REBORN': 16, 'HIACE': 6, 'RUSH': 15, 'HILUX': 11,
-    'AGYA': 15, 'RAIZE': 8, 'FORTUNER': 7, 'YARIS CROSS HYBRID': 3,
+    'AGYA': 15, 'RAIZE': 8, 'FORTUNER': 7, 'YARIS CROSS GAS': 3,
     'INNOVA ZENIX GAS': 3, 'ALPHARD HYBRID': 2, 'VELLFIRE HYBRID': 1
   };
 
   const RIVA_TOP_MODEL_TARGETS = {
     'AVANZA': 26, 'CALYA': 26, 'VELOZ': 45, 'INNOVA ZENIX HYBRID': 13,
     'INNOVA REBORN': 4, 'HIACE': 15, 'RUSH': 12, 'HILUX': 9,
-    'AGYA': 14, 'RAIZE': 12, 'FORTUNER': 2, 'YARIS CROSS HYBRID': 15
+    'AGYA': 14, 'RAIZE': 12, 'FORTUNER': 2, 'YARIS CROSS GAS': 15
   };
 
   // Radar 8 Pillars
@@ -2248,7 +2248,7 @@
     'Innova Reborn': { Jan: 3, Feb: 3, Mar: 2, Apr: 3, May: 3, Jun: 3, Jul: 3, Aug: 5, Sep: 3, Oct: 3, Nov: 3, Dec: 3, ytd10: 31, fullYear: 37 },
     'Fortuner': { Jan: 1, Feb: 1, Mar: 2, Apr: 2, May: 1, Jun: 1, Jul: 1, Aug: 2, Sep: 1, Oct: 1, Nov: 1, Dec: 1, ytd10: 13, fullYear: 15 },
     'Hilux Rangga': { Jan: 0, Feb: 1, Mar: 1, Apr: 2, May: 1, Jun: 1, Jul: 1, Aug: 2, Sep: 1, Oct: 1, Nov: 1, Dec: 1, ytd10: 11, fullYear: 13 },
-    'Yaris Cross Hybrid': { Jan: 0, Feb: 2, Mar: 0, Apr: 0, May: 0, Jun: 0, Jul: 0, Aug: 2, Sep: 0, Oct: 0, Nov: 0, Dec: 0, ytd10: 4, fullYear: 4 }
+    'Yaris Cross Gas': { Jan: 0, Feb: 2, Mar: 0, Apr: 0, May: 0, Jun: 0, Jul: 0, Aug: 2, Sep: 0, Oct: 0, Nov: 0, Dec: 0, ytd10: 4, fullYear: 4 }
   };
 
   const RYAN_SEGMENT_MONTHLY_TARGETS = {
@@ -2263,7 +2263,7 @@
     hybrid: {
       'Innova Zenix Hybrid': 84,
       'Veloz Hybrid (HV)': 163,
-      'Yaris Cross Hybrid': 24,
+      'Yaris Cross Gas': 24,
       'Fortuner': 25,
       'Innova Reborn': 59,
       'Hilux Rangga': 24
@@ -2865,7 +2865,7 @@
         'INNOVA REBORN': ['INNOVA', 'INNOVA REBORN'],
         'FORTUNER': ['FORTUNER_COMBINED', 'FORTUNER 4X2'],
         'HILUX RANGGA': ['HILUX RANGGA'],
-        'YARIS CROSS HYBRID': ['YARIS CROSS HYBRID']
+        'YARIS CROSS GAS': ['YARIS CROSS GAS']
       };
       const rawUp = String(modelKey || '').toUpperCase().trim();
       const lowerMap = {};
@@ -2881,15 +2881,14 @@
     }
 
     // 1. FOKUS MODEL KENDARAAN (Model Prioritas Penjualan vs Target)
-    const hybridLabels = ['Innova Zenix Hybrid', 'Veloz Hybrid (HV)', 'Innova Reborn', 'Fortuner', 'Hilux Rangga', 'Yaris Cross Hybrid'];
+    const hybridLabels = ['Innova Zenix Hybrid', 'Veloz Hybrid (HV)', 'Innova Reborn', 'Fortuner', 'Hilux Rangga', 'Yaris Cross Gas'];
     const hybridMap = {
       'Innova Zenix Hybrid': 0,
       'Veloz Hybrid (HV)': 0,
       'Innova Reborn': 0,
-      'Hilux Rangga': 0,
       'Fortuner': 0,
       'Hilux Rangga': 0,
-      'Yaris Cross Hybrid': 0
+      'Yaris Cross Gas': 0
     };
 
     // Gunakan sumber data transaksi yang sama persis (txs / Total DO 2026) agar sinkron dengan grafik Penjualan Per Model
@@ -2910,8 +2909,8 @@
         hybridMap['Innova Zenix Hybrid'] += q;
       } else if (norm === 'VELOZ') {
         hybridMap['Veloz Hybrid (HV)'] += q;
-      } else if (norm === 'YARIS CROSS HYBRID') {
-        hybridMap['Yaris Cross Hybrid'] += q;
+      } else if (norm === 'YARIS CROSS GAS') {
+        hybridMap['Yaris Cross Gas'] += q;
       } else if (norm === 'FORTUNER' || full.includes('FORTUNER')) {
         hybridMap['Fortuner'] += q;
       }
