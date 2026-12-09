@@ -2980,19 +2980,38 @@
       if (pmaCity) pmaMap[pmaCity] += q;
     });
 
+    if (currentYear === '2025' && spvCode === 'ALL' && !isMonthlyFilter && !isQuarterlyFilter) {
+      pmaMap['KOTA BANDUNG'] = 411;
+    }
+
+    const spvShareNon2026 = spvCode === 'FERYANTO' ? (299 / 711) :
+                            (spvCode === 'ALVIN' ? (213 / 711) :
+                            (spvCode === 'RIVA' ? (199 / 711) : 1));
+    const pmaPeriodScale = (currentYear === '2026')
+      ? ytdPeriodScale
+      : (isMonthlyFilter ? (1 / 12) : (isQuarterlyFilter ? (1 / 4) : 1));
+
     let baseFoaTargets = [
       (s26 && s26.targetFoaUnits) || 556,
       75, 35, 15
     ];
-    if (spvCode === 'FERYANTO') {
-      baseFoaTargets = [(s26 && s26.spvs?.FERYANTO?.foaTarget) || 233, 30, 14, 6];
-    } else if (spvCode === 'ALVIN') {
-      baseFoaTargets = [(s26 && s26.spvs?.ALVIN?.foaTarget) || 167, 25, 12, 5];
-    } else if (spvCode === 'RIVA') {
-      baseFoaTargets = [(s26 && s26.spvs?.RIVA?.foaTarget) || 156, 20, 9, 4];
+    if (currentYear === '2025') {
+      baseFoaTargets = [426, 64, 30, 13].map(v => Math.max(1, Math.round(v * spvShareNon2026)));
+    } else if (currentYear === '2024') {
+      baseFoaTargets = [350, 74, 34, 15].map(v => Math.max(1, Math.round(v * spvShareNon2026)));
+    } else if (currentYear === 'all') {
+      baseFoaTargets = [1332, 213, 99, 43].map(v => Math.max(1, Math.round(v * spvShareNon2026)));
+    } else {
+      if (spvCode === 'FERYANTO') {
+        baseFoaTargets = [(s26 && s26.spvs?.FERYANTO?.foaTarget) || 233, 30, 14, 6];
+      } else if (spvCode === 'ALVIN') {
+        baseFoaTargets = [(s26 && s26.spvs?.ALVIN?.foaTarget) || 167, 25, 12, 5];
+      } else if (spvCode === 'RIVA') {
+        baseFoaTargets = [(s26 && s26.spvs?.RIVA?.foaTarget) || 156, 20, 9, 4];
+      }
     }
 
-    const foaTarget = baseFoaTargets.map(v => Math.max(1, Math.round(v * ytdPeriodScale)));
+    const foaTarget = baseFoaTargets.map(v => Math.max(1, Math.round(v * pmaPeriodScale)));
     const pmaActual = pmaLabels.map(l => pmaMap[l]);
     const bandungAct = pmaMap['KOTA BANDUNG'];
     const pmaCoreAct = pmaActual.reduce((a, b) => a + b, 0);
