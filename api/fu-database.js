@@ -429,6 +429,9 @@ module.exports = async (req, res) => {
           do_count: spv.do_count !== undefined ? spv.do_count : (spvDoMap[spv.name] || 0)
         }));
         const totalDo = s.do_count !== undefined ? s.do_count : (allAnal?.funnel?.do_unit ?? 133);
+        const salesPerf = (s.salesPerformance || [])
+          .filter(x => (x.total_assigned || 0) > 0)
+          .sort((a, b) => (b.total_assigned || 0) - (a.total_assigned || 0));
         res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=120');
         return res.status(200).json({
           success: true,
@@ -438,7 +441,8 @@ module.exports = async (req, res) => {
             unassigned_spv: s.unassigned_spv || 0,
             byStatus: s.byStatus || {},
             do_count: totalDo,
-            spvPerformance: spvList
+            spvPerformance: spvList,
+            salesPerformance: salesPerf
           }
         });
       }
@@ -463,6 +467,30 @@ module.exports = async (req, res) => {
           { name: 'Pak Ryan', sales_count: 24, total_allocated: 9606, processed_count: 8555, deal_count: 75, do_count: 65 },
           { name: 'Pak Alvin', sales_count: 24, total_allocated: 9367, processed_count: 8936, deal_count: 45, do_count: 38 },
           { name: 'Pak Riva', sales_count: 9, total_allocated: 4335, processed_count: 4135, deal_count: 35, do_count: 30 }
+        ],
+        salesPerformance: [
+          { name: 'Yani', spv: 'Pak Ryan', total_assigned: 1643, processed_count: 1175, success_count: 17 },
+          { name: 'Rizki', spv: 'Pak Alvin', total_assigned: 1445, processed_count: 1373, success_count: 12 },
+          { name: 'Indah', spv: 'Pak Alvin', total_assigned: 1417, processed_count: 1320, success_count: 14 },
+          { name: 'Egy', spv: 'Pak Ryan', total_assigned: 1385, processed_count: 1130, success_count: 21 },
+          { name: 'Rahma', spv: 'Pak Ryan', total_assigned: 1249, processed_count: 1183, success_count: 14 },
+          { name: 'Jajang', spv: 'Pak Ryan', total_assigned: 1239, processed_count: 1156, success_count: 12 },
+          { name: 'Erick', spv: 'Pak Ryan', total_assigned: 1192, processed_count: 1136, success_count: 11 },
+          { name: 'Ardian', spv: 'Pak Alvin', total_assigned: 1092, processed_count: 1048, success_count: 10 },
+          { name: 'Andri', spv: 'Pak Alvin', total_assigned: 1091, processed_count: 1047, success_count: 9 },
+          { name: 'Fadil', spv: 'Pak Alvin', total_assigned: 1082, processed_count: 1038, success_count: 0 },
+          { name: 'Udil', spv: 'Pak Alvin', total_assigned: 1082, processed_count: 1038, success_count: 0 },
+          { name: 'Yeni', spv: 'Pak Alvin', total_assigned: 1082, processed_count: 1038, success_count: 0 },
+          { name: 'Nova', spv: 'Pak Alvin', total_assigned: 1076, processed_count: 1034, success_count: 0 },
+          { name: 'Deno', spv: 'Pak Ryan', total_assigned: 976, processed_count: 925, success_count: 0 },
+          { name: 'Fia', spv: 'Pak Ryan', total_assigned: 963, processed_count: 925, success_count: 0 },
+          { name: 'Isna', spv: 'Pak Ryan', total_assigned: 959, processed_count: 925, success_count: 0 },
+          { name: 'Giyono', spv: 'Pak Riva', total_assigned: 730, processed_count: 696, success_count: 12 },
+          { name: 'Galih', spv: 'Pak Riva', total_assigned: 727, processed_count: 693, success_count: 9 },
+          { name: 'Rizal', spv: 'Pak Riva', total_assigned: 725, processed_count: 691, success_count: 7 },
+          { name: 'Shovia', spv: 'Pak Riva', total_assigned: 725, processed_count: 691, success_count: 7 },
+          { name: 'Gugum', spv: 'Pak Riva', total_assigned: 718, processed_count: 684, success_count: 0 },
+          { name: 'Ophie', spv: 'Pak Riva', total_assigned: 710, processed_count: 680, success_count: 0 }
         ]
       }
     });

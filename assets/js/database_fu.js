@@ -11,6 +11,7 @@
   let rawDatabase = [];
   let filteredData = [];
   let liveSummary = null;
+  let sftSummaryPayload = null;
   let charts = {};
   let currentPage = 1;
   let pageSize = 25;
@@ -744,19 +745,41 @@
     }
 
     const salesData = {};
-    filteredData.forEach(r => {
-      const s = r.salesFU || 'Belum Ditugaskan';
-      if (!salesData[s]) {
-        salesData[s] = { total: 0, contacted: 0, spk: 0 };
-      }
-      salesData[s].total++;
-      if (r.contacted) salesData[s].contacted++;
-      if (r.spk) salesData[s].spk++;
-    });
+    const sftSales = sftSummaryPayload?.summary?.salesPerformance;
+    const hasNarrowFilter = (filters.model !== 'all') || (filters.priority !== 'all') || (filters.status !== 'all') || Boolean((filters.search || '').trim());
+
+    if (Array.isArray(sftSales) && sftSales.length > 0 && !hasNarrowFilter) {
+      const spvFilter = (filters.globalSpv !== 'all' ? filters.globalSpv : (filters.spv !== 'all' ? filters.spv : 'all')).toUpperCase();
+      sftSales.forEach(sp => {
+        const rawSpv = (sp.spv || '').toUpperCase();
+        const normSpv = rawSpv.includes('RYAN') ? 'FERYANTO' : (rawSpv.includes('ALVIN') ? 'ALVIN' : (rawSpv.includes('RIVA') ? 'RIVA' : rawSpv));
+        if (spvFilter !== 'ALL' && normSpv !== spvFilter) return;
+        if (filters.sales !== 'all' && !sp.name.toUpperCase().includes(filters.sales.toUpperCase()) && !filters.sales.toUpperCase().includes(sp.name.toUpperCase())) return;
+        const label = sp.name.toUpperCase();
+        salesData[label] = {
+          total: sp.total_assigned || 0,
+          contacted: sp.processed_count || 0,
+          spk: sp.success_count || 0
+        };
+      });
+    } else {
+      filteredData.forEach(r => {
+        const s = r.salesFU || 'Belum Ditugaskan';
+        if (!salesData[s]) {
+          salesData[s] = { total: 0, contacted: 0, spk: 0 };
+        }
+        salesData[s].total++;
+        if (r.contacted) salesData[s].contacted++;
+        if (r.spk) salesData[s].spk++;
+      });
+    }
 
     const labels = Object.keys(salesData)
       .filter(s => s !== 'Belum Ditugaskan' || Object.keys(salesData).length === 1)
       .sort((a, b) => salesData[b].total - salesData[a].total);
+
+    const badgeEl = document.getElementById('fuSalesActiveBadge');
+    if (badgeEl) badgeEl.textContent = `${labels.length} Sales Aktif`;
 
     const totalArr = labels.map(s => salesData[s].total);
     const contactedArr = labels.map(s => salesData[s].contacted);
@@ -1152,6 +1175,30 @@
           { name: 'Pak Ryan', sales_count: 24, total_allocated: 9606, processed_count: 8555, deal_count: 75, do_count: 65 },
           { name: 'Pak Alvin', sales_count: 24, total_allocated: 9367, processed_count: 8936, deal_count: 45, do_count: 38 },
           { name: 'Pak Riva', sales_count: 9, total_allocated: 4335, processed_count: 4135, deal_count: 35, do_count: 30 }
+        ],
+        salesPerformance: [
+          { name: 'Yani', spv: 'Pak Ryan', total_assigned: 1643, processed_count: 1175, success_count: 17 },
+          { name: 'Rizki', spv: 'Pak Alvin', total_assigned: 1445, processed_count: 1373, success_count: 12 },
+          { name: 'Indah', spv: 'Pak Alvin', total_assigned: 1417, processed_count: 1320, success_count: 14 },
+          { name: 'Egy', spv: 'Pak Ryan', total_assigned: 1385, processed_count: 1130, success_count: 21 },
+          { name: 'Rahma', spv: 'Pak Ryan', total_assigned: 1249, processed_count: 1183, success_count: 14 },
+          { name: 'Jajang', spv: 'Pak Ryan', total_assigned: 1239, processed_count: 1156, success_count: 12 },
+          { name: 'Erick', spv: 'Pak Ryan', total_assigned: 1192, processed_count: 1136, success_count: 11 },
+          { name: 'Ardian', spv: 'Pak Alvin', total_assigned: 1092, processed_count: 1048, success_count: 10 },
+          { name: 'Andri', spv: 'Pak Alvin', total_assigned: 1091, processed_count: 1047, success_count: 9 },
+          { name: 'Fadil', spv: 'Pak Alvin', total_assigned: 1082, processed_count: 1038, success_count: 0 },
+          { name: 'Udil', spv: 'Pak Alvin', total_assigned: 1082, processed_count: 1038, success_count: 0 },
+          { name: 'Yeni', spv: 'Pak Alvin', total_assigned: 1082, processed_count: 1038, success_count: 0 },
+          { name: 'Nova', spv: 'Pak Alvin', total_assigned: 1076, processed_count: 1034, success_count: 0 },
+          { name: 'Deno', spv: 'Pak Ryan', total_assigned: 976, processed_count: 925, success_count: 0 },
+          { name: 'Fia', spv: 'Pak Ryan', total_assigned: 963, processed_count: 925, success_count: 0 },
+          { name: 'Isna', spv: 'Pak Ryan', total_assigned: 959, processed_count: 925, success_count: 0 },
+          { name: 'Giyono', spv: 'Pak Riva', total_assigned: 730, processed_count: 696, success_count: 12 },
+          { name: 'Galih', spv: 'Pak Riva', total_assigned: 727, processed_count: 693, success_count: 9 },
+          { name: 'Rizal', spv: 'Pak Riva', total_assigned: 725, processed_count: 691, success_count: 7 },
+          { name: 'Shovia', spv: 'Pak Riva', total_assigned: 725, processed_count: 691, success_count: 7 },
+          { name: 'Gugum', spv: 'Pak Riva', total_assigned: 718, processed_count: 684, success_count: 0 },
+          { name: 'Ophie', spv: 'Pak Riva', total_assigned: 710, processed_count: 680, success_count: 0 }
         ]
       }
     };
@@ -1166,6 +1213,8 @@
     } catch (e) {
       console.warn('SFT summary API unavailable, using snapshot:', e.message);
     }
+    sftSummaryPayload = payload;
+    renderSalesPerformanceChart();
 
     const s = payload.summary;
     const bs = s.byStatus || {};
