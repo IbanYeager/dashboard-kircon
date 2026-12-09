@@ -9,6 +9,7 @@
 
   // Global state
   let polregMap = null;
+  let loadDataPromise = null;
   let googleTileLayers = {};
   let currentTileLayer = null;
   let allDistricts = [];
@@ -53,7 +54,10 @@
   async function initPolregView() {
     try {
       if (!allDistricts || allDistricts.length === 0) {
-        await loadPolregData();
+        if (!loadDataPromise) {
+          loadDataPromise = loadPolregData().finally(() => { loadDataPromise = null; });
+        }
+        await loadDataPromise;
       }
 
       // 1. Immediately render ranking table & cards so 79 districts appear with 0 delay
@@ -64,7 +68,8 @@
       const mapContainer = document.getElementById('polregLeafletMap') || document.getElementById('polregMap');
       if (!mapContainer) return;
 
-      if (!polregMap) {
+      const isFirstMapInit = !polregMap;
+      if (isFirstMapInit) {
         setupLeafletMap();
         renderAllDistrictsOnMap();
         setupEventListeners();
@@ -77,18 +82,23 @@
         }, delay);
       });
 
-      // Default to Toyota focus for charts
-      setMainChartMode('toyota');
-      setInspectorChartMode('toyota');
+      // Only set default modes & Home Base branch on initial load or when no district is selected
+      const selectEl = document.getElementById('polregDistrictSelect');
+      const activeId = selectedDistrictId || (selectEl && selectEl.value) || '';
+      if (isFirstMapInit || !activeId) {
+        setMainChartMode('toyota');
+        setInspectorChartMode('toyota');
 
-      // Populate inspector HUD, customer records, and car ranking charts with Home Base branch
-      const defaultDist = allDistricts.find(d => d.id === 'kiaracondong') || allDistricts[0];
-      if (defaultDist) {
-        selectedDistrictId = defaultDist.id;
-        updateInspectorCard(defaultDist);
-        renderDistrictCarAnalytics(defaultDist.id);
-        renderDistrictCustomers(defaultDist.id);
-        renderCustomerMarkers(defaultDist.id);
+        const targetDist = (activeId && allDistricts.find(d => d.id === activeId)) ||
+          allDistricts.find(d => d.id === 'kiaracondong') ||
+          allDistricts[0];
+        if (targetDist) {
+          selectedDistrictId = targetDist.id;
+          updateInspectorCard(targetDist);
+          renderDistrictCarAnalytics(targetDist.id);
+          renderDistrictCustomers(targetDist.id);
+          renderCustomerMarkers(targetDist.id);
+        }
       }
     } catch (err) {
       console.error('Error in initPolregView:', err);
