@@ -417,10 +417,13 @@ module.exports = async (req, res) => {
       ]);
       const stJson = JSON.parse(statsRaw);
       const allAnal = JSON.parse(allAnalRaw);
+      const ryanAnal = JSON.parse(ryanAnalRaw);
+      const alvinAnal = JSON.parse(alvinAnalRaw);
+      const rivaAnal = JSON.parse(rivaAnalRaw);
       const spvDoMap = {
-        'Pak Ryan': JSON.parse(ryanAnalRaw)?.funnel?.do_unit ?? 65,
-        'Pak Alvin': JSON.parse(alvinAnalRaw)?.funnel?.do_unit ?? 38,
-        'Pak Riva': JSON.parse(rivaAnalRaw)?.funnel?.do_unit ?? 30
+        'Pak Ryan': ryanAnal?.funnel?.do_unit ?? 65,
+        'Pak Alvin': alvinAnal?.funnel?.do_unit ?? 38,
+        'Pak Riva': rivaAnal?.funnel?.do_unit ?? 30
       };
       if (stJson && stJson.success && stJson.stats) {
         const s = stJson.stats;
@@ -441,6 +444,12 @@ module.exports = async (req, res) => {
             unassigned_spv: s.unassigned_spv || 0,
             byStatus: s.byStatus || {},
             do_count: totalDo,
+            funnel: allAnal?.funnel || null,
+            spvFunnels: {
+              FERYANTO: ryanAnal?.funnel || null,
+              ALVIN: alvinAnal?.funnel || null,
+              RIVA: rivaAnal?.funnel || null
+            },
             spvPerformance: spvList,
             salesPerformance: salesPerf
           }
@@ -463,6 +472,12 @@ module.exports = async (req, res) => {
           'Tidak Tertarik': 15818
         },
         do_count: 133,
+        funnel: { potency: 23764, cust_fu: 21639, connected: 12240, contacted: 6906, hot_prospect: 474, spk: 155, do_unit: 133 },
+        spvFunnels: {
+          FERYANTO: { potency: 9606, cust_fu: 8568, connected: 4920, contacted: 2770, hot_prospect: 277, spk: 75, do_unit: 65 },
+          ALVIN: { potency: 9367, cust_fu: 8936, connected: 5060, contacted: 2850, hot_prospect: 162, spk: 45, do_unit: 38 },
+          RIVA: { potency: 4335, cust_fu: 4135, connected: 2260, contacted: 1286, hot_prospect: 35, spk: 35, do_unit: 30 }
+        },
         spvPerformance: [
           { name: 'Pak Ryan', sales_count: 24, total_allocated: 9606, processed_count: 8555, deal_count: 75, do_count: 65 },
           { name: 'Pak Alvin', sales_count: 24, total_allocated: 9367, processed_count: 8936, deal_count: 45, do_count: 38 },

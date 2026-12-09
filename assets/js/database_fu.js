@@ -661,13 +661,28 @@
       }
     }
 
-    const totalDisplay = (isUnfiltered && liveSummary?.total_records) ? liveSummary.total_records : total;
-    const fuDisplay = (isUnfiltered && liveSummary?.total_followed_up) ? liveSummary.total_followed_up : followedUp;
+    const sftNarrowFilter = (filters.model !== 'all') || (filters.priority !== 'all') || (filters.status !== 'all') || (filters.sales !== 'all') || Boolean((filters.search || '').trim()) || (typeof selectedRegionFilter !== 'undefined' && selectedRegionFilter !== 'all');
+    const activeSpvKey = (filters.globalSpv !== 'all' ? filters.globalSpv : (filters.spv !== 'all' ? filters.spv : 'all')).toUpperCase();
+    const sftFunnel = (!sftNarrowFilter && sftSummaryPayload?.summary)
+      ? (activeSpvKey !== 'ALL' && sftSummaryPayload.summary.spvFunnels?.[activeSpvKey]
+        ? sftSummaryPayload.summary.spvFunnels[activeSpvKey]
+        : sftSummaryPayload.summary.funnel)
+      : null;
+
+    const totalDisplay = sftFunnel ? (sftFunnel.potency || 0) : ((isUnfiltered && liveSummary?.total_records) ? liveSummary.total_records : total);
+    const fuDisplay = sftFunnel ? (sftFunnel.cust_fu || 0) : ((isUnfiltered && liveSummary?.total_followed_up) ? liveSummary.total_followed_up : followedUp);
     const unFuDisplay = Math.max(0, totalDisplay - fuDisplay);
-    const connDisplay = (isUnfiltered && liveSummary?.total_connected) ? liveSummary.total_connected : connected;
-    const contDisplay = (isUnfiltered && liveSummary?.total_contacted) ? liveSummary.total_contacted : contacted;
-    const connPct = totalDisplay > 0 ? ((connDisplay / totalDisplay) * 100).toFixed(1) : '0.0';
+    const connDisplay = sftFunnel ? (sftFunnel.connected || 0) : ((isUnfiltered && liveSummary?.total_connected) ? liveSummary.total_connected : connected);
+    const contDisplay = sftFunnel ? (sftFunnel.contacted || 0) : ((isUnfiltered && liveSummary?.total_contacted) ? liveSummary.total_contacted : contacted);
+    const hotDisplay = sftFunnel ? (sftFunnel.hot_prospect || 0) : active.hot;
+    const spkDisplay = sftFunnel ? (sftFunnel.spk || 0) : active.spk;
+    const doDisplay = sftFunnel ? (sftFunnel.do_unit || 0) : active.doCount;
+
+    const connPct = fuDisplay > 0 ? ((connDisplay / fuDisplay) * 100).toFixed(1) : '0.0';
     const contPct = connDisplay > 0 ? ((contDisplay / connDisplay) * 100).toFixed(1) : '0.0';
+    const hotPct = contDisplay > 0 ? ((hotDisplay / contDisplay) * 100).toFixed(1) : active.hotPct;
+    const spkPct = hotDisplay > 0 ? ((spkDisplay / hotDisplay) * 100).toFixed(1) : active.spkPct;
+    const doPct = spkDisplay > 0 ? ((doDisplay / spkDisplay) * 100).toFixed(1) : active.doPct;
 
     // Card 1: Total Database
     const elTotal = document.getElementById('fuKpiTotal');
@@ -683,7 +698,7 @@
     const elConnSub = document.getElementById('fuKpiConnectedSub');
     if (elConn) elConn.textContent = connDisplay.toLocaleString('id-ID');
     if (elConnBadge) elConnBadge.textContent = `${connPct}%`;
-    if (elConnSub) elConnSub.textContent = `Tersambung dari ${totalDisplay.toLocaleString('id-ID')} Leads`;
+    if (elConnSub) elConnSub.textContent = `Tersambung dari ${fuDisplay.toLocaleString('id-ID')} Ter-FU`;
 
     // Card 3: Contacted
     const elCont = document.getElementById('fuKpiContacted');
@@ -697,25 +712,25 @@
     const elHot = document.getElementById('fuKpiHot');
     const elHotBadge = document.getElementById('fuKpiHotBadge');
     const elHotSub = document.getElementById('fuKpiHotSub');
-    if (elHot) elHot.textContent = active.hot.toLocaleString('id-ID');
-    if (elHotBadge) elHotBadge.textContent = `${active.hotPct}% Hot`;
-    if (elHotSub) elHotSub.textContent = `Dari ${active.prospect.toLocaleString('id-ID')} Prospect • 8 Kec: ${kec8Sub.hot.toLocaleString('id-ID')}`;
+    if (elHot) elHot.textContent = hotDisplay.toLocaleString('id-ID');
+    if (elHotBadge) elHotBadge.textContent = `${hotPct}% Hot`;
+    if (elHotSub) elHotSub.textContent = `Dari ${contDisplay.toLocaleString('id-ID')} Contacted • 8 Kec: ${kec8Sub.hot.toLocaleString('id-ID')}`;
 
     // Card 5: SPK
     const elSpk = document.getElementById('fuKpiSpk');
     const elSpkBadge = document.getElementById('fuKpiSpkBadge');
     const elSpkSub = document.getElementById('fuKpiSpkSub');
-    if (elSpk) elSpk.textContent = active.spk.toLocaleString('id-ID');
-    if (elSpkBadge) elSpkBadge.textContent = `${active.spkPct}% SPK`;
-    if (elSpkSub) elSpkSub.textContent = `Dari ${active.hot.toLocaleString('id-ID')} Hot Prospect • 8 Kec: ${kec8Sub.spk.toLocaleString('id-ID')}`;
+    if (elSpk) elSpk.textContent = spkDisplay.toLocaleString('id-ID');
+    if (elSpkBadge) elSpkBadge.textContent = `${spkPct}% SPK`;
+    if (elSpkSub) elSpkSub.textContent = `Dari ${hotDisplay.toLocaleString('id-ID')} Hot Prospect • 8 Kec: ${kec8Sub.spk.toLocaleString('id-ID')}`;
 
     // Card 6: DO (Delivery Order)
     const elDo = document.getElementById('fuKpiDo');
     const elDoBadge = document.getElementById('fuKpiDoBadge');
     const elDoSub = document.getElementById('fuKpiDoSub');
-    if (elDo) elDo.textContent = active.doCount.toLocaleString('id-ID');
-    if (elDoBadge) elDoBadge.textContent = `${active.doPct}% DO`;
-    if (elDoSub) elDoSub.textContent = `Dari ${active.spk.toLocaleString('id-ID')} SPK (SUDAH DO) • 8 Kec: ${kec8Sub.doCount.toLocaleString('id-ID')}`;
+    if (elDo) elDo.textContent = doDisplay.toLocaleString('id-ID');
+    if (elDoBadge) elDoBadge.textContent = `${doPct}% DO`;
+    if (elDoSub) elDoSub.textContent = `Dari ${spkDisplay.toLocaleString('id-ID')} SPK (SUDAH DO) • 8 Kec: ${kec8Sub.doCount.toLocaleString('id-ID')}`;
 
     // Result chip
     const elCountChip = document.getElementById('fuRecordsCountChip');
@@ -1171,6 +1186,12 @@
           'Tidak Tertarik': 15818
         },
         do_count: 133,
+        funnel: { potency: 23764, cust_fu: 21639, connected: 12240, contacted: 6906, hot_prospect: 474, spk: 155, do_unit: 133 },
+        spvFunnels: {
+          FERYANTO: { potency: 9606, cust_fu: 8568, connected: 4920, contacted: 2770, hot_prospect: 277, spk: 75, do_unit: 65 },
+          ALVIN: { potency: 9367, cust_fu: 8936, connected: 5060, contacted: 2850, hot_prospect: 162, spk: 45, do_unit: 38 },
+          RIVA: { potency: 4335, cust_fu: 4135, connected: 2260, contacted: 1286, hot_prospect: 35, spk: 35, do_unit: 30 }
+        },
         spvPerformance: [
           { name: 'Pak Ryan', sales_count: 24, total_allocated: 9606, processed_count: 8555, deal_count: 75, do_count: 65 },
           { name: 'Pak Alvin', sales_count: 24, total_allocated: 9367, processed_count: 8936, deal_count: 45, do_count: 38 },
@@ -1214,6 +1235,7 @@
       console.warn('SFT summary API unavailable, using snapshot:', e.message);
     }
     sftSummaryPayload = payload;
+    if (typeof renderKPIs === 'function') renderKPIs();
     renderSalesPerformanceChart();
 
     const s = payload.summary;
