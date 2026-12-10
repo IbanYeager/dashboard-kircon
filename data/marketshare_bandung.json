@@ -7,75 +7,81 @@
     "group": "Tunas Toyota",
     "groupBadge": "red",
     "jan": {
-      "pct": "11.6%",
-      "rank": "#4",
-      "isTop": false
+      "pct": "11.1%",
+      "rank": "#3",
+      "isTop": false,
+      "units": "76"
     },
     "feb": {
-      "pct": "9.4%",
-      "rank": "#4",
-      "isTop": false
+      "pct": "9.0%",
+      "rank": "#5",
+      "isTop": false,
+      "units": "65"
     },
     "mar": {
-      "pct": "9.0%",
+      "pct": "8.6%",
       "rank": "#4",
-      "isTop": false
+      "isTop": false,
+      "units": "65"
     },
     "apr": {
-      "pct": "9.1%",
-      "rank": "#6",
-      "isTop": false
+      "pct": "8.7%",
+      "rank": "#5",
+      "isTop": false,
+      "units": "74"
     },
     "may": {
-      "pct": "9.2%",
+      "pct": "8.8%",
       "rank": "#4",
-      "isTop": false
+      "isTop": false,
+      "units": "65"
     },
     "jun": {
-      "pct": "12.0%",
-      "rank": "★ 1",
-      "isTop": true
-    },
-    "jul": {
-      "pct": "12.3%",
-      "rank": "★ 1",
-      "isTop": true
-    },
-    "ytdUnits2026": "769",
-    "ytdUnits2025": "702",
-    "vsLY": "9,5%",
-    "ytdRank2026": "2",
-    "aug": {
-      "pct": "12.6%",
+      "pct": "11.7%",
       "rank": "★ 1",
       "isTop": true,
-      "units": "91"
+      "units": "80"
+    },
+    "jul": {
+      "pct": "11.8%",
+      "rank": "★ 1",
+      "isTop": true,
+      "units": "81"
+    },
+    "aug": {
+      "pct": "12.2%",
+      "rank": "★ 1",
+      "isTop": true,
+      "units": "87"
     },
     "sep": {
-      "pct": "9.2%",
-      "rank": "#4",
-      "isTop": false,
-      "units": "87"
+      "pct": "11.7%",
+      "rank": "★ 1",
+      "isTop": true,
+      "units": "110"
     },
     "oct": {
-      "pct": "11.5%",
+      "pct": "12.1%",
       "rank": "#2",
       "isTop": false,
-      "units": "87"
+      "units": "90"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "10.3%",
+      "rank": "#2",
       "isTop": false,
-      "units": 0
+      "units": "77"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "10.3%"
+    "ytd": "10.5%",
+    "ytdUnits2026": "870",
+    "ytdUnits2025": "776",
+    "vsLY": "+12,1%",
+    "ytdRank2026": "2"
   },
   {
     "no": 2,
@@ -83,75 +89,81 @@
     "group": "Tunas Toyota",
     "groupBadge": "red",
     "jan": {
-      "pct": "13.9%",
+      "pct": "13.2%",
       "rank": "★ 1",
-      "isTop": true
+      "isTop": true,
+      "units": "91"
     },
     "feb": {
-      "pct": "8.4%",
-      "rank": "",
-      "isTop": false
+      "pct": "8.0%",
+      "rank": "#6",
+      "isTop": false,
+      "units": "58"
     },
     "mar": {
-      "pct": "11.3%",
-      "rank": "#3",
-      "isTop": false
+      "pct": "10.9%",
+      "rank": "#2",
+      "isTop": false,
+      "units": "82"
     },
     "apr": {
-      "pct": "8.6%",
-      "rank": "",
-      "isTop": false
+      "pct": "8.2%",
+      "rank": "#7",
+      "isTop": false,
+      "units": "70"
     },
     "may": {
-      "pct": "8.4%",
-      "rank": "",
-      "isTop": false
+      "pct": "8.0%",
+      "rank": "#7",
+      "isTop": false,
+      "units": "59"
     },
     "jun": {
-      "pct": "9.8%",
-      "rank": "#3",
-      "isTop": false
-    },
-    "jul": {
-      "pct": "9.1%",
-      "rank": "#4",
-      "isTop": false
-    },
-    "ytdUnits2026": "624",
-    "ytdUnits2025": "575",
-    "vsLY": "8,5%",
-    "ytdRank2026": "3",
-    "aug": {
-      "pct": "10.1%",
+      "pct": "9.5%",
       "rank": "#3",
       "isTop": false,
-      "units": "73"
+      "units": "65"
+    },
+    "jul": {
+      "pct": "8.7%",
+      "rank": "#4",
+      "isTop": false,
+      "units": "60"
+    },
+    "aug": {
+      "pct": "8.6%",
+      "rank": "#3",
+      "isTop": false,
+      "units": "61"
     },
     "sep": {
-      "pct": "7.2%",
-      "rank": "",
+      "pct": "5.8%",
+      "rank": "#10",
+      "isTop": false,
+      "units": "54"
+    },
+    "oct": {
+      "pct": "9.1%",
+      "rank": "#3",
       "isTop": false,
       "units": "68"
     },
-    "oct": {
-      "pct": "10.6%",
+    "nov": {
+      "pct": "9.2%",
       "rank": "#3",
       "isTop": false,
-      "units": "80"
-    },
-    "nov": {
-      "pct": "-",
-      "rank": "",
-      "isTop": false,
-      "units": 0
+      "units": "69"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "8.4%"
+    "ytd": "8.9%",
+    "ytdUnits2026": "737",
+    "ytdUnits2025": "632",
+    "vsLY": "+16,6%",
+    "ytdRank2026": "3"
   },
   {
     "no": 3,
@@ -159,75 +171,81 @@
     "group": "Tunas Toyota",
     "groupBadge": "red",
     "jan": {
-      "pct": "9.8%",
+      "pct": "9.3%",
       "rank": "#4",
-      "isTop": false
+      "isTop": false,
+      "units": "64"
     },
     "feb": {
-      "pct": "8.1%",
-      "rank": "",
-      "isTop": false
-    },
-    "mar": {
-      "pct": "11.6%",
-      "rank": "★ 1",
-      "isTop": true
-    },
-    "apr": {
-      "pct": "8.9%",
-      "rank": "",
-      "isTop": false
-    },
-    "may": {
-      "pct": "8.5%",
-      "rank": "#5",
-      "isTop": false
-    },
-    "jun": {
-      "pct": "6.5%",
-      "rank": "",
-      "isTop": false
-    },
-    "jul": {
-      "pct": "9.0%",
-      "rank": "#5",
-      "isTop": false
-    },
-    "ytdUnits2026": "595",
-    "ytdUnits2025": "544",
-    "vsLY": "9,4%",
-    "ytdRank2026": "5",
-    "aug": {
       "pct": "7.7%",
-      "rank": "#6",
+      "rank": "#7",
       "isTop": false,
       "units": "56"
     },
-    "sep": {
-      "pct": "7.4%",
+    "mar": {
+      "pct": "11.1%",
+      "rank": "★ 1",
+      "isTop": true,
+      "units": "84"
+    },
+    "apr": {
+      "pct": "8.5%",
+      "rank": "#6",
+      "isTop": false,
+      "units": "72"
+    },
+    "may": {
+      "pct": "8.2%",
       "rank": "#5",
       "isTop": false,
-      "units": "70"
+      "units": "60"
     },
-    "oct": {
-      "pct": "8.9%",
+    "jun": {
+      "pct": "6.3%",
+      "rank": "#10",
+      "isTop": false,
+      "units": "43"
+    },
+    "jul": {
+      "pct": "8.6%",
+      "rank": "#5",
+      "isTop": false,
+      "units": "59"
+    },
+    "aug": {
+      "pct": "8.4%",
       "rank": "#4",
       "isTop": false,
-      "units": "67"
+      "units": "60"
+    },
+    "sep": {
+      "pct": "5.8%",
+      "rank": "#10",
+      "isTop": false,
+      "units": "54"
+    },
+    "oct": {
+      "pct": "8.7%",
+      "rank": "#4",
+      "isTop": false,
+      "units": "65"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "8.8%",
+      "rank": "#4",
       "isTop": false,
-      "units": 0
+      "units": "66"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "8.0%"
+    "ytd": "8.3%",
+    "ytdUnits2026": "683",
+    "ytdUnits2025": "614",
+    "vsLY": "+11,2%",
+    "ytdRank2026": "4"
   },
   {
     "no": 4,
@@ -235,75 +253,81 @@
     "group": "AUTO2000",
     "groupBadge": "blue",
     "jan": {
-      "pct": "8.1%",
-      "rank": "",
-      "isTop": false
+      "pct": "7.7%",
+      "rank": "#6",
+      "isTop": false,
+      "units": "53"
     },
     "feb": {
-      "pct": "9.6%",
-      "rank": "#2",
-      "isTop": false
+      "pct": "9.1%",
+      "rank": "#3",
+      "isTop": false,
+      "units": "66"
     },
     "mar": {
-      "pct": "5.9%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.7%",
+      "rank": "#9",
+      "isTop": false,
+      "units": "43"
     },
     "apr": {
-      "pct": "10.3%",
+      "pct": "9.9%",
       "rank": "#2",
-      "isTop": false
+      "isTop": false,
+      "units": "84"
     },
     "may": {
-      "pct": "8.2%",
-      "rank": "",
-      "isTop": false
+      "pct": "7.9%",
+      "rank": "#8",
+      "isTop": false,
+      "units": "58"
     },
     "jun": {
-      "pct": "7.4%",
-      "rank": "",
-      "isTop": false
+      "pct": "7.1%",
+      "rank": "#7",
+      "isTop": false,
+      "units": "49"
     },
     "jul": {
-      "pct": "6.1%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.8%",
+      "rank": "#9",
+      "isTop": false,
+      "units": "40"
     },
-    "ytdUnits2026": "598",
-    "ytdUnits2025": "612",
-    "vsLY": "-2,3%",
-    "ytdRank2026": "4",
     "aug": {
-      "pct": "7.7%",
+      "pct": "7.9%",
       "rank": "#6",
       "isTop": false,
       "units": "56"
     },
     "sep": {
-      "pct": "10.9%",
-      "rank": "★ 1",
-      "isTop": true,
+      "pct": "11.0%",
+      "rank": "#2",
+      "isTop": false,
       "units": "103"
     },
     "oct": {
-      "pct": "6.1%",
-      "rank": "",
+      "pct": "6.2%",
+      "rank": "#7",
       "isTop": false,
       "units": "46"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "7.2%",
+      "rank": "#6",
       "isTop": false,
-      "units": 0
+      "units": "54"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "8.0%"
+    "ytd": "7.9%",
+    "ytdUnits2026": "652",
+    "ytdUnits2025": "669",
+    "vsLY": "-2,5%",
+    "ytdRank2026": "5"
   },
   {
     "no": 5,
@@ -311,75 +335,81 @@
     "group": "AUTO2000",
     "groupBadge": "blue",
     "jan": {
-      "pct": "6.9%",
-      "rank": "",
-      "isTop": false
+      "pct": "6.6%",
+      "rank": "#7",
+      "isTop": false,
+      "units": "45"
     },
     "feb": {
-      "pct": "5.4%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.1%",
+      "rank": "#11",
+      "isTop": false,
+      "units": "37"
     },
     "mar": {
-      "pct": "7.5%",
-      "rank": "",
-      "isTop": false
+      "pct": "7.2%",
+      "rank": "#6",
+      "isTop": false,
+      "units": "54"
     },
     "apr": {
-      "pct": "9.3%",
+      "pct": "8.9%",
       "rank": "#4",
-      "isTop": false
+      "isTop": false,
+      "units": "76"
     },
     "may": {
-      "pct": "9.8%",
+      "pct": "9.4%",
       "rank": "#2",
-      "isTop": false
+      "isTop": false,
+      "units": "69"
     },
     "jun": {
-      "pct": "6.5%",
-      "rank": "",
-      "isTop": false
+      "pct": "6.3%",
+      "rank": "#10",
+      "isTop": false,
+      "units": "43"
     },
     "jul": {
-      "pct": "7.0%",
-      "rank": "",
-      "isTop": false
+      "pct": "6.7%",
+      "rank": "#7",
+      "isTop": false,
+      "units": "46"
     },
-    "ytdUnits2026": "567",
-    "ytdUnits2025": "792",
-    "vsLY": "-28,4%",
-    "ytdRank2026": "7",
     "aug": {
-      "pct": "5.5%",
-      "rank": "",
+      "pct": "5.6%",
+      "rank": "#9",
       "isTop": false,
       "units": "40"
     },
     "sep": {
       "pct": "10.4%",
-      "rank": "#2",
+      "rank": "#3",
       "isTop": false,
       "units": "98"
     },
     "oct": {
-      "pct": "7.8%",
+      "pct": "7.9%",
       "rank": "#5",
       "isTop": false,
       "units": "59"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "7.1%",
+      "rank": "#7",
       "isTop": false,
-      "units": 0
+      "units": "53"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "7.6%"
+    "ytd": "7.5%",
+    "ytdUnits2026": "620",
+    "ytdUnits2025": "854",
+    "vsLY": "-27,4%",
+    "ytdRank2026": "7"
   },
   {
     "no": 6,
@@ -387,75 +417,81 @@
     "group": "AUTO2000",
     "groupBadge": "blue",
     "jan": {
-      "pct": "2.7%",
-      "rank": "",
-      "isTop": false
+      "pct": "2.6%",
+      "rank": "#15",
+      "isTop": false,
+      "units": "18"
     },
     "feb": {
-      "pct": "3.1%",
-      "rank": "",
-      "isTop": false
+      "pct": "2.9%",
+      "rank": "#15",
+      "isTop": false,
+      "units": "21"
     },
     "mar": {
-      "pct": "6.4%",
-      "rank": "",
-      "isTop": false
+      "pct": "6.1%",
+      "rank": "#8",
+      "isTop": false,
+      "units": "46"
     },
     "apr": {
-      "pct": "4.9%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.7%",
+      "rank": "#12",
+      "isTop": false,
+      "units": "40"
     },
     "may": {
-      "pct": "9.2%",
+      "pct": "8.8%",
       "rank": "#4",
-      "isTop": false
+      "isTop": false,
+      "units": "65"
     },
     "jun": {
-      "pct": "2.1%",
-      "rank": "",
-      "isTop": false
+      "pct": "2.0%",
+      "rank": "#15",
+      "isTop": false,
+      "units": "14"
     },
     "jul": {
-      "pct": "3.0%",
-      "rank": "",
-      "isTop": false
+      "pct": "2.9%",
+      "rank": "#14",
+      "isTop": false,
+      "units": "20"
     },
-    "ytdUnits2026": "336",
-    "ytdUnits2025": "297",
-    "vsLY": "13,1%",
-    "ytdRank2026": "13",
     "aug": {
-      "pct": "3.7%",
-      "rank": "",
+      "pct": "3.8%",
+      "rank": "#13",
       "isTop": false,
       "units": "27"
     },
     "sep": {
-      "pct": "6.1%",
-      "rank": "",
+      "pct": "6.2%",
+      "rank": "#7",
       "isTop": false,
       "units": "58"
     },
     "oct": {
       "pct": "3.6%",
-      "rank": "",
+      "rank": "#14",
       "isTop": false,
       "units": "27"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "4.0%",
+      "rank": "#13",
       "isTop": false,
-      "units": 0
+      "units": "30"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "4.5%"
+    "ytd": "4.4%",
+    "ytdUnits2026": "366",
+    "ytdUnits2025": "321",
+    "vsLY": "+14,0%",
+    "ytdRank2026": "13"
   },
   {
     "no": 7,
@@ -463,75 +499,81 @@
     "group": "AUTO2000",
     "groupBadge": "blue",
     "jan": {
-      "pct": "3.7%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.5%",
+      "rank": "#14",
+      "isTop": false,
+      "units": "24"
     },
     "feb": {
-      "pct": "9.4%",
+      "pct": "9.0%",
       "rank": "#5",
-      "isTop": false
+      "isTop": false,
+      "units": "65"
     },
     "mar": {
-      "pct": "8.9%",
+      "pct": "8.5%",
       "rank": "#5",
-      "isTop": false
+      "isTop": false,
+      "units": "64"
     },
     "apr": {
-      "pct": "10.5%",
+      "pct": "10.0%",
       "rank": "★ 1",
-      "isTop": true
+      "isTop": true,
+      "units": "85"
     },
     "may": {
-      "pct": "8.4%",
-      "rank": "",
-      "isTop": false
+      "pct": "8.0%",
+      "rank": "#7",
+      "isTop": false,
+      "units": "59"
     },
     "jun": {
-      "pct": "8.7%",
+      "pct": "8.5%",
       "rank": "#4",
-      "isTop": false
+      "isTop": false,
+      "units": "58"
     },
     "jul": {
-      "pct": "8.5%",
-      "rank": "",
-      "isTop": false
+      "pct": "8.1%",
+      "rank": "#6",
+      "isTop": false,
+      "units": "56"
     },
-    "ytdUnits2026": "583",
-    "ytdUnits2025": "479",
-    "vsLY": "21,7%",
-    "ytdRank2026": "6",
     "aug": {
-      "pct": "7.7%",
+      "pct": "7.9%",
       "rank": "#6",
       "isTop": false,
       "units": "56"
     },
     "sep": {
       "pct": "7.2%",
-      "rank": "",
+      "rank": "#5",
       "isTop": false,
       "units": "68"
     },
     "oct": {
-      "pct": "6.4%",
+      "pct": "6.5%",
       "rank": "#6",
       "isTop": false,
       "units": "48"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "7.4%",
+      "rank": "#5",
       "isTop": false,
-      "units": 0
+      "units": "55"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "7.8%"
+    "ytd": "7.7%",
+    "ytdUnits2026": "638",
+    "ytdUnits2025": "526",
+    "vsLY": "+21,3%",
+    "ytdRank2026": "6"
   },
   {
     "no": 8,
@@ -539,75 +581,81 @@
     "group": "AUTO2000",
     "groupBadge": "blue",
     "jan": {
-      "pct": "4.6%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.4%",
+      "rank": "#12",
+      "isTop": false,
+      "units": "30"
     },
     "feb": {
-      "pct": "3.5%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.3%",
+      "rank": "#14",
+      "isTop": false,
+      "units": "24"
     },
     "mar": {
-      "pct": "3.6%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.4%",
+      "rank": "#15",
+      "isTop": false,
+      "units": "26"
     },
     "apr": {
-      "pct": "5.7%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.4%",
+      "rank": "#10",
+      "isTop": false,
+      "units": "46"
     },
     "may": {
-      "pct": "4.3%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.1%",
+      "rank": "#13",
+      "isTop": false,
+      "units": "30"
     },
     "jun": {
-      "pct": "7.2%",
-      "rank": "",
-      "isTop": false
+      "pct": "7.0%",
+      "rank": "#8",
+      "isTop": false,
+      "units": "48"
     },
     "jul": {
-      "pct": "6.5%",
-      "rank": "",
-      "isTop": false
+      "pct": "6.2%",
+      "rank": "#8",
+      "isTop": false,
+      "units": "43"
     },
-    "ytdUnits2026": "366",
-    "ytdUnits2025": "364",
-    "vsLY": "0,5%",
-    "ytdRank2026": "11",
     "aug": {
-      "pct": "4.4%",
-      "rank": "",
+      "pct": "4.5%",
+      "rank": "#11",
       "isTop": false,
       "units": "32"
     },
     "sep": {
-      "pct": "5.7%",
-      "rank": "",
+      "pct": "5.8%",
+      "rank": "#10",
       "isTop": false,
       "units": "54"
     },
     "oct": {
       "pct": "4.4%",
-      "rank": "",
+      "rank": "#12",
       "isTop": false,
       "units": "33"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "3.6%",
+      "rank": "#14",
       "isTop": false,
-      "units": 0
+      "units": "27"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "4.9%"
+    "ytd": "4.8%",
+    "ytdUnits2026": "393",
+    "ytdUnits2025": "410",
+    "vsLY": "-4,1%",
+    "ytdRank2026": "11"
   },
   {
     "no": 9,
@@ -615,75 +663,81 @@
     "group": "AUTO2000",
     "groupBadge": "blue",
     "jan": {
-      "pct": "4.0%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.8%",
+      "rank": "#13",
+      "isTop": false,
+      "units": "26"
     },
     "feb": {
-      "pct": "7.7%",
-      "rank": "",
-      "isTop": false
+      "pct": "7.3%",
+      "rank": "#8",
+      "isTop": false,
+      "units": "53"
     },
     "mar": {
-      "pct": "5.1%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.9%",
+      "rank": "#11",
+      "isTop": false,
+      "units": "37"
     },
     "apr": {
-      "pct": "5.0%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.8%",
+      "rank": "#11",
+      "isTop": false,
+      "units": "41"
     },
     "may": {
-      "pct": "2.7%",
-      "rank": "",
-      "isTop": false
+      "pct": "2.6%",
+      "rank": "#15",
+      "isTop": false,
+      "units": "19"
     },
     "jun": {
-      "pct": "3.9%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.8%",
+      "rank": "#12",
+      "isTop": false,
+      "units": "26"
     },
     "jul": {
-      "pct": "4.6%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.4%",
+      "rank": "#13",
+      "isTop": false,
+      "units": "30"
     },
-    "ytdUnits2026": "368",
-    "ytdUnits2025": "375",
-    "vsLY": "-1,9%",
-    "ytdRank2026": "10",
     "aug": {
       "pct": "3.5%",
-      "rank": "",
+      "rank": "#14",
       "isTop": false,
       "units": "25"
     },
     "sep": {
       "pct": "7.0%",
-      "rank": "",
+      "rank": "#6",
       "isTop": false,
       "units": "66"
     },
     "oct": {
       "pct": "6.0%",
-      "rank": "",
+      "rank": "#8",
       "isTop": false,
       "units": "45"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "5.0%",
+      "rank": "#12",
       "isTop": false,
-      "units": 0
+      "units": "37"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "5.0%"
+    "ytd": "4.9%",
+    "ytdUnits2026": "405",
+    "ytdUnits2025": "414",
+    "vsLY": "-2,2%",
+    "ytdRank2026": "10"
   },
   {
     "no": 10,
@@ -691,75 +745,81 @@
     "group": "AUTO2000",
     "groupBadge": "blue",
     "jan": {
-      "pct": "5.1%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.7%",
+      "rank": "#9",
+      "isTop": false,
+      "units": "32"
     },
     "feb": {
-      "pct": "4.9%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.1%",
+      "rank": "#11",
+      "isTop": false,
+      "units": "37"
     },
     "mar": {
-      "pct": "4.7%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.1%",
+      "rank": "#13",
+      "isTop": false,
+      "units": "31"
     },
     "apr": {
-      "pct": "4.6%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.5%",
+      "rank": "#13",
+      "isTop": false,
+      "units": "38"
     },
     "may": {
       "pct": "4.1%",
-      "rank": "",
-      "isTop": false
+      "rank": "#13",
+      "isTop": false,
+      "units": "30"
     },
     "jun": {
-      "pct": "3.1%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.2%",
+      "rank": "#14",
+      "isTop": false,
+      "units": "22"
     },
     "jul": {
       "pct": "4.4%",
-      "rank": "",
-      "isTop": false
+      "rank": "#13",
+      "isTop": false,
+      "units": "30"
     },
-    "ytdUnits2026": "345",
-    "ytdUnits2025": "396",
-    "vsLY": "-12,9%",
-    "ytdRank2026": "12",
     "aug": {
-      "pct": "4.8%",
-      "rank": "",
+      "pct": "4.9%",
+      "rank": "#10",
       "isTop": false,
       "units": "35"
     },
     "sep": {
       "pct": "5.1%",
-      "rank": "",
+      "rank": "#11",
       "isTop": false,
       "units": "48"
     },
     "oct": {
       "pct": "5.6%",
-      "rank": "",
+      "rank": "#10",
       "isTop": false,
       "units": "42"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "5.2%",
+      "rank": "#10",
       "isTop": false,
-      "units": 0
+      "units": "39"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "4.6%"
+    "ytd": "4.6%",
+    "ytdUnits2026": "384",
+    "ytdUnits2025": "444",
+    "vsLY": "-13,5%",
+    "ytdRank2026": "12"
   },
   {
     "no": 11,
@@ -767,75 +827,81 @@
     "group": "Plaza Toyota",
     "groupBadge": "amber",
     "jan": {
-      "pct": "11.8%",
+      "pct": "11.2%",
       "rank": "#2",
-      "isTop": false
+      "isTop": false,
+      "units": "77"
     },
     "feb": {
-      "pct": "12.2%",
+      "pct": "11.6%",
       "rank": "★ 1",
-      "isTop": true
+      "isTop": true,
+      "units": "84"
     },
     "mar": {
-      "pct": "9.7%",
+      "pct": "9.3%",
       "rank": "#3",
-      "isTop": false
+      "isTop": false,
+      "units": "70"
     },
     "apr": {
-      "pct": "10.2%",
+      "pct": "9.8%",
       "rank": "#3",
-      "isTop": false
+      "isTop": false,
+      "units": "83"
     },
     "may": {
-      "pct": "11.3%",
+      "pct": "10.9%",
       "rank": "★ 1",
-      "isTop": true
+      "isTop": true,
+      "units": "80"
     },
     "jun": {
-      "pct": "11.6%",
+      "pct": "11.2%",
       "rank": "#2",
-      "isTop": false
+      "isTop": false,
+      "units": "77"
     },
     "jul": {
-      "pct": "12.0%",
-      "rank": "#3",
-      "isTop": false
+      "pct": "11.5%",
+      "rank": "#2",
+      "isTop": false,
+      "units": "79"
     },
-    "ytdUnits2026": "828",
-    "ytdUnits2025": "738",
-    "vsLY": "12,2%",
-    "ytdRank2026": "1",
     "aug": {
-      "pct": "11.9%",
+      "pct": "12.1%",
       "rank": "#2",
       "isTop": false,
       "units": "86"
     },
     "sep": {
-      "pct": "9.7%",
-      "rank": "#3",
+      "pct": "9.8%",
+      "rank": "#4",
       "isTop": false,
       "units": "92"
     },
     "oct": {
-      "pct": "13.2%",
+      "pct": "13.4%",
       "rank": "★ 1",
       "isTop": true,
       "units": "100"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
-      "isTop": false,
-      "units": 0
+      "pct": "13.4%",
+      "rank": "★ 1",
+      "isTop": true,
+      "units": "100"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "11.1%"
+    "ytd": "11.2%",
+    "ytdUnits2026": "928",
+    "ytdUnits2025": "835",
+    "vsLY": "+11,1%",
+    "ytdRank2026": "1"
   },
   {
     "no": 12,
@@ -843,75 +909,81 @@
     "group": "Wijaya Toyota",
     "groupBadge": "green",
     "jan": {
-      "pct": "8.7%",
-      "rank": "",
-      "isTop": false
+      "pct": "8.3%",
+      "rank": "#5",
+      "isTop": false,
+      "units": "57"
     },
     "feb": {
-      "pct": "9.6%",
+      "pct": "9.1%",
       "rank": "#3",
-      "isTop": false
+      "isTop": false,
+      "units": "66"
     },
     "mar": {
-      "pct": "5.4%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.2%",
+      "rank": "#10",
+      "isTop": false,
+      "units": "39"
     },
     "apr": {
-      "pct": "6.2%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.9%",
+      "rank": "#8",
+      "isTop": false,
+      "units": "50"
     },
     "may": {
-      "pct": "6.2%",
-      "rank": "",
-      "isTop": false
+      "pct": "6.0%",
+      "rank": "#9",
+      "isTop": false,
+      "units": "44"
     },
     "jun": {
-      "pct": "7.5%",
-      "rank": "",
-      "isTop": false
+      "pct": "7.3%",
+      "rank": "#6",
+      "isTop": false,
+      "units": "50"
     },
     "jul": {
-      "pct": "9.4%",
-      "rank": "#2",
-      "isTop": false
+      "pct": "9.0%",
+      "rank": "#3",
+      "isTop": false,
+      "units": "62"
     },
-    "ytdUnits2026": "503",
-    "ytdUnits2025": "530",
-    "vsLY": "-5,1%",
-    "ytdRank2026": "8",
     "aug": {
-      "pct": "6.6%",
-      "rank": "",
+      "pct": "6.7%",
+      "rank": "#7",
       "isTop": false,
       "units": "48"
     },
     "sep": {
       "pct": "4.9%",
-      "rank": "",
+      "rank": "#12",
       "isTop": false,
       "units": "46"
     },
     "oct": {
-      "pct": "5.4%",
-      "rank": "",
+      "pct": "5.5%",
+      "rank": "#11",
       "isTop": false,
       "units": "41"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "6.6%",
+      "rank": "#9",
       "isTop": false,
-      "units": 0
+      "units": "49"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "6.8%"
+    "ytd": "6.7%",
+    "ytdUnits2026": "552",
+    "ytdUnits2025": "578",
+    "vsLY": "-4,5%",
+    "ytdRank2026": "8"
   },
   {
     "no": 13,
@@ -919,75 +991,81 @@
     "group": "Wijaya Toyota",
     "groupBadge": "green",
     "jan": {
-      "pct": "4.7%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.5%",
+      "rank": "#10",
+      "isTop": false,
+      "units": "31"
     },
     "feb": {
-      "pct": "5.4%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.1%",
+      "rank": "#11",
+      "isTop": false,
+      "units": "37"
     },
     "mar": {
-      "pct": "7.3%",
-      "rank": "",
-      "isTop": false
+      "pct": "7.0%",
+      "rank": "#7",
+      "isTop": false,
+      "units": "53"
     },
     "apr": {
-      "pct": "5.9%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.6%",
+      "rank": "#9",
+      "isTop": false,
+      "units": "48"
     },
     "may": {
-      "pct": "4.5%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.4%",
+      "rank": "#11",
+      "isTop": false,
+      "units": "32"
     },
     "jun": {
-      "pct": "8.4%",
+      "pct": "8.2%",
       "rank": "#5",
-      "isTop": false
+      "isTop": false,
+      "units": "56"
     },
     "jul": {
-      "pct": "5.5%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.2%",
+      "rank": "#10",
+      "isTop": false,
+      "units": "36"
     },
-    "ytdUnits2026": "392",
-    "ytdUnits2025": "555",
-    "vsLY": "-29,4%",
-    "ytdRank2026": "9",
     "aug": {
-      "pct": "6.2%",
-      "rank": "",
+      "pct": "6.3%",
+      "rank": "#8",
       "isTop": false,
       "units": "45"
     },
     "sep": {
       "pct": "2.9%",
-      "rank": "",
+      "rank": "#14",
       "isTop": false,
       "units": "27"
     },
     "oct": {
       "pct": "3.6%",
-      "rank": "",
+      "rank": "#14",
       "isTop": false,
       "units": "27"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "7.0%",
+      "rank": "#8",
       "isTop": false,
-      "units": 0
+      "units": "52"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "5.3%"
+    "ytd": "5.4%",
+    "ytdUnits2026": "444",
+    "ytdUnits2025": "619",
+    "vsLY": "-28,3%",
+    "ytdRank2026": "9"
   },
   {
     "no": 14,
@@ -995,75 +1073,81 @@
     "group": "Wijaya Toyota",
     "groupBadge": "green",
     "jan": {
-      "pct": "5.0%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.8%",
+      "rank": "#8",
+      "isTop": false,
+      "units": "33"
     },
     "feb": {
-      "pct": "3.6%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.4%",
+      "rank": "#13",
+      "isTop": false,
+      "units": "25"
     },
     "mar": {
-      "pct": "4.0%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.8%",
+      "rank": "#14",
+      "isTop": false,
+      "units": "29"
     },
     "apr": {
-      "pct": "2.2%",
-      "rank": "",
-      "isTop": false
+      "pct": "2.1%",
+      "rank": "#15",
+      "isTop": false,
+      "units": "18"
     },
     "may": {
-      "pct": "6.0%",
-      "rank": "",
-      "isTop": false
+      "pct": "5.7%",
+      "rank": "#10",
+      "isTop": false,
+      "units": "42"
     },
     "jun": {
-      "pct": "4.5%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.4%",
+      "rank": "#11",
+      "isTop": false,
+      "units": "30"
     },
     "jul": {
-      "pct": "2.0%",
-      "rank": "",
-      "isTop": false
+      "pct": "1.9%",
+      "rank": "#15",
+      "isTop": false,
+      "units": "13"
     },
-    "ytdUnits2026": "300",
-    "ytdUnits2025": "369",
-    "vsLY": "-18,7%",
-    "ytdRank2026": "14",
     "aug": {
-      "pct": "4.3%",
-      "rank": "",
+      "pct": "4.4%",
+      "rank": "#12",
       "isTop": false,
       "units": "31"
     },
     "sep": {
       "pct": "3.9%",
-      "rank": "",
+      "rank": "#13",
       "isTop": false,
       "units": "37"
     },
     "oct": {
       "pct": "5.6%",
-      "rank": "",
+      "rank": "#10",
       "isTop": false,
       "units": "42"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "5.1%",
+      "rank": "#11",
       "isTop": false,
-      "units": 0
+      "units": "38"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "4.0%"
+    "ytd": "4.1%",
+    "ytdUnits2026": "338",
+    "ytdUnits2025": "398",
+    "vsLY": "-15,1%",
+    "ytdRank2026": "14"
   },
   {
     "no": 15,
@@ -1071,74 +1155,80 @@
     "group": "Wijaya Toyota",
     "groupBadge": "green",
     "jan": {
-      "pct": "9.6%",
-      "rank": "#4",
-      "isTop": false
+      "pct": "4.4%",
+      "rank": "#12",
+      "isTop": false,
+      "units": "30"
     },
     "feb": {
-      "pct": "4.5%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.3%",
+      "rank": "#12",
+      "isTop": false,
+      "units": "31"
     },
     "mar": {
-      "pct": "4.3%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.1%",
+      "rank": "#13",
+      "isTop": false,
+      "units": "31"
     },
     "apr": {
-      "pct": "3.2%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.1%",
+      "rank": "#14",
+      "isTop": false,
+      "units": "26"
     },
     "may": {
-      "pct": "3.3%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.1%",
+      "rank": "#14",
+      "isTop": false,
+      "units": "23"
     },
     "jun": {
-      "pct": "3.8%",
-      "rank": "",
-      "isTop": false
+      "pct": "3.6%",
+      "rank": "#13",
+      "isTop": false,
+      "units": "25"
     },
     "jul": {
-      "pct": "5.2%",
-      "rank": "",
-      "isTop": false
+      "pct": "4.9%",
+      "rank": "#11",
+      "isTop": false,
+      "units": "34"
     },
-    "ytdUnits2026": "258",
-    "ytdUnits2025": "392",
-    "vsLY": "-34,2%",
-    "ytdRank2026": "15",
     "aug": {
       "pct": "3.2%",
-      "rank": "",
+      "rank": "#15",
       "isTop": false,
       "units": "23"
     },
     "sep": {
-      "pct": "2.5%",
-      "rank": "",
+      "pct": "2.6%",
+      "rank": "#15",
       "isTop": false,
       "units": "24"
     },
     "oct": {
       "pct": "1.5%",
-      "rank": "",
+      "rank": "#15",
       "isTop": false,
       "units": "11"
     },
     "nov": {
-      "pct": "-",
-      "rank": "",
+      "pct": "0.0%",
+      "rank": "#15",
       "isTop": false,
-      "units": 0
+      "units": "0"
     },
     "dec": {
       "pct": "-",
       "rank": "",
-      "isTop": false,
-      "units": 0
+      "isTop": false
     },
-    "ytd": "3.5%"
+    "ytd": "3.1%",
+    "ytdUnits2026": "258",
+    "ytdUnits2025": "429",
+    "vsLY": "-39,9%",
+    "ytdRank2026": "15"
   }
 ]
