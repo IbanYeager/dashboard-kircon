@@ -21,6 +21,12 @@
   let currentFilter = 'all';
   let currentRegencyFilter = 'all';
   let currentLabelMode = 'smart'; // 'smart', 'dots', 'alltext'
+  const KEC8_FOA_IDS = new Set(['andir', 'antapani', 'arcamanik', 'bojongloa_kidul', 'cidadap', 'buahbatu', 'ujungberung', 'kiaracondong']);
+  function matchesRegency(d) {
+    if (!currentRegencyFilter || currentRegencyFilter === 'all') return true;
+    if (currentRegencyFilter === 'kec8_foa') return KEC8_FOA_IDS.has(String(d.id || '').toLowerCase());
+    return d.regencyId === currentRegencyFilter;
+  }
 
   // Car population & comparison charts state
   let inspectorCarChart = null;
@@ -594,7 +600,7 @@
       const visibleLayers = [];
       allDistricts.forEach(d => {
         const poly = polygonLayers[d.id];
-        if (poly && (currentRegencyFilter === 'all' || d.regencyId === currentRegencyFilter)) {
+        if (poly && matchesRegency(d)) {
           visibleLayers.push(poly);
         }
       });
@@ -1963,7 +1969,7 @@
     // Filter by active regency (all, kota_bandung, kota_cimahi, kab_bandung, kab_bandung_barat)
     const activeDistricts = (!currentRegencyFilter || currentRegencyFilter === 'all')
       ? allDistricts
-      : allDistricts.filter(d => d.regencyId === currentRegencyFilter);
+      : allDistricts.filter(matchesRegency);
 
     const totalMarket = activeDistricts.reduce((sum, d) => sum + (d.totalPolregMarket || 0), 0);
     const totalToyota = activeDistricts.reduce((sum, d) => sum + (d.toyotaVolume || 0), 0);
@@ -2067,6 +2073,20 @@
         card4FillWidth: '45.2%',
         heroTitle: 'Top Pangsa KBB',
         heroVal: '45.2%'
+      },
+      kec8_foa: {
+        title: 'TOTAL PASAR POLREG 8 KECAMATAN FOA',
+        titleShort: 'Fokus 8 Kecamatan FOA',
+        sub1: '8 Kecamatan prioritas FOA cabang Kiara Condong',
+        card4Title: 'TOP PANGSA TOYOTA (8 KEC FOA)',
+        card4Val: '41.4%',
+        card4Unit: '(Cidadap)',
+        card4Sub: 'Top Pangsa di area 8 Kecamatan FOA',
+        card4Foot1: '8 Kec FOA',
+        card4Foot2: 'Prioritas Cabang',
+        card4FillWidth: '41.4%',
+        heroTitle: 'Fokus 8 Kec FOA',
+        heroVal: '41.4%'
       }
     };
 
@@ -2325,7 +2345,7 @@
    */
   function isDistrictMatch(d) {
     // 1. Regency filter
-    if (currentRegencyFilter !== 'all' && d.regencyId !== currentRegencyFilter) {
+    if (!matchesRegency(d)) {
       return false;
     }
     // 2. Status filter
@@ -2363,7 +2383,7 @@
   function updatePillCounters() {
     const scopeDistricts = currentRegencyFilter === 'all'
       ? allDistricts
-      : allDistricts.filter(d => d.regencyId === currentRegencyFilter);
+      : allDistricts.filter(matchesRegency);
 
     const cAll = scopeDistricts.length;
     const cEvolve = scopeDistricts.filter(d => d.urgencyLevel === 'immediate' || d.urgencyLevel === 'priority' || d.marketShare < 30.0).length;
