@@ -242,7 +242,7 @@
           <span class="btn-sync-text">Segarkan Data</span>
         </button>
 
-        <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=1267605544" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Spreadsheet Master di Google Sheets">
+        <a id="fin-master-sheet-link" href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=1267605544" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Spreadsheet Master di Google Sheets">
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           <span>Buka Master Spreadsheet</span>
         </a>
@@ -298,6 +298,21 @@
     <section class="filter-toolbar-panel" aria-label="Filter Kontrol Finansial Cabang">
       <div class="filter-selects-cluster">
         
+        <!-- Year Filter -->
+        <div class="filter-input-unit">
+          <span class="filter-caption">Tahun Buku</span>
+          <div class="select-box-wrap">
+            <select id="filter-fin-year" class="corporate-select" onchange="window.setFinanceYear(this.value)">
+              <option value="2026" selected>2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+            <svg class="select-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+
         <!-- Stream Filter -->
         <div class="filter-input-unit">
           <span class="filter-caption">Unit Bisnis</span>
@@ -342,7 +357,7 @@
       <div class="period-status-box">
         <div style="display: flex; align-items: center; gap: 8px;">
           <div class="scope-pill" id="fin-active-period-badge">Total Cabang • Jan - Okt 2026 (YTD)</div>
-          <span class="tag-badge blue" style="font-weight: 700;">EPICOR KC 2026</span>
+          <span class="tag-badge blue" id="fin-epicor-year-badge" style="font-weight: 700;">EPICOR KC 2026</span>
         </div>
 
         <!-- Stream Quick Selector Buttons -->
@@ -948,7 +963,7 @@
 
   <!-- Scripts -->
   <script src="../assets/js/finance_data.js?v=20261120_tunas_benchmarks_v6"></script>
-  <script src="../assets/js/finance.js?v=20261120_tunas_benchmarks_v6"></script>
+  <script src="../assets/js/finance.js?v=20261210_multiyr_v1"></script>
   <script src="../assets/js/ar_finance.js?v=20261204_ar_aging_v1"></script>
   <script src="../assets/js/tbp_kontes.js?v=20261130_tbp_dist_v2"></script>
 

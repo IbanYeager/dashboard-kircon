@@ -10,8 +10,15 @@
   'use strict';
 
   let financeData = window.FINANCE_EPICOR_DATA || null;
+  let currentYear = '2026';      // '2026' | '2025' | '2024'
   let currentStream = 'total';   // 'total' | 'showroom' | 'workshop'
-  let currentMonth = 'all';      // 'all' | 'Jan' | 'Feb' ... 'Okt'
+  let currentMonth = 'all';      // 'all' | 'Jan' | 'Feb' ... 'Des'
+  const financeYearCache = {};
+  const YEAR_GIDS = {
+    '2024': '320111322',
+    '2025': '1265089562',
+    '2026': '1267605544'
+  };
 
   // Chart instances
   let chartTrend = null;
@@ -38,30 +45,75 @@
     return num.toFixed(2).replace('.', ',') + '%';
   }
 
-  async function loadFinanceData() {
-    if (window.FINANCE_EPICOR_DATA) {
-      financeData = window.FINANCE_EPICOR_DATA;
+  function populateMonthOptions() {
+    const selectMonth = document.getElementById('filter-fin-month');
+    if (!selectMonth || !financeData) return;
+    const months = Array.isArray(financeData.monthly) ? financeData.monthly : [];
+    const validMonths = new Set(months.map(m => m.month));
+    if (currentMonth !== 'all' && !validMonths.has(currentMonth)) {
+      currentMonth = 'all';
+    }
+    selectMonth.innerHTML = `<option value="all">Semua Bulan (YTD ${currentYear})</option>` +
+      months.map(m => `<option value="${m.month}">${m.monthName} ${currentYear}</option>`).join('');
+    selectMonth.value = currentMonth;
+
+    const yearBadge = document.getElementById('fin-epicor-year-badge');
+    if (yearBadge) yearBadge.textContent = `EPICOR KC ${currentYear}`;
+
+    const sheetLink = document.getElementById('fin-master-sheet-link');
+    const gid = YEAR_GIDS[currentYear] || YEAR_GIDS['2026'];
+    if (sheetLink) sheetLink.href = `https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=${gid}`;
+  }
+
+  async function loadFinanceData(year = currentYear, forceRefresh = false) {
+    currentYear = String(year || '2026');
+    if (!forceRefresh && financeYearCache[currentYear]) {
+      financeData = financeYearCache[currentYear];
+      populateMonthOptions();
       renderAll();
       initChartRetry();
       return;
     }
 
+    if (currentYear === '2026' && !forceRefresh && window.FINANCE_EPICOR_DATA) {
+      financeData = window.FINANCE_EPICOR_DATA;
+      financeYearCache['2026'] = financeData;
+      populateMonthOptions();
+      renderAll();
+      initChartRetry();
+      return;
+    }
+
+    let loaded = null;
     try {
-      const res = await fetch('../data/finance_epicor_2026.json?v=' + Date.now());
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      financeData = await res.json();
-    } catch (err) {
-      console.warn('Failed to load ../data/finance_epicor_2026.json, trying data/...', err);
+      const resApi = await fetch(`/api/finance-data?year=${encodeURIComponent(currentYear)}${forceRefresh ? '&refresh=1' : ''}&_t=${Date.now()}`);
+      if (resApi.ok) {
+        loaded = await resApi.json();
+      }
+    } catch (eApi) {
+      console.warn(`/api/finance-data?year=${currentYear} unavailable, trying local JSON:`, eApi.message);
+    }
+
+    if (!loaded || !loaded.ytd) {
       try {
-        const res2 = await fetch('data/finance_epicor_2026.json?v=' + Date.now());
-        if (!res2.ok) throw new Error('HTTP ' + res2.status);
-        financeData = await res2.json();
-      } catch (e) {
-        console.error('Critical: Could not load finance JSON.', e);
+        const res = await fetch(`../data/finance_epicor_${currentYear}.json?v=` + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        loaded = await res.json();
+      } catch (err) {
+        try {
+          const res2 = await fetch(`data/finance_epicor_${currentYear}.json?v=` + Date.now());
+          if (!res2.ok) throw new Error('HTTP ' + res2.status);
+          loaded = await res2.json();
+        } catch (e) {
+          console.error('Critical: Could not load finance JSON for year ' + currentYear, e);
+        }
       }
     }
 
-    if (financeData) {
+    if (loaded && loaded.ytd) {
+      financeData = loaded;
+      financeYearCache[currentYear] = loaded;
+      populateMonthOptions();
       renderAll();
       initChartRetry();
     }
@@ -89,10 +141,13 @@
   function getActivePeriodData() {
     if (!financeData) return null;
     if (currentMonth === 'all') {
+      const periodLabel = (financeData.meta && financeData.meta.period)
+        ? `${financeData.meta.period} (YTD)`
+        : `YTD ${currentYear}`;
       return {
         streamData: financeData.ytd[currentStream],
         expenseDetails: financeData.ytd.expenseDetails,
-        monthName: 'Januari - Oktober 2026 (YTD)'
+        monthName: periodLabel
       };
     }
     const found = financeData.monthly.find(m => m.month === currentMonth || m.code === currentMonth);
@@ -100,13 +155,13 @@
       return {
         streamData: found[currentStream],
         expenseDetails: found.expensesBreakdown,
-        monthName: found.monthName + ' 2026'
+        monthName: `${found.monthName} ${currentYear}`
       };
     }
     return {
       streamData: financeData.ytd[currentStream],
       expenseDetails: financeData.ytd.expenseDetails,
-      monthName: 'YTD 2026'
+      monthName: `YTD ${currentYear}`
     };
   }
 
@@ -595,6 +650,13 @@
     });
 
     renderAll();
+  };
+
+  window.setFinanceYear = async function (year) {
+    const yr = String(year || '2026');
+    const selectYr = document.getElementById('filter-fin-year');
+    if (selectYr && selectYr.value !== yr) selectYr.value = yr;
+    await loadFinanceData(yr, false);
   };
 
   window.setFinanceMonth = function (m) {

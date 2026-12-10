@@ -1,0 +1,2076 @@
+{
+  "meta": {
+    "title": "Finance & Profit Loss Executive Dashboard",
+    "branch": "TR BANDUNG - KIARACONDONG (#146)",
+    "year": "2025",
+    "period": "Januari - Desember 2025",
+    "source": "Google Sheets Profit & Loss 2025 (Live Epicor KC)",
+    "updatedAt": "2026-12-10T07:04:28.059Z"
+  },
+  "ytd": {
+    "showroom": {
+      "units": 865,
+      "unitsBudget": 977,
+      "sales": 313283831448,
+      "salesBudget": 327630765926,
+      "revenue": 289919555315,
+      "revenueBudget": 327630765926,
+      "cogs": -279852444749,
+      "gp": 10067110566,
+      "gpBudget": 13875681646,
+      "opex": -6150845471,
+      "opexBudget": -5961432984,
+      "oi": 1600001712,
+      "oe": -27810949,
+      "pbt": 5488455859,
+      "pbtBudget": 9764602932,
+      "ratioGp": 3.47,
+      "ratioPbt": 1.89,
+      "ratioOpex": -2.12,
+      "ratioOi": 0.55
+    },
+    "workshop": {
+      "entries": 9591,
+      "entriesBudget": 8189,
+      "salesSvc": 5143554453,
+      "salesPart": 3954964441,
+      "salesMat": 889682401,
+      "salesOil": 2821537677,
+      "sales": 12809738972,
+      "salesBudget": 9836091720,
+      "revenue": 12228385589,
+      "revenueBudget": 9836091720,
+      "cogs": -7173921350,
+      "gp": 5054464239,
+      "gpBudget": 3952880990,
+      "opex": -2497825117,
+      "opexBudget": -2118878178,
+      "oi": 236904,
+      "oe": -1272772,
+      "pbt": 2555603252,
+      "pbtBudget": 1875881763,
+      "ratioGp": 41.33,
+      "ratioPbt": 20.9,
+      "ratioOpex": -20.43,
+      "ratioOi": 0
+    },
+    "total": {
+      "units": 865,
+      "entries": 9591,
+      "sales": 326093570420,
+      "salesBudget": 337466857646,
+      "revenue": 302147940904,
+      "revenueBudget": 337466857646,
+      "cogs": -287026366099,
+      "gp": 15121574805,
+      "gpBudget": 17828562636,
+      "opex": -8648670588,
+      "opexBudget": -8080311161,
+      "oi": 1600238616,
+      "oe": -29083721,
+      "pbt": 8044059111,
+      "pbtBudget": 11640484695,
+      "ratioGp": 5,
+      "ratioPbt": 2.66,
+      "ratioOpex": -2.86,
+      "ratioOi": 0.53
+    },
+    "expenseDetails": {
+      "salaries": {
+        "label": "Salaries & Allowance",
+        "actual": -4951632961,
+        "budget": -4683357670
+      },
+      "maintenance": {
+        "label": "Repair & Maintenance",
+        "actual": -348644029,
+        "budget": -917234203
+      },
+      "travelling": {
+        "label": "Travelling",
+        "actual": -30799025,
+        "budget": -10545922
+      },
+      "stationeries": {
+        "label": "Stationeries",
+        "actual": -71977046,
+        "budget": -66418142
+      },
+      "rent": {
+        "label": "Rent",
+        "actual": -103515000,
+        "budget": -73686790
+      },
+      "communication": {
+        "label": "Communication",
+        "actual": -60808870,
+        "budget": -46085736
+      },
+      "electricity": {
+        "label": "Electricity & Water",
+        "actual": -235501528,
+        "budget": -204885972
+      },
+      "insurance": {
+        "label": "Insurance",
+        "actual": -55043428,
+        "budget": -56667235
+      },
+      "recruitment": {
+        "label": "Recruitment & Training",
+        "actual": -8943750,
+        "budget": -12488633
+      },
+      "legal_tax": {
+        "label": "Legal & Tax",
+        "actual": -89129056,
+        "budget": -71600105
+      },
+      "depreciation": {
+        "label": "Depreciation",
+        "actual": -1206018874,
+        "budget": -901106503
+      },
+      "consultant": {
+        "label": "Consultant",
+        "actual": -35000000,
+        "budget": 0
+      },
+      "doubtful": {
+        "label": "Allowance for Doubtful",
+        "actual": 66219512,
+        "budget": 0
+      },
+      "advertising": {
+        "label": "Advertising",
+        "actual": -374570208,
+        "budget": -150900649
+      },
+      "sales_expense": {
+        "label": "Sales Expense",
+        "actual": -660691343,
+        "budget": -492928554
+      },
+      "office": {
+        "label": "Office Expense",
+        "actual": -482614982,
+        "budget": -392405048
+      },
+      "lost": {
+        "label": "Lost / Misc",
+        "actual": 0,
+        "budget": 0
+      }
+    }
+  },
+  "monthly": [
+    {
+      "month": "Jan",
+      "monthName": "Januari",
+      "code": "01",
+      "showroom": {
+        "units": 81,
+        "unitsBudget": 134,
+        "sales": 35137368859,
+        "salesBudget": 45476218631,
+        "revenue": 32442135305,
+        "revenueBudget": 45476218631,
+        "cogs": -31521779195,
+        "gp": 920356110,
+        "gpBudget": 1978302856,
+        "opex": -595197569,
+        "opexBudget": -496786082,
+        "oi": 155981939,
+        "oe": -1995987,
+        "pbt": 479144493,
+        "pbtBudget": 1740163316,
+        "ratioGp": 2.84,
+        "ratioPbt": 1.48,
+        "ratioOpex": -1.83,
+        "ratioOi": 0.48
+      },
+      "workshop": {
+        "entries": 688,
+        "entriesBudget": 660,
+        "salesSvc": 330089802,
+        "salesPart": 249379550,
+        "salesMat": 50484482,
+        "salesOil": 212463825,
+        "sales": 842417659,
+        "salesBudget": 792652080,
+        "revenue": 809937757,
+        "revenueBudget": 792652080,
+        "cogs": -485653171,
+        "gp": 324284586,
+        "gpBudget": 317493519,
+        "opex": -189686193,
+        "opexBudget": -176573181,
+        "oi": 7878,
+        "oe": -87219,
+        "pbt": 134519052,
+        "pbtBudget": 144418012,
+        "ratioGp": 40.04,
+        "ratioPbt": 16.61,
+        "ratioOpex": -23.42,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 81,
+        "entries": 688,
+        "sales": 35979786518,
+        "salesBudget": 46268870711,
+        "revenue": 33252073062,
+        "revenueBudget": 46268870711,
+        "cogs": -32007432366,
+        "gp": 1244640696,
+        "gpBudget": 2295796375,
+        "opex": -784883762,
+        "opexBudget": -673359263,
+        "oi": 155989817,
+        "oe": -2083207,
+        "pbt": 613663545,
+        "pbtBudget": 1884581328,
+        "ratioGp": 3.74,
+        "ratioPbt": 1.85,
+        "ratioOpex": -2.36,
+        "ratioOi": 0.47
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -436310513,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -28544736,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -537000,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -5422589,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -7700000,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -7615160,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -18434301,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": -3919611,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": -1975000,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -5691974,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -94410435,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": -70666960,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -9108576,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -62300483,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -32246424,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Feb",
+      "monthName": "Februari",
+      "code": "02",
+      "showroom": {
+        "units": 68,
+        "unitsBudget": 76,
+        "sales": 25699155499,
+        "salesBudget": 24228027858,
+        "revenue": 24242184575,
+        "revenueBudget": 24228027858,
+        "cogs": -23042015246,
+        "gp": 1200169329,
+        "gpBudget": 987022054,
+        "opex": -365384420,
+        "opexBudget": -496786082,
+        "oi": 135981842,
+        "oe": -1788343,
+        "pbt": 968978409,
+        "pbtBudget": 635822723,
+        "ratioGp": 4.95,
+        "ratioPbt": 4,
+        "ratioOpex": -1.51,
+        "ratioOi": 0.56
+      },
+      "workshop": {
+        "entries": 711,
+        "entriesBudget": 660,
+        "salesSvc": 363907345,
+        "salesPart": 300199762,
+        "salesMat": 58714521,
+        "salesOil": 206237915,
+        "sales": 929059543,
+        "salesBudget": 792652080,
+        "revenue": 885993486,
+        "revenueBudget": 792652080,
+        "cogs": -537522402,
+        "gp": 348471084,
+        "gpBudget": 316226713,
+        "opex": -227825773,
+        "opexBudget": -176573181,
+        "oi": -6696,
+        "oe": -69741,
+        "pbt": 120568875,
+        "pbtBudget": 143135682,
+        "ratioGp": 39.33,
+        "ratioPbt": 13.61,
+        "ratioOpex": -25.71,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 68,
+        "entries": 711,
+        "sales": 26628215042,
+        "salesBudget": 25020679938,
+        "revenue": 25128178061,
+        "revenueBudget": 25020679938,
+        "cogs": -23579537647,
+        "gp": 1548640414,
+        "gpBudget": 1303248768,
+        "opex": -593210193,
+        "opexBudget": -673359263,
+        "oi": 135975146,
+        "oe": -1858084,
+        "pbt": 1089547284,
+        "pbtBudget": 778958406,
+        "ratioGp": 6.16,
+        "ratioPbt": 4.34,
+        "ratioOpex": -2.36,
+        "ratioOi": 0.54
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -471810727,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -25313911,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -3858700,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -4468100,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -9270000,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -4900092,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -18621697,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": -3919611,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": 0,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -7516177,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -94410435,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": 176902554,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -3187218,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -70845819,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -51990260,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Mar",
+      "monthName": "Maret",
+      "code": "03",
+      "showroom": {
+        "units": 72,
+        "unitsBudget": 89,
+        "sales": 26450009186,
+        "salesBudget": 30089887674,
+        "revenue": 24590181141,
+        "revenueBudget": 30089887674,
+        "cogs": -23696489656,
+        "gp": 893691485,
+        "gpBudget": 1130105972,
+        "opex": -691273718,
+        "opexBudget": -496786082,
+        "oi": 153135104,
+        "oe": -3455865,
+        "pbt": 352097006,
+        "pbtBudget": 804247629,
+        "ratioGp": 3.63,
+        "ratioPbt": 1.43,
+        "ratioOpex": -2.81,
+        "ratioOi": 0.62
+      },
+      "workshop": {
+        "entries": 920,
+        "entriesBudget": 630,
+        "salesSvc": 464310004,
+        "salesPart": 376601529,
+        "salesMat": 107697795,
+        "salesOil": 267359549,
+        "sales": 1215968877,
+        "salesBudget": 756622440,
+        "revenue": 1178476419,
+        "revenueBudget": 756622440,
+        "cogs": -693151295,
+        "gp": 485325124,
+        "gpBudget": 306667136,
+        "opex": -234759596,
+        "opexBudget": -176573181,
+        "oi": 13181,
+        "oe": -92262,
+        "pbt": 250486445,
+        "pbtBudget": 133591629,
+        "ratioGp": 41.18,
+        "ratioPbt": 21.26,
+        "ratioOpex": -19.92,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 72,
+        "entries": 920,
+        "sales": 27665978063,
+        "salesBudget": 30846510114,
+        "revenue": 25768657560,
+        "revenueBudget": 30846510114,
+        "cogs": -24389640952,
+        "gp": 1379016608,
+        "gpBudget": 1436773108,
+        "opex": -926033314,
+        "opexBudget": -673359263,
+        "oi": 153148285,
+        "oe": -3548127,
+        "pbt": 602583451,
+        "pbtBudget": 937839259,
+        "ratioGp": 5.35,
+        "ratioPbt": 2.34,
+        "ratioOpex": -3.59,
+        "ratioOi": 0.59
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -503229722,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -63333885,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -75000,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -3417600,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -6670645,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -6100420,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -17747661,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": 0,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": 0,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -7810011,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -117520399,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": -35000000,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": 43849046,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -86837833,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -60319975,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -61819210,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Apr",
+      "monthName": "April",
+      "code": "04",
+      "showroom": {
+        "units": 63,
+        "unitsBudget": 89,
+        "sales": 19862694133,
+        "salesBudget": 24277290362,
+        "revenue": 18476977925,
+        "revenueBudget": 24277290362,
+        "cogs": -17785930793,
+        "gp": 691047132,
+        "gpBudget": 897182208,
+        "opex": -504219896,
+        "opexBudget": -496786082,
+        "oi": 144168409,
+        "oe": -1169200,
+        "pbt": 329826444,
+        "pbtBudget": 547932184,
+        "ratioGp": 3.74,
+        "ratioPbt": 1.79,
+        "ratioOpex": -2.73,
+        "ratioOi": 0.78
+      },
+      "workshop": {
+        "entries": 709,
+        "entriesBudget": 660,
+        "salesSvc": 353613049,
+        "salesPart": 265103154,
+        "salesMat": 52671738,
+        "salesOil": 204655785,
+        "sales": 876043726,
+        "salesBudget": 792652080,
+        "revenue": 844336140,
+        "revenueBudget": 792652080,
+        "cogs": -502867772,
+        "gp": 341468368,
+        "gpBudget": 316624205,
+        "opex": -210736192,
+        "opexBudget": -176573181,
+        "oi": 38126,
+        "oe": -148474,
+        "pbt": 130621827,
+        "pbtBudget": 143533174,
+        "ratioGp": 40.44,
+        "ratioPbt": 15.47,
+        "ratioOpex": -24.96,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 63,
+        "entries": 709,
+        "sales": 20738737859,
+        "salesBudget": 25069942442,
+        "revenue": 19321314065,
+        "revenueBudget": 25069942442,
+        "cogs": -18288798566,
+        "gp": 1032515499,
+        "gpBudget": 1213806413,
+        "opex": -714956089,
+        "opexBudget": -673359263,
+        "oi": 144206535,
+        "oe": -1317674,
+        "pbt": 460448272,
+        "pbtBudget": 691465357,
+        "ratioGp": 5.34,
+        "ratioPbt": 2.38,
+        "ratioOpex": -3.7,
+        "ratioOi": 0.75
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -463466570,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -25213551,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -1210500,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -3309000,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -10839355,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -1718502,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -17354180,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": 0,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": -1500000,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -6797511,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -111405559,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": -146492,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -7769828,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -28917353,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -35307688,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Mei",
+      "monthName": "Mei",
+      "code": "05",
+      "showroom": {
+        "units": 64,
+        "unitsBudget": 88,
+        "sales": 22114722425,
+        "salesBudget": 28812535038,
+        "revenue": 20447783141,
+        "revenueBudget": 28812535038,
+        "cogs": -19798201594,
+        "gp": 649581547,
+        "gpBudget": 1196770328,
+        "opex": -601328300,
+        "opexBudget": -496786082,
+        "oi": 115979184,
+        "oe": -1664768,
+        "pbt": 162567662,
+        "pbtBudget": 868962678,
+        "ratioGp": 3.18,
+        "ratioPbt": 0.8,
+        "ratioOpex": -2.94,
+        "ratioOi": 0.57
+      },
+      "workshop": {
+        "entries": 778,
+        "entriesBudget": 645,
+        "salesSvc": 432224290,
+        "salesPart": 384384436,
+        "salesMat": 61486586,
+        "salesOil": 231197758,
+        "sales": 1109293070,
+        "salesBudget": 774637260,
+        "revenue": 1059252589,
+        "revenueBudget": 774637260,
+        "cogs": -621056283,
+        "gp": 438196306,
+        "gpBudget": 309638560,
+        "opex": -225290927,
+        "opexBudget": -176573181,
+        "oi": 5365,
+        "oe": -27887,
+        "pbt": 212882857,
+        "pbtBudget": 136563054,
+        "ratioGp": 41.37,
+        "ratioPbt": 20.1,
+        "ratioOpex": -21.27,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 64,
+        "entries": 778,
+        "sales": 23224015495,
+        "salesBudget": 29587172298,
+        "revenue": 21507035730,
+        "revenueBudget": 29587172298,
+        "cogs": -20419257877,
+        "gp": 1087777853,
+        "gpBudget": 1506408888,
+        "opex": -826619227,
+        "opexBudget": -673359263,
+        "oi": 115984549,
+        "oe": -1692655,
+        "pbt": 375450520,
+        "pbtBudget": 1005525732,
+        "ratioGp": 5.06,
+        "ratioPbt": 1.75,
+        "ratioOpex": -3.84,
+        "ratioOi": 0.54
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -422245568,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -36216992,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -3953500,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -17460000,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -8620000,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -7400324,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -16350509,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": -1483199,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": 0,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -6761844,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -100463099,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": -14983504,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -99038531,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -56891048,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -34751110,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Jun",
+      "monthName": "Juni",
+      "code": "06",
+      "showroom": {
+        "units": 94,
+        "unitsBudget": 80,
+        "sales": 33094363651,
+        "salesBudget": 25629555625,
+        "revenue": 30448747761,
+        "revenueBudget": 25629555625,
+        "cogs": -29815581893,
+        "gp": 633165868,
+        "gpBudget": 1007536517,
+        "opex": -482961960,
+        "opexBudget": -496786082,
+        "oi": 157730785,
+        "oe": -2313045,
+        "pbt": 305621647,
+        "pbtBudget": 664134413,
+        "ratioGp": 2.08,
+        "ratioPbt": 1,
+        "ratioOpex": -1.59,
+        "ratioOi": 0.52
+      },
+      "workshop": {
+        "entries": 764,
+        "entriesBudget": 645,
+        "salesSvc": 439639716,
+        "salesPart": 257533992,
+        "salesMat": 64533813,
+        "salesOil": 239162451,
+        "sales": 1000869972,
+        "salesBudget": 774637260,
+        "revenue": 961486172,
+        "revenueBudget": 774637260,
+        "cogs": -546782957,
+        "gp": 414703216,
+        "gpBudget": 309969198,
+        "opex": -198387261,
+        "opexBudget": -176573181,
+        "oi": 7052,
+        "oe": -27356,
+        "pbt": 216295651,
+        "pbtBudget": 136878166,
+        "ratioGp": 43.13,
+        "ratioPbt": 22.5,
+        "ratioOpex": -20.63,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 94,
+        "entries": 764,
+        "sales": 34095233623,
+        "salesBudget": 26404192885,
+        "revenue": 31410233933,
+        "revenueBudget": 26404192885,
+        "cogs": -30362364849,
+        "gp": 1047869084,
+        "gpBudget": 1317505714,
+        "opex": -681349221,
+        "opexBudget": -673359263,
+        "oi": 157737837,
+        "oe": -2340401,
+        "pbt": 521917298,
+        "pbtBudget": 801012579,
+        "ratioGp": 3.34,
+        "ratioPbt": 1.66,
+        "ratioOpex": -2.17,
+        "ratioOi": 0.5
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -425716261,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -30616500,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -3782620,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -8095500,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -8620000,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -2391743,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -18128523,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": -494400,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": -1280000,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -7010177,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -72634603,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": 12121102,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -16821374,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -51240043,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -46638579,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Juli",
+      "monthName": "Juli",
+      "code": "07",
+      "showroom": {
+        "units": 66,
+        "unitsBudget": 73,
+        "sales": 24139222617,
+        "salesBudget": 25673820374,
+        "revenue": 22513369450,
+        "revenueBudget": 25673820374,
+        "cogs": -21305587465,
+        "gp": 1207781985,
+        "gpBudget": 1138248734,
+        "opex": -554792995,
+        "opexBudget": -496786082,
+        "oi": 103063336,
+        "oe": -2394908,
+        "pbt": 753657419,
+        "pbtBudget": 781201483,
+        "ratioGp": 5.36,
+        "ratioPbt": 3.35,
+        "ratioOpex": -2.46,
+        "ratioOi": 0.46
+      },
+      "workshop": {
+        "entries": 888,
+        "entriesBudget": 750,
+        "salesSvc": 509465936,
+        "salesPart": 417005538,
+        "salesMat": 73133136,
+        "salesOil": 271900103,
+        "sales": 1271504713,
+        "salesBudget": 900741000,
+        "revenue": 1179763307,
+        "revenueBudget": 900741000,
+        "cogs": -650658257,
+        "gp": 529105050,
+        "gpBudget": 362744071,
+        "opex": -196831726,
+        "opexBudget": -176573181,
+        "oi": 24764,
+        "oe": -334748,
+        "pbt": 331963339,
+        "pbtBudget": 189668564,
+        "ratioGp": 44.85,
+        "ratioPbt": 28.14,
+        "ratioOpex": -16.68,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 66,
+        "entries": 888,
+        "sales": 25410727330,
+        "salesBudget": 26574561374,
+        "revenue": 23693132757,
+        "revenueBudget": 26574561374,
+        "cogs": -21956245723,
+        "gp": 1736887034,
+        "gpBudget": 1500992805,
+        "opex": -751624721,
+        "opexBudget": -673359263,
+        "oi": 103088100,
+        "oe": -2729656,
+        "pbt": 1085620758,
+        "pbtBudget": 970870047,
+        "ratioGp": 7.33,
+        "ratioPbt": 4.58,
+        "ratioOpex": -3.17,
+        "ratioOi": 0.44
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -435779102,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -27853776,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -2375000,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -5883328,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -8620000,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -4414668,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -18704423,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": -4536763,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": -1653750,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -10430177,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -116865890,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": 4415412,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -34794343,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -51396798,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -32732114,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Ags",
+      "monthName": "Agustus",
+      "code": "08",
+      "showroom": {
+        "units": 67,
+        "unitsBudget": 74,
+        "sales": 24236020811,
+        "salesBudget": 26115815582,
+        "revenue": 22395359430,
+        "revenueBudget": 26115815582,
+        "cogs": -21696948891,
+        "gp": 698410539,
+        "gpBudget": 1156816933,
+        "opex": -501159693,
+        "opexBudget": -496786082,
+        "oi": 113366649,
+        "oe": -2489100,
+        "pbt": 308128395,
+        "pbtBudget": 801718989,
+        "ratioGp": 3.12,
+        "ratioPbt": 1.38,
+        "ratioOpex": -2.24,
+        "ratioOi": 0.51
+      },
+      "workshop": {
+        "entries": 817,
+        "entriesBudget": 705,
+        "salesSvc": 420601455,
+        "salesPart": 306953816,
+        "salesMat": 75918866,
+        "salesOil": 237438294,
+        "sales": 1040912431,
+        "salesBudget": 846696540,
+        "revenue": 988663961,
+        "revenueBudget": 846696540,
+        "cogs": -587095260,
+        "gp": 401568701,
+        "gpBudget": 340779999,
+        "opex": -212144815,
+        "opexBudget": -176573181,
+        "oi": 17167,
+        "oe": -57503,
+        "pbt": 189383549,
+        "pbtBudget": 167688967,
+        "ratioGp": 40.62,
+        "ratioPbt": 19.16,
+        "ratioOpex": -21.46,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 67,
+        "entries": 817,
+        "sales": 25276933242,
+        "salesBudget": 26962512122,
+        "revenue": 23384023391,
+        "revenueBudget": 26962512122,
+        "cogs": -22284044152,
+        "gp": 1099979239,
+        "gpBudget": 1497596932,
+        "opex": -713304509,
+        "opexBudget": -673359263,
+        "oi": 113383816,
+        "oe": -2546602,
+        "pbt": 497511944,
+        "pbtBudget": 969407956,
+        "ratioGp": 4.7,
+        "ratioPbt": 2.13,
+        "ratioOpex": -3.05,
+        "ratioOi": 0.48
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -439080147,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -20341971,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -3606500,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -3451000,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -8620000,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -7162449,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -19585971,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": -9465785,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": 0,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -7033177,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -100156217,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": -737194,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -15995291,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -42791798,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -35277009,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Sep",
+      "monthName": "September",
+      "code": "09",
+      "showroom": {
+        "units": 55,
+        "unitsBudget": 79,
+        "sales": 19510890475,
+        "salesBudget": 27372838134,
+        "revenue": 18001524939,
+        "revenueBudget": 27372838134,
+        "cogs": -17343237083,
+        "gp": 658287856,
+        "gpBudget": 1183966651,
+        "opex": -523115795,
+        "opexBudget": -496786082,
+        "oi": 132508444,
+        "oe": -1986486,
+        "pbt": 265694019,
+        "pbtBudget": 838615241,
+        "ratioGp": 3.66,
+        "ratioPbt": 1.48,
+        "ratioOpex": -2.91,
+        "ratioOi": 0.74
+      },
+      "workshop": {
+        "entries": 751,
+        "entriesBudget": 690,
+        "salesSvc": 440142904,
+        "salesPart": 265012979,
+        "salesMat": 81063549,
+        "salesOil": 264628523,
+        "sales": 1050847955,
+        "salesBudget": 828681720,
+        "revenue": 1008988684,
+        "revenueBudget": 828681720,
+        "cogs": -569407649,
+        "gp": 439581035,
+        "gpBudget": 333564600,
+        "opex": -201681329,
+        "opexBudget": -176573181,
+        "oi": 31880,
+        "oe": -120327,
+        "pbt": 237811258,
+        "pbtBudget": 160489093,
+        "ratioGp": 43.57,
+        "ratioPbt": 23.57,
+        "ratioOpex": -19.99,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 55,
+        "entries": 751,
+        "sales": 20561738430,
+        "salesBudget": 28201519854,
+        "revenue": 19010513623,
+        "revenueBudget": 28201519854,
+        "cogs": -17912644732,
+        "gp": 1097868891,
+        "gpBudget": 1517531251,
+        "opex": -724797124,
+        "opexBudget": -673359263,
+        "oi": 132540324,
+        "oe": -2106813,
+        "pbt": 503505277,
+        "pbtBudget": 999104334,
+        "ratioGp": 5.78,
+        "ratioPbt": 2.65,
+        "ratioOpex": -3.81,
+        "ratioOi": 0.7
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -468288912,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -23889219,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -3308000,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -3728500,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -8620000,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -2341672,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -17207215,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": -9465785,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": -2535000,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -6906677,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -99500976,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": 787204,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -4076450,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -38827548,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -36888374,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Okt",
+      "monthName": "Oktober",
+      "code": "10",
+      "showroom": {
+        "units": 72,
+        "unitsBudget": 78,
+        "sales": 30910676601,
+        "salesBudget": 27211345968,
+        "revenue": 28602764572,
+        "revenueBudget": 27211345968,
+        "cogs": -27618963888,
+        "gp": 983800684,
+        "gpBudget": 1181777151,
+        "opex": -609594010,
+        "opexBudget": -496786082,
+        "oi": 155246233,
+        "oe": -1916090,
+        "pbt": 527536817,
+        "pbtBudget": 834476433,
+        "ratioGp": 3.44,
+        "ratioPbt": 1.84,
+        "ratioOpex": -2.13,
+        "ratioOi": 0.54
+      },
+      "workshop": {
+        "entries": 791,
+        "entriesBudget": 750,
+        "salesSvc": 464788402,
+        "salesPart": 288517914,
+        "salesMat": 99592111,
+        "salesOil": 240109767,
+        "sales": 1093008194,
+        "salesBudget": 900741000,
+        "revenue": 1050352526,
+        "revenueBudget": 900741000,
+        "cogs": -575989071,
+        "gp": 474363455,
+        "gpBudget": 362534071,
+        "opex": -202048828,
+        "opexBudget": -176573181,
+        "oi": 40123,
+        "oe": -82735,
+        "pbt": 272272014,
+        "pbtBudget": 189443040,
+        "ratioGp": 45.16,
+        "ratioPbt": 25.92,
+        "ratioOpex": -19.24,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 72,
+        "entries": 791,
+        "sales": 32003684795,
+        "salesBudget": 28112086968,
+        "revenue": 29653117098,
+        "revenueBudget": 28112086968,
+        "cogs": -28194952959,
+        "gp": 1458164139,
+        "gpBudget": 1544311221,
+        "opex": -811642838,
+        "opexBudget": -673359263,
+        "oi": 155286356,
+        "oe": -1998826,
+        "pbt": 799808831,
+        "pbtBudget": 1023919473,
+        "ratioGp": 4.92,
+        "ratioPbt": 2.7,
+        "ratioOpex": -2.74,
+        "ratioOi": 0.52
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -432742682,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -22016961,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -766000,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -7781500,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -8695000,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -4778709,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -18439492,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": -10243220,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": 0,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -6605177,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -99500976,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": -8568674,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -43106090,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -112834698,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -35563658,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Nov",
+      "monthName": "November",
+      "code": "11",
+      "showroom": {
+        "units": 74,
+        "unitsBudget": 75,
+        "sales": 27345071524,
+        "salesBudget": 27265413699,
+        "revenue": 24981627442,
+        "revenueBudget": 27265413699,
+        "cogs": -24284757091,
+        "gp": 696870351,
+        "gpBudget": 1274867338,
+        "opex": -585063925,
+        "opexBudget": -496786082,
+        "oi": 95247145,
+        "oe": -2629235,
+        "pbt": 204424336,
+        "pbtBudget": 921718700,
+        "ratioGp": 2.79,
+        "ratioPbt": 0.82,
+        "ratioOpex": -2.34,
+        "ratioOi": 0.38
+      },
+      "workshop": {
+        "entries": 830,
+        "entriesBudget": 674,
+        "salesSvc": 432164121,
+        "salesPart": 335693795,
+        "salesMat": 80081109,
+        "salesOil": 225599218,
+        "sales": 1073538243,
+        "salesBudget": 810666900,
+        "revenue": 1026583443,
+        "revenueBudget": 810666900,
+        "cogs": -617995937,
+        "gp": 408587506,
+        "gpBudget": 327509955,
+        "opex": -192900666,
+        "opexBudget": -176573181,
+        "oi": 30474,
+        "oe": -166326,
+        "pbt": 215550988,
+        "pbtBudget": 154434448,
+        "ratioGp": 39.8,
+        "ratioPbt": 21,
+        "ratioOpex": -18.79,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 74,
+        "entries": 830,
+        "sales": 28418609767,
+        "salesBudget": 28076080599,
+        "revenue": 26008210885,
+        "revenueBudget": 28076080599,
+        "cogs": -24902753027,
+        "gp": 1105457858,
+        "gpBudget": 1602377292,
+        "opex": -777964591,
+        "opexBudget": -673359263,
+        "oi": 95277619,
+        "oe": -2795561,
+        "pbt": 419975324,
+        "pbtBudget": 1076153148,
+        "ratioGp": 4.25,
+        "ratioPbt": 1.61,
+        "ratioOpex": -2.99,
+        "ratioOi": 0.37
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -431889362,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -22570727,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -2346500,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -5360429,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -920000,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -6801134,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -26472478,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": -5757528,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": 0,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -7037177,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -99500976,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": -77771701,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -11895429,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -42691048,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -36950102,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    },
+    {
+      "month": "Des",
+      "monthName": "Desember",
+      "code": "12",
+      "showroom": {
+        "units": 58,
+        "unitsBudget": 42,
+        "sales": 24783635667,
+        "salesBudget": 15478016981,
+        "revenue": 22776899634,
+        "revenueBudget": 15478016981,
+        "cogs": -21942951953,
+        "gp": 833947681,
+        "gpBudget": 743084904,
+        "opex": -136753189,
+        "opexBudget": -496786082,
+        "oi": 137592642,
+        "oe": -4007923,
+        "pbt": 830779212,
+        "pbtBudget": 325609144,
+        "ratioGp": 3.66,
+        "ratioPbt": 3.65,
+        "ratioOpex": -0.6,
+        "ratioOi": 0.6
+      },
+      "workshop": {
+        "entries": 944,
+        "entriesBudget": 720,
+        "salesSvc": 492607429,
+        "salesPart": 508577976,
+        "salesMat": 84304695,
+        "salesOil": 220784489,
+        "sales": 1306274589,
+        "salesBudget": 864711360,
+        "revenue": 1234551105,
+        "revenueBudget": 864711360,
+        "cogs": -785741296,
+        "gp": 448809809,
+        "gpBudget": 349128963,
+        "opex": -205531811,
+        "opexBudget": -176573181,
+        "oi": 27590,
+        "oe": -58193,
+        "pbt": 243247396,
+        "pbtBudget": 176037932,
+        "ratioGp": 36.35,
+        "ratioPbt": 19.7,
+        "ratioOpex": -16.65,
+        "ratioOi": 0
+      },
+      "total": {
+        "units": 58,
+        "entries": 944,
+        "sales": 26089910256,
+        "salesBudget": 16342728341,
+        "revenue": 24011450739,
+        "revenueBudget": 16342728341,
+        "cogs": -22728693249,
+        "gp": 1282757490,
+        "gpBudget": 1092213867,
+        "opex": -342284999,
+        "opexBudget": -673359263,
+        "oi": 137620232,
+        "oe": -4066116,
+        "pbt": 1074026608,
+        "pbtBudget": 501647076,
+        "ratioGp": 5.34,
+        "ratioPbt": 4.47,
+        "ratioOpex": -1.43,
+        "ratioOi": 0.57
+      },
+      "expensesBreakdown": {
+        "salaries": {
+          "label": "Salaries & Allowance",
+          "actual": -21073395,
+          "budget": -390279806
+        },
+        "maintenance": {
+          "label": "Repair & Maintenance",
+          "actual": -22731800,
+          "budget": -76436184
+        },
+        "travelling": {
+          "label": "Travelling",
+          "actual": -4979705,
+          "budget": -878827
+        },
+        "stationeries": {
+          "label": "Stationeries",
+          "actual": -3599500,
+          "budget": -5534845
+        },
+        "rent": {
+          "label": "Rent",
+          "actual": -16320000,
+          "budget": -6140566
+        },
+        "communication": {
+          "label": "Communication",
+          "actual": -5183997,
+          "budget": -3840478
+        },
+        "electricity": {
+          "label": "Electricity & Water",
+          "actual": -28455078,
+          "budget": -17073831
+        },
+        "insurance": {
+          "label": "Insurance",
+          "actual": -5757528,
+          "budget": -4722270
+        },
+        "recruitment": {
+          "label": "Recruitment & Training",
+          "actual": 0,
+          "budget": -1040719
+        },
+        "legal_tax": {
+          "label": "Legal & Tax",
+          "actual": -9528977,
+          "budget": -5966675
+        },
+        "depreciation": {
+          "label": "Depreciation",
+          "actual": -99649310,
+          "budget": -75092209
+        },
+        "consultant": {
+          "label": "Consultant",
+          "actual": 0,
+          "budget": 0
+        },
+        "doubtful": {
+          "label": "Allowance for Doubtful",
+          "actual": 1018719,
+          "budget": 0
+        },
+        "advertising": {
+          "label": "Advertising",
+          "actual": -41939245,
+          "budget": -12575054
+        },
+        "sales_expense": {
+          "label": "Sales Expense",
+          "actual": -41634729,
+          "budget": -41077380
+        },
+        "office": {
+          "label": "Office Expense",
+          "actual": -42450454,
+          "budget": -32700421
+        },
+        "lost": {
+          "label": "Lost / Misc",
+          "actual": 0,
+          "budget": 0
+        }
+      }
+    }
+  ]
+}
