@@ -287,6 +287,67 @@
         `;
       }).join('');
     }
+
+    // Polreg Bandung 2020-2026 Multi-Year Competitor Brand Section
+    const p2026 = tbpData.marketBrand2020_2026;
+    if (p2026 && Array.isArray(p2026.brands)) {
+      const bList = p2026.brands;
+      const totBadge = document.getElementById('ms-polreg-2026-total-badge');
+      if (totBadge && p2026.totals) {
+        totBadge.textContent = `Total 2026 YTD: ${(p2026.totals.y2026 || 0).toLocaleString('id-ID')} Unit (2025: ${(p2026.totals.y2025 || 0).toLocaleString('id-ID')})`;
+      }
+
+      const tbody2026 = document.getElementById('ms-polreg-brand-2020-2026-tbody');
+      if (tbody2026) {
+        tbody2026.innerHTML = bList.map(b => {
+          const isToyota = b.brand === 'TOYOTA';
+          return `
+            <tr style="${isToyota ? 'background:#eff6ff;font-weight:700;' : ''}">
+              <td style="text-align:center;font-weight:800;">#${b.rank}</td>
+              <td style="font-weight:800;color:${isToyota ? '#1d4ed8' : '#0f172a'};">${b.brand}</td>
+              <td class="numeric">${(b.y2020 || 0).toLocaleString('id-ID')}</td>
+              <td class="numeric">${(b.y2021 || 0).toLocaleString('id-ID')}</td>
+              <td class="numeric">${(b.y2022 || 0).toLocaleString('id-ID')}</td>
+              <td class="numeric">${(b.y2023 || 0).toLocaleString('id-ID')}</td>
+              <td class="numeric">${(b.y2024 || 0).toLocaleString('id-ID')}</td>
+              <td class="numeric" style="font-weight:700;">${(b.y2025 || 0).toLocaleString('id-ID')}</td>
+              <td class="numeric" style="font-weight:800;color:#2563eb;">${(b.y2026 || 0).toLocaleString('id-ID')}</td>
+              <td class="numeric">${(b.ms2025 || 0).toFixed(1)}%</td>
+              <td class="numeric" style="font-weight:800;color:#059669;">${(b.ms2026 || 0).toFixed(1)}%</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const ctxP2026 = document.getElementById('msPolreg2020_2026Chart');
+      if (ctxP2026 && typeof Chart !== 'undefined') {
+        destroyChart('msPolreg2020_2026');
+        charts.msPolreg2020_2026 = new Chart(ctxP2026, {
+          type: 'bar',
+          data: {
+            labels: bList.map(b => b.brand),
+            datasets: [
+              { label: '2024', data: bList.map(b => b.y2024), backgroundColor: 'rgba(148, 163, 184, 0.65)', borderRadius: 3 },
+              { label: '2025', data: bList.map(b => b.y2025), backgroundColor: '#2563eb', borderRadius: 3 },
+              { label: '2026 YTD (Jan–Jul)', data: bList.map(b => b.y2026), backgroundColor: '#10b981', borderRadius: 3 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', labels: { font: { size: 11, weight: 'bold' } } },
+              datalabels: { display: false }
+            },
+            scales: {
+              y: { beginAtZero: true },
+              x: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' } } }
+            }
+          }
+        });
+      }
+    }
   }
 
   // 5. BENGKEL / AFTERSALES -> WS Matrix (KPI Priority Aftersales)
