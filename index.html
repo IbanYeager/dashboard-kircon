@@ -1021,6 +1021,35 @@
 
       </div>
 
+      <!-- Hasil Penjualan Per Sales (Filterable per Tim SPV) -->
+      <div class="executive-panel" style="margin-top: 20px;">
+        <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 id="heading-sales-perf">HASIL PENJUALAN PER SALES (WIRANIAGA)</h3>
+            <p id="subheading-sales-perf">Ranking &amp; total realisasi penjualan per sales (dapat difilter per Tim SPV)</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <select id="sales-perf-spv-filter"
+              style="padding: 3px 8px; font-size: 11px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a; cursor: pointer;">
+              <option value="all">Semua Tim SPV</option>
+              <option value="FERYANTO">Tim Feryanto (Ryan)</option>
+              <option value="ALVIN">Tim Alvin</option>
+              <option value="RIVA">Tim Riva</option>
+            </select>
+            <span class="chart-badge-total" id="total-sales-perf-badge">0 Sales</span>
+            <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=0"
+              target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm"
+              title="Buka Sheet Total DO 2026 di Google Sheets"><i class="fa-solid fa-arrow-up-right-from-square"></i>
+              Sheet</a>
+          </div>
+        </div>
+        <div class="chart-canvas-shell" style="height: 310px; position: relative;">
+          <canvas id="chart-sales-perf"></canvas>
+        </div>
+        <div class="legend-custom-row" id="legend-sales-perf"
+          style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;"></div>
+      </div>
+
 
       <!-- ======================================================== -->
       <!-- SECTION 2: STRUKTUR PEMBIAYAAN & PENETRASI LEASING KREDIT -->
@@ -6626,7 +6655,7 @@
   </div>
 
   <script src="assets/js/target_cabang_data.js?v=20261123_data_sync_904_703"></script>
-  <script src="assets/js/dashboard.js?v=20261210_spv_chart_v2"></script>
+  <script src="assets/js/dashboard.js?v=20261210_sales_chart_v1"></script>
   <script src="assets/js/marketshare.js?v=20261130_tbp_dist_v2"></script>
   <script src="assets/js/database_fu.js?v=20261203_sales_spv_v1"></script>
   <script src="assets/js/salesforce_360.js?v=20261203_spv_funnel_v1"></script>

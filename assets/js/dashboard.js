@@ -3809,6 +3809,159 @@
         }
       });
     }
+
+    // -------------------------------------------------------------
+    // 6b. GRAFIK HASIL PENJUALAN PER SALES (FILTERABLE PER TIM SPV)
+    // -------------------------------------------------------------
+    const salesPerfSpvSel = document.getElementById('sales-perf-spv-filter');
+    if (salesPerfSpvSel && !salesPerfSpvSel.dataset.bound) {
+      salesPerfSpvSel.dataset.bound = '1';
+      salesPerfSpvSel.addEventListener('change', () => renderCharts());
+    }
+
+    const salesPerfSpvCode = isSpvFiltered
+      ? STATE.spv.toUpperCase()
+      : (salesPerfSpvSel && salesPerfSpvSel.value !== 'all' ? salesPerfSpvSel.value.toUpperCase() : 'ALL');
+    if (isSpvFiltered && salesPerfSpvSel) salesPerfSpvSel.value = salesPerfSpvCode;
+
+    const salesPerfScopedTxs = salesPerfSpvCode === 'ALL'
+      ? txs
+      : txs.filter(t => {
+          const s = getEffectiveSpv(t);
+          if (salesPerfSpvCode === 'FERYANTO') return s.includes('FERYANTO') || s.includes('RYAN');
+          if (salesPerfSpvCode === 'ALVIN') return s.includes('ALVIN');
+          if (salesPerfSpvCode === 'RIVA') return s.includes('RIVA') || s.includes('CAISARIVA');
+          return true;
+        });
+
+    const salesPerfMap = {};
+    salesPerfScopedTxs.forEach(t => {
+      const spName = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').trim();
+      if (!spName) return;
+      const qty = (t.qty !== undefined ? t.qty : 1);
+      const spv = getEffectiveSpv(t);
+      let teamCode = 'OTHER';
+      if (spv.includes('FERYANTO') || spv.includes('RYAN')) teamCode = 'FERYANTO';
+      else if (spv.includes('ALVIN')) teamCode = 'ALVIN';
+      else if (spv.includes('RIVA') || spv.includes('CAISARIVA')) teamCode = 'RIVA';
+
+      if (!salesPerfMap[spName]) {
+        salesPerfMap[spName] = { name: spName, total: 0, teamCode };
+      }
+      salesPerfMap[spName].total += qty;
+    });
+
+    const sortedSalesPerf = Object.values(salesPerfMap).sort((a, b) => b.total - a.total);
+    const TEAM_COLOR_MAP = {
+      FERYANTO: '#2563eb',
+      ALVIN: '#10b981',
+      RIVA: '#f59e0b',
+      OTHER: '#64748b'
+    };
+
+    const headingSalesPerfEl = document.getElementById('heading-sales-perf');
+    const subheadingSalesPerfEl = document.getElementById('subheading-sales-perf');
+    const totalSalesPerfBadge = document.getElementById('total-sales-perf-badge');
+    const legendSalesPerfEl = document.getElementById('legend-sales-perf');
+
+    const spvLabelName = salesPerfSpvCode === 'FERYANTO' ? 'Tim Feryanto (Ryan)'
+      : (salesPerfSpvCode === 'ALVIN' ? 'Tim Alvin'
+      : (salesPerfSpvCode === 'RIVA' ? 'Tim Riva' : 'Semua Tim SPV'));
+    const totalSalesPerfUnits = sortedSalesPerf.reduce((sum, s) => sum + s.total, 0);
+
+    if (headingSalesPerfEl) {
+      headingSalesPerfEl.textContent = salesPerfSpvCode === 'ALL'
+        ? 'HASIL PENJUALAN PER SALES (WIRANIAGA)'
+        : `HASIL PENJUALAN SALES — ${spvLabelName.toUpperCase()}`;
+    }
+    if (subheadingSalesPerfEl) {
+      subheadingSalesPerfEl.textContent = salesPerfSpvCode === 'ALL'
+        ? 'Ranking & total realisasi penjualan masing-masing sales seluruh tim SPV'
+        : `Ranking & total realisasi penjualan wiraniaga di ${spvLabelName}`;
+    }
+    if (totalSalesPerfBadge) {
+      totalSalesPerfBadge.textContent = `${sortedSalesPerf.length} Sales • ${formatNum(totalSalesPerfUnits)} Unit`;
+    }
+    if (legendSalesPerfEl) {
+      const teamSummaries = [
+        { code: 'FERYANTO', label: 'Tim Feryanto (Ryan)', color: '#2563eb' },
+        { code: 'ALVIN', label: 'Tim Alvin', color: '#10b981' },
+        { code: 'RIVA', label: 'Tim Riva', color: '#f59e0b' }
+      ].filter(tm => salesPerfSpvCode === 'ALL' || salesPerfSpvCode === tm.code);
+
+      legendSalesPerfEl.innerHTML = teamSummaries.map(tm => {
+        const tmSales = sortedSalesPerf.filter(s => s.teamCode === tm.code);
+        const tmUnits = tmSales.reduce((acc, s) => acc + s.total, 0);
+        return `
+          <div class="legend-pill" style="display: inline-flex; align-items: center; gap: 5px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: ${tm.color}; display: inline-block;"></span>
+            <span style="font-weight: 700; color: #1e293b;">${tm.label}</span>
+            <span style="font-weight: 800; color: #0f172a;">${formatNum(tmUnits)} Unit</span>
+            <span style="color: #64748b; font-size: 10px;">(${tmSales.length} Sales)</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const ctxSalesPerf = document.getElementById('chart-sales-perf');
+    if (ctxSalesPerf) {
+      if (charts.salesPerf) charts.salesPerf.destroy();
+      const maxSalesVal = sortedSalesPerf.length > 0 ? sortedSalesPerf[0].total : 10;
+      charts.salesPerf = new Chart(ctxSalesPerf, {
+        type: 'bar',
+        data: {
+          labels: sortedSalesPerf.map(s => s.name),
+          datasets: [{
+            label: 'Total Penjualan (Unit)',
+            data: sortedSalesPerf.map(s => s.total),
+            backgroundColor: sortedSalesPerf.map(s => TEAM_COLOR_MAP[s.teamCode] || '#2563eb'),
+            borderRadius: 4,
+            maxBarThickness: 26
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 20 } },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { size: 10, weight: '600' },
+                color: '#334155',
+                maxRotation: 45,
+                minRotation: 25,
+                autoSkip: false
+              }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: Math.ceil(maxSalesVal * 1.15),
+              grid: { color: '#f1f5f9' },
+              ticks: { precision: 0, font: { size: 10 }, color: '#64748b' }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              display: true,
+              anchor: 'end',
+              align: 'top',
+              offset: 2,
+              color: '#0f172a',
+              font: { size: 10, weight: '700' },
+              formatter: (val) => val > 0 ? val : ''
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: {
+                label: (ctx) => ` Total Penjualan: ${ctx.raw || 0} Unit`
+              }
+            }
+          }
+        }
+      });
+    }
   }
 
   // -------------------------------------------------------------
