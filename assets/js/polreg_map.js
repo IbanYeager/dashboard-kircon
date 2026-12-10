@@ -127,12 +127,7 @@
       ]);
       const data = await resDist.json();
       allDistricts = (data.districts || []).map(d => ({ ...d }));
-      baseDistricts2026 = allDistricts.map(d => ({
-        id: d.id,
-        totalPolregMarket: d.totalPolregMarket || 0,
-        toyotaVolume: d.toyotaVolume || 0,
-        marketShare: d.marketShare || 0
-      }));
+      baseDistricts2026 = allDistricts.map(d => ({ ...d }));
       window.PolregData = allDistricts;
 
       allDistrictsCars = await resCars.json();
@@ -2195,19 +2190,16 @@
       };
     });
 
+    const prevSelectedId = selectedDistrictId;
     renderAllDistrictsOnMap();
-    renderDistrictCards();
-    renderDistrictTable();
-    updateSummaryKpis();
-    updatePillCounters();
-    updateDistrictDropdown();
     applyAllFilters();
 
-    if (selectedDistrictId) {
-      const activeDist = allDistricts.find(d => d.id === selectedDistrictId);
-      if (activeDist) {
-        updateInspectorCard(activeDist);
-      }
+    const targetId = prevSelectedId || 'kiaracondong';
+    const activeDist = allDistricts.find(d => d.id === targetId);
+    if (activeDist) {
+      selectedDistrictId = activeDist.id;
+      updateInspectorCard(activeDist);
+      renderDistrictCarAnalytics(activeDist.id);
     }
   }
 
