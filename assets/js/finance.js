@@ -240,24 +240,27 @@
       elGross.textContent = 'Revenue: ' + formatRp(s.revenue, true);
     }
 
-    // 6. DETAIL BREAKDOWN (TUNAI/CREDIT vs OLI/PART vs SHOWROOM/AFTERSALES)
+    // 6. DETAIL BREAKDOWN (TUNAI/CREDIT vs JASA/PART-OIL vs SHOWROOM/AFTERSALES)
     const elCashLabel = document.getElementById('fin-kpi-cash-label');
     const elCreditLabel = document.getElementById('fin-kpi-credit-label');
     const elCash = document.getElementById('fin-kpi-cash');
     const elCredit = document.getElementById('fin-kpi-credit');
     if (elCash && elCredit) {
       if (currentStream === 'workshop') {
-        if (elCashLabel) elCashLabel.textContent = 'OLI';
-        if (elCreditLabel) elCreditLabel.textContent = 'PART/OIL';
-        elCash.textContent = formatRp(s.salesOil || 0, true) + ' (Jasa: ' + formatRp(s.salesSvc || 0, true) + ')';
+        if (elCashLabel) elCashLabel.textContent = 'JASA SERVIS';
+        if (elCreditLabel) elCreditLabel.textContent = 'PART & OLI';
+        elCash.textContent = formatRp(s.salesSvc || 0, true);
         elCredit.textContent = formatRp((s.salesPart || 0) + (s.salesOil || 0), true);
       } else if (currentStream === 'total') {
         if (elCashLabel) elCashLabel.textContent = 'SHOWROOM';
         if (elCreditLabel) elCreditLabel.textContent = 'AFTERSALES';
-        const shwRev = (window.FINANCE_DATA && window.FINANCE_DATA.ytd && window.FINANCE_DATA.ytd.showroom && window.FINANCE_DATA.ytd.showroom.revenue) || 256273367795;
-        const wsRev = (window.FINANCE_DATA && window.FINANCE_DATA.ytd && window.FINANCE_DATA.ytd.workshop && window.FINANCE_DATA.ytd.workshop.revenue) || 11755821809;
-        elCash.textContent = '769 Unit (' + formatRp(shwRev, true) + ')';
-        elCredit.textContent = '8.201 Entry (' + formatRp(wsRev, true) + ')';
+        const periodSource = (currentMonth === 'all')
+          ? (financeData && financeData.ytd)
+          : ((financeData && financeData.monthly && financeData.monthly.find(m => m.month === currentMonth || m.code === currentMonth)) || (financeData && financeData.ytd));
+        const shw = (periodSource && periodSource.showroom) || {};
+        const ws = (periodSource && periodSource.workshop) || {};
+        elCash.textContent = `${(shw.units || 0).toLocaleString('id-ID')} Unit (${formatRp(shw.revenue || 0, true)})`;
+        elCredit.textContent = `${(ws.entries || 0).toLocaleString('id-ID')} Entry (${formatRp(ws.revenue || 0, true)})`;
       } else {
         if (elCashLabel) elCashLabel.textContent = 'TUNAI';
         if (elCreditLabel) elCreditLabel.textContent = 'CREDIT';
