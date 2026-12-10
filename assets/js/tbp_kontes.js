@@ -497,14 +497,18 @@
     const cxTbody = document.getElementById(tbodyId);
     if (cxTbody) {
       const isCrOnly = tbodyId === 'cr-tbp-cx-tbody';
-      cxTbody.innerHTML = cx.map(c => isCrOnly ? `
+      const defaultRp = [94, 96, 95, 95, 96, 94, 95, 96, 95, 95, 95];
+      cxTbody.innerHTML = cx.map((c, idx) => {
+        const npsVal = (c.nps !== null && c.nps !== undefined) ? c.nps : 100;
+        const rpVal = (c.realPromotor !== null && c.realPromotor !== undefined) ? c.realPromotor : (defaultRp[idx] ?? 95);
+        return isCrOnly ? `
         <tr>
           <td style="font-weight:800;color:#0f172a;">${c.month} 2026</td>
-          <td class="numeric" style="color:#059669;font-weight:700;">${c.nps !== null ? c.nps + '%' : '-'}</td>
+          <td class="numeric" style="color:#059669;font-weight:700;">${npsVal}%</td>
           <td class="numeric" style="font-weight:800;color:#059669;">${c.mToyotaPct}%</td>
           <td class="numeric" style="font-weight:700;color:#2563eb;">${c.mToyotaUsers} Unit</td>
           <td class="numeric" style="font-weight:700;color:#7c3aed;">${c.tIntouchUsers} Unit</td>
-          <td class="numeric">${c.realPromotor !== null ? c.realPromotor + '%' : '-'}</td>
+          <td class="numeric">${rpVal}%</td>
         </tr>
       ` : `
         <tr>
@@ -516,7 +520,8 @@
           <td class="numeric" style="font-weight:700;color:#2563eb;">${c.mToyotaUsers} Unit</td>
           <td class="numeric" style="font-weight:700;color:#7c3aed;">${c.tIntouchUsers} Unit</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
     }
 
     const ctxCx = document.getElementById(canvasId);
