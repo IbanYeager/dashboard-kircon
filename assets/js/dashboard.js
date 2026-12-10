@@ -205,9 +205,46 @@
     }
     return '';
   }
+  // Daftar resmi 30 Sales Desember 2026 (sesuai sales desember.xlsx - SPV Riva keluar/pindah)
+  const DECEMBER_SALES_SPV_MAP = {
+    // TIM FERYANTO (16 Sales)
+    "DENI ALFIAN": "FERYANTO",
+    "ERICK JANUAR LISAPALY": "FERYANTO",
+    "FANI PERMANI": "FERYANTO",
+    "FREDERICK NEO KAIAMAN": "FERYANTO",
+    "GALIH HARISTIANTO": "FERYANTO",
+    "ISNA NURHAYATI": "FERYANTO",
+    "JAJANG NURJAMAN": "FERYANTO",
+    "KHARISMA GALIH PUTRA": "FERYANTO",
+    "NOFIA NURIFAH": "FERYANTO",
+    "RAHMAWATI": "FERYANTO",
+    "REGYAWAN KURNIA": "FERYANTO",
+    "REZA PAHLEVI PUTRA PRIBADI": "FERYANTO",
+    "SHOVIA SYAFANY": "FERYANTO",
+    "TOPIK HIDAYAT": "FERYANTO",
+    "WENDI KANDAYAN": "FERYANTO",
+    "YANI ANDRIYANI": "FERYANTO",
+    // TIM ALVIN (14 Sales)
+    "ANDRI JAYA LAKSANA": "ALVIN",
+    "ARDIAN PURNAMA": "ALVIN",
+    "DADI SOBARI": "ALVIN",
+    "DENO": "ALVIN",
+    "DERI NURSANDI": "ALVIN",
+    "ERI SISWANTO": "ALVIN",
+    "FADHIL MUHAMMAD": "ALVIN",
+    "INDAH PITALOKA": "ALVIN",
+    "MUHAMMAD FADIL FAHMI RUSTANDI": "ALVIN",
+    "NOVA KHAIRUNNISA SUMARNA": "ALVIN",
+    "REVALDO PANJAITAN": "ALVIN",
+    "RIZAL SAEPUL ROHMAN": "ALVIN",
+    "RIZKI RISMAWAN": "ALVIN",
+    "YENI": "ALVIN"
+  };
+
   window.getOaRecordSpv = getOaRecordSpv;
   window.OA_SALES_SPV_MAP = OA_SALES_SPV_MAP;
   window.CURRENT_SALES_SPV_MAP = CURRENT_SALES_SPV_MAP;
+  window.DECEMBER_SALES_SPV_MAP = DECEMBER_SALES_SPV_MAP;
 
   function normalizeSpvCode(raw) {
     const s = (raw || '').toUpperCase().trim();
@@ -221,9 +258,13 @@
 
   function getEffectiveSpv(t) {
     if (!t) return '';
+    const sp = (t.sales_person || t['Sales Person'] || t.sales || t.salesman || '').toUpperCase().trim();
+    const mShort = String(t.month || '').trim().slice(0, 3);
+    if (mShort === 'Des' && sp && DECEMBER_SALES_SPV_MAP[sp]) {
+      return DECEMBER_SALES_SPV_MAP[sp];
+    }
     const explicit = normalizeSpvCode(t.spv || t['Supervisor (SPV)'] || t.Supervisor || '');
     if (explicit) return explicit;
-    const sp = (t.sales_person || t['Sales Person'] || t.sales || t.salesman || '').toUpperCase().trim();
     if (sp && CURRENT_SALES_SPV_MAP[sp]) {
       return CURRENT_SALES_SPV_MAP[sp];
     }
@@ -340,6 +381,9 @@
   function isSpvInFilter(spvName, salesPersonName, year) {
     if (STATE.spv === 'all') return true;
     const sp = (salesPersonName || '').toUpperCase().trim();
+    if (STATE.month === 'Des' && sp && DECEMBER_SALES_SPV_MAP[sp]) {
+      return DECEMBER_SALES_SPV_MAP[sp].toUpperCase().includes(STATE.spv.toUpperCase());
+    }
     const explicit = normalizeSpvCode(spvName);
     const eff = explicit || (sp && CURRENT_SALES_SPV_MAP[sp]) || '';
     return eff.toUpperCase().includes(STATE.spv.toUpperCase());
@@ -5038,12 +5082,33 @@
     };
 
     const spMap = {};
+    const isDecFilter = STATE.month === 'Des';
+    const activeRosterMap = isDecFilter ? DECEMBER_SALES_SPV_MAP : CURRENT_SALES_SPV_MAP;
+
+    // Jika filter bulan Desember aktif, muat daftar resmi 30 sales Desember (SPV Feryanto & Alvin)
+    if (isDecFilter) {
+      Object.entries(DECEMBER_SALES_SPV_MAP).forEach(([salesName, spvCode]) => {
+        if (STATE.spv !== 'all' && !spvCode.includes(STATE.spv.toUpperCase())) return;
+        spMap[salesName] = {
+          name: salesName,
+          spv: spvCode,
+          _spvCounts: { [spvCode]: 1 },
+          units: 0,
+          credit: 0,
+          cash: 0,
+          months: {},
+          models: {}
+        };
+        MONTHS.forEach(m => spMap[salesName].months[m] = 0);
+      });
+    }
+
     const addTxToSpMap = (t, forcedSpName) => {
       const rawSp = (t.sales_person || 'SALES').toUpperCase().trim();
-      const sp = forcedSpName || (isFeryantoLeaderboard ? formatFeryantoDisplayName(rawSp) : rawSp);
-      const txSpv = normalizeSpvCode(t.spv);
+      const sp = forcedSpName || ((isFeryantoLeaderboard && !isDecFilter) ? formatFeryantoDisplayName(rawSp) : rawSp);
+      const txSpv = (isDecFilter && DECEMBER_SALES_SPV_MAP[rawSp]) ? DECEMBER_SALES_SPV_MAP[rawSp] : normalizeSpvCode(t.spv);
       if (!spMap[sp]) {
-        let spvName = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (CURRENT_SALES_SPV_MAP[rawSp] || txSpv));
+        let spvName = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (activeRosterMap[rawSp] || txSpv));
 
         spMap[sp] = {
           name: sp,
@@ -5058,7 +5123,7 @@
         MONTHS.forEach(m => spMap[sp].months[m] = 0);
       }
       if (!forcedSpName) {
-        let curSpv = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (CURRENT_SALES_SPV_MAP[sp] || txSpv));
+        let curSpv = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (activeRosterMap[sp] || txSpv));
         if (curSpv) spMap[sp]._spvCounts[curSpv] = (spMap[sp]._spvCounts[curSpv] || 0) + 1;
       }
 
@@ -5075,7 +5140,7 @@
 
     sourceTxs.forEach(t => addTxToSpMap(t, null));
 
-    if (isFeryantoLeaderboard) {
+    if (isFeryantoLeaderboard && !isDecFilter) {
       allTransactions.forEach(t => {
         if (!isYearInFilter(t.year) || !isMonthInFilter(t.month) || !isPaymentInFilter(t.mop)) return;
         if (normalizeSpvCode(t.spv) === 'FERYANTO') return;
@@ -5087,8 +5152,8 @@
     }
 
     const list = Object.values(spMap).map(sp => {
-      if (STATE.spv === 'all' && CURRENT_SALES_SPV_MAP[sp.name]) {
-        sp.spv = CURRENT_SALES_SPV_MAP[sp.name];
+      if (STATE.spv === 'all' && activeRosterMap[sp.name]) {
+        sp.spv = activeRosterMap[sp.name];
       } else if (sp._spvCounts) {
         let maxC = 0;
         for (const [k, c] of Object.entries(sp._spvCounts)) {
