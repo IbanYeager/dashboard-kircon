@@ -3811,7 +3811,7 @@
     }
 
     // -------------------------------------------------------------
-    // 6b. GRAFIK HASIL PENJUALAN PER SALES (FILTERABLE PER TIM SPV)
+    // 6b. GRAFIK HASIL PENJUALAN PER SALES BULANAN (FILTERABLE PER TIM SPV)
     // -------------------------------------------------------------
     const salesPerfSpvSel = document.getElementById('sales-perf-spv-filter');
     if (salesPerfSpvSel && !salesPerfSpvSel.dataset.bound) {
@@ -3834,30 +3834,67 @@
           return true;
         });
 
-    const salesPerfMap = {};
+    const salesPerfMonthlyMap = {};
     salesPerfScopedTxs.forEach(t => {
+      const mi = getTxMonthIdx(t);
+      if (mi < 0) return;
       const spName = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').trim();
       if (!spName) return;
       const qty = (t.qty !== undefined ? t.qty : 1);
-      const spv = getEffectiveSpv(t);
-      let teamCode = 'OTHER';
-      if (spv.includes('FERYANTO') || spv.includes('RYAN')) teamCode = 'FERYANTO';
-      else if (spv.includes('ALVIN')) teamCode = 'ALVIN';
-      else if (spv.includes('RIVA') || spv.includes('CAISARIVA')) teamCode = 'RIVA';
-
-      if (!salesPerfMap[spName]) {
-        salesPerfMap[spName] = { name: spName, total: 0, teamCode };
+      if (!salesPerfMonthlyMap[spName]) {
+        salesPerfMonthlyMap[spName] = { name: spName, monthly: new Array(12).fill(0), total: 0 };
       }
-      salesPerfMap[spName].total += qty;
+      salesPerfMonthlyMap[spName].monthly[mi] += qty;
+      salesPerfMonthlyMap[spName].total += qty;
     });
 
-    const sortedSalesPerf = Object.values(salesPerfMap).sort((a, b) => b.total - a.total);
-    const TEAM_COLOR_MAP = {
-      FERYANTO: '#2563eb',
-      ALVIN: '#10b981',
-      RIVA: '#f59e0b',
-      OTHER: '#64748b'
-    };
+    const sortedSalesPerf = Object.values(salesPerfMonthlyMap).sort((a, b) => b.total - a.total);
+    const maxDisplaySales = salesPerfSpvCode === 'ALL' ? 10 : 12;
+    const displaySalesList = sortedSalesPerf.slice(0, maxDisplaySales);
+    const extraSalesList = sortedSalesPerf.slice(maxDisplaySales);
+
+    const salesDatasets = displaySalesList.map((s, idx) => ({
+      label: s.name,
+      data: activeMonthIdxs.map(mi => s.monthly[mi]),
+      backgroundColor: WIRANIAGA_PALETTE[idx % WIRANIAGA_PALETTE.length],
+      borderRadius: 3,
+      maxBarThickness: 14
+    }));
+
+    if (extraSalesList.length > 0) {
+      const extraMonthly = new Array(12).fill(0);
+      extraSalesList.forEach(s => {
+        for (let m = 0; m < 12; m++) extraMonthly[m] += s.monthly[m];
+      });
+      const extraTotal = extraMonthly.reduce((a, b) => a + b, 0);
+      if (extraTotal > 0) {
+        displaySalesList.push({
+          name: `Lainnya (${extraSalesList.length} Sales)`,
+          monthly: extraMonthly,
+          total: extraTotal,
+          isOther: true
+        });
+        salesDatasets.push({
+          label: `Lainnya (${extraSalesList.length} Sales)`,
+          data: activeMonthIdxs.map(mi => extraMonthly[mi]),
+          backgroundColor: '#94a3b8',
+          borderRadius: 3,
+          maxBarThickness: 14
+        });
+      }
+    }
+
+    salesDatasets.push({
+      type: 'line',
+      label: 'Target Sales (5 Unit/bln)',
+      data: activeMonthIdxs.map(() => 5),
+      borderColor: '#dc2626',
+      backgroundColor: 'rgba(220,38,38,0.1)',
+      borderWidth: 2,
+      borderDash: [5, 4],
+      pointRadius: 2.5,
+      fill: false
+    });
 
     const headingSalesPerfEl = document.getElementById('heading-sales-perf');
     const subheadingSalesPerfEl = document.getElementById('subheading-sales-perf');
@@ -3871,33 +3908,25 @@
 
     if (headingSalesPerfEl) {
       headingSalesPerfEl.textContent = salesPerfSpvCode === 'ALL'
-        ? 'HASIL PENJUALAN PER SALES (WIRANIAGA)'
-        : `HASIL PENJUALAN SALES — ${spvLabelName.toUpperCase()}`;
+        ? 'HASIL PENJUALAN PER SALES (BULANAN)'
+        : `HASIL PENJUALAN SALES — ${spvLabelName.toUpperCase()} (BULANAN)`;
     }
     if (subheadingSalesPerfEl) {
       subheadingSalesPerfEl.textContent = salesPerfSpvCode === 'ALL'
-        ? 'Ranking & total realisasi penjualan masing-masing sales seluruh tim SPV'
-        : `Ranking & total realisasi penjualan wiraniaga di ${spvLabelName}`;
+        ? 'Realisasi penjualan per bulan tiap sales (Top 10 Cabang + Lainnya) vs Target 5 Unit/bln'
+        : `Realisasi penjualan per bulan tiap sales di ${spvLabelName} vs Target 5 Unit/bln`;
     }
     if (totalSalesPerfBadge) {
       totalSalesPerfBadge.textContent = `${sortedSalesPerf.length} Sales • ${formatNum(totalSalesPerfUnits)} Unit`;
     }
     if (legendSalesPerfEl) {
-      const teamSummaries = [
-        { code: 'FERYANTO', label: 'Tim Feryanto (Ryan)', color: '#2563eb' },
-        { code: 'ALVIN', label: 'Tim Alvin', color: '#10b981' },
-        { code: 'RIVA', label: 'Tim Riva', color: '#f59e0b' }
-      ].filter(tm => salesPerfSpvCode === 'ALL' || salesPerfSpvCode === tm.code);
-
-      legendSalesPerfEl.innerHTML = teamSummaries.map(tm => {
-        const tmSales = sortedSalesPerf.filter(s => s.teamCode === tm.code);
-        const tmUnits = tmSales.reduce((acc, s) => acc + s.total, 0);
+      legendSalesPerfEl.innerHTML = displaySalesList.map((s, idx) => {
+        const dotColor = s.isOther ? '#94a3b8' : WIRANIAGA_PALETTE[idx % WIRANIAGA_PALETTE.length];
         return `
-          <div class="legend-pill" style="display: inline-flex; align-items: center; gap: 5px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">
-            <span style="width: 8px; height: 8px; border-radius: 50%; background: ${tm.color}; display: inline-block;"></span>
-            <span style="font-weight: 700; color: #1e293b;">${tm.label}</span>
-            <span style="font-weight: 800; color: #0f172a;">${formatNum(tmUnits)} Unit</span>
-            <span style="color: #64748b; font-size: 10px;">(${tmSales.length} Sales)</span>
+          <div class="legend-pill" title="${escapeHtml(s.name)}: ${s.total} Unit" style="display: inline-flex; align-items: center; gap: 5px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 6px; font-size: 11px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: ${dotColor}; display: inline-block;"></span>
+            <span style="font-weight: 700; color: #1e293b;">${escapeHtml(s.name)}</span>
+            <span style="font-weight: 800; color: #0f172a;">${formatNum(s.total)}</span>
           </div>
         `;
       }).join('');
@@ -3906,56 +3935,35 @@
     const ctxSalesPerf = document.getElementById('chart-sales-perf');
     if (ctxSalesPerf) {
       if (charts.salesPerf) charts.salesPerf.destroy();
-      const maxSalesVal = sortedSalesPerf.length > 0 ? sortedSalesPerf[0].total : 10;
       charts.salesPerf = new Chart(ctxSalesPerf, {
         type: 'bar',
         data: {
-          labels: sortedSalesPerf.map(s => s.name),
-          datasets: [{
-            label: 'Total Penjualan (Unit)',
-            data: sortedSalesPerf.map(s => s.total),
-            backgroundColor: sortedSalesPerf.map(s => TEAM_COLOR_MAP[s.teamCode] || '#2563eb'),
-            borderRadius: 4,
-            maxBarThickness: 26
-          }]
+          labels: barMonthLabels,
+          datasets: salesDatasets
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 20 } },
+          interaction: { mode: 'index', intersect: false },
           scales: {
             x: {
               grid: { display: false },
-              ticks: {
-                font: { size: 10, weight: '600' },
-                color: '#334155',
-                maxRotation: 45,
-                minRotation: 25,
-                autoSkip: false
-              }
+              ticks: { font: { size: 10, weight: '600' }, color: '#475569' }
             },
             y: {
               beginAtZero: true,
-              suggestedMax: Math.ceil(maxSalesVal * 1.15),
               grid: { color: '#f1f5f9' },
               ticks: { precision: 0, font: { size: 10 }, color: '#64748b' }
             }
           },
           plugins: {
             legend: { display: false },
-            datalabels: {
-              display: true,
-              anchor: 'end',
-              align: 'top',
-              offset: 2,
-              color: '#0f172a',
-              font: { size: 10, weight: '700' },
-              formatter: (val) => val > 0 ? val : ''
-            },
+            datalabels: { display: false },
             tooltip: {
               backgroundColor: '#0f172a',
+              itemSort: (a, b) => (b.raw || 0) - (a.raw || 0),
               callbacks: {
-                label: (ctx) => ` Total Penjualan: ${ctx.raw || 0} Unit`
+                label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw || 0} Unit`
               }
             }
           }
