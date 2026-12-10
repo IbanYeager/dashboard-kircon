@@ -80,12 +80,39 @@
     }).join('');
   }
 
+  function getLiveKirconDoTotals() {
+    const rsText = (document.getElementById('kpi-rs-val') || {}).textContent || '';
+    const lyText = (document.getElementById('kpi-ly-val') || {}).textContent || '';
+    const rsNum = parseInt(rsText.replace(/[^\d]/g, ''), 10);
+    const lyNum = parseInt(lyText.replace(/[^\d]/g, ''), 10);
+    return {
+      do2026: rsNum > 0 ? rsNum : 868,
+      do2025: lyNum > 0 ? lyNum : 774
+    };
+  }
+
   function renderYoYTable(data) {
     const tbody = document.getElementById('ms-yoy-tbody');
     if (!tbody) return;
 
+    const liveDo = getLiveKirconDoTotals();
+    const syncedData = data.map(item => {
+      const isKircon = item.isOwn || item.name.toLowerCase().includes('kiara');
+      if (!isKircon) return item;
+      const u26 = liveDo.do2026;
+      const u25 = liveDo.do2025;
+      const pct = u25 > 0 ? (((u26 - u25) / u25) * 100) : 0;
+      const vsLyStr = (pct >= 0 ? '+' : '') + pct.toFixed(1).replace('.', ',') + '%';
+      return {
+        ...item,
+        ytdUnits2026: String(u26),
+        ytdUnits2025: String(u25),
+        vsLY: vsLyStr
+      };
+    });
+
     // Sort by YTD 2026 Volume (highest to lowest)
-    const sorted = [...data].sort((a, b) => {
+    const sorted = [...syncedData].sort((a, b) => {
       const uA = parseInt(a.ytdUnits2026 || 0);
       const uB = parseInt(b.ytdUnits2026 || 0);
       return uB - uA;
