@@ -16,7 +16,7 @@
     id: 'universalDataLabels',
     afterDatasetsDraw(chart, args, options) {
       if (options && options.display === false) return;
-      if (chart.config.plugins && chart.config.plugins.some(p => p && (p.id === 'bookingDataLabels' || p.id === 'saDataLabels' || p.id === 'thsDataLabels' || p.id === 'funnelDataLabels'))) {
+      if (chart.config.plugins && chart.config.plugins.some(p => p && (p.id === 'bookingDataLabels' || p.id === 'saDataLabels' || p.id === 'thsDataLabels' || p.id === 'funnelDataLabels' || p.id === 'donutSliceLabelPlugin' || p.id === 'barTopLabelPlugin'))) {
         return;
       }
 
