@@ -794,6 +794,31 @@ function renderHeroKPIs() {
 
   const monthsInScope = MONTH_NAMES.filter(m => isMonthInFilter(m));
 
+  const hasMonthActualData = (yearStr, m) => {
+    const md = dashboardData.monthly_kpis?.[yearStr]?.[m];
+    if (md && ((md.cpus || 0) > 0 || (md.ue_total || md.ue || 0) > 0 || (md.total_revenue || md.cpus_revenue || 0) > 0)) {
+      return true;
+    }
+    if (yearStr === '2026' && dashboardData.ws_matrix_kabeng?.rows) {
+      const mIdx = MONTH_NAMES.indexOf(m);
+      if (mIdx >= 0) {
+        const ueRow = dashboardData.ws_matrix_kabeng.rows.find(r => String(r.no) === '1' || r.kpi === 'Unit Entry');
+        const cpusRow = dashboardData.ws_matrix_kabeng.rows.find(r => String(r.no) === '2' || r.kpi === 'CPUS (PKB)');
+        const revRow = dashboardData.ws_matrix_kabeng.rows.find(r => String(r.no) === '12' || r.kpi === 'Revenue Total');
+        if ((Number(ueRow?.months?.[mIdx]) || 0) > 0 || (Number(cpusRow?.months?.[mIdx]) || 0) > 0 || (Number(revRow?.months?.[mIdx]) || 0) > 0) {
+          return true;
+        }
+      }
+    }
+    return false;
+  };
+
+  let activeMonthsInScope = monthsInScope;
+  if (STATE.month === 'all') {
+    const elapsed = monthsInScope.filter(m => hasMonthActualData(yr, m));
+    if (elapsed.length > 0) activeMonthsInScope = elapsed;
+  }
+
   let actualUE = 0;
   let lyUE = 0;
 
@@ -822,7 +847,7 @@ function renderHeroKPIs() {
       });
 
     dashboardData.breakdown
-      .filter(item => String(item.year) === ly && isMonthInFilter(item.month_name) && isSegmentInFilter(item.fleet_retail) && (STATE.sa === 'all' || item.sa === STATE.sa))
+      .filter(item => String(item.year) === ly && activeMonthsInScope.includes(item.month_name) && isSegmentInFilter(item.fleet_retail) && (STATE.sa === 'all' || item.sa === STATE.sa))
       .forEach(item => {
         lyUE += item.units || 0;
         lyCPUS += item.units || 0;
@@ -835,7 +860,7 @@ function renderHeroKPIs() {
     const segYrUnits = dashboardData.breakdown.filter(item => String(item.year) === yr && isSegmentInFilter(item.fleet_retail)).reduce((s, b) => s + (b.units || 0), 0);
     const segRatio = segYrUnits / totalYrUnits;
 
-    monthsInScope.forEach(m => {
+    activeMonthsInScope.forEach(m => {
       const targetItem = dashboardData.targets[yr]?.[m];
       if (targetItem) {
         targetCPUS += Math.round((targetItem.cpus || 0) * segRatio);
@@ -843,7 +868,7 @@ function renderHeroKPIs() {
       }
     });
   } else {
-    monthsInScope.forEach(m => {
+    activeMonthsInScope.forEach(m => {
       // Current Year Actuals
       const curMonthData = dashboardData.monthly_kpis[yr]?.[m];
       if (curMonthData) {
