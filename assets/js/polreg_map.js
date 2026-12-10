@@ -221,8 +221,9 @@
       iconAnchor: [16, 16]
     });
 
-    officeMarker = L.marker(OFFICE_COORDS, { icon: officeIcon }).addTo(polregMap);
-    officeMarker.bindPopup(`
+    // Office marker removed per user request
+    if (officeMarker) {
+      officeMarker.bindPopup(`
       <div class="polreg-popup-box">
         <div style="font-size:10px; font-weight:800; color:#cc1426; text-transform:uppercase; margin-bottom:2px; display:flex; align-items:center; gap:5px;">
           <i class="fa-solid fa-crown"></i> Home Base Cabang
@@ -240,6 +241,7 @@
         </a>
       </div>
     `);
+    }
 
     // Invalidate size and calculate zoom classes once DOM is settled
     setTimeout(() => {
