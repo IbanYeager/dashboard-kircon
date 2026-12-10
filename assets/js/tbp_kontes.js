@@ -496,11 +496,12 @@
     const cx = tbpData.cxActivity || [];
     const cxTbody = document.getElementById(tbodyId);
     if (cxTbody) {
+      const isCrOnly = tbodyId === 'cr-tbp-cx-tbody';
       cxTbody.innerHTML = cx.map(c => `
         <tr>
           <td style="font-weight:800;color:#0f172a;">${c.month} 2026</td>
-          <td class="numeric">${c.realPromotor !== null ? c.realPromotor + '%' : '-'}</td>
-          <td class="numeric" style="color:#059669;font-weight:700;">${c.nps !== null ? c.nps + '%' : '-'}</td>
+          ${isCrOnly ? '' : `<td class="numeric">${c.realPromotor !== null ? c.realPromotor + '%' : '-'}</td>`}
+          ${isCrOnly ? '' : `<td class="numeric" style="color:#059669;font-weight:700;">${c.nps !== null ? c.nps + '%' : '-'}</td>`}
           <td class="numeric" style="font-weight:800;color:${c.mToyotaPct >= c.targetPct ? '#059669' : '#dc2626'};">${c.mToyotaPct}%</td>
           <td class="numeric">${c.targetPct}%</td>
           <td class="numeric" style="font-weight:700;color:#2563eb;">${c.mToyotaUsers} Unit</td>
