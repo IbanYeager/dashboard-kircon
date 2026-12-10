@@ -3710,180 +3710,49 @@
       const totUnits = spvData.reduce((a, b) => a + b, 0);
       if (totalSpvEl) totalSpvEl.textContent = '3 Tim SPV (' + formatNum(totUnits) + ' Unit)';
     } else {
-      // MODE 2: SPV Terpilih (Penjualan Per Bulan Tiap Wiraniaga di Tim Terpilih + Target)
+      // MODE 2: SPV Terpilih (Grafik Penjualan Bulanan Tim SPV Terpilih vs Target Tim / Bulan)
       const spvDisplayName = effectiveSpvCode === 'FERYANTO' ? 'Feryanto' : (effectiveSpvCode === 'ALVIN' ? 'Alvin' : 'Riva');
-      if (headingSpvEl) headingSpvEl.textContent = 'PENJUALAN WIRANIAGA TIM ' + spvDisplayName.toUpperCase() + ' (BULANAN)';
-      if (subheadingSpvEl) subheadingSpvEl.textContent = 'Data penjualan per bulan tiap wiraniaga di Tim ' + spvDisplayName + ' vs Target';
+      const spvColor = effectiveSpvCode === 'FERYANTO' ? '#2563eb' : (effectiveSpvCode === 'ALVIN' ? '#10b981' : '#f59e0b');
+      if (headingSpvEl) headingSpvEl.textContent = 'PENJUALAN TIM ' + spvDisplayName.toUpperCase() + ' (BULANAN)';
+      if (subheadingSpvEl) subheadingSpvEl.textContent = 'Aktual penjualan per bulan Tim ' + spvDisplayName + ' vs Target Tim / Bulan';
 
-      const isFeryantoTeam = effectiveSpvCode === 'FERYANTO';
-      const FERYANTO_ROSTER = [
-        { key: 'REGY', match: (u) => u.includes('REGYAWAN') || u === 'REGY', label: 'REGYAWAN KURNIA' },
-        { key: 'RAHMA', match: (u) => u.includes('RAHMAWATI') || u === 'RAHMA', label: 'RAHMAWATI' },
-        { key: 'ERICK', match: (u) => u.includes('ERICK JANUAR') || u.startsWith('ERICK'), label: 'ERICK JANUAR LISAPALY' },
-        { key: 'YANI', match: (u) => u.includes('YANI ANDRIYANI') || u === 'YANI', label: 'YANI ANDRIYANI' },
-        { key: 'JAJANG', match: (u) => u.includes('JAJANG NURJAMAN') || u === 'JAJANG', label: 'JAJANG NURJAMAN' },
-        { key: 'INDAH', match: (u) => u.includes('INDAH PITALOKA') || u === 'INDAH', label: 'INDAH PITALOKA' },
-        { key: 'RIZKI', match: (u) => u.includes('RIZKI RISMAWAN') || u === 'RIZKI' || u === 'RIZKY', label: 'RIZKI RISMAWAN' },
-        { key: 'DENO', match: (u) => u === 'DENO' || u.startsWith('DENO '), label: 'DENO (Magang)' },
-        { key: 'ISNA', match: (u) => u.includes('ISNA NURHAYATI') || u === 'ISNA', label: 'ISNA NURHAYATI (Magang)' },
-        { key: 'FIA', match: (u) => u.includes('NOFIA') || u === 'FIA' || u.startsWith('FIA '), label: 'NOFIA NURIFAH (Magang)' }
+      const teamMonthly = new Array(12).fill(0);
+      spvScopedTxs.forEach(t => {
+        const mi = getTxMonthIdx(t);
+        if (mi < 0) return;
+        teamMonthly[mi] += (t.qty !== undefined ? t.qty : 1);
+      });
+
+      const targetPerMonthArr = activeMonthIdxs.map(mi => Math.round((MONTHLY_RETAIL_TARGET[mi] || 70) / 3));
+      const totActual = teamMonthly.reduce((a, b) => a + b, 0);
+      const totTarget = targetPerMonthArr.reduce((a, b) => a + b, 0);
+
+      spvLabels = [`Tim ${spvDisplayName}`, 'Target Tim'];
+      spvData = [totActual, totTarget];
+      spvColors = [spvColor, '#dc2626'];
+
+      barDatasets = [
+        {
+          label: `Tim ${spvDisplayName}`,
+          data: activeMonthIdxs.map(mi => teamMonthly[mi]),
+          backgroundColor: spvColor,
+          borderRadius: 4,
+          maxBarThickness: 26
+        },
+        {
+          type: 'line',
+          label: 'Target Tim / Bulan',
+          data: targetPerMonthArr,
+          borderColor: '#dc2626',
+          backgroundColor: 'rgba(220,38,38,0.1)',
+          borderWidth: 2,
+          borderDash: [5, 4],
+          pointRadius: 3,
+          fill: false
+        }
       ];
 
-      if (isFeryantoTeam) {
-        const rosterMonthly = {};
-        FERYANTO_ROSTER.forEach(r => { rosterMonthly[r.label] = new Array(12).fill(0); });
-        const othersMonthly = new Array(12).fill(0);
-        const otherNames = new Set();
-
-        spvScopedTxs.forEach(t => {
-          const mi = getTxMonthIdx(t);
-          if (mi < 0) return;
-          const spRaw = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
-          const qty = (t.qty !== undefined ? t.qty : 1);
-          const matched = FERYANTO_ROSTER.find(r => r.match(spRaw));
-          if (matched) {
-            rosterMonthly[matched.label][mi] += qty;
-          } else {
-            othersMonthly[mi] += qty;
-            if (spRaw) otherNames.add(spRaw);
-          }
-        });
-
-        const teamTotalUnits = spvScopedTxs.reduce((s, t) => s + (t.qty !== undefined ? t.qty : 1), 0);
-
-        allTransactions.forEach(t => {
-          if (!isYearInFilter(t.year) || !isMonthInFilter(t.month) || !isPaymentInFilter(t.mop)) return;
-          if (normalizeSpvCode(t.spv) === 'FERYANTO') return;
-          const mi = getTxMonthIdx(t);
-          if (mi < 0) return;
-          const spRaw = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
-          const qty = (t.qty !== undefined ? t.qty : 1);
-          if (spRaw.includes('RAHMAWATI') || spRaw === 'RAHMA') {
-            rosterMonthly['RAHMAWATI'][mi] += qty;
-          } else if (spRaw.includes('INDAH')) {
-            rosterMonthly['INDAH PITALOKA'][mi] += qty;
-          } else if (spRaw.includes('RIZKI') || spRaw.includes('RIZKY')) {
-            rosterMonthly['RIZKI RISMAWAN'][mi] += qty;
-          }
-        });
-
-        const sortedRoster = Object.entries(rosterMonthly)
-          .map(([lbl, arr]) => ({ label: lbl, arr, total: arr.reduce((a, b) => a + b, 0) }))
-          .sort((a, b) => b.total - a.total);
-
-        spvLabels = sortedRoster.map(s => s.label);
-        spvData = sortedRoster.map(s => s.total);
-        spvColors = sortedRoster.map((s, idx) => s.label.includes('(Magang)') ? '#f59e0b' : WIRANIAGA_PALETTE[idx % WIRANIAGA_PALETTE.length]);
-
-        barDatasets = sortedRoster.map((s, idx) => ({
-          label: s.label,
-          data: activeMonthIdxs.map(mi => s.arr[mi]),
-          backgroundColor: spvColors[idx],
-          borderRadius: 3,
-          maxBarThickness: 12
-        }));
-
-        const othersSum = othersMonthly.reduce((a, b) => a + b, 0);
-        if (othersSum > 0) {
-          const otherLbl = `Lainnya (${otherNames.size} Ex-Sales)`;
-          spvLabels.push(otherLbl);
-          spvData.push(othersSum);
-          spvColors.push('#94a3b8');
-          barDatasets.push({
-            label: otherLbl,
-            data: activeMonthIdxs.map(mi => othersMonthly[mi]),
-            backgroundColor: '#94a3b8',
-            borderRadius: 3,
-            maxBarThickness: 12
-          });
-        }
-
-        barDatasets.push({
-          type: 'line',
-          label: 'Target Sales (5 Unit/bln)',
-          data: activeMonthIdxs.map(() => 5),
-          borderColor: '#dc2626',
-          borderWidth: 2,
-          borderDash: [5, 4],
-          pointRadius: 2,
-          fill: false
-        });
-
-        if (totalSpvEl) totalSpvEl.textContent = `10 Wiraniaga (${formatNum(teamTotalUnits)} Unit)`;
-      } else {
-        const salesMonthly = {};
-        spvScopedTxs.forEach(t => {
-          const mi = getTxMonthIdx(t);
-          if (mi < 0) return;
-          const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || 'Lainnya').trim();
-          if (!salesMonthly[sp]) salesMonthly[sp] = new Array(12).fill(0);
-          salesMonthly[sp][mi] += (t.qty !== undefined ? t.qty : 1);
-        });
-
-        const sortedSales = Object.entries(salesMonthly)
-          .map(([lbl, arr]) => ({ label: lbl, arr, total: arr.reduce((a, b) => a + b, 0) }))
-          .sort((a, b) => b.total - a.total);
-        const totalUnits = sortedSales.reduce((sum, item) => sum + item.total, 0);
-
-        if (sortedSales.length <= 8) {
-          spvLabels = sortedSales.map(s => s.label);
-          spvData = sortedSales.map(s => s.total);
-          spvColors = sortedSales.map((_, idx) => WIRANIAGA_PALETTE[idx % WIRANIAGA_PALETTE.length]);
-          barDatasets = sortedSales.map((s, idx) => ({
-            label: s.label,
-            data: activeMonthIdxs.map(mi => s.arr[mi]),
-            backgroundColor: spvColors[idx],
-            borderRadius: 3,
-            maxBarThickness: 14
-          }));
-        } else {
-          const top7 = sortedSales.slice(0, 7);
-          const others = sortedSales.slice(7);
-          const othersMonthly = new Array(12).fill(0);
-          others.forEach(o => {
-            for (let m = 0; m < 12; m++) othersMonthly[m] += o.arr[m];
-          });
-          const othersSum = othersMonthly.reduce((a, b) => a + b, 0);
-
-          spvLabels = top7.map(s => s.label);
-          spvData = top7.map(s => s.total);
-          spvColors = top7.map((_, idx) => WIRANIAGA_PALETTE[idx % WIRANIAGA_PALETTE.length]);
-          barDatasets = top7.map((s, idx) => ({
-            label: s.label,
-            data: activeMonthIdxs.map(mi => s.arr[mi]),
-            backgroundColor: spvColors[idx],
-            borderRadius: 3,
-            maxBarThickness: 14
-          }));
-
-          if (othersSum > 0) {
-            const otherLbl = `Lainnya (${others.length} Sales)`;
-            spvLabels.push(otherLbl);
-            spvData.push(othersSum);
-            spvColors.push('#94a3b8');
-            barDatasets.push({
-              label: otherLbl,
-              data: activeMonthIdxs.map(mi => othersMonthly[mi]),
-              backgroundColor: '#94a3b8',
-              borderRadius: 3,
-              maxBarThickness: 14
-            });
-          }
-        }
-
-        barDatasets.push({
-          type: 'line',
-          label: 'Target Sales (5 Unit/bln)',
-          data: activeMonthIdxs.map(() => 5),
-          borderColor: '#dc2626',
-          borderWidth: 2,
-          borderDash: [5, 4],
-          pointRadius: 2,
-          fill: false
-        });
-
-        if (totalSpvEl) totalSpvEl.textContent = `${sortedSales.length} Wiraniaga (${formatNum(totalUnits)} Unit)`;
-      }
+      if (totalSpvEl) totalSpvEl.textContent = `Tim ${spvDisplayName}: ${formatNum(totActual)} / ${formatNum(totTarget)} Unit`;
     }
 
     if (legendSpvEl) {
