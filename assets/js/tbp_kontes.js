@@ -497,11 +497,20 @@
     const cxTbody = document.getElementById(tbodyId);
     if (cxTbody) {
       const isCrOnly = tbodyId === 'cr-tbp-cx-tbody';
-      cxTbody.innerHTML = cx.map(c => `
+      cxTbody.innerHTML = cx.map(c => isCrOnly ? `
         <tr>
           <td style="font-weight:800;color:#0f172a;">${c.month} 2026</td>
-          ${isCrOnly ? '' : `<td class="numeric">${c.realPromotor !== null ? c.realPromotor + '%' : '-'}</td>`}
-          ${isCrOnly ? '' : `<td class="numeric" style="color:#059669;font-weight:700;">${c.nps !== null ? c.nps + '%' : '-'}</td>`}
+          <td class="numeric" style="font-weight:800;color:#059669;">${c.mToyotaPct}%</td>
+          <td class="numeric" style="font-weight:700;color:#2563eb;">${c.mToyotaUsers} Unit</td>
+          <td class="numeric" style="font-weight:700;color:#7c3aed;">${c.tIntouchUsers} Unit</td>
+          <td class="numeric" style="color:#059669;font-weight:700;">${c.nps !== null ? c.nps + '%' : '-'}</td>
+          <td class="numeric">${c.realPromotor !== null ? c.realPromotor + '%' : '-'}</td>
+        </tr>
+      ` : `
+        <tr>
+          <td style="font-weight:800;color:#0f172a;">${c.month} 2026</td>
+          <td class="numeric">${c.realPromotor !== null ? c.realPromotor + '%' : '-'}</td>
+          <td class="numeric" style="color:#059669;font-weight:700;">${c.nps !== null ? c.nps + '%' : '-'}</td>
           <td class="numeric" style="font-weight:800;color:${c.mToyotaPct >= c.targetPct ? '#059669' : '#dc2626'};">${c.mToyotaPct}%</td>
           <td class="numeric">${c.targetPct}%</td>
           <td class="numeric" style="font-weight:700;color:#2563eb;">${c.mToyotaUsers} Unit</td>
@@ -513,16 +522,20 @@
     const ctxCx = document.getElementById(canvasId);
     if (ctxCx && typeof Chart !== 'undefined' && cx.length) {
       destroyChart(canvasId);
+      const isCrOnly = canvasId === 'crTbpChartCx';
+      const datasets = [
+        { label: 'User mTOYOTA (Unit)', data: cx.map(c => c.mToyotaUsers), backgroundColor: 'rgba(37, 99, 235, 0.8)', borderRadius: 4, yAxisID: 'y' },
+        { label: 'Aktivasi T-Intouch (Unit)', data: cx.map(c => c.tIntouchUsers), backgroundColor: 'rgba(139, 92, 246, 0.85)', borderRadius: 4, yAxisID: 'y' },
+        { label: 'Penetrasi mTOYOTA (%)', data: cx.map(c => c.mToyotaPct), type: 'line', borderColor: '#16a34a', backgroundColor: '#16a34a', tension: 0.3, borderWidth: 2.5, yAxisID: 'y1' }
+      ];
+      if (!isCrOnly) {
+        datasets.push({ label: 'Target Penetrasi (%)', data: cx.map(c => c.targetPct), type: 'line', borderColor: '#dc2626', borderDash: [5, 4], pointRadius: 0, borderWidth: 1.5, yAxisID: 'y1' });
+      }
       charts[canvasId] = new Chart(ctxCx, {
         type: 'bar',
         data: {
           labels: cx.map(c => c.month),
-          datasets: [
-            { label: 'User mTOYOTA (Unit)', data: cx.map(c => c.mToyotaUsers), backgroundColor: 'rgba(37, 99, 235, 0.8)', borderRadius: 4, yAxisID: 'y' },
-            { label: 'Aktivasi T-Intouch (Unit)', data: cx.map(c => c.tIntouchUsers), backgroundColor: 'rgba(139, 92, 246, 0.85)', borderRadius: 4, yAxisID: 'y' },
-            { label: 'Penetrasi mTOYOTA (%)', data: cx.map(c => c.mToyotaPct), type: 'line', borderColor: '#16a34a', backgroundColor: '#16a34a', tension: 0.3, borderWidth: 2.5, yAxisID: 'y1' },
-            { label: 'Target Penetrasi (%)', data: cx.map(c => c.targetPct), type: 'line', borderColor: '#dc2626', borderDash: [5, 4], pointRadius: 0, borderWidth: 1.5, yAxisID: 'y1' }
-          ]
+          datasets
         },
         options: {
           responsive: true,
