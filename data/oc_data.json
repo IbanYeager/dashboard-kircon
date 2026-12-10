@@ -1,0 +1,1007 @@
+{
+  "meta": {
+    "outlet": "Tunas Toyota Kiara Condong",
+    "tonesCode": "TUT001356",
+    "area": "Area 2 - West Java",
+    "updatedAt": "2026-12-10T12:21:50.960Z"
+  },
+  "sales": {
+    "2024": {
+      "period": "YTM Dec 2024",
+      "score": 2.25,
+      "level": "Practitioner (Interim Q2)",
+      "essentialOk": false,
+      "monthly": [
+        {
+          "month": "Apr",
+          "level": "Beginner"
+        },
+        {
+          "month": "May",
+          "level": "Beginner"
+        },
+        {
+          "month": "Jun",
+          "level": "Practitioner"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "NPS",
+          "actual": "97.3%",
+          "target": "≥ 85%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "Sales Performance (RS/FOA)",
+          "actual": "Achieve 2 KPI",
+          "target": "Achieve ≥ 2 KPI",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "PMA (Market Share)",
+          "actual": "87.4%",
+          "target": "Achieve",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "GP Sales Ratio",
+          "actual": "86.8% vs Target",
+          "target": "≥ 100%",
+          "index": 1,
+          "status": "Not Achieve"
+        },
+        {
+          "name": "MSCP",
+          "actual": "41.0%",
+          "target": "≥ 75%",
+          "index": 1,
+          "status": "Not Achieve"
+        },
+        {
+          "name": "Toyota Insurance Share",
+          "actual": "26.8%",
+          "target": "≥ 15%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "TCO Sales Amount",
+          "actual": "Rp 415.050 / unit",
+          "target": "Target by Group",
+          "index": 1,
+          "status": "Not Achieve"
+        },
+        {
+          "name": "Trade-In Ratio",
+          "actual": "19.4%",
+          "target": "≥ 12%",
+          "index": 3,
+          "status": "Achieve"
+        }
+      ]
+    },
+    "2025": {
+      "period": "YTM Dec 2025 (Final)",
+      "score": 2.43,
+      "levelByScore": "Practitioner",
+      "level": "Beginner",
+      "essentialOk": false,
+      "requirement": "Need to Achieve 1 Essential Parameter (Sales Performance)",
+      "monthly": [
+        {
+          "month": "Jan",
+          "level": "Practitioner"
+        },
+        {
+          "month": "Feb",
+          "level": "Practitioner"
+        },
+        {
+          "month": "Mar",
+          "level": "Practitioner"
+        },
+        {
+          "month": "Apr",
+          "level": "Practitioner"
+        },
+        {
+          "month": "May",
+          "level": "Practitioner"
+        },
+        {
+          "month": "Jun",
+          "level": "Stable"
+        },
+        {
+          "month": "Jul",
+          "level": "Stable"
+        },
+        {
+          "month": "Aug",
+          "level": "Stable"
+        },
+        {
+          "month": "Sep",
+          "level": "Stable"
+        },
+        {
+          "month": "Oct",
+          "level": "Stable"
+        },
+        {
+          "month": "Nov",
+          "level": "Stable"
+        },
+        {
+          "month": "Dec",
+          "level": "Beginner"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "NPS",
+          "actual": "100%",
+          "target": "≥ 85%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "Sales Performance",
+          "actual": "1 KPI",
+          "target": "Achieve ≥ 2 KPI",
+          "index": 1,
+          "status": "Not Achieve"
+        },
+        {
+          "name": "GP Sales Ratio",
+          "actual": "4.08%",
+          "target": "Target Region",
+          "index": 1,
+          "status": "Not Achieve"
+        },
+        {
+          "name": "MSCP",
+          "actual": "53.6%",
+          "target": "≥ 75%",
+          "index": 2,
+          "status": "Improve"
+        },
+        {
+          "name": "Collaborated Insurance Share",
+          "actual": "38.8%",
+          "target": "≥ 25%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "TCO Sales Revenue / Unit",
+          "actual": "Rp 191.743",
+          "target": "Target Group",
+          "index": 2,
+          "status": "Improve"
+        },
+        {
+          "name": "Trade-In Ratio",
+          "actual": "17.8%",
+          "target": "≥ 12%",
+          "index": 3,
+          "status": "Achieve"
+        }
+      ]
+    },
+    "2026": {
+      "period": "YTM Oct 2026 (Interim)",
+      "score": 2.57,
+      "levelByScore": "Practitioner",
+      "level": "Practitioner",
+      "essentialOk": true,
+      "requirement": "Improve GP Sales Ratio & MSCP untuk naik ke Stable (≥ 2.61)",
+      "monthly": [
+        {
+          "month": "Jan",
+          "level": "Beginner"
+        },
+        {
+          "month": "Feb",
+          "level": "Practitioner"
+        },
+        {
+          "month": "Mar",
+          "level": "Practitioner"
+        },
+        {
+          "month": "Apr",
+          "level": "Practitioner"
+        },
+        {
+          "month": "May",
+          "level": "Stable"
+        },
+        {
+          "month": "Jun",
+          "level": "Beginner"
+        },
+        {
+          "month": "Jul",
+          "level": "Stable"
+        },
+        {
+          "month": "Aug",
+          "level": "Stable"
+        },
+        {
+          "month": "Sep",
+          "level": "Stable"
+        },
+        {
+          "month": "Oct",
+          "level": "Practitioner"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "NPS",
+          "actual": "100%",
+          "target": "≥ 85%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "Sales Performance",
+          "actual": "2 KPI",
+          "target": "Achieve ≥ 2 KPI",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "GP Sales Ratio",
+          "actual": "0.0%",
+          "target": "Target Region",
+          "index": 1,
+          "status": "Not Achieve"
+        },
+        {
+          "name": "MSCP",
+          "actual": "54.2%",
+          "target": "≥ 75%",
+          "index": 2,
+          "status": "Improve"
+        },
+        {
+          "name": "Collaborated Insurance Share",
+          "actual": "34.8%",
+          "target": "≥ 25%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "TCO Sales Revenue / Unit",
+          "actual": "Rp 457.158",
+          "target": "Target Group",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "Trade-In Ratio",
+          "actual": "13.0%",
+          "target": "≥ 12%",
+          "index": 3,
+          "status": "Achieve"
+        }
+      ]
+    }
+  },
+  "gr": {
+    "2024": {
+      "period": "YTM Dec 2024 (LQ)",
+      "score": 2.6,
+      "level": "Practitioner",
+      "essentialOk": true,
+      "monthly": [],
+      "parameters": [
+        {
+          "name": "CPUS (% Actual vs Target)",
+          "actual": "Index 3",
+          "target": "≥ 85%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "PS DLR Nett",
+          "actual": "Index 3",
+          "target": "≥ 100%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "SSC Completion",
+          "actual": "Index 1",
+          "target": "≥ 100%",
+          "index": 1,
+          "status": "Not Achieve"
+        },
+        {
+          "name": "1st Service T-Care Lite (LCGC)",
+          "actual": "Index 3",
+          "target": "≥ 91%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "GP Service Ratio",
+          "actual": "Index 3",
+          "target": "≥ 43%",
+          "index": 3,
+          "status": "Achieve"
+        }
+      ]
+    },
+    "2025": {
+      "period": "YTM Dec 2025 (Final)",
+      "score": 2.92,
+      "levelByScore": "Stable",
+      "level": "Stable",
+      "essentialOk": true,
+      "tsmFir": "Certified",
+      "requirement": "Semua parameter utama & TSM FIR terpenuhi (Stable)",
+      "monthly": [
+        {
+          "month": "Dec (Final)",
+          "level": "Stable"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "NPS",
+          "actual": "100%",
+          "target": "≥ 85%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "CPUS (% Actual vs Target)",
+          "actual": "109.7%",
+          "target": "≥ 85%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "PS DLR Nett",
+          "actual": "100.6%",
+          "target": "≥ 100%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "SSC Completion Rate",
+          "actual": "165.5%",
+          "target": "≥ 100%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "1st Service T-Care Lite (LCGC)",
+          "actual": "97.7%",
+          "target": "≥ 91%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "1st Service T-Care Rate (Non LCGC)",
+          "actual": "90.7%",
+          "target": "≥ 91%",
+          "index": 2,
+          "status": "Improve"
+        },
+        {
+          "name": "2nd Service T-Care Lite (LCGC)",
+          "actual": "84.8%",
+          "target": "≥ 81%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "2nd Service T-Care Rate (Non LCGC)",
+          "actual": "93.9%",
+          "target": "≥ 91%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "PM Rate T-Care Lite 1st–7th",
+          "actual": "82.6%",
+          "target": "≥ 81%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "PM Rate T-Care 1st–7th",
+          "actual": "91.2%",
+          "target": "≥ 91%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "GP Service Ratio",
+          "actual": "50.9%",
+          "target": "≥ 43%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "GP Parts Ratio",
+          "actual": "27.6%",
+          "target": "≥ 27%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "TSM FIR Status",
+          "actual": "Certified",
+          "target": "Certified",
+          "index": 3,
+          "status": "Achieve"
+        }
+      ]
+    },
+    "2026": {
+      "period": "YTM Oct 2026 (Interim)",
+      "score": 2.3,
+      "levelByScore": "Practitioner",
+      "level": "Practitioner",
+      "essentialOk": true,
+      "tsmFir": "Certified",
+      "requirement": "Improve 1st-2nd T-Care Non-LCGC, PM Rate & GP Service/Parts untuk kembali ke Stable",
+      "monthly": [
+        {
+          "month": "Jan",
+          "level": "Practitioner"
+        },
+        {
+          "month": "Feb",
+          "level": "Practitioner"
+        },
+        {
+          "month": "Mar",
+          "level": "Stable"
+        },
+        {
+          "month": "Apr",
+          "level": "Stable"
+        },
+        {
+          "month": "May",
+          "level": "Stable"
+        },
+        {
+          "month": "Jun",
+          "level": "Stable"
+        },
+        {
+          "month": "Jul",
+          "level": "Stable"
+        },
+        {
+          "month": "Aug",
+          "level": "Stable"
+        },
+        {
+          "month": "Sep",
+          "level": "Stable"
+        },
+        {
+          "month": "Oct",
+          "level": "Practitioner"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "NPS",
+          "actual": "100%",
+          "target": "≥ 85%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "CPUS (% Actual vs Target)",
+          "actual": "112.6%",
+          "target": "≥ 85%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "PS DLR Nett",
+          "actual": "106.1%",
+          "target": "≥ 100%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "SSC Completion Rate",
+          "actual": "148.8%",
+          "target": "≥ 100%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "1st–2nd Service T-Care Lite (LCGC)",
+          "actual": "91.5%",
+          "target": "≥ 91%",
+          "index": 3,
+          "status": "Achieve"
+        },
+        {
+          "name": "1st–2nd Service T-Care Rate (Non LCGC)",
+          "actual": "89.9%",
+          "target": "≥ 91%",
+          "index": 2,
+          "status": "Improve"
+        },
+        {
+          "name": "PM Rate T-Care Lite 1st–7th",
+          "actual": "71.2%",
+          "target": "≥ 81%",
+          "index": 2,
+          "status": "Improve"
+        },
+        {
+          "name": "PM Rate T-Care 1st–7th",
+          "actual": "86.4%",
+          "target": "≥ 91%",
+          "index": 2,
+          "status": "Improve"
+        },
+        {
+          "name": "GP Service Ratio",
+          "actual": "0.0%",
+          "target": "≥ 43%",
+          "index": 1,
+          "status": "Not Achieve"
+        },
+        {
+          "name": "GP Parts Ratio",
+          "actual": "0.0%",
+          "target": "≥ 27%",
+          "index": 1,
+          "status": "Not Achieve"
+        },
+        {
+          "name": "TSM FIR Status",
+          "actual": "Certified",
+          "target": "Certified",
+          "index": 3,
+          "status": "Achieve"
+        }
+      ]
+    }
+  },
+  "benchmarks": {
+    "sales2026": [
+      {
+        "outlet": "Tunas Toyota Kiara Condong",
+        "area": "Area - West Java",
+        "code": "TUT001356",
+        "score": 2.57,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "improve": "GP Sales Ratio, MSCP"
+      },
+      {
+        "outlet": "Tunas Toyota Radin Inten",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001214",
+        "score": 2.29,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "improve": "GP Sales Ratio, MSCP, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Bekasi",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001328",
+        "score": 2.14,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "improve": "GP Sales Ratio, MSCP, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Bintaro",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001109",
+        "score": 2.14,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "improve": "GP Sales Ratio, MSCP, Collaborated Insurance Share, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Cipondoh",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001305",
+        "score": 2.14,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "improve": "GP Sales Ratio, MSCP, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Dewi Sartika",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001081",
+        "score": 2.14,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "improve": "Sales Performance, GP Sales Ratio, MSCP, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Jatiwaringin",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001194",
+        "score": 2.14,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "improve": "GP Sales Ratio, MSCP, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Pasar Minggu",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001099",
+        "score": 2.14,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "improve": "GP Sales Ratio, MSCP, Collaborated Insurance Share, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Pecenongan",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001031",
+        "score": 2.14,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "improve": "GP Sales Ratio, MSCP, Collaborated Insurance Share, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Tangerang",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001037",
+        "score": 2.14,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "improve": "GP Sales Ratio, MSCP, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Cimindi",
+        "area": "Area - West Java",
+        "code": "TUT001106",
+        "score": 2,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "Sales Performance, GP Sales Ratio, MSCP, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Ciputat",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001073",
+        "score": 2,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "GP Sales Ratio, MSCP, TCO Sales Revenue/Unit, Trade In Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Gatot Subroto",
+        "area": "Area - West Java",
+        "code": "TUT001137",
+        "score": 2,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "Sales Performance, GP Sales Ratio, MSCP, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Hayam Wuruk",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001026",
+        "score": 2,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "GP Sales Ratio, MSCP, Collaborated Insurance Share, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Kebayoran Lama",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001082",
+        "score": 2,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "GP Sales Ratio, MSCP, Collaborated Insurance Share, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Latumenten",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001168",
+        "score": 2,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "GP Sales Ratio, MSCP, Collaborated Insurance Share, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Mampang",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001074",
+        "score": 2,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "Sales Performance, GP Sales Ratio, MSCP, Collaborated Insurance Share, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Serang",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001186",
+        "score": 2,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "GP Sales Ratio, MSCP, TCO Sales Revenue/Unit, Trade In Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Cinere",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001133",
+        "score": 1.86,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "GP Sales Ratio, MSCP, Collaborated Insurance Share, TCO Sales Revenue/Unit, Trade In Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Jatinegara",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001086",
+        "score": 1.86,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "Sales Performance, GP Sales Ratio, MSCP, Collaborated Insurance Share, TCO Sales Revenue/Unit"
+      },
+      {
+        "outlet": "Tunas Toyota Cilegon",
+        "area": "Area - DKI 1, DKI 2, DKI 3",
+        "code": "TUT001080",
+        "score": 1.57,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "improve": "Sales Performance, GP Sales Ratio, MSCP, Collaborated Insurance Share, TCO Sales Revenue/Unit, Trade In Ratio"
+      }
+    ],
+    "gr2026": [
+      {
+        "outlet": "Tunas Toyota Jatinegara",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001086",
+        "score": 2.3,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Cinere",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001133",
+        "score": 2.3,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Cimindi",
+        "area": "Area 2 - West Java",
+        "code": "TUT001106",
+        "score": 2.3,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Kiara Condong",
+        "area": "Area 2 - West Java",
+        "code": "TUT001356",
+        "score": 2.3,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Bandar Jaya Lampung",
+        "area": "Area 3 - Southern Sumatera",
+        "code": "TUT001248",
+        "score": 2.3,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Serang",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001186",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Cilegon",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001080",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Tangerang",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001037",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Ciputat",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001073",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Balaraja",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001327",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Radin Inten",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001214",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Bintaro",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001109",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Kebayoran Lama",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001082",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Mampang",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001074",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Pasar Minggu",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001099",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Pecenongan",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001031",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Gatot Subroto",
+        "area": "Area 2 - West Java",
+        "code": "TUT001137",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Lebak",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001358",
+        "score": 2.2,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "-"
+      },
+      {
+        "outlet": "Tunas Toyota Cipondoh",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001305",
+        "score": 2.1,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Dewi Sartika",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001081",
+        "score": 2.1,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Jatiwaringin",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001194",
+        "score": 2.1,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
+        "tsmFir": "Certified",
+        "improve": "CPUS1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      },
+      {
+        "outlet": "Tunas Toyota Latumenten",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001168",
+        "score": 2,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "tsmFir": "Certified",
+        "improve": "-"
+      },
+      {
+        "outlet": "Tunas Toyota Bekasi",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001328",
+        "score": 2,
+        "levelByScore": "Beginner",
+        "levelYtm": "Beginner",
+        "tsmFir": "Certified",
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+      }
+    ]
+  }
+}
