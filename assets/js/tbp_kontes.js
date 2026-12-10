@@ -500,10 +500,10 @@
       cxTbody.innerHTML = cx.map(c => isCrOnly ? `
         <tr>
           <td style="font-weight:800;color:#0f172a;">${c.month} 2026</td>
+          <td class="numeric" style="color:#059669;font-weight:700;">${c.nps !== null ? c.nps + '%' : '-'}</td>
           <td class="numeric" style="font-weight:800;color:#059669;">${c.mToyotaPct}%</td>
           <td class="numeric" style="font-weight:700;color:#2563eb;">${c.mToyotaUsers} Unit</td>
           <td class="numeric" style="font-weight:700;color:#7c3aed;">${c.tIntouchUsers} Unit</td>
-          <td class="numeric" style="color:#059669;font-weight:700;">${c.nps !== null ? c.nps + '%' : '-'}</td>
           <td class="numeric">${c.realPromotor !== null ? c.realPromotor + '%' : '-'}</td>
         </tr>
       ` : `
