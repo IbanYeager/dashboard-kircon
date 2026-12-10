@@ -275,7 +275,8 @@
           <div class="select-box-wrap">
             <select id="filter-year" class="corporate-select">
               <option value="2026" selected>2026</option>
-              <option value="2025" disabled>2025</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
               <option value="all">Semua Tahun</option>
             </select>
             <svg class="select-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -396,7 +397,7 @@
             <span class="kpi-main-label">Branch NPS (Overall)</span>
             <span class="kpi-description">Indeks kepuasan konsumen total cabang (VSP TAM)</span>
           </div>
-          <span class="kpi-growth-badge positive">Target &ge; 90.0</span>
+          <span class="kpi-growth-badge positive">Target &ge; 85%</span>
         </div>
         <div class="kpi-hero-number-row">
           <span class="kpi-giant-number" id="kpi-branch-val" style="color: #7c3aed;">100.0</span>
@@ -408,7 +409,7 @@
         <div class="kpi-footer-stats">
           <div class="footer-column">
             <span class="footer-cap">Standar Target TAM</span>
-            <span class="footer-figure"><span id="kpi-branch-target">&ge; 90.0</span> (<span style="color:#15803d; font-weight:700;">Tercapai</span>)</span>
+            <span class="footer-figure"><span id="kpi-branch-target">&ge; 85%</span> (<span style="color:#15803d; font-weight:700;">Tercapai</span>)</span>
           </div>
           <div class="footer-column" style="text-align: right;">
             <span class="footer-cap">Evaluasi Kinerja</span>
@@ -564,12 +565,12 @@
                 Tren Bulanan Net Promoter Score (NPS) 2026
               </h3>
               <p style="margin: 2px 0 0; font-size: 12px; color: #64748b;">
-                Performa skor NPS per bulan vs target resmi TAM (90.0)
+                Performa skor NPS per bulan vs target resmi TAM (85%)
               </p>
             </div>
             <div class="chart-status-legend" style="display: flex; align-items: center; gap: 8px;">
               <span class="tag-badge purple" style="font-size: 11px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #7c3aed; display: inline-block;"></span> Branch NPS: 100</span>
-              <span class="tag-badge red" style="border: 1px dashed #dc2626; font-size: 11px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #dc2626; display: inline-block;"></span> Target TAM &ge; 90.0</span>
+              <span class="tag-badge red" style="border: 1px dashed #dc2626; font-size: 11px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #dc2626; display: inline-block;"></span> Target TAM &ge; 85%</span>
             </div>
           </div>
           <div class="chart-canvas-shell" style="height: 300px; position: relative;">
@@ -588,9 +589,10 @@
                 Persentase Real Promotor pelanggan per bulan (CX KIARA &amp; MEMPESONA)
               </p>
             </div>
-            <div class="chart-status-legend" style="display: flex; align-items: center; gap: 8px;">
+            <div class="chart-status-legend" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <span class="tag-badge green" style="font-size: 11px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #0d9488; display: inline-block;"></span> Real Promotor: 95.0%</span>
               <span class="tag-badge red" style="font-size: 11px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; display: inline-block;"></span> Non-Promotor: 5.0%</span>
+              <span id="real-promotor-target-badge" class="tag-badge" style="font-size: 11px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;">Tanpa Target (2026)</span>
             </div>
           </div>
           <div class="chart-canvas-shell" style="height: 300px; position: relative;">
@@ -721,7 +723,7 @@
             <span style="background: #dcfce7; color: #15803d; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;">Sempurna</span>
           </div>
           <div style="font-size: 28px; font-weight: 800; color: #2563eb; line-height: 1.1;">+100.0</div>
-          <div style="font-size: 11px; color: #64748b; margin-top: 6px;">Standar Target TAM &ge; 90.0 (Tercapai)</div>
+          <div style="font-size: 11px; color: #64748b; margin-top: 6px;">Standar Target TAM &ge; 85% (Tercapai)</div>
         </div>
 
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #16a34a; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
@@ -920,7 +922,7 @@
             <span style="background: #dcfce7; color: #15803d; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;">Sempurna</span>
           </div>
           <div style="font-size: 28px; font-weight: 800; color: #15803d; line-height: 1.1;">+100.0</div>
-          <div style="font-size: 11px; color: #64748b; margin-top: 6px;">Standar Target TAM &ge; 90.0 (Tercapai)</div>
+          <div style="font-size: 11px; color: #64748b; margin-top: 6px;">Standar Target TAM &ge; 85% (Tercapai)</div>
         </div>
 
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #22c55e; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
@@ -1812,7 +1814,7 @@
         if (npsMonthlyChart) npsMonthlyChart.destroy();
         const labels = monthly.map(m => m.month.substring(0, 3));
         const branchNps = monthly.map(m => (m.branch && m.branch.nps !== null && m.branch.nps !== undefined) ? m.branch.nps : null);
-        const targets = monthly.map(() => 90);
+        const targets = monthly.map(() => 85);
 
         npsMonthlyChart = new Chart(ctxNps, {
           type: 'line',
@@ -1835,7 +1837,7 @@
                 pointHoverRadius: 7
               },
               {
-                label: 'Target TAM (90.0)',
+                label: 'Target TAM (85%)',
                 data: targets,
                 borderColor: '#dc2626',
                 borderWidth: 2,
@@ -1862,7 +1864,7 @@
             },
             scales: {
               y: {
-                min: 80,
+                min: 75,
                 max: 105,
                 grid: { color: '#f1f5f9' },
                 ticks: {
@@ -1883,31 +1885,62 @@
       const ctxRec = document.getElementById('chart-recommendation-trend');
       if (ctxRec) {
         if (recTrendChart) recTrendChart.destroy();
+        const activeYr = (document.getElementById('filter-year') || {}).value || '2026';
+        const hasRealPromotorTarget = (activeYr === '2024' || activeYr === '2025');
+        const targetBadgeEl = document.getElementById('real-promotor-target-badge');
+        if (targetBadgeEl) {
+          if (hasRealPromotorTarget) {
+            targetBadgeEl.textContent = `Target Real Promotor ${activeYr}: 86%`;
+            targetBadgeEl.style.background = '#fef2f2';
+            targetBadgeEl.style.color = '#dc2626';
+            targetBadgeEl.style.border = '1px dashed #dc2626';
+          } else {
+            targetBadgeEl.textContent = 'Tanpa Target (2026)';
+            targetBadgeEl.style.background = '#f1f5f9';
+            targetBadgeEl.style.color = '#475569';
+            targetBadgeEl.style.border = '1px solid #cbd5e1';
+          }
+        }
+
         const labels = monthly.map(m => m.month.substring(0, 3));
         const realPromotorDefaults = [94, 96, 95, 95, 96, 94, 95, 96, 95, 95, 95, null];
         const yesVals = monthly.map((m, idx) => (m.realPromotor !== undefined && m.realPromotor !== null) ? m.realPromotor : (realPromotorDefaults[idx] !== undefined ? realPromotorDefaults[idx] : 95));
         const noVals = yesVals.map(v => v !== null ? +(100 - v).toFixed(1) : null);
 
+        const recDatasets = [
+          {
+            label: 'Real Promotor (%)',
+            data: yesVals,
+            backgroundColor: '#0d9488',
+            borderRadius: 4,
+            barPercentage: 0.65
+          },
+          {
+            label: 'Non-Promotor (%)',
+            data: noVals,
+            backgroundColor: '#cbd5e1',
+            borderRadius: 4,
+            barPercentage: 0.65
+          }
+        ];
+        if (hasRealPromotorTarget) {
+          recDatasets.push({
+            type: 'line',
+            label: `Target Real Promotor (${activeYr}: 86%)`,
+            data: labels.map(() => 86),
+            borderColor: '#dc2626',
+            borderWidth: 2,
+            borderDash: [5, 4],
+            pointRadius: 0,
+            fill: false
+          });
+        }
+
         recTrendChart = new Chart(ctxRec, {
           type: 'bar',
           data: {
             labels: labels,
-            datasets: [
-              {
-                label: 'Real Promotor (%)',
-                data: yesVals,
-                backgroundColor: '#0d9488',
-                borderRadius: 4,
-                barPercentage: 0.65
-              },
-              {
-                label: 'Non-Promotor (%)',
-                data: noVals,
-                backgroundColor: '#cbd5e1',
-                borderRadius: 4,
-                barPercentage: 0.65
-              }
-            ]
+            datasets: recDatasets
           },
           options: {
             responsive: true,
