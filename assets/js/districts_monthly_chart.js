@@ -482,8 +482,8 @@
     let targetDataset = null;
 
     if (selectedDistrict === 'ALL') {
-      const kotaTargetPerMonth = activeMonths > 0 ? Math.round((556 / activeMonths) * 10) / 10 : 51;
-      const targetArr = MONTHS.map((m, idx) => idx < activeMonths ? kotaTargetPerMonth : 0);
+      const monthlyKotaTargets = [50, 52, 46, 48, 50, 50, 52, 52, 52, 52, 52, 52];
+      const targetArr = MONTHS.map((m, idx) => idx < activeMonths ? monthlyKotaTargets[idx] : 0);
       chartTitle = `Tren Total Penjualan 30 Kecamatan se-Kota Bandung (YTD ${dataset.grandTotal} Unit vs Target 556 Unit)`;
       chartData = MONTHS.map(m => dataset.monthlyTotals[m] || 0);
       barColor = chartData.map((val, idx) => {
@@ -498,7 +498,7 @@
 
       targetDataset = {
         type: 'line',
-        label: `Target Kota Bandung (${kotaTargetPerMonth} Unit/bln · YTD 556)`,
+        label: 'Target Kota Bandung (YTD 556 Unit)',
         data: targetArr,
         borderColor: '#dc2626',
         backgroundColor: 'transparent',
