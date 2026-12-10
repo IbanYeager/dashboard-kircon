@@ -621,6 +621,7 @@
     init: renderAll,
     renderAll: renderAll,
     updateFromSummary: updateFromSummary,
+    build3DFunnelSvg: build3DFunnelSvg,
     getOfficialData: () => OFFICIAL_DATA
   };
 

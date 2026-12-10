@@ -759,6 +759,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-database">
             Database &amp; Follow Up
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-pameran">
+            Pameran
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-ao-report">
             AO Report
           </button>
@@ -6145,6 +6148,125 @@
 
     </div>
 
+    <!-- TAB PAMERAN (SUMBER PROSPEK PAMERAN DARI TOTAL DO 2026) -->
+    <div id="pane-pameran" class="tab-pane-container">
+      <!-- Header Banner -->
+      <div
+        style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px 20px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div
+            style="width: 44px; height: 44px; border-radius: 10px; background: #2563eb; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 10px rgba(37,99,235,0.25);">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 style="margin: 0; font-size: 16px; font-weight: 800; color: #1e293b;">Performa Pameran Cabang — Total DO 2026</h2>
+              <span id="pameran-sync-status-badge"
+                style="display: inline-flex; align-items: center; gap: 5px; background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;">
+                Terkoneksi Total DO 2026
+              </span>
+            </div>
+            <p style="margin: 3px 0 0; font-size: 12px; color: #64748b;">
+              Data realisasi DO dari <strong>Total DO 2026</strong> dengan <strong>Sumber Prospek = PAMERAN</strong> (Semua Wilayah vs Fokus 8 Kecamatan FOA).
+            </p>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit?gid=0#gid=0"
+            target="_blank" rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Buka Sheet Total DO 2026
+          </a>
+          <button type="button" id="btn-sync-pameran"
+            style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #2563eb; color: #ffffff; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(37,99,235,0.3);">
+            <svg id="pameran-sync-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M23 4v6h-6"></path>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>Sinkronkan Spreadsheet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2 Grafik Kerucut 3D Pameran (Semua Wilayah & 8 Kecamatan) -->
+      <div id="pameran-funnel-mount" style="margin-bottom: 20px;"></div>
+
+      <!-- 4 KPI Cards Pameran -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px;">
+        <div class="executive-panel" style="padding: 16px 18px; border-left: 4px solid #2563eb;">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b;">TOTAL DO PAMERAN (2026)</div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px;">
+            <div id="pameran-kpi-total" style="font-size: 26px; font-weight: 800; color: #0f172a;">97</div>
+            <span style="font-size: 11px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 2px 8px; border-radius: 6px;">Semua Wilayah</span>
+          </div>
+          <div style="margin-top: 6px; font-size: 11px; color: #64748b;">Sumber Prospek: PAMERAN</div>
+        </div>
+
+        <div class="executive-panel" style="padding: 16px 18px; border-left: 4px solid #16a34a;">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b;">DO FOKUS 8 KECAMATAN</div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px;">
+            <div id="pameran-kpi-8kec" style="font-size: 26px; font-weight: 800; color: #15803d;">28</div>
+            <span id="pameran-kpi-8kec-pct" style="font-size: 11px; font-weight: 700; color: #15803d; background: #dcfce7; padding: 2px 8px; border-radius: 6px;">28.9%</span>
+          </div>
+          <div style="margin-top: 6px; font-size: 11px; color: #64748b;">Area Prioritas 8 Kecamatan FOA</div>
+        </div>
+
+        <div class="executive-panel" style="padding: 16px 18px; border-left: 4px solid #d97706;">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b;">TOP KECAMATAN PAMERAN</div>
+          <div id="pameran-kpi-top-dist" style="font-size: 20px; font-weight: 800; color: #b45309; margin-top: 8px;">-</div>
+          <div id="pameran-kpi-top-dist-sub" style="margin-top: 6px; font-size: 11px; color: #64748b;">-</div>
+        </div>
+
+        <div class="executive-panel" style="padding: 16px 18px; border-left: 4px solid #7c3aed;">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b;">TOP SALES PAMERAN</div>
+          <div id="pameran-kpi-top-sales" style="font-size: 18px; font-weight: 800; color: #6d28d9; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">-</div>
+          <div id="pameran-kpi-top-sales-sub" style="margin-top: 6px; font-size: 11px; color: #64748b;">-</div>
+        </div>
+      </div>
+
+      <!-- Tabel Rincian DO Pameran -->
+      <div class="table-viewport-card">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <h3>Rincian Transaksi DO Pameran (Total DO 2026)</h3>
+            <p id="pameran-table-count">Menampilkan data DO dengan Sumber Prospek PAMERAN</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <select id="pameran-filter-area" class="corporate-select" style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1;">
+              <option value="all">Semua Wilayah</option>
+              <option value="8kec">Fokus 8 Kecamatan FOA</option>
+            </select>
+            <select id="pameran-filter-spv" class="corporate-select" style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1;">
+              <option value="all">Semua SPV</option>
+              <option value="FERYANTO">Tim Feryanto (Ryan)</option>
+              <option value="ALVIN">Tim Alvin</option>
+              <option value="RIVA">Tim Riva</option>
+            </select>
+            <input type="text" id="pameran-search-input" placeholder="Cari customer, kecamatan, model, sales..."
+              style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; min-width: 210px;">
+          </div>
+        </div>
+        <div class="table-scroller">
+          <table class="corporate-data-table" style="font-size: 12px;">
+            <thead>
+              <tr>
+                <th style="width: 45px; text-align: center;">No</th>
+                <th style="width: 70px;">Bulan</th>
+                <th>Customer</th>
+                <th>Kecamatan</th>
+                <th>Model</th>
+                <th>Sales Person</th>
+                <th>Supervisor</th>
+                <th>Metode</th>
+              </tr>
+            </thead>
+            <tbody id="pameran-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <!-- TAB 12: AO REPORT 2026 (AREA OPERATION - NATIVE EXCEL SPREADSHEET VIEWER) -->
     <div id="pane-ao-report" class="tab-pane-container">
       <div class="ao-report-container">
@@ -6689,7 +6811,8 @@
   <script src="assets/js/dashboard.js?v=20261210_des_roster_v1"></script>
   <script src="assets/js/marketshare.js?v=20261130_tbp_dist_v2"></script>
   <script src="assets/js/database_fu.js?v=20261203_sales_spv_v1"></script>
-  <script src="assets/js/salesforce_360.js?v=20261203_spv_funnel_v1"></script>
+  <script src="assets/js/salesforce_360.js?v=20261210_funnel_export_v1"></script>
+  <script src="assets/js/pameran.js?v=20261210_v1"></script>
   <script src="assets/js/olx_tradein.js?v=20261123_yoy_growth_v11"></script>
   <script src="assets/js/polreg_map.js?v=20261210_polreg_year_v2"></script>
   <script src="assets/js/ao_report.js?v=20261123_yoy_growth_v11"></script>
