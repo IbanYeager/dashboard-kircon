@@ -797,6 +797,7 @@
     window.addEventListener('hashchange', () => {
       let hashTab = window.location.hash.replace('#', '');
       if (hashTab === 'marketshare') hashTab = 'pane-area-mapping';
+      if (hashTab === 'polreg') hashTab = 'pane-polreg';
       if (hashTab && document.getElementById(hashTab)) {
         activateTab(hashTab, false);
       }
@@ -805,6 +806,7 @@
 
   async function activateTab(targetId, updateUrl = true) {
     if (targetId === 'marketshare') targetId = 'pane-area-mapping';
+    if (targetId === 'polreg') targetId = 'pane-polreg';
     // Portal header pill sync
     const portalFinPill = document.getElementById('portal-pill-finance');
     const portalBengkelPill = document.getElementById('portal-pill-bengkel');
@@ -894,6 +896,7 @@
       }, 100);
     } else if (targetId === 'pane-area-mapping') {
       if (typeof window.initMarketShare === 'function') window.initMarketShare();
+    } else if (targetId === 'pane-polreg') {
       if (window.PolregMap && typeof window.PolregMap.init === 'function') {
         window.PolregMap.init();
       }

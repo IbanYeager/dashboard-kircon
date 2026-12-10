@@ -110,7 +110,7 @@
       }
     } catch (err) {
       console.error('Error in initPolregView:', err);
-      try { renderDistrictTable(); } catch(e){}
+      try { renderDistrictTable(); } catch (e) { }
     }
   }
 
@@ -895,69 +895,69 @@
     const text = `${modelName || ''} ${rawType || ''} ${merk || ''}`.toLowerCase();
 
     // 1. City Car & LCGC Hatchback (Agya vs Brio)
-    if (text.includes('brio') || text.includes('agya') || text.includes('ayla') || 
-        text.includes('s-presso') || text.includes('spresso') || text.includes('ignis') || 
-        text.includes('sirion') || text.includes('yaris hatchback')) {
+    if (text.includes('brio') || text.includes('agya') || text.includes('ayla') ||
+      text.includes('s-presso') || text.includes('spresso') || text.includes('ignis') ||
+      text.includes('sirion') || text.includes('yaris hatchback')) {
       return 'agya_brio';
     }
 
     // 2. Entry MPV 7-Seater LCGC (Calya vs Sigra)
-    if (text.includes('sigra') || text.includes('calya') || text.includes('formo') || 
-        text.includes('datsun')) {
+    if (text.includes('sigra') || text.includes('calya') || text.includes('formo') ||
+      text.includes('datsun')) {
       return 'calya_sigra';
     }
 
     // 3. Low MPV 7-Seater (Avanza / Veloz vs Xpander / Stargazer)
-    if ((!text.includes('xpander cross') && text.includes('xpander')) || 
-        text.includes('avanza') || text.includes('veloz') || text.includes('stargazer') || 
-        text.includes('confero') || text.includes('ertiga') || text.includes('mobilio') || 
-        text.includes('luxio')) {
+    if ((!text.includes('xpander cross') && text.includes('xpander')) ||
+      text.includes('avanza') || text.includes('veloz') || text.includes('stargazer') ||
+      text.includes('confero') || text.includes('ertiga') || text.includes('mobilio') ||
+      text.includes('luxio')) {
       return 'avanza_xpander';
     }
 
     // 4. Low SUV 7-Seater (Rush vs BR-V / Xpander Cross / Terios)
-    if (text.includes('rush') || text.includes('br-v') || text.includes('brv') || 
-        text.includes('xpander cross') || text.includes('terios') || text.includes('xl7') || 
-        text.includes('xl-7')) {
+    if (text.includes('rush') || text.includes('br-v') || text.includes('brv') ||
+      text.includes('xpander cross') || text.includes('terios') || text.includes('xl7') ||
+      text.includes('xl-7')) {
       return 'rush_brv';
     }
 
     // 5. Compact SUV / Crossover (Yaris Cross / Raize vs HR-V / Creta)
-    if (text.includes('hr-v') || text.includes('hrv') || text.includes('wr-v') || 
-        text.includes('wrv') || text.includes('creta') || text.includes('raize') || 
-        text.includes('yaris cross') || text.includes('yariscross') || text.includes('omoda') || 
-        text.includes('alvez') || text.includes('xforce') || text.includes('rocky') || 
-        text.includes('corolla cross')) {
+    if (text.includes('hr-v') || text.includes('hrv') || text.includes('wr-v') ||
+      text.includes('wrv') || text.includes('creta') || text.includes('raize') ||
+      text.includes('yaris cross') || text.includes('yariscross') || text.includes('omoda') ||
+      text.includes('alvez') || text.includes('xforce') || text.includes('rocky') ||
+      text.includes('corolla cross')) {
       return 'yariscross_hrv';
     }
 
     // 6. Medium MPV (Innova Zenix vs Cortez / Almaz)
-    if (text.includes('innova') || text.includes('zenix') || text.includes('cortez') || 
-        text.includes('almaz') || text.includes('carens') || text.includes('reborn') || 
-        text.includes('kijang')) {
+    if (text.includes('innova') || text.includes('zenix') || text.includes('cortez') ||
+      text.includes('almaz') || text.includes('carens') || text.includes('reborn') ||
+      text.includes('kijang')) {
       return 'zenix_almaz';
     }
 
     // 7. High SUV Ladder Frame (Fortuner vs Pajero Sport)
-    if (text.includes('fortuner') || text.includes('pajero') || text.includes('mu-x') || 
-        text.includes('mux') || text.includes('everest') || text.includes('palisade') || 
-        text.includes('land cruiser')) {
+    if (text.includes('fortuner') || text.includes('pajero') || text.includes('mu-x') ||
+      text.includes('mux') || text.includes('everest') || text.includes('palisade') ||
+      text.includes('land cruiser')) {
       return 'fortuner_pajero';
     }
 
     // 8. Commercial Pick Up & Niaga (Hilux Rangga vs L300 / Carry / Gran Max)
-    if (text.includes('rangga') || text.includes('hilux') || text.includes('l300') || 
-        text.includes('colt') || text.includes('carry') || text.includes('aev415') || 
-        text.includes('s403') || text.includes('s401') || text.includes('gran max') || 
-        text.includes('granmax') || text.includes('traga') || text.includes('pick up') || 
-        text.includes('pickup') || text.includes('hino') || text.includes('canter') || 
-        text.includes('dyna')) {
+    if (text.includes('rangga') || text.includes('hilux') || text.includes('l300') ||
+      text.includes('colt') || text.includes('carry') || text.includes('aev415') ||
+      text.includes('s403') || text.includes('s401') || text.includes('gran max') ||
+      text.includes('granmax') || text.includes('traga') || text.includes('pick up') ||
+      text.includes('pickup') || text.includes('hino') || text.includes('canter') ||
+      text.includes('dyna')) {
       return 'rangga_l300';
     }
 
     // 9. Commercial Van & Minibus (Hiace vs Staria / Elf)
-    if (text.includes('hiace') || text.includes('elf') || text.includes('staria') || 
-        text.includes('sprinter') || text.includes('microbus')) {
+    if (text.includes('hiace') || text.includes('elf') || text.includes('staria') ||
+      text.includes('sprinter') || text.includes('microbus')) {
       return 'hiace_elf';
     }
 
@@ -1315,7 +1315,7 @@
         if (elTopName) elTopName.textContent = distCars.topToyota.name;
         if (elTopSub) {
           const tShare1 = (distCars.topToyota.share !== undefined && distCars.topToyota.share !== null) ? distCars.topToyota.share : (distCars.toyotaTotal > 0 ? ((distCars.topToyota.units / distCars.toyotaTotal) * 100).toFixed(1) : 0);
-        elTopSub.textContent = `${distCars.topToyota.units} Unit (${tShare1}% dari volume Toyota)`;
+          elTopSub.textContent = `${distCars.topToyota.units} Unit (${tShare1}% dari volume Toyota)`;
         }
       } else {
         if (elTopName) elTopName.textContent = '-';
@@ -2169,7 +2169,7 @@
       '2026': { mkt: 1.0, toy: 1.0 },
       '2025': { mkt: 0.94, toy: 1.02 },
       '2024': { mkt: 1.16, toy: 1.31 },
-      'all':  { mkt: 3.10, toy: 3.33 }
+      'all': { mkt: 3.10, toy: 3.33 }
     };
     const f = yearFactors[currentPolregYear] || yearFactors['2026'];
 
@@ -2298,7 +2298,7 @@
       document.querySelectorAll('.polreg-mode-btn').forEach(btn => btn.classList.remove('active'));
       const activeBtn = document.getElementById(
         mode === 'smart' ? 'btnPolregModeSmart' :
-        mode === 'dots' ? 'btnPolregModeDots' : 'btnPolregModeAllText'
+          mode === 'dots' ? 'btnPolregModeDots' : 'btnPolregModeAllText'
       );
       if (activeBtn) activeBtn.classList.add('active');
     }
@@ -2485,9 +2485,9 @@
     const matchingDistricts = allDistricts.filter(isDistrictMatch);
     const filterLabel =
       currentFilter === 'low' ? 'Low Share (<30%)' :
-      currentFilter === 'mid' ? 'Solid (30-34.9%)' :
-      currentFilter === 'high' ? 'Dominan (≥35%)' :
-      currentFilter === 'evolve' ? 'Prioritas EVOLVE' : '79 Wilayah';
+        currentFilter === 'mid' ? 'Solid (30-34.9%)' :
+          currentFilter === 'high' ? 'Dominan (≥35%)' :
+            currentFilter === 'evolve' ? 'Prioritas EVOLVE' : '79 Wilayah';
 
     let selectHtml = `<option value="">-- Pilih Kecamatan (${matchingDistricts.length} Wilayah ${filterLabel}) --</option>`;
 
@@ -2662,8 +2662,8 @@
   function checkAutoInit() {
     loadPolregData().then(() => {
       const viewPolreg = document.getElementById('view-ms-polreg');
-      const paneArea = document.getElementById('pane-area-mapping');
-      if ((viewPolreg && viewPolreg.style.display !== 'none') || (paneArea && paneArea.classList.contains('active'))) {
+      const panePolreg = document.getElementById('pane-polreg');
+      if (panePolreg && panePolreg.classList.contains('active') && viewPolreg && viewPolreg.style.display !== 'none') {
         initPolregView();
       }
     });

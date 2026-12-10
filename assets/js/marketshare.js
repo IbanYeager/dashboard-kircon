@@ -138,12 +138,10 @@
   function setupSubTabs() {
     const btnPapan = document.getElementById('btn-ms-papan-tulis');
     const btnYoy = document.getElementById('btn-ms-yoy');
-    const btnPolreg = document.getElementById('btn-ms-polreg');
     const btnComp = document.getElementById('btn-ms-competitor');
 
     const viewPapan = document.getElementById('view-ms-papan-tulis');
     const viewYoy = document.getElementById('view-ms-yoy');
-    const viewPolreg = document.getElementById('view-ms-polreg');
     const viewComp = document.getElementById('view-ms-competitor');
 
     function switchView(view) {
@@ -151,7 +149,6 @@
 
       if (btnPapan) btnPapan.classList.toggle('active', view === 'papan-tulis');
       if (btnYoy) btnYoy.classList.toggle('active', view === 'yoy');
-      if (btnPolreg) btnPolreg.classList.toggle('active', view === 'polreg');
       if (btnComp) btnComp.classList.toggle('active', view === 'competitor');
 
       if (viewPapan) viewPapan.style.display = view === 'papan-tulis' ? 'block' : 'none';
@@ -162,29 +159,10 @@
           setTimeout(() => window.TbpKontes.render(), 40);
         }
       }
-      if (viewPolreg) {
-        viewPolreg.style.display = view === 'polreg' ? 'block' : 'none';
-        if (view === 'polreg') {
-          if (window.PolregMap && typeof window.PolregMap.init === 'function') {
-            window.PolregMap.init();
-          }
-          [60, 180, 350, 700].forEach(delay => {
-            setTimeout(() => {
-              if (window.polregMap && typeof window.polregMap.invalidateSize === 'function') {
-                window.polregMap.invalidateSize();
-              } else if (window.PolregMap && typeof window.PolregMap.getMap === 'function') {
-                const m = window.PolregMap.getMap();
-                if (m) m.invalidateSize();
-              }
-            }, delay);
-          });
-        }
-      }
     }
 
     if (btnPapan) btnPapan.onclick = () => switchView('papan-tulis');
     if (btnYoy) btnYoy.onclick = () => switchView('yoy');
-    if (btnPolreg) btnPolreg.onclick = () => switchView('polreg');
     if (btnComp) btnComp.onclick = () => switchView('competitor');
   }
 
