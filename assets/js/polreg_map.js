@@ -1942,7 +1942,6 @@
             <span class="dist-card-share-val ${shareCls}" style="font-size:14px;">${dist.marketShare}%</span>
           </td>
           <td class="numeric" style="color:#64748b;">${dist.targetShare}%</td>
-          <td>${urgencyPill}</td>
           <td><span style="font-size:11px; font-weight:700; color:#334155;">${escapeHtml(dist.modelBadge || dist.recommendedModel)}</span></td>
           <td style="text-align:center;">
             <button type="button" class="btn btn-sm btn-ghost" style="padding:4px 8px; font-size:11px;" onclick="event.stopPropagation(); window.PolregMap.selectDistrict('${dist.id}', true);">

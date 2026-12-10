@@ -3566,19 +3566,108 @@
     if (activeMonthIdxs.length === 0) activeMonthIdxs.push(0);
     const barMonthLabels = activeMonthIdxs.map(i => MONTHS_SHORT_ID[i] || MONTHS[i]);
 
-    let barDatasets = [];
+    const localSpvSel = document.getElementById('spv-chart-spv-filter');
+    const localSalesSel = document.getElementById('spv-chart-sales-filter');
+    if (localSpvSel && !localSpvSel.dataset.bound) {
+      localSpvSel.dataset.bound = '1';
+      localSpvSel.addEventListener('change', () => {
+        if (localSalesSel) localSalesSel.value = 'all';
+        renderCharts();
+      });
+    }
+    if (localSalesSel && !localSalesSel.dataset.bound) {
+      localSalesSel.dataset.bound = '1';
+      localSalesSel.addEventListener('change', () => renderCharts());
+    }
 
-    if (!isSpvFiltered) {
-      // MODE 1: Semua Tim SPV (Penjualan Per Bulan: Tim Feryanto vs Tim Alvin vs Tim Riva)
+    const effectiveSpvCode = isSpvFiltered
+      ? STATE.spv.toUpperCase()
+      : (localSpvSel && localSpvSel.value !== 'all' ? localSpvSel.value.toUpperCase() : 'ALL');
+    if (isSpvFiltered && localSpvSel) localSpvSel.value = effectiveSpvCode;
+
+    // Transactions scoped to effectiveSpvCode
+    const spvScopedTxs = effectiveSpvCode === 'ALL'
+      ? txs
+      : txs.filter(t => {
+          const s = getEffectiveSpv(t);
+          if (effectiveSpvCode === 'FERYANTO') return s.includes('FERYANTO') || s.includes('RYAN');
+          if (effectiveSpvCode === 'ALVIN') return s.includes('ALVIN');
+          if (effectiveSpvCode === 'RIVA') return s.includes('RIVA') || s.includes('CAISARIVA');
+          return true;
+        });
+
+    // Populate sales selector based on effectiveSpvCode
+    if (localSalesSel) {
+      const prevSalesVal = localSalesSel.value || 'all';
+      const salesNamesSet = new Set();
+      spvScopedTxs.forEach(t => {
+        const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').trim();
+        if (sp) salesNamesSet.add(sp);
+      });
+      const sortedNames = Array.from(salesNamesSet).sort();
+      localSalesSel.innerHTML = `<option value="all">Semua Sales (${sortedNames.length})</option>` +
+        sortedNames.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
+      if (sortedNames.includes(prevSalesVal)) localSalesSel.value = prevSalesVal;
+      else localSalesSel.value = 'all';
+    }
+    const selectedSalesName = localSalesSel ? localSalesSel.value : 'all';
+
+    let barDatasets = [];
+    const MONTHLY_RETAIL_TARGET = [75, 78, 62, 73, 72, 69, 75, 72, 68, 70, 70, 82];
+
+    if (selectedSalesName !== 'all') {
+      // MODE 3: 1 Sales Terpilih (Penjualan Bulanan Sales vs Target Bulanan Sales)
+      if (headingSpvEl) headingSpvEl.textContent = `PENJUALAN BULANAN: ${selectedSalesName.toUpperCase()}`;
+      if (subheadingSpvEl) subheadingSpvEl.textContent = `Perbandingan aktual penjualan per bulan vs target bulanan (${selectedSalesName})`;
+
+      const sMonthly = new Array(12).fill(0);
+      spvScopedTxs.forEach(t => {
+        const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').trim();
+        if (sp !== selectedSalesName) return;
+        const mi = getTxMonthIdx(t);
+        if (mi >= 0) sMonthly[mi] += (t.qty !== undefined ? t.qty : 1);
+      });
+
+      const targetPerSales = 5;
+      const totActual = sMonthly.reduce((a, b) => a + b, 0);
+      const totTarget = activeMonthIdxs.length * targetPerSales;
+      spvLabels = [selectedSalesName, `Target (${targetPerSales}/bln)`];
+      spvData = [totActual, totTarget];
+      spvColors = ['#2563eb', '#dc2626'];
+
+      barDatasets = [
+        {
+          label: selectedSalesName,
+          data: activeMonthIdxs.map(mi => sMonthly[mi]),
+          backgroundColor: '#2563eb',
+          borderRadius: 4,
+          maxBarThickness: 24
+        },
+        {
+          type: 'line',
+          label: `Target (${targetPerSales} Unit/bln)`,
+          data: activeMonthIdxs.map(() => targetPerSales),
+          borderColor: '#dc2626',
+          backgroundColor: 'rgba(220,38,38,0.1)',
+          borderWidth: 2,
+          borderDash: [5, 4],
+          pointRadius: 3,
+          fill: false
+        }
+      ];
+
+      if (totalSpvEl) totalSpvEl.textContent = `${formatNum(totActual)} / ${formatNum(totTarget)} Unit`;
+    } else if (effectiveSpvCode === 'ALL') {
+      // MODE 1: Semua Tim SPV (Penjualan Per Bulan: Tim Feryanto vs Tim Alvin vs Tim Riva + Target)
       if (headingSpvEl) headingSpvEl.textContent = 'PENJUALAN PER TIM SUPERVISOR (BULANAN)';
-      if (subheadingSpvEl) subheadingSpvEl.textContent = 'Perbandingan penjualan per bulan: Tim Feryanto vs Tim Alvin vs Tim Riva';
+      if (subheadingSpvEl) subheadingSpvEl.textContent = 'Perbandingan penjualan per bulan & target: Tim Feryanto vs Tim Alvin vs Tim Riva';
 
       const spvMonthly = {
         FERYANTO: new Array(12).fill(0),
         ALVIN: new Array(12).fill(0),
         RIVA: new Array(12).fill(0)
       };
-      txs.forEach(t => {
+      spvScopedTxs.forEach(t => {
         const mi = getTxMonthIdx(t);
         if (mi < 0) return;
         const qty = (t.qty !== undefined ? t.qty : 1);
@@ -3606,15 +3695,27 @@
         maxBarThickness: 18
       }));
 
+      // Target rata-rata per tim SPV per bulan
+      barDatasets.push({
+        type: 'line',
+        label: 'Target Tim / Bulan',
+        data: activeMonthIdxs.map(mi => Math.round((MONTHLY_RETAIL_TARGET[mi] || 70) / 3)),
+        borderColor: '#dc2626',
+        borderWidth: 2,
+        borderDash: [5, 4],
+        pointRadius: 2.5,
+        fill: false
+      });
+
       const totUnits = spvData.reduce((a, b) => a + b, 0);
       if (totalSpvEl) totalSpvEl.textContent = '3 Tim SPV (' + formatNum(totUnits) + ' Unit)';
     } else {
-      // MODE 2: SPV Terpilih (Penjualan Per Bulan Tiap Wiraniaga di Tim Terpilih)
-      const spvDisplayName = STATE.spv.toUpperCase() === 'FERYANTO' ? 'Feryanto' : (STATE.spv.toUpperCase() === 'ALVIN' ? 'Alvin' : 'Riva');
+      // MODE 2: SPV Terpilih (Penjualan Per Bulan Tiap Wiraniaga di Tim Terpilih + Target)
+      const spvDisplayName = effectiveSpvCode === 'FERYANTO' ? 'Feryanto' : (effectiveSpvCode === 'ALVIN' ? 'Alvin' : 'Riva');
       if (headingSpvEl) headingSpvEl.textContent = 'PENJUALAN WIRANIAGA TIM ' + spvDisplayName.toUpperCase() + ' (BULANAN)';
-      if (subheadingSpvEl) subheadingSpvEl.textContent = 'Data penjualan per bulan tiap wiraniaga di Tim ' + spvDisplayName;
+      if (subheadingSpvEl) subheadingSpvEl.textContent = 'Data penjualan per bulan tiap wiraniaga di Tim ' + spvDisplayName + ' vs Target';
 
-      const isFeryantoTeam = STATE.spv.toUpperCase() === 'FERYANTO';
+      const isFeryantoTeam = effectiveSpvCode === 'FERYANTO';
       const FERYANTO_ROSTER = [
         { key: 'REGY', match: (u) => u.includes('REGYAWAN') || u === 'REGY', label: 'REGYAWAN KURNIA' },
         { key: 'RAHMA', match: (u) => u.includes('RAHMAWATI') || u === 'RAHMA', label: 'RAHMAWATI' },
@@ -3634,7 +3735,7 @@
         const othersMonthly = new Array(12).fill(0);
         const otherNames = new Set();
 
-        txs.forEach(t => {
+        spvScopedTxs.forEach(t => {
           const mi = getTxMonthIdx(t);
           if (mi < 0) return;
           const spRaw = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
@@ -3648,7 +3749,7 @@
           }
         });
 
-        const teamTotalUnits = txs.reduce((s, t) => s + (t.qty !== undefined ? t.qty : 1), 0);
+        const teamTotalUnits = spvScopedTxs.reduce((s, t) => s + (t.qty !== undefined ? t.qty : 1), 0);
 
         allTransactions.forEach(t => {
           if (!isYearInFilter(t.year) || !isMonthInFilter(t.month) || !isPaymentInFilter(t.mop)) return;
@@ -3697,10 +3798,21 @@
           });
         }
 
+        barDatasets.push({
+          type: 'line',
+          label: 'Target Sales (5 Unit/bln)',
+          data: activeMonthIdxs.map(() => 5),
+          borderColor: '#dc2626',
+          borderWidth: 2,
+          borderDash: [5, 4],
+          pointRadius: 2,
+          fill: false
+        });
+
         if (totalSpvEl) totalSpvEl.textContent = `10 Wiraniaga (${formatNum(teamTotalUnits)} Unit)`;
       } else {
         const salesMonthly = {};
-        txs.forEach(t => {
+        spvScopedTxs.forEach(t => {
           const mi = getTxMonthIdx(t);
           if (mi < 0) return;
           const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || 'Lainnya').trim();
@@ -3758,6 +3870,17 @@
             });
           }
         }
+
+        barDatasets.push({
+          type: 'line',
+          label: 'Target Sales (5 Unit/bln)',
+          data: activeMonthIdxs.map(() => 5),
+          borderColor: '#dc2626',
+          borderWidth: 2,
+          borderDash: [5, 4],
+          pointRadius: 2,
+          fill: false
+        });
 
         if (totalSpvEl) totalSpvEl.textContent = `${sortedSales.length} Wiraniaga (${formatNum(totalUnits)} Unit)`;
       }

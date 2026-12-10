@@ -732,6 +732,9 @@
 
       <div class="tab-slider-track">
         <nav class="corporate-tab-bar" id="corporate-tab-bar" aria-label="Navigasi Laporan Penjualan">
+          <button type="button" class="tab-nav-link" data-target="pane-area-mapping">
+            Market Share &amp; Polreg
+          </button>
           <button type="button" class="tab-nav-link active" data-target="pane-executive">
             Ringkasan Eksekutif &amp; Tren
           </button>
@@ -758,9 +761,6 @@
           </button>
           <button type="button" class="tab-nav-link" data-target="pane-ao-report">
             AO Report
-          </button>
-          <button type="button" class="tab-nav-link" data-target="pane-area-mapping">
-            Market Share &amp; Polreg
           </button>
           <button type="button" class="tab-nav-link" data-target="pane-olx">
             Trade-In OLX Autos
@@ -995,7 +995,16 @@
               <h3 id="heading-spv-share">KONTRIBUSI TIM SUPERVISOR</h3>
               <p id="subheading-spv-share">Pangsa Penjualan: Tim Feryanto vs Tim Alvin vs Tim Riva</p>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <select id="spv-chart-spv-filter" style="padding: 3px 8px; font-size: 11px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a; cursor: pointer;">
+                <option value="all">Semua SPV</option>
+                <option value="FERYANTO">Tim Feryanto</option>
+                <option value="ALVIN">Tim Alvin</option>
+                <option value="RIVA">Tim Riva</option>
+              </select>
+              <select id="spv-chart-sales-filter" style="padding: 3px 8px; font-size: 11px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a; cursor: pointer; max-width: 170px;">
+                <option value="all">Semua Sales</option>
+              </select>
               <span class="chart-badge-total" id="total-spv-share-badge">3 Tim SPV</span>
               <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=0"
                 target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm"
@@ -5374,7 +5383,6 @@
                   <th style="text-align: center;">Sebaran Konsumen</th>
                   <th style="text-align: center;">Pangsa Pasar (%)</th>
                   <th class="numeric">Target EOM</th>
-                  <th style="text-align: center;">Status Penetrasi</th>
                   <th>Model Rekomendasi</th>
                   <th style="text-align: center; width: 75px;">Aksi</th>
                 </tr>
