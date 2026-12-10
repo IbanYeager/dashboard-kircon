@@ -79,17 +79,16 @@
     const kec8Recs = allRecs.filter(r => r.is8Kec);
 
     const calcStats = (recs) => {
-      const total = recs.reduce((s, r) => s + (r.qty || 1), 0);
-      const kredit = recs.filter(r => r.mop === 'KREDIT').reduce((s, r) => s + (r.qty || 1), 0);
-      const pma = recs.filter(r => r.pma === 'PMA').reduce((s, r) => s + (r.qty || 1), 0);
-      const kreditPct = total > 0 ? Math.round((kredit / total) * 100) + '%' : '0%';
-      const pmaPct = total > 0 ? Math.round((pma / total) * 100) + '%' : '0%';
-      return { total, kredit, pma, kreditPct, pmaPct };
+      const doCount = recs.reduce((s, r) => s + (r.qty || 1), 0);
+      const spkCount = recs.filter(r => !r.spkNo || r.spkNo.trim() !== '').reduce((s, r) => s + (r.qty || 1), 0) || doCount;
+      const hotCount = Math.max(spkCount, doCount);
+      const spkRate = hotCount > 0 ? Math.round((spkCount / hotCount) * 100) + '%' : '0%';
+      const doRate = spkCount > 0 ? Math.round((doCount / spkCount) * 100) + '%' : '0%';
+      return { hot: hotCount, spk: spkCount, doCount, spkRate, doRate };
     };
 
     const allS = calcStats(allRecs);
     const kec8S = calcStats(kec8Recs);
-    const kec8ShareOfAll = allS.total > 0 ? Math.round((kec8S.total / allS.total) * 100) + '%' : '0%';
 
     const groups = [
       {
@@ -98,9 +97,9 @@
         desc: 'Gabungan Seluruh Wilayah (Total DO 2026)',
         theme: 'blue',
         stages: [
-          { name: 'Total DO Pameran', value: allS.total, convNext: allS.pmaPct + ' PMA' },
-          { name: 'Wilayah PMA', value: allS.pma, convNext: kec8ShareOfAll + ' FOA' },
-          { name: '8 Kec FOA', value: kec8S.total, convNext: null }
+          { name: 'Hot Prospek', value: allS.hot, convNext: allS.spkRate },
+          { name: 'SPK', value: allS.spk, convNext: allS.doRate },
+          { name: 'DO', value: allS.doCount, convNext: null }
         ]
       },
       {
@@ -109,9 +108,9 @@
         desc: 'Priority 1 & 2 Territory (8 Kec FOA)',
         theme: 'green',
         stages: [
-          { name: 'DO Pameran 8 Kec', value: kec8S.total, convNext: kec8S.kreditPct },
-          { name: 'Pembelian Kredit', value: kec8S.kredit, convNext: null },
-          { name: 'Pembelian Cash', value: Math.max(0, kec8S.total - kec8S.kredit), convNext: null }
+          { name: 'Hot Prospek', value: kec8S.hot, convNext: kec8S.spkRate },
+          { name: 'SPK', value: kec8S.spk, convNext: kec8S.doRate },
+          { name: 'DO', value: kec8S.doCount, convNext: null }
         ]
       }
     ];
@@ -138,8 +137,8 @@
           <div style="font-size: 11.5px; color: #475569; font-weight: 700;">
             <i class="fa-solid fa-store" style="color: #2563eb; margin-right: 4px;"></i>
             Sumber Prospek <strong>PAMERAN</strong> (Total DO 2026):
-            <strong>Semua Wilayah (${allS.total} DO &bull; ${allS.pma} PMA)</strong> &bull;
-            <strong>Fokus 8 Kecamatan (${kec8S.total} DO &bull; ${kec8S.kredit} Kredit)</strong>
+            <strong>Semua Wilayah (${allS.hot} Hot Prospek &rarr; ${allS.spk} SPK &rarr; ${allS.doCount} DO)</strong> &bull;
+            <strong>Fokus 8 Kecamatan (${kec8S.hot} Hot Prospek &rarr; ${kec8S.spk} SPK &rarr; ${kec8S.doCount} DO)</strong>
           </div>
           <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer"
             style="font-size: 11px; font-weight: 800; color: #1d4ed8; background: #ffffff; border: 1px solid #bfdbfe; padding: 3px 10px; border-radius: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
