@@ -290,10 +290,10 @@
       saveBtn.disabled = true;
       saveBtn.textContent = 'Menyimpan...';
       try {
-        await fetch('/api/cr-real-promotor-issues', {
+        await fetch('/api/market-issues', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'save', year, month, title, desc })
+          body: JSON.stringify({ action: 'save', year: 'cr_' + year, kind: 'monthly', key: month, title, desc })
         });
       } catch (err) {}
       saveBtn.disabled = false;
@@ -311,10 +311,10 @@
         saveLocalStore(customStore);
       }
       try {
-        await fetch('/api/cr-real-promotor-issues', {
+        await fetch('/api/market-issues', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'delete', year, month })
+          body: JSON.stringify({ action: 'delete', year: 'cr_' + year, kind: 'monthly', key: month })
         });
       } catch (err) {}
       closeModal();
@@ -342,10 +342,10 @@
     delete customStore[yr];
     saveLocalStore(customStore);
     try {
-      await fetch('/api/cr-real-promotor-issues', {
+      await fetch('/api/market-issues', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'reset', year: yr })
+        body: JSON.stringify({ action: 'reset', year: 'cr_' + yr })
       });
     } catch (err) {}
     renderIssuePanel();
@@ -353,11 +353,16 @@
 
   async function syncFromServer() {
     try {
-      const res = await fetch('/api/cr-real-promotor-issues');
+      const res = await fetch('/api/market-issues');
       if (!res.ok) return;
       const json = await res.json();
       if (json && json.success && json.data && typeof json.data === 'object') {
-        customStore = { ...customStore, ...json.data };
+        Object.keys(json.data).forEach(k => {
+          if (k.startsWith('cr_') && json.data[k] && json.data[k].monthly) {
+            const yr = k.slice(3);
+            customStore[yr] = { ...(customStore[yr] || {}), ...json.data[k].monthly };
+          }
+        });
         saveLocalStore(customStore);
         renderIssuePanel();
       }
@@ -381,3 +386,4 @@
     syncFromServer();
   }
 })();
+
