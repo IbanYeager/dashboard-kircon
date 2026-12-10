@@ -3606,7 +3606,7 @@
       });
       const sortedNames = Array.from(salesNamesSet).sort();
       localSalesSel.innerHTML = `<option value="all">Semua Sales (${sortedNames.length})</option>` +
-        sortedNames.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
+        sortedNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
       if (sortedNames.includes(prevSalesVal)) localSalesSel.value = prevSalesVal;
       else localSalesSel.value = 'all';
     }
