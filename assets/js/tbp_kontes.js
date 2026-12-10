@@ -37,6 +37,17 @@
       const res = await fetch(apiUrl);
       if (res.ok) {
         tbpData = await res.json();
+        if (tbpData && !tbpData.marketBrand2020_2026) {
+          try {
+            const resLocalMerge = await fetch(BASE_PREFIX + 'data/tbp_kontes.json?v=' + Date.now());
+            if (resLocalMerge.ok) {
+              const localJson = await resLocalMerge.json();
+              if (localJson && localJson.marketBrand2020_2026) {
+                tbpData.marketBrand2020_2026 = localJson.marketBrand2020_2026;
+              }
+            }
+          } catch (_) { /* ignore */ }
+        }
         return tbpData;
       }
     } catch (e) {

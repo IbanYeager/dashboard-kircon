@@ -291,6 +291,17 @@ module.exports = async (req, res) => {
       throw new Error('CSV response invalid or missing KPI_PRIORITY rows');
     }
     const parsed = parseTbpCsv(csvText);
+    if (!parsed.marketBrand2020_2026) {
+      try {
+        const localPath = path.join(__dirname, '..', 'data', 'tbp_kontes.json');
+        const localRaw = JSON.parse(fs.readFileSync(localPath, 'utf8'));
+        if (localRaw && localRaw.marketBrand2020_2026) {
+          parsed.marketBrand2020_2026 = localRaw.marketBrand2020_2026;
+        }
+      } catch (mergeErr) {
+        console.warn('[api/tbp-data] Failed to merge marketBrand2020_2026:', mergeErr.message);
+      }
+    }
     memoryCache = parsed;
     lastCacheTime = now;
     return res.status(200).json(parsed);
