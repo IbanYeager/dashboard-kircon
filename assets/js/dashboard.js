@@ -105,7 +105,7 @@
   const RADAR_PILLARS = [
     { key: 'target_ach', label: 'TARGET UNIT', benchmark: 'Target (250 / 210)' },
     { key: 'credit_share', label: 'PENETRASI KREDIT', benchmark: '75% Share Pembiayaan' },
-    { key: 'one_account', label: 'ONE ACCOUNT ID', benchmark: '80% Terdaftar Digital' },
+    { key: 'one_account', label: 'M-TOYOTA', benchmark: '80% Terdaftar Digital' },
     { key: 'foa_ach', label: 'PENETRASI FOA', benchmark: 'Target FOA Kota Bandung' },
     { key: 'pma_share', label: 'WILAYAH PMA', benchmark: '85% Share 4 Wilayah PMA' },
     { key: 'mpv_share', label: 'SEGMEN MPV', benchmark: '55% Bauran Model MPV' },
@@ -1333,12 +1333,12 @@
       }
       if (card4SheetBtn) {
         card4SheetBtn.href = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=1065438983';
-        card4SheetBtn.title = 'Buka Sheet One Account ID Adoption 2026 di Google Sheets';
+        card4SheetBtn.title = 'Buka Sheet M-Toyota Adoption 2026 di Google Sheets';
       }
 
-      // 2026: Tampilkan ONE ACCOUNT ID ADOPTION (TAM Digital ID)
-      if (card4Label) card4Label.textContent = 'One Account ID Adoption';
-      if (card4Desc) card4Desc.textContent = 'Rasio akun digital TAM terdaftar (Google Sheets)';
+      // 2026: Tampilkan M-TOYOTA ADOPTION (TAM Digital ID)
+      if (card4Label) card4Label.textContent = 'M-Toyota Adoption';
+      if (card4Desc) card4Desc.textContent = 'Rasio akun digital M-Toyota terdaftar (Google Sheets)';
       if (card4Unit) card4Unit.textContent = 'Akun Terdaftar';
       if (card4Cap1) card4Cap1.textContent = 'Belum Terdaftar';
       if (card4Cap2) card4Cap2.textContent = 'Total Delivery';
@@ -4670,7 +4670,7 @@
             <span class="kpi-v" style="color: #2563eb; font-weight: 700;">${formatNum(creditUnits)} Unit (${creditPct}%)</span>
           </div>
           <div class="sa-kpi-item-row" style="background: #f0fdf4; border-radius: 4px; padding: 4px 6px; margin: 2px 0;">
-            <span class="kpi-k" style="color: #166534; font-weight: 600;">One Account ID Terdaftar</span>
+            <span class="kpi-k" style="color: #166534; font-weight: 600;">M-Toyota Terdaftar</span>
             <span class="kpi-v" style="color: #15803d; font-weight: 700;">${formatNum(oaUnits)} Unit (${oaPct}%)</span>
           </div>
           <div class="sa-kpi-item-row">
@@ -6897,11 +6897,11 @@
           <div style="font-weight: 700;">${escapeHtml(t.mop)} - ${escapeHtml(t.leasing || 'TUNAI CASH')}</div>
         </div>
         <div>
-          <span style="color: #64748b; font-size: 11px;">STATUS ONE ACCOUNT ID</span>
+          <span style="color: #64748b; font-size: 11px;">STATUS M-TOYOTA</span>
           <div><span class="tag-badge ${t.one_account_status === 'TERDAFTAR' ? 'green' : 'amber'}">${t.one_account_status}</span></div>
         </div>
         <div>
-          <span style="color: #64748b; font-size: 11px;">ONE ACCOUNT ID</span>
+          <span style="color: #64748b; font-size: 11px;">M-TOYOTA ID</span>
           <div style="font-family: monospace; font-size: 11px; word-break: break-all;">${escapeHtml(t.one_account_id || '-')}</div>
         </div>
         <div>
