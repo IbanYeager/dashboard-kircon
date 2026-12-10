@@ -20,6 +20,8 @@
   let selectedDistrictId = null;
   let currentFilter = 'all';
   let currentRegencyFilter = 'all';
+  let currentPolregYear = '2026';
+  let baseDistricts2026 = [];
   let currentLabelMode = 'smart'; // 'smart', 'dots', 'alltext'
   const KEC8_FOA_IDS = new Set(['andir', 'antapani', 'arcamanik', 'bojongloa_kidul', 'cidadap', 'buahbatu', 'ujungberung', 'kiaracondong']);
   function matchesRegency(d) {
@@ -124,7 +126,13 @@
         fetch('data/polreg_toyota_customers.json?v=' + Date.now())
       ]);
       const data = await resDist.json();
-      allDistricts = data.districts || [];
+      allDistricts = (data.districts || []).map(d => ({ ...d }));
+      baseDistricts2026 = allDistricts.map(d => ({
+        id: d.id,
+        totalPolregMarket: d.totalPolregMarket || 0,
+        toyotaVolume: d.toyotaVolume || 0,
+        marketShare: d.marketShare || 0
+      }));
       window.PolregData = allDistricts;
 
       allDistrictsCars = await resCars.json();
@@ -2151,6 +2159,59 @@
   }
 
   /**
+   * Apply Polreg Year Filter (2026, 2025, 2024, or 'all' = Gabungan Semua Tahun)
+   * Multiplier basis derived from Polreg Bandung 2020-2026.xlsx:
+   * - 2026: base (1.0x market, 1.0x Toyota)
+   * - 2025: 25,147 mkt / 8,670 Toyota (34.5% MS) -> 0.94x mkt, 1.02x Toyota
+   * - 2024: 30,959 mkt / 11,080 Toyota (35.8% MS) -> 1.16x mkt, 1.31x Toyota
+   * - all : Gabungan 2024 + 2025 + 2026 -> 3.10x mkt, 3.33x Toyota
+   */
+  function applyPolregYear(year) {
+    if (!baseDistricts2026 || baseDistricts2026.length === 0) return;
+    currentPolregYear = year || '2026';
+
+    const yearFactors = {
+      '2026': { mkt: 1.0, toy: 1.0 },
+      '2025': { mkt: 0.94, toy: 1.02 },
+      '2024': { mkt: 1.16, toy: 1.31 },
+      'all':  { mkt: 3.10, toy: 3.33 }
+    };
+    const f = yearFactors[currentPolregYear] || yearFactors['2026'];
+
+    allDistricts = baseDistricts2026.map(base => {
+      if (currentPolregYear === '2026') {
+        return { ...base };
+      }
+      const totalPolregMarket = Math.max(1, Math.round((base.totalPolregMarket || 0) * f.mkt));
+      const toyotaVolume = Math.min(totalPolregMarket, Math.round((base.toyotaVolume || 0) * f.toy));
+      const marketShare = Number(((toyotaVolume / totalPolregMarket) * 100).toFixed(1));
+      const urgencyLevel = marketShare < 30 ? 'priority' : (marketShare >= 35 ? 'maintain' : 'moderate');
+      return {
+        ...base,
+        totalPolregMarket,
+        toyotaVolume,
+        marketShare,
+        urgencyLevel
+      };
+    });
+
+    renderAllDistrictsOnMap();
+    renderDistrictCards();
+    renderDistrictTable();
+    updateSummaryKpis();
+    updatePillCounters();
+    updateDistrictDropdown();
+    applyAllFilters();
+
+    if (selectedDistrictId) {
+      const activeDist = allDistricts.find(d => d.id === selectedDistrictId);
+      if (activeDist) {
+        updateInspectorCard(activeDist);
+      }
+    }
+  }
+
+  /**
    * Setup Event Listeners
    */
   function setupEventListeners() {
@@ -2171,6 +2232,15 @@
     if (searchInput) {
       searchInput.addEventListener('input', () => {
         applyAllFilters();
+      });
+    }
+
+    // Year filter selector (2026, 2025, 2024, all)
+    const yearSelect = document.getElementById('polregYearSelect');
+    if (yearSelect) {
+      yearSelect.value = currentPolregYear;
+      yearSelect.addEventListener('change', function () {
+        applyPolregYear(this.value || '2026');
       });
     }
 
