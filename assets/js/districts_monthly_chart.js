@@ -477,14 +477,40 @@
     let chartData = [];
     let barColor = 'rgba(37, 99, 235, 0.85)';
     let borderColor = '#2563eb';
+    let lineBorderColor = '#2563eb';
     let bgGradient = 'rgba(37, 99, 235, 0.15)';
     let targetDataset = null;
 
     if (selectedDistrict === 'ALL') {
-      chartTitle = `Tren Total Penjualan 30 Kecamatan se-Kota Bandung (YTD ${dataset.grandTotal} Unit)`;
+      const kotaTargetPerMonth = activeMonths > 0 ? Math.round((556 / activeMonths) * 10) / 10 : 51;
+      const targetArr = MONTHS.map((m, idx) => idx < activeMonths ? kotaTargetPerMonth : 0);
+      chartTitle = `Tren Total Penjualan 30 Kecamatan se-Kota Bandung (YTD ${dataset.grandTotal} Unit vs Target 556 Unit)`;
       chartData = MONTHS.map(m => dataset.monthlyTotals[m] || 0);
-      barColor = 'rgba(37, 99, 235, 0.85)';
-      borderColor = '#1d4ed8';
+      barColor = chartData.map((val, idx) => {
+        if (idx >= activeMonths) return 'rgba(148, 163, 184, 0.45)';
+        return val >= targetArr[idx] ? 'rgba(37, 99, 235, 0.85)' : 'rgba(239, 68, 68, 0.85)';
+      });
+      borderColor = chartData.map((val, idx) => {
+        if (idx >= activeMonths) return '#94a3b8';
+        return val >= targetArr[idx] ? '#1d4ed8' : '#dc2626';
+      });
+      lineBorderColor = '#1d4ed8';
+
+      targetDataset = {
+        type: 'line',
+        label: `Target Kota Bandung (${kotaTargetPerMonth} Unit/bln · YTD 556)`,
+        data: targetArr,
+        borderColor: '#dc2626',
+        backgroundColor: 'transparent',
+        borderWidth: 2.2,
+        borderDash: [6, 4],
+        pointRadius: 4,
+        pointBackgroundColor: '#dc2626',
+        pointBorderColor: '#ffffff',
+        pointBorderWidth: 1.5,
+        fill: false,
+        order: 0
+      };
     } else if (selectedDistrict === 'FOA8') {
       chartTitle = `Tren Penjualan Gabungan 8 Fokus FOA Utama &bull; Realisasi: <strong>${dataset.foa8Total} Unit</strong> vs Target: <strong>${tgtAllFoa} Unit</strong> (${dataset.foa8AchvPct}% Achv &bull; Target 1 Unit/bln per kec)`;
       chartData = MONTHS.map(m => {
@@ -492,6 +518,7 @@
       });
       barColor = 'rgba(217, 119, 6, 0.85)';
       borderColor = '#d97706';
+      lineBorderColor = '#d97706';
       bgGradient = 'rgba(217, 119, 6, 0.15)';
 
       targetDataset = {
@@ -516,6 +543,7 @@
       });
       barColor = 'rgba(100, 116, 139, 0.85)';
       borderColor = '#64748b';
+      lineBorderColor = '#64748b';
       bgGradient = 'rgba(100, 116, 139, 0.15)';
     } else {
       const searchKey = (selectedDistrict || '').trim().toUpperCase();
@@ -538,6 +566,7 @@
           chartTitle = `Tren Penjualan Kecamatan <strong>${d.name}</strong> (⭐ Fokus FOA) &bull; Aktual: <strong>${d.total} Unit</strong> / Target YTD: <strong>${tgtPerKec} Unit</strong> (${d.achvPct}% &bull; ${surplusStr})`;
           barColor = 'rgba(217, 119, 6, 0.85)';
           borderColor = '#d97706';
+          lineBorderColor = '#d97706';
           bgGradient = 'rgba(217, 119, 6, 0.15)';
 
           targetDataset = {
@@ -559,6 +588,7 @@
           chartTitle = `Tren Penjualan Bulanan Kecamatan <strong>${d.name}</strong> &bull; Total: <strong>${d.total} Unit</strong> (Rank #${d.rank})`;
           barColor = 'rgba(14, 165, 233, 0.85)';
           borderColor = '#0284c7';
+          lineBorderColor = '#0284c7';
           bgGradient = 'rgba(14, 165, 233, 0.15)';
         }
         chartData = MONTHS.map(m => d.monthly[m] || 0);
@@ -584,12 +614,12 @@
         type: 'line',
         label: 'Tren Garis (Unit)',
         data: chartData,
-        borderColor: borderColor,
+        borderColor: lineBorderColor,
         backgroundColor: bgGradient,
         borderWidth: 2.5,
         pointRadius: 5,
         pointBackgroundColor: '#ffffff',
-        pointBorderColor: borderColor,
+        pointBorderColor: lineBorderColor,
         pointBorderWidth: 2.5,
         fill: true,
         tension: 0.35,

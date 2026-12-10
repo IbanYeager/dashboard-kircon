@@ -738,6 +738,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-summary-foa">
             Summary &amp; FOA
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-sumber-prospek">
+            Sumber Prospek
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-area-mapping">
             Market Share &amp; Polreg
           </button>
@@ -1482,82 +1485,6 @@
         </div>
       </div>
 
-      <!-- 3. Tables Row: RS Performance vs FOA Performance -->
-      <div
-        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; margin-bottom: 24px;">
-
-        <!-- Table 1: RS Performance by Sumber Prospek -->
-        <div
-          style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-            <div>
-              <h3
-                style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-layer-group" style="color: #2563eb;"></i>
-                RS PERFORMANCE BY SUMBER PROSPEK
-              </h3>
-              <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">
-                Pencapaian Retail Sales (RS) Cabang dan per Tim Supervisor (Ryan/Feryanto, Alvin, Riva)
-              </p>
-            </div>
-          </div>
-          <div class="table-scroller" style="overflow-x: auto;">
-            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
-              <thead>
-                <tr>
-                  <th>Sumber Prospek</th>
-                  <th class="numeric" style="background: #f1f5f9;">Target</th>
-                  <th class="numeric" style="background: #eff6ff; color: #1d4ed8;">Aktual RS</th>
-                  <th style="text-align: center;">% Achv</th>
-                  <th class="numeric" style="color: #6d28d9; background: #faf5ff;">Ryan</th>
-                  <th class="numeric" style="color: #047857; background: #f0fdf4;">Alvin</th>
-                  <th class="numeric" style="color: #b45309; background: #fffbeb;">Riva</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-sum-rs">
-                <!-- Dynamically Populated -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Table 2: RS FOA Performance by Sumber Prospek -->
-        <div
-          style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-            <div>
-              <h3
-                style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-location-crosshairs" style="color: #0891b2;"></i>
-                RS FOA PERFORMANCE BY SUMBER PROSPEK
-              </h3>
-              <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">
-                Volume delivery khusus wilayah Focus Operational Area (FOA) Tunas Kiaracondong
-              </p>
-            </div>
-          </div>
-          <div class="table-scroller" style="overflow-x: auto;">
-            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
-              <thead>
-                <tr>
-                  <th>Sumber Prospek</th>
-                  <th class="numeric" style="background: #f1f5f9;">Target FOA</th>
-                  <th class="numeric" style="background: #ecfeff; color: #0891b2;">Aktual FOA</th>
-                  <th style="text-align: center;">% Achv</th>
-                  <th class="numeric" style="color: #6d28d9; background: #faf5ff;">Ryan</th>
-                  <th class="numeric" style="color: #047857; background: #f0fdf4;">Alvin</th>
-                  <th class="numeric" style="color: #b45309; background: #fffbeb;">Riva</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-sum-foa">
-                <!-- Dynamically Populated -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
-
       <!-- VISUALISASI GRAFIK PENJUALAN TIAP BULAN DI 30 KECAMATAN (SUMMARY 2026) -->
       <div id="section-kec30-monthly-sales"
         style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); margin-bottom: 24px;">
@@ -2085,6 +2012,173 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- TAB: SUMBER PROSPEK & RAW DATA TOTAL DO (2026, 2025, 2024) -->
+    <div id="pane-sumber-prospek" class="tab-pane-container">
+      <!-- Tables Row: RS Performance vs FOA Performance by Sumber Prospek -->
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; margin-bottom: 24px;">
+
+        <!-- Table 1: RS Performance by Sumber Prospek -->
+        <div
+          style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <div>
+              <h3
+                style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-layer-group" style="color: #2563eb;"></i>
+                RS PERFORMANCE BY SUMBER PROSPEK
+              </h3>
+              <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">
+                Pencapaian Retail Sales (RS) Cabang dan per Tim Supervisor (Ryan/Feryanto, Alvin, Riva)
+              </p>
+            </div>
+          </div>
+          <div class="table-scroller" style="overflow-x: auto;">
+            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+              <thead>
+                <tr>
+                  <th>Sumber Prospek</th>
+                  <th class="numeric" style="background: #f1f5f9;">Target</th>
+                  <th class="numeric" style="background: #eff6ff; color: #1d4ed8;">Aktual RS</th>
+                  <th style="text-align: center;">% Achv</th>
+                  <th class="numeric" style="color: #6d28d9; background: #faf5ff;">Ryan</th>
+                  <th class="numeric" style="color: #047857; background: #f0fdf4;">Alvin</th>
+                  <th class="numeric" style="color: #b45309; background: #fffbeb;">Riva</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-sum-rs">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 2: RS FOA Performance by Sumber Prospek -->
+        <div
+          style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <div>
+              <h3
+                style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-location-crosshairs" style="color: #0891b2;"></i>
+                RS FOA PERFORMANCE BY SUMBER PROSPEK
+              </h3>
+              <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">
+                Volume delivery khusus wilayah Focus Operational Area (FOA) Tunas Kiaracondong
+              </p>
+            </div>
+          </div>
+          <div class="table-scroller" style="overflow-x: auto;">
+            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+              <thead>
+                <tr>
+                  <th>Sumber Prospek</th>
+                  <th class="numeric" style="background: #f1f5f9;">Target FOA</th>
+                  <th class="numeric" style="background: #ecfeff; color: #0891b2;">Aktual FOA</th>
+                  <th style="text-align: center;">% Achv</th>
+                  <th class="numeric" style="color: #6d28d9; background: #faf5ff;">Ryan</th>
+                  <th class="numeric" style="color: #047857; background: #f0fdf4;">Alvin</th>
+                  <th class="numeric" style="color: #b45309; background: #fffbeb;">Riva</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-sum-foa">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Raw Data Total DO (2026, 2025, & 2024) -->
+      <div
+        style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+        <div
+          style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <div>
+            <h3
+              style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-database" style="color: #2563eb;"></i>
+              RAW DATA TOTAL DO (2026, 2025 &amp; 2024)
+            </h3>
+            <p id="sp-raw-count" style="margin: 3px 0 0 0; font-size: 12px; color: #64748b;">
+              Memuat data transaksi Delivery Order...
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <span style="padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #eff6ff; color: #1d4ed8;">
+              2026: <strong id="sp-badge-2026">-</strong>
+            </span>
+            <span style="padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #ecfdf5; color: #047857;">
+              2025: <strong id="sp-badge-2025">-</strong>
+            </span>
+            <span style="padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #f5f3ff; color: #6d28d9;">
+              2024: <strong id="sp-badge-2024">-</strong>
+            </span>
+          </div>
+        </div>
+
+        <div
+          style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+          <select id="sp-filter-year"
+            style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 600; background: #ffffff;">
+            <option value="ALL">Semua Tahun (2024–2026)</option>
+            <option value="2026">Tahun 2026</option>
+            <option value="2025">Tahun 2025</option>
+            <option value="2024">Tahun 2024</option>
+          </select>
+          <select id="sp-filter-sumber"
+            style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 600; background: #ffffff;">
+            <option value="ALL">Semua Sumber Prospek</option>
+          </select>
+          <select id="sp-filter-spv"
+            style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 600; background: #ffffff;">
+            <option value="ALL">Semua Supervisor</option>
+          </select>
+          <input type="text" id="sp-search-input" placeholder="Cari customer, model, invoice, sales..."
+            style="flex: 1; min-width: 200px; padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; background: #ffffff;">
+        </div>
+
+        <div class="table-scroller" style="overflow-x: auto; max-height: 540px;">
+          <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+            <thead>
+              <tr>
+                <th style="width: 45px; text-align: center;">No</th>
+                <th style="width: 65px; text-align: center;">Tahun</th>
+                <th style="width: 60px;">Bulan</th>
+                <th>No Invoice / SPK</th>
+                <th>Customer</th>
+                <th>Sumber Prospek</th>
+                <th>Model</th>
+                <th>Kota / Kec</th>
+                <th>Sales Person</th>
+                <th>Supervisor</th>
+                <th style="text-align: center;">Metode</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-sumber-raw">
+              <!-- Populated by assets/js/sumber_prospek.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9;">
+          <span id="sp-page-info" style="font-size: 12px; font-weight: 600; color: #64748b;">Halaman 1 / 1</span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="sp-btn-prev"
+              style="padding: 5px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 12px; font-weight: 600; cursor: pointer;">
+              &laquo; Sebelumnya
+            </button>
+            <button type="button" id="sp-btn-next"
+              style="padding: 5px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 12px; font-weight: 600; cursor: pointer;">
+              Berikutnya &raquo;
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
 
@@ -6625,7 +6719,8 @@
 
   <script src="assets/js/prospect.js?v=20261202_dyn_sync_v1"></script>
   <script src="assets/js/summary_foa.js?v=20261130_foa_30kec_v3"></script>
-  <script src="assets/js/districts_monthly_chart.js?v=20261130_30kec_v1"></script>
+  <script src="assets/js/sumber_prospek.js?v=20261210_v1"></script>
+  <script src="assets/js/districts_monthly_chart.js?v=20261210_target_v1"></script>
   <script src="assets/js/spk_outstanding.js?v=20261124_spk_v1"></script>
   <script src="assets/js/tbp_kontes.js?v=20261210_polreg_comp"></script>
   <script src="assets/js/pin_lock.js?v=20261202_pin_fast_v2"></script>
