@@ -81,10 +81,28 @@
     }
   }
 
+  const MONTH_ORDER = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const MONTH_FULL_MAP = {
+    Jan: 'Januari', Feb: 'Februari', Mar: 'Maret', Apr: 'April', Mei: 'Mei', Jun: 'Juni',
+    Jul: 'Juli', Agu: 'Agustus', Agt: 'Agustus', Sep: 'September', Okt: 'Oktober', Nov: 'November', Des: 'Desember'
+  };
+
+  function getMonthlyList() {
+    if (!oaData || !oaData.monthly) return [];
+    if (Array.isArray(oaData.monthly)) return oaData.monthly.map(m => ({ month: m.month, monthName: m.monthName || MONTH_FULL_MAP[m.month] || m.month }));
+    return Object.keys(oaData.monthly)
+      .sort((a, b) => {
+        const ia = MONTH_ORDER.indexOf(a);
+        const ib = MONTH_ORDER.indexOf(b);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      })
+      .map(k => ({ month: k, monthName: MONTH_FULL_MAP[k] || k }));
+  }
+
   function populateMonthFilter() {
     const monthEl = document.getElementById('cr-oa-filter-month');
     if (!monthEl || !oaData) return;
-    const months = oaData.monthly || [];
+    const months = getMonthlyList();
     const prev = monthEl.value || 'all';
     monthEl.innerHTML = '<option value="all">Semua Bulan (YTD)</option>' +
       months.map(m => `<option value="${escapeHtml(m.month)}">${escapeHtml(m.monthName || m.month)}</option>`).join('');
@@ -106,7 +124,7 @@
       if (monthVal !== 'all' && r.month !== monthVal) return false;
       if (statusVal !== 'all' && (r.status || '').toUpperCase() !== statusVal.toUpperCase()) return false;
       if (q) {
-        const hay = `${r.customer || ''} ${r.chassis || ''} ${r.sales || ''} ${r.vdo || ''} ${r.spk || ''} ${r.oneAccountId || ''}`.toLowerCase();
+        const hay = `${r.customer || ''} ${r.chassis || ''} ${r.sales || ''} ${r.vdo || ''} ${r.spk || ''} ${r.one_account_id || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -141,7 +159,7 @@
     setTxt('cr-oa-status-total-badge', `${registered.toLocaleString('id-ID')} Terdaftar`);
 
     // Latest month KPI
-    const monthlyList = oaData.monthly || [];
+    const monthlyList = getMonthlyList();
     const latestM = monthlyList[monthlyList.length - 1];
     if (latestM) {
       const mRecs = oaData.records.filter(r => r.month === latestM.month && (spvVal === 'all' || getRecordSpv(r).includes(spvVal.toUpperCase())));
@@ -228,13 +246,13 @@
               <td style="text-align:center;font-weight:700;">${i + 1}</td>
               <td style="text-align:center;"><span class="tag-badge blue">${escapeHtml(r.month || '-')}</span></td>
               <td style="font-family:monospace;font-size:11px;">${escapeHtml(r.vdo || '-')}</td>
-              <td>${escapeHtml(r.deliveryDate || '-')}</td>
+              <td>${escapeHtml(r.delivery_date || r.deliveryDate || '-')}</td>
               <td style="font-family:monospace;font-size:11px;">${escapeHtml(r.spk || '-')}</td>
               <td style="font-family:monospace;font-size:11px;">${escapeHtml(r.chassis || '-')}</td>
               <td style="font-weight:700;color:#0f172a;">${escapeHtml(r.customer || '-')}</td>
               <td>${escapeHtml(r.sales || '-')}</td>
               <td style="text-align:center;"><span class="tag-badge ${isReg ? 'green' : 'red'}">${escapeHtml(r.status || '-')}</span></td>
-              <td style="font-family:monospace;font-size:11px;">${escapeHtml(r.oneAccountId || '-')}</td>
+              <td style="font-family:monospace;font-size:11px;">${escapeHtml(r.one_account_id || r.oneAccountId || '-')}</td>
             </tr>
           `;
         }).join('');
@@ -288,3 +306,4 @@
     init();
   }
 })();
+
