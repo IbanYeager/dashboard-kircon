@@ -104,57 +104,89 @@
       }
     }
 
-    // Render Table 1: RS by Sumber Prospek
+    function buildSpvTargets(totalTarget) {
+      if (!totalTarget || totalTarget <= 0) return { ryan: 0, alvin: 0, riva: 0 };
+      const ryan = Math.round(totalTarget * (305 / 713));
+      const alvin = Math.round(totalTarget * (215 / 713));
+      const riva = Math.max(0, totalTarget - ryan - alvin);
+      return { ryan, alvin, riva };
+    }
+
+    function renderSpvCell(actual, target, textColor) {
+      const pct = target > 0 ? ((actual / target) * 100).toFixed(0) : (actual > 0 ? '100' : '0');
+      const pctColor = parseFloat(pct) >= 100 ? '#047857' : '#b91c1c';
+      return `
+        <td class="numeric" style="color: ${textColor}; font-weight: 800; line-height: 1.25;">
+          <div>${actual.toLocaleString('id-ID')} <span style="font-size: 10.5px; font-weight: 600; color: #64748b;">/ ${target > 0 ? target.toLocaleString('id-ID') : '-'}</span></div>
+          ${target > 0 ? `<div style="font-size: 10px; font-weight: 700; color: ${pctColor};">${pct}%</div>` : ''}
+        </td>
+      `;
+    }
+
+    function orderTotalLast(rows) {
+      const list = Array.isArray(rows) ? rows : [];
+      const nonTotal = list.filter(s => String(s.kpi || '').toUpperCase() !== 'RS' && String(s.kpi || '').toUpperCase() !== 'TOTAL');
+      const totalRows = list.filter(s => String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL');
+      return [...nonTotal, ...totalRows];
+    }
+
+    // Render Table 1: RS by Sumber Prospek (Total moved to bottom + per-SPV targets)
     const tbodyRS = document.getElementById('tbody-sum-rs');
     if (tbodyRS) {
-      tbodyRS.innerHTML = (data.sourcesRS || []).map((s, idx) => {
-        const isTotal = s.kpi.toUpperCase() === 'RS';
+      const orderedRS = orderTotalLast(data.sourcesRS);
+      tbodyRS.innerHTML = orderedRS.map((s, idx) => {
+        const isTotal = String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL';
+        const label = isTotal ? 'Total' : s.kpi;
         const rowStyle = isTotal
-          ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #cbd5e1;'
+          ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;'
           : (idx % 2 === 1 ? 'background: #f8fafc;' : '');
 
         const achv = s.targetCabang > 0 ? ((s.actualRS / s.targetCabang) * 100).toFixed(1) : (s.actualRS > 0 ? '100.0' : '0.0');
         const badgeStyle = parseFloat(achv) >= 100
           ? 'background: #ecfdf5; color: #047857; font-weight: 800; padding: 2px 7px; border-radius: 5px;'
           : 'background: #fee2e2; color: #b91c1c; font-weight: 800; padding: 2px 7px; border-radius: 5px;';
+        const spvTgt = buildSpvTargets(s.targetCabang);
 
         return `
           <tr style="${rowStyle}">
-            <td style="font-weight: 800; color: #0f172a;">${s.kpi}</td>
+            <td style="font-weight: 800; color: #0f172a;">${label}</td>
             <td class="numeric" style="font-weight: 700; color: #475569;">${s.targetCabang > 0 ? s.targetCabang.toLocaleString('id-ID') : '-'}</td>
             <td class="numeric" style="font-weight: 800; color: #1d4ed8; background: #eff6ff;">${s.actualRS.toLocaleString('id-ID')}</td>
             <td style="text-align: center;"><span style="${badgeStyle}">${achv}%</span></td>
-            <td class="numeric" style="color: #6d28d9; font-weight: 700;">${s.actualRyan.toLocaleString('id-ID')}</td>
-            <td class="numeric" style="color: #047857; font-weight: 700;">${s.actualAlvin.toLocaleString('id-ID')}</td>
-            <td class="numeric" style="color: #b45309; font-weight: 700;">${s.actualRiva.toLocaleString('id-ID')}</td>
+            ${renderSpvCell(s.actualRyan, spvTgt.ryan, '#6d28d9')}
+            ${renderSpvCell(s.actualAlvin, spvTgt.alvin, '#047857')}
+            ${renderSpvCell(s.actualRiva, spvTgt.riva, '#b45309')}
           </tr>
         `;
       }).join('');
     }
 
-    // Render Table 2: RS FOA by Sumber Prospek
+    // Render Table 2: RS FOA by Sumber Prospek (Total moved to bottom + per-SPV targets)
     const tbodyFOA = document.getElementById('tbody-sum-foa');
     if (tbodyFOA) {
-      tbodyFOA.innerHTML = (data.sourcesFOA || []).map((s, idx) => {
-        const isTotal = s.kpi.toUpperCase() === 'RS';
+      const orderedFOA = orderTotalLast(data.sourcesFOA);
+      tbodyFOA.innerHTML = orderedFOA.map((s, idx) => {
+        const isTotal = String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL';
+        const label = isTotal ? 'Total' : s.kpi;
         const rowStyle = isTotal
-          ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #cbd5e1;'
+          ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;'
           : (idx % 2 === 1 ? 'background: #f8fafc;' : '');
 
         const achv = s.targetFoa > 0 ? ((s.actualFoa / s.targetFoa) * 100).toFixed(1) : (s.actualFoa > 0 ? '100.0' : '0.0');
         const badgeStyle = parseFloat(achv) >= 100
           ? 'background: #ecfdf5; color: #047857; font-weight: 800; padding: 2px 7px; border-radius: 5px;'
           : 'background: #fee2e2; color: #b91c1c; font-weight: 800; padding: 2px 7px; border-radius: 5px;';
+        const spvTgt = buildSpvTargets(s.targetFoa);
 
         return `
           <tr style="${rowStyle}">
-            <td style="font-weight: 800; color: #0f172a;">${s.kpi}</td>
+            <td style="font-weight: 800; color: #0f172a;">${label}</td>
             <td class="numeric" style="font-weight: 700; color: #475569;">${s.targetFoa > 0 ? s.targetFoa.toLocaleString('id-ID') : '-'}</td>
             <td class="numeric" style="font-weight: 800; color: #0891b2; background: #ecfeff;">${s.actualFoa.toLocaleString('id-ID')}</td>
             <td style="text-align: center;"><span style="${badgeStyle}">${achv}%</span></td>
-            <td class="numeric" style="color: #6d28d9; font-weight: 700;">${s.actualRyan.toLocaleString('id-ID')}</td>
-            <td class="numeric" style="color: #047857; font-weight: 700;">${s.actualAlvin.toLocaleString('id-ID')}</td>
-            <td class="numeric" style="color: #b45309; font-weight: 700;">${s.actualRiva.toLocaleString('id-ID')}</td>
+            ${renderSpvCell(s.actualRyan, spvTgt.ryan, '#6d28d9')}
+            ${renderSpvCell(s.actualAlvin, spvTgt.alvin, '#047857')}
+            ${renderSpvCell(s.actualRiva, spvTgt.riva, '#b45309')}
           </tr>
         `;
       }).join('');

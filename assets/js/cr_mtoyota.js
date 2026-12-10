@@ -56,7 +56,7 @@
 
     let loaded = null;
     try {
-      const url = '/api/one-account' + (forceRefresh ? '?refresh=1&_t=' + Date.now() : '');
+      const url = '/api/one-account' + (forceRefresh ? '?refresh=1&_t=' + Date.now() : '?_t=' + Date.now());
       const res = await fetch(url);
       if (res.ok) loaded = await res.json();
     } catch (e) {
@@ -81,22 +81,22 @@
     }
   }
 
-  const MONTH_ORDER = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const MONTH_RANK = {
+    Jan: 1, Feb: 2, Mar: 3, Apr: 4, Mei: 5, May: 5, Jun: 6,
+    Jul: 7, Agu: 8, Aug: 8, Sep: 9, Okt: 10, Oct: 10, Nov: 11, Des: 12, Dec: 12
+  };
   const MONTH_FULL_MAP = {
-    Jan: 'Januari', Feb: 'Februari', Mar: 'Maret', Apr: 'April', Mei: 'Mei', Jun: 'Juni',
-    Jul: 'Juli', Agu: 'Agustus', Agt: 'Agustus', Sep: 'September', Okt: 'Oktober', Nov: 'November', Des: 'Desember'
+    Jan: 'Januari', Feb: 'Februari', Mar: 'Maret', Apr: 'April', Mei: 'Mei', May: 'Mei',
+    Jun: 'Juni', Jul: 'Juli', Agu: 'Agustus', Aug: 'Agustus', Sep: 'September',
+    Okt: 'Oktober', Oct: 'Oktober', Nov: 'November', Des: 'Desember', Dec: 'Desember'
   };
 
   function getMonthlyList() {
     if (!oaData || !oaData.monthly) return [];
-    if (Array.isArray(oaData.monthly)) return oaData.monthly.map(m => ({ month: m.month, monthName: m.monthName || MONTH_FULL_MAP[m.month] || m.month }));
-    return Object.keys(oaData.monthly)
-      .sort((a, b) => {
-        const ia = MONTH_ORDER.indexOf(a);
-        const ib = MONTH_ORDER.indexOf(b);
-        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      })
-      .map(k => ({ month: k, monthName: MONTH_FULL_MAP[k] || k }));
+    const list = Array.isArray(oaData.monthly)
+      ? oaData.monthly.map(m => ({ month: m.month, monthName: m.monthName || MONTH_FULL_MAP[m.month] || m.month }))
+      : Object.keys(oaData.monthly).map(k => ({ month: k, monthName: MONTH_FULL_MAP[k] || k }));
+    return list.sort((a, b) => (MONTH_RANK[a.month] || 99) - (MONTH_RANK[b.month] || 99));
   }
 
   function populateMonthFilter() {

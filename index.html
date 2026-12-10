@@ -741,6 +741,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-sumber-prospek">
             Sumber Prospek
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-target">
+            Target
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-area-mapping">
             Market Share
           </button>
@@ -2000,9 +2003,9 @@
                   <th class="numeric" style="background: #f1f5f9;">Target</th>
                   <th class="numeric" style="background: #eff6ff; color: #1d4ed8;">Aktual RS</th>
                   <th style="text-align: center;">% Achv</th>
-                  <th class="numeric" style="color: #6d28d9; background: #faf5ff;">Ryan</th>
-                  <th class="numeric" style="color: #047857; background: #f0fdf4;">Alvin</th>
-                  <th class="numeric" style="color: #b45309; background: #fffbeb;">Riva</th>
+                  <th class="numeric" style="color: #6d28d9; background: #faf5ff;">Ryan (Akt/Tgt)</th>
+                  <th class="numeric" style="color: #047857; background: #f0fdf4;">Alvin (Akt/Tgt)</th>
+                  <th class="numeric" style="color: #b45309; background: #fffbeb;">Riva (Akt/Tgt)</th>
                 </tr>
               </thead>
               <tbody id="tbody-sum-rs">
@@ -2035,9 +2038,9 @@
                   <th class="numeric" style="background: #f1f5f9;">Target FOA</th>
                   <th class="numeric" style="background: #ecfeff; color: #0891b2;">Aktual FOA</th>
                   <th style="text-align: center;">% Achv</th>
-                  <th class="numeric" style="color: #6d28d9; background: #faf5ff;">Ryan</th>
-                  <th class="numeric" style="color: #047857; background: #f0fdf4;">Alvin</th>
-                  <th class="numeric" style="color: #b45309; background: #fffbeb;">Riva</th>
+                  <th class="numeric" style="color: #6d28d9; background: #faf5ff;">Ryan (Akt/Tgt)</th>
+                  <th class="numeric" style="color: #047857; background: #f0fdf4;">Alvin (Akt/Tgt)</th>
+                  <th class="numeric" style="color: #b45309; background: #fffbeb;">Riva (Akt/Tgt)</th>
                 </tr>
               </thead>
               <tbody id="tbody-sum-foa">
@@ -2133,6 +2136,140 @@
               style="padding: 5px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 12px; font-weight: 600; cursor: pointer;">
               Berikutnya &raquo;
             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: MONITORING TARGET & PENCAPAIAN (2024 - 2026) -->
+    <div id="pane-target" class="tab-pane-container">
+      <!-- Header & Filters -->
+      <div
+        style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;">
+        <div>
+          <h2 style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+            <i class="fa-solid fa-bullseye" style="color: #2563eb; margin-right: 8px;"></i>
+            MONITORING TARGET &amp; PENCAPAIAN CABANG (2024 – 2026)
+          </h2>
+          <p style="margin: 3px 0 0 0; font-size: 12px; color: #64748b;">
+            Evaluasi lengkap target vs aktual tahunan, bulanan, wilayah FOA, dan per Tim Supervisor (Tercapai / Belum Tercapai)
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <select id="tgt-filter-year"
+            style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 700; background: #ffffff;">
+            <option value="ALL">Semua Tahun (2024–2026)</option>
+            <option value="2026">Tahun 2026</option>
+            <option value="2025">Tahun 2025</option>
+            <option value="2024">Tahun 2024</option>
+          </select>
+          <select id="tgt-filter-spv"
+            style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 700; background: #ffffff;">
+            <option value="ALL">Semua SPV (Cabang)</option>
+            <option value="FERYANTO">Ryan / Feryanto</option>
+            <option value="ALVIN">Alvin</option>
+            <option value="RIVA">Riva</option>
+            <option value="ADRIAN">Adrian (2024)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div class="corporate-kpi-card" style="padding: 16px 20px;">
+          <span class="kpi-main-label" style="font-size: 12px; color: #64748b; font-weight: 700;">Aktual vs Target RS</span>
+          <div id="tgt-kpi-rs-val" style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 8px 0;">-</div>
+          <div id="tgt-kpi-rs-status"></div>
+        </div>
+        <div class="corporate-kpi-card" style="padding: 16px 20px;">
+          <span class="kpi-main-label" style="font-size: 12px; color: #64748b; font-weight: 700;">Aktual vs Target FOA</span>
+          <div id="tgt-kpi-foa-val" style="font-size: 22px; font-weight: 800; color: #0891b2; margin: 8px 0;">-</div>
+          <div id="tgt-kpi-foa-status"></div>
+        </div>
+        <div class="corporate-kpi-card" style="padding: 16px 20px;">
+          <span class="kpi-main-label" style="font-size: 12px; color: #64748b; font-weight: 700;">Bulan Mencapai Target</span>
+          <div id="tgt-kpi-months-val" style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 8px 0;">-</div>
+          <div id="tgt-kpi-months-sub" style="font-size: 11px; color: #64748b; font-weight: 600;"></div>
+        </div>
+        <div class="corporate-kpi-card" style="padding: 16px 20px;">
+          <span class="kpi-main-label" style="font-size: 12px; color: #64748b; font-weight: 700;">Gap Kumulatif (RS)</span>
+          <div id="tgt-kpi-gap-val" style="font-size: 22px; font-weight: 800; margin: 8px 0;">-</div>
+          <div id="tgt-kpi-gap-sub" style="font-size: 11px; color: #64748b; font-weight: 600;"></div>
+        </div>
+      </div>
+
+      <!-- Table 1: Rekapitulasi Tahunan 2024 - 2026 -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+        <h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+          <i class="fa-solid fa-calendar-check" style="color: #2563eb; margin-right: 6px;"></i>
+          Rekapitulasi Target vs Aktual per Tahun (2024 – 2026)
+        </h3>
+        <div class="table-scroller" style="overflow-x: auto;">
+          <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+            <thead>
+              <tr>
+                <th style="text-align: center;">Tahun</th>
+                <th class="numeric">Target RS</th>
+                <th class="numeric">Aktual RS</th>
+                <th class="numeric">Gap RS</th>
+                <th class="numeric">% Achv RS</th>
+                <th style="text-align: center;">Status RS</th>
+                <th class="numeric">Target FOA</th>
+                <th class="numeric">Aktual FOA</th>
+                <th class="numeric">% Achv FOA</th>
+                <th style="text-align: center;">Status FOA</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-tgt-annual"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2-Column Grid: Monthly & Per-SPV -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px;">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+          <h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+            <i class="fa-solid fa-chart-column" style="color: #0891b2; margin-right: 6px;"></i>
+            Rincian Target vs Aktual Bulanan
+          </h3>
+          <div class="table-scroller" style="overflow-x: auto; max-height: 460px;">
+            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+              <thead>
+                <tr>
+                  <th style="text-align: center;">Tahun</th>
+                  <th>Bulan</th>
+                  <th class="numeric">Target</th>
+                  <th class="numeric">Aktual</th>
+                  <th class="numeric">Gap</th>
+                  <th class="numeric">% Achv</th>
+                  <th style="text-align: center;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-tgt-monthly"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+          <h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+            <i class="fa-solid fa-users" style="color: #6d28d9; margin-right: 6px;"></i>
+            Pencapaian Target per Tim Supervisor (2024 – 2026)
+          </h3>
+          <div class="table-scroller" style="overflow-x: auto; max-height: 460px;">
+            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+              <thead>
+                <tr>
+                  <th style="text-align: center;">Tahun</th>
+                  <th>Supervisor</th>
+                  <th class="numeric">Target</th>
+                  <th class="numeric">Aktual</th>
+                  <th class="numeric">Gap</th>
+                  <th class="numeric">% Achv</th>
+                  <th style="text-align: center;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-tgt-spv"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -6675,8 +6812,9 @@
   <script src="assets/js/ao_report.js?v=20261123_yoy_growth_v11"></script>
 
   <script src="assets/js/prospect.js?v=20261202_dyn_sync_v1"></script>
-  <script src="assets/js/summary_foa.js?v=20261130_foa_30kec_v3"></script>
+  <script src="assets/js/summary_foa.js?v=20261210_total_spv_v1"></script>
   <script src="assets/js/sumber_prospek.js?v=20261210_v1"></script>
+  <script src="assets/js/target_monitoring.js?v=20261210_v1"></script>
   <script src="assets/js/districts_monthly_chart.js?v=20261210_target_v2"></script>
   <script src="assets/js/spk_outstanding.js?v=20261124_spk_v1"></script>
   <script src="assets/js/tbp_kontes.js?v=20261210_polreg_comp"></script>
