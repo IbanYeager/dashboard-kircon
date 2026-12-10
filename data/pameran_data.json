@@ -1,9 +1,9 @@
 {
   "meta": {
     "source": "Total DO 2026 (Google Sheets gid=0, Sumber Prospek = PAMERAN)",
-    "updatedAt": "2026-12-10T09:12:42.205Z",
+    "updatedAt": "2026-12-10T09:42:43.671Z",
     "totalRecords": 97,
-    "total8Kec": 28
+    "total8Kec": 32
   },
   "records": [
     {
@@ -191,7 +191,7 @@
       "spkNo": "KC-26-000203",
       "invoiceDate": "23/4/26",
       "qty": 1,
-      "is8Kec": false
+      "is8Kec": true
     },
     {
       "month": "Jan",
@@ -259,7 +259,7 @@
       "spkNo": "KC-26-000104",
       "invoiceDate": "16/3/26",
       "qty": 1,
-      "is8Kec": false
+      "is8Kec": true
     },
     {
       "month": "Mar",
@@ -344,7 +344,7 @@
       "spkNo": "KC-26-000181",
       "invoiceDate": "13/4/26",
       "qty": 1,
-      "is8Kec": false
+      "is8Kec": true
     },
     {
       "month": "Feb",
@@ -395,7 +395,7 @@
       "spkNo": "KC-26-000091",
       "invoiceDate": "18/3/26",
       "qty": 1,
-      "is8Kec": false
+      "is8Kec": true
     },
     {
       "month": "Apr",
@@ -412,7 +412,7 @@
       "spkNo": "KC-26-000172",
       "invoiceDate": "10/4/26",
       "qty": 1,
-      "is8Kec": false
+      "is8Kec": true
     },
     {
       "month": "Feb",
@@ -735,7 +735,7 @@
       "spkNo": "KC-26-000303",
       "invoiceDate": "21/5/26",
       "qty": 1,
-      "is8Kec": true
+      "is8Kec": false
     },
     {
       "month": "Jun",
@@ -1449,7 +1449,7 @@
       "spkNo": "KC-26-000438",
       "invoiceDate": "30/6/26",
       "qty": 1,
-      "is8Kec": true
+      "is8Kec": false
     },
     {
       "month": "Jun",
@@ -1534,7 +1534,7 @@
       "spkNo": "BR-26-001013",
       "invoiceDate": "30/11/26",
       "qty": 1,
-      "is8Kec": false
+      "is8Kec": true
     },
     {
       "month": "Nov",

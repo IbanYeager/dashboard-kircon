@@ -13,7 +13,7 @@ const FOA_8_DISTRICTS = [
   'BUAHBATU',
   'BOJONGLOAKIDUL',
   'CIDADAP',
-  'MANDALAJATI'
+  'ARCAMANIK'
 ];
 
 let memoryCache = null;
