@@ -600,6 +600,7 @@
           <div class="chart-canvas-shell" style="height: 300px; position: relative;">
             <canvas id="chart-recommendation-trend"></canvas>
           </div>
+          <div id="cr-rp-issue-panel"></div>
         </div>
 
       </div>
@@ -2105,7 +2106,30 @@
                 backgroundColor: '#0f172a',
                 padding: 10,
                 titleFont: { size: 12, family: "'Plus Jakarta Sans', sans-serif" },
-                bodyFont: { size: 11.5, family: "'Plus Jakarta Sans', sans-serif" }
+                bodyFont: { size: 11.5, family: "'Plus Jakarta Sans', sans-serif" },
+                callbacks: {
+                  afterBody: (items) => {
+                    if (!items || !items.length || !window.CrRealPromotorIssues) return [];
+                    const mShort = labels[items[0].dataIndex];
+                    const yrEl = document.getElementById('filter-year');
+                    const yr = yrEl ? yrEl.value : '2026';
+                    const info = window.CrRealPromotorIssues.getIssue(yr, mShort);
+                    if (!info) return [];
+                    const words = (info.desc || '').split(/\s+/);
+                    const lines = [];
+                    let line = '';
+                    words.forEach(w => {
+                      if ((line + ' ' + w).length > 48) {
+                        lines.push(line);
+                        line = w;
+                      } else {
+                        line = line ? line + ' ' + w : w;
+                      }
+                    });
+                    if (line) lines.push(line);
+                    return ['', '📌 ' + info.title, ...lines];
+                  }
+                }
               }
             },
             scales: {
@@ -2122,6 +2146,11 @@
             }
           }
         });
+
+        if (window.CrRealPromotorIssues) {
+          window.CrRealPromotorIssues.setMonthlyValues(yesVals);
+          window.CrRealPromotorIssues.renderIssuePanel();
+        }
       }
 
       // 4. Monthly Detail Table
@@ -2836,5 +2865,6 @@
   </script>
   <script src="../assets/js/tbp_kontes.js?v=20261210_cr_mtoyota_v4"></script>
   <script src="../assets/js/cr_mtoyota.js?v=20261210_v2"></script>
+  <script src="../assets/js/cr_real_promotor_issues.js?v=20261210_v1"></script>
 </body>
 </html>
