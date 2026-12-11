@@ -992,6 +992,38 @@
           style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;"></div>
       </div>
 
+      <!-- Penjualan Per Bulan Berdasarkan Sumber Prospek & Target -->
+      <div class="executive-panel" style="margin-top: 20px;">
+        <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 id="heading-exec-sumber-prospek">PENJUALAN PER BULAN BERDASARKAN SUMBER PROSPEK &amp; TARGET</h3>
+            <p id="subheading-exec-sumber-prospek">Realisasi penjualan bulanan per sumber prospek vs target resmi cabang per bulan</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <select id="exec-sp-source-filter"
+              style="padding: 3px 8px; font-size: 11px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a; cursor: pointer;">
+              <option value="ALL">Semua Sumber Prospek</option>
+              <option value="DIGITAL">Digital (30%)</option>
+              <option value="REFERENSI">Referensi (20%)</option>
+              <option value="RO">R.O (15%)</option>
+              <option value="WALK IN">Walk In (10%)</option>
+              <option value="DATABASE">Database (15%)</option>
+              <option value="PAMERAN">Pameran (10%)</option>
+            </select>
+            <span class="chart-badge-total" id="total-exec-sp-badge">0 / 0 Unit</span>
+            <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=0"
+              target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm"
+              title="Buka Sheet Total DO 2026 di Google Sheets"><i class="fa-solid fa-arrow-up-right-from-square"></i>
+              Sheet</a>
+          </div>
+        </div>
+        <div class="chart-canvas-shell" style="height: 310px; position: relative;">
+          <canvas id="chart-exec-sumber-prospek"></canvas>
+        </div>
+        <div class="legend-custom-row" id="legend-exec-sumber-prospek"
+          style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;"></div>
+      </div>
+
 
       <!-- ======================================================== -->
       <!-- SECTION 2: STRUKTUR PEMBIAYAAN & PENETRASI LEASING KREDIT -->
@@ -6897,7 +6929,7 @@
   </div>
 
   <script src="assets/js/target_cabang_data.js?v=20261123_data_sync_904_703"></script>
-  <script src="assets/js/dashboard.js?v=20261211_v9_neon_db"></script>
+  <script src="assets/js/dashboard.js?v=20261211_v10_sp_chart"></script>
   <script src="assets/js/marketshare.js?v=20261210_do_sync_v1"></script>
   <script src="assets/js/database_fu.js?v=20261211_do_143"></script>
   <script src="assets/js/salesforce_360.js?v=20261210_funnel_export_v1"></script>

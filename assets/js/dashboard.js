@@ -3858,31 +3858,168 @@
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
-          scales: {
-            x: {
-              grid: { display: false },
-              ticks: { font: { size: 10, weight: '600' }, color: '#475569' }
-            },
-            y: {
-              beginAtZero: true,
-              grid: { color: '#f1f5f9' },
-              ticks: { precision: 0, font: { size: 10 }, color: '#64748b' }
-            }
-          },
           plugins: {
-            legend: { display: false },
-            datalabels: { display: false },
-            tooltip: {
-              backgroundColor: '#0f172a',
-              itemSort: (a, b) => (b.raw || 0) - (a.raw || 0),
-              callbacks: {
-                label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw || 0} Unit`
-              }
-            }
+            legend: { position: 'bottom' },
+            datalabels: { display: false }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true }
           }
         }
       });
     }
+
+    renderExecSumberProspekChart();
+  }
+
+  function renderExecSumberProspekChart() {
+    const ctx = document.getElementById('chart-exec-sumber-prospek');
+    if (!ctx) return;
+
+    const filterEl = document.getElementById('exec-sp-source-filter');
+    if (filterEl && !filterEl._bound) {
+      filterEl._bound = true;
+      filterEl.addEventListener('change', renderExecSumberProspekChart);
+    }
+    const selectedSrc = filterEl ? filterEl.value : 'ALL';
+
+    const SOURCES = [
+      { key: 'DIGITAL', label: 'Digital', share: 0.30, color: '#2563eb' },
+      { key: 'REFERENSI', label: 'Referensi', share: 0.20, color: '#7c3aed' },
+      { key: 'RO', label: 'R.O', share: 0.15, color: '#0d9488' },
+      { key: 'WALK IN', label: 'Walk In', share: 0.10, color: '#d97706' },
+      { key: 'DATABASE', label: 'Database', share: 0.15, color: '#16a34a' },
+      { key: 'PAMERAN', label: 'Pameran', share: 0.10, color: '#e11d48' }
+    ];
+
+    const normSrc = (raw) => {
+      const s = String(raw || '').toUpperCase().trim();
+      if (s.includes('DIGITAL') || s.includes('TIKTOK') || s.includes('IG') || s.includes('WEB')) return 'DIGITAL';
+      if (s.includes('REF')) return 'REFERENSI';
+      if (s === 'RO' || s === 'R.O' || s.includes('REPEAT')) return 'RO';
+      if (s.includes('WALK')) return 'WALK IN';
+      if (s.includes('DATA')) return 'DATABASE';
+      if (s.includes('PAMER')) return 'PAMERAN';
+      return 'DIGITAL';
+    };
+
+    const txs = (typeof filteredTransactions !== 'undefined' && Array.isArray(filteredTransactions)) ? filteredTransactions : [];
+    const monthlyBySrc = {};
+    SOURCES.forEach(s => { monthlyBySrc[s.key] = new Array(12).fill(0); });
+
+    txs.forEach(t => {
+      const mShort = String(t.month || '').trim().slice(0, 3);
+      const mi = MONTHS.indexOf(mShort);
+      if (mi < 0) return;
+      const sk = normSrc(t.source_prospek);
+      monthlyBySrc[sk][mi] += (t.qty !== undefined ? Number(t.qty) : 1);
+    });
+
+    const activeCount = getActiveMonths2026Count();
+    const activeIdxs = [];
+    for (let i = 0; i < Math.min(12, Math.max(11, activeCount)); i++) activeIdxs.push(i);
+    const labels = activeIdxs.map(i => MONTH_NAMES_FULL[MONTHS[i]] || MONTHS[i]);
+
+    const spvRatio = (STATE.spv && STATE.spv !== 'all')
+      ? ((SPV_TARGETS_YTD[normalizeSpvCode(STATE.spv)] || 299) / 711)
+      : 1;
+
+    let datasets = [];
+    let totAct = 0;
+    let totTgt = 0;
+
+    if (selectedSrc === 'ALL') {
+      datasets = SOURCES.map(src => ({
+        label: src.label,
+        data: activeIdxs.map(mi => monthlyBySrc[src.key][mi]),
+        backgroundColor: src.color,
+        borderRadius: 3,
+        maxBarThickness: 28,
+        stack: 'sp'
+      }));
+      const targetLine = activeIdxs.map(mi => Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * spvRatio));
+      datasets.push({
+        type: 'line',
+        label: 'Target Total / Bulan',
+        data: targetLine,
+        borderColor: '#dc2626',
+        borderWidth: 2.2,
+        borderDash: [5, 4],
+        pointRadius: 3,
+        fill: false
+      });
+      totAct = SOURCES.reduce((sum, src) => sum + activeIdxs.reduce((a, mi) => a + monthlyBySrc[src.key][mi], 0), 0);
+      totTgt = targetLine.reduce((a, b) => a + b, 0);
+    } else {
+      const srcObj = SOURCES.find(s => s.key === selectedSrc) || SOURCES[0];
+      const actArr = activeIdxs.map(mi => monthlyBySrc[srcObj.key][mi]);
+      const tgtArr = activeIdxs.map(mi => Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * srcObj.share * spvRatio));
+      datasets = [
+        {
+          label: `Aktual ${srcObj.label} (Biru: Capai, Merah: Belum)`,
+          data: actArr,
+          backgroundColor: actArr.map((v, idx) => v >= tgtArr[idx] ? '#2563eb' : '#dc2626'),
+          borderRadius: 4,
+          maxBarThickness: 32
+        },
+        {
+          type: 'line',
+          label: `Target ${srcObj.label} / Bulan`,
+          data: tgtArr,
+          borderColor: '#dc2626',
+          borderWidth: 2.2,
+          borderDash: [5, 4],
+          pointRadius: 3,
+          fill: false
+        }
+      ];
+      totAct = actArr.reduce((a, b) => a + b, 0);
+      totTgt = tgtArr.reduce((a, b) => a + b, 0);
+    }
+
+    const badgeEl = document.getElementById('total-exec-sp-badge');
+    if (badgeEl) {
+      const ach = totTgt > 0 ? ((totAct / totTgt) * 100).toFixed(1) : '0.0';
+      badgeEl.textContent = `${formatNum(totAct)} / ${formatNum(totTgt)} Unit (${ach}%)`;
+    }
+
+    const legendEl = document.getElementById('legend-exec-sumber-prospek');
+    if (legendEl) {
+      legendEl.innerHTML = SOURCES.map(src => {
+        const sAct = activeIdxs.reduce((a, mi) => a + monthlyBySrc[src.key][mi], 0);
+        const sTgt = activeIdxs.reduce((a, mi) => a + Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * src.share * spvRatio), 0);
+        const pct = sTgt > 0 ? ((sAct / sTgt) * 100).toFixed(0) : '0';
+        return `
+          <div style="display: inline-flex; align-items: center; gap: 5px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 9px; border-radius: 6px; font-size: 11px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: ${src.color}; display: inline-block;"></span>
+            <span style="font-weight: 700; color: #1e293b;">${src.label}:</span>
+            <span style="font-weight: 800; color: #0f172a;">${sAct}/${sTgt}</span>
+            <span style="color: ${Number(pct) >= 100 ? '#16a34a' : '#dc2626'}; font-weight: 700;">(${pct}%)</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (charts.execSumberProspek) charts.execSumberProspek.destroy();
+    charts.execSumberProspek = new Chart(ctx, {
+      type: 'bar',
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom' },
+          datalabels: { display: false }
+        },
+        scales: {
+          x: { stacked: selectedSrc === 'ALL', grid: { display: false } },
+          y: { stacked: selectedSrc === 'ALL', beginAtZero: true }
+        }
+      }
+    });
+  }
 
     // -------------------------------------------------------------
     // 6b. GRAFIK HASIL PENJUALAN PER SALES BULANAN (FILTERABLE PER TIM SPV)
