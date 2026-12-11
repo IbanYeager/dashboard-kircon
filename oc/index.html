@@ -9,16 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261124_oc_v1">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261211_oc_polish_v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      margin: 0;
-    }
-    .portal-switcher-bar {
+    .portal-switcher-pills {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -31,13 +25,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 7px;
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 700;
       text-decoration: none;
       color: #475569;
-      transition: all 0.2s;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .portal-pill-tab:hover { color: #0f172a; background: #ffffff; }
     .portal-pill-tab.active.oc {
@@ -46,72 +40,73 @@
       box-shadow: 0 2px 6px rgba(8, 145, 178, 0.25);
     }
     .portal-pill-tab.active svg { stroke: #ffffff; }
-    .oc-subtab-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-      color: #475569;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+    .oc-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.15s;
-    }
-    .oc-subtab-btn.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
-    .oc-badge {
-      display: inline-block;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
+      white-space: nowrap;
     }
-    .oc-badge.stable { background: #dcfce7; color: #15803d; }
-    .oc-badge.practitioner { background: #dbeafe; color: #1d4ed8; }
-    .oc-badge.beginner { background: #fee2e2; color: #dc2626; }
-    .oc-badge.improve { background: #fef3c7; color: #b45309; }
-    .oc-badge.neutral { background: #f1f5f9; color: #64748b; }
-    .oc-row-kc { background: #ecfeff !important; }
+    .oc-badge.stable { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .oc-badge.practitioner { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .oc-badge.beginner { background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; }
+    .oc-badge.improve { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .oc-badge.neutral { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
+    .oc-row-kc td { background: #ecfeff !important; }
+    .oc-pane { display: none; }
+    .oc-pane.active { display: block; }
   </style>
 </head>
 
 <body>
-  <!-- Header -->
-  <header class="corporate-header" style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 12px 24px;">
-    <div style="max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-      <div style="display: flex; align-items: center; gap: 14px;">
-        <img src="../assets/img/tunas-logo.png" alt="Tunas Toyota" style="height: 30px;" onerror="this.style.display='none'">
-        <div>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <strong style="font-size: 15px; font-weight: 800; color: #0f172a;">DEALER KIARACONDONG</strong>
-            <span style="font-size: 10.5px; font-weight: 800; background: #ecfeff; color: #0891b2; padding: 2px 8px; border-radius: 6px; border: 1px solid #a5f3fc;">BRANCH #146 &bull; TUT001356</span>
+  <!-- 1. Main Navbar (Identik dengan Sales & CR) -->
+  <header class="main-navbar" role="banner">
+    <div class="navbar-inner">
+      <div class="brand-corporate-cluster">
+        <a href="./" class="brand-logo-link" title="Dashboard Outlet Classification Tunas Toyota Kiaracondong">
+          <img src="../assets/img/tunas_toyota_official.png" alt="Tunas Toyota Official Logo" class="brand-official-logo">
+        </a>
+        <div class="brand-separator-line" aria-hidden="true"></div>
+        <div class="branch-meta-block">
+          <div class="branch-title-row">
+            <h1 class="branch-name-title">DEALER KIARACONDONG</h1>
+            <span class="branch-code-badge" title="Kode Cabang Resmi TAM">BRANCH #146</span>
+            <span class="branch-code-badge" style="background: #eef2ff; color: #1e3a8a; border-color: #c7d2fe;">Kepala Cabang: Dendi Holius</span>
           </div>
-          <div style="font-size: 11.5px; color: #64748b;">Outlet Classification (OC) &bull; Evaluasi Sales &amp; GR (2024 – 2026)</div>
+          <span class="branch-subtext">Outlet Classification (OC) &bull; Evaluasi Resmi Sales &amp; Aftersales GR (2024 – 2026)</span>
         </div>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-        <span style="font-size: 11.5px; font-weight: 700; background: #f0fdf4; color: #15803d; padding: 5px 10px; border-radius: 8px; border: 1px solid #bbf7d0;">
-          <i class="fa-solid fa-award"></i> OC Sales &amp; GR Verified (2024–2026)
-        </span>
+      <div class="navbar-right-controls">
+        <div class="source-status-badge">
+          <span class="pulse-dot"></span>
+          <span id="oc-status-label">OC Sales 2.86 (Stable) &bull; OC GR 2.70 (Stable)</span>
+        </div>
+        <a href="../1.%20OC%20Sales%202026%20Evaluation%20Score%20-%20YTM%20Okt'26%20(Final)%20-%20Tunas%20Toyota.xlsx" download class="btn-sheet-link" style="background:#eff6ff; color:#1d4ed8; border-color:#93c5fd;">
+          <i class="fa-solid fa-file-excel" style="color: #2563eb;"></i>
+          <span>Excel OC Sales 2026</span>
+        </a>
+        <a href="../2.%20OC%20GR%202026%20Evaluation%20Score%20(Final)%20YTM%20Oktober%202026%20-%20Tunas%20Toyota.xlsx" download class="btn-sheet-link">
+          <i class="fa-solid fa-file-excel" style="color: #16a34a;"></i>
+          <span>Excel OC GR 2026</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Portal Switcher -->
-  <nav style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 10px 24px;">
-    <div style="max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <span style="font-size: 11px; font-weight: 800; background: #ecfeff; color: #0891b2; padding: 3px 9px; border-radius: 6px;">INTEGRATED OC SYSTEM</span>
-        <span style="font-size: 11.5px; color: #64748b; font-weight: 600;">Pilih Unit Dashboard:</span>
+  <!-- 2. Portal Subnav Switcher Bar (Identik dengan Sales & CR) -->
+  <nav class="portal-subnav-bar" aria-label="Pilih Dashboard Utama Cabang">
+    <div class="portal-subnav-container">
+      <div class="portal-subnav-meta">
+        <span class="portal-subnav-badge" style="background: #ecfeff; color: #0891b2; border-color: #a5f3fc;">INTEGRATED OC SYSTEM</span>
+        <span class="portal-subnav-badge" style="background: #ecfdf5; color: #047857; border-color: #a7f3d0;">
+          <i class="fa fa-circle" style="font-size: 7px; color: #10b981; margin-right: 4px;"></i> TUT001356 &bull; 2024–2026 VERIFIED
+        </span>
+        <span class="portal-subnav-title">Pilih Unit Dashboard:</span>
       </div>
-      <div class="portal-switcher-bar">
+      <div class="portal-switcher-pills">
         <a href="../" class="portal-pill-tab dealer" title="Pindah ke Dashboard Sales">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
             <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
@@ -152,102 +147,218 @@
     </div>
   </nav>
 
-  <!-- Main Content -->
-  <main style="max-width: 1440px; margin: 20px auto; padding: 0 24px 40px;">
-    <!-- Filter Bar -->
-    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 20px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <label style="font-size: 11.5px; font-weight: 800; color: #64748b;">TAHUN EVALUASI:</label>
-        <select id="oc-filter-year" style="padding: 6px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 700; background: #ffffff;">
-          <option value="2026">2026 (Final YTM Okt)</option>
-          <option value="2025">2025 (Final YTM Des)</option>
-          <option value="2024">2024 (YTM Des)</option>
-        </select>
+  <!-- Main Viewport -->
+  <main class="workspace-wrapper">
+
+    <!-- 3. Filter Toolbar Panel (Identik dengan Sales & CR) -->
+    <section class="filter-toolbar-panel" aria-label="Filter Kontrol Outlet Classification">
+      <div class="filter-selects-cluster">
+        <div class="filter-input-unit">
+          <span class="filter-caption">Tahun Evaluasi</span>
+          <div class="select-box-wrap">
+            <select id="oc-filter-year" class="corporate-select">
+              <option value="2026" selected>2026 (Final YTM Okt)</option>
+              <option value="2025">2025 (Final YTM Des)</option>
+              <option value="2024">2024 (YTM Des)</option>
+            </select>
+            <svg class="select-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: #64748b; font-weight: 600;">
-        <span>Skema Level:</span>
+
+      <div class="filter-quick-status" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span style="font-size: 11px; font-weight: 700; color: #64748b;">Skema Level OC:</span>
         <span class="oc-badge stable">Stable (2.61–3.00)</span>
         <span class="oc-badge practitioner">Practitioner (2.01–2.60)</span>
         <span class="oc-badge beginner">Beginner (1.00–2.00)</span>
       </div>
-    </div>
+    </section>
 
-    <!-- 4 KPI Cards -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 20px;">
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px;">
-        <div style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase;">OC Sales Score</div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 8px 0;">
-          <span id="kpi-oc-sales-score" style="font-size: 28px; font-weight: 800; color: #2563eb;">-</span>
+    <!-- 4. KPI Cards Grid (Identik dengan Sales & CR) -->
+    <section class="kpi-cards-grid" aria-label="Ringkasan Skor OC Utama">
+      <!-- Card 1: OC Sales -->
+      <div class="corporate-kpi-card">
+        <div class="kpi-card-header">
+          <div class="kpi-titles">
+            <span class="kpi-main-label">OC Sales Score</span>
+            <span class="kpi-description">Evaluasi performa &amp; proses showroom</span>
+          </div>
           <span id="kpi-oc-sales-badge"></span>
         </div>
-        <div id="kpi-oc-sales-note" style="font-size: 11px; color: #64748b;"></div>
+        <div class="kpi-hero-number-row">
+          <span class="kpi-giant-number" id="kpi-oc-sales-score" style="color: #2563eb;">-</span>
+          <span class="kpi-measurement-unit">/ 3.00</span>
+        </div>
+        <div class="kpi-target-track">
+          <div id="kpi-oc-sales-bar" class="kpi-target-fill" style="width: 90%; background: #2563eb;"></div>
+        </div>
+        <div class="kpi-footer-stats">
+          <div class="footer-column">
+            <span class="footer-cap">Periode</span>
+            <span class="footer-figure" id="kpi-oc-sales-period">-</span>
+          </div>
+          <div class="footer-column" style="text-align: right;">
+            <span class="footer-cap">Skor Process</span>
+            <span class="footer-figure" id="kpi-oc-sales-proc" style="color: #2563eb; font-weight: 700;">-</span>
+          </div>
+        </div>
       </div>
 
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px;">
-        <div style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase;">OC GR Score</div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 8px 0;">
-          <span id="kpi-oc-gr-score" style="font-size: 28px; font-weight: 800; color: #16a34a;">-</span>
+      <!-- Card 2: OC GR -->
+      <div class="corporate-kpi-card">
+        <div class="kpi-card-header">
+          <div class="kpi-titles">
+            <span class="kpi-main-label">OC GR Score</span>
+            <span class="kpi-description">Evaluasi bengkel General Repair</span>
+          </div>
           <span id="kpi-oc-gr-badge"></span>
         </div>
-        <div id="kpi-oc-gr-note" style="font-size: 11px; color: #64748b;"></div>
+        <div class="kpi-hero-number-row">
+          <span class="kpi-giant-number" id="kpi-oc-gr-score" style="color: #16a34a;">-</span>
+          <span class="kpi-measurement-unit">/ 3.00</span>
+        </div>
+        <div class="kpi-target-track">
+          <div id="kpi-oc-gr-bar" class="kpi-target-fill" style="width: 90%; background: #16a34a;"></div>
+        </div>
+        <div class="kpi-footer-stats">
+          <div class="footer-column">
+            <span class="footer-cap">Periode</span>
+            <span class="footer-figure" id="kpi-oc-gr-period">-</span>
+          </div>
+          <div class="footer-column" style="text-align: right;">
+            <span class="footer-cap">Skor Process</span>
+            <span class="footer-figure" id="kpi-oc-gr-proc" style="color: #16a34a; font-weight: 700;">-</span>
+          </div>
+        </div>
       </div>
 
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px;">
-        <div style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase;">Rata-Rata OC Gabungan</div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 8px 0;">
-          <span id="kpi-oc-avg-score" style="font-size: 28px; font-weight: 800; color: #0f172a;">-</span>
+      <!-- Card 3: Rata-rata Gabungan -->
+      <div class="corporate-kpi-card">
+        <div class="kpi-card-header">
+          <div class="kpi-titles">
+            <span class="kpi-main-label">Rata-Rata OC Gabungan</span>
+            <span class="kpi-description">Kombinasi skor Sales &amp; Aftersales GR</span>
+          </div>
           <span id="kpi-oc-avg-badge"></span>
         </div>
-        <div style="font-size: 11px; color: #64748b;">Kombinasi Skor Sales &amp; Aftersales GR</div>
+        <div class="kpi-hero-number-row">
+          <span class="kpi-giant-number" id="kpi-oc-avg-score" style="color: #0f172a;">-</span>
+          <span class="kpi-measurement-unit">/ 3.00</span>
+        </div>
+        <div class="kpi-target-track">
+          <div id="kpi-oc-avg-bar" class="kpi-target-fill" style="width: 90%; background: #0f172a;"></div>
+        </div>
+        <div class="kpi-footer-stats">
+          <div class="footer-column">
+            <span class="footer-cap">Kode Outlet</span>
+            <span class="footer-figure">TUT001356</span>
+          </div>
+          <div class="footer-column" style="text-align: right;">
+            <span class="footer-cap">Fungsi</span>
+            <span class="footer-figure" style="color: #0891b2; font-weight: 700;">VSP (Sales + GR)</span>
+          </div>
+        </div>
       </div>
 
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px;">
-        <div style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase;">Target Level Stable</div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 8px 0;">
-          <span style="font-size: 28px; font-weight: 800; color: #0891b2;">2.61</span>
+      <!-- Card 4: Target Stable -->
+      <div class="corporate-kpi-card">
+        <div class="kpi-card-header">
+          <div class="kpi-titles">
+            <span class="kpi-main-label">Target Level Stable</span>
+            <span class="kpi-description">Batas minimal predikat tertinggi OC</span>
+          </div>
           <span id="kpi-oc-gap-badge"></span>
         </div>
-        <div id="kpi-oc-gap-note" style="font-size: 11px; color: #64748b;">Minimum skor untuk predikat Stable</div>
+        <div class="kpi-hero-number-row">
+          <span class="kpi-giant-number" style="color: #0891b2;">2.61</span>
+          <span class="kpi-measurement-unit">Min. Score</span>
+        </div>
+        <div class="kpi-target-track">
+          <div class="kpi-target-fill" style="width: 100%; background: #0891b2;"></div>
+        </div>
+        <div class="kpi-footer-stats">
+          <div class="footer-column">
+            <span class="footer-cap">Status Target</span>
+            <span class="footer-figure" id="kpi-oc-gap-note">-</span>
+          </div>
+          <div class="footer-column" style="text-align: right;">
+            <span class="footer-cap">TSM FIR</span>
+            <span class="footer-figure" style="color: #15803d; font-weight: 700;">Certified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Corporate Tab Bar (Identik dengan Sales & CR) -->
+    <div class="tab-slider-wrapper" style="margin-bottom: 18px;">
+      <div class="tab-slider-track">
+        <nav class="corporate-tab-bar" aria-label="Navigasi Laporan OC">
+          <button type="button" class="tab-nav-link active" data-pane="oc-pane-overview">
+            <i class="fa-solid fa-chart-line" style="color: #0891b2; margin-right: 5px;"></i>Ringkasan &amp; Tren 2024–2026
+          </button>
+          <button type="button" class="tab-nav-link" data-pane="oc-pane-sales">
+            <i class="fa-solid fa-car" style="color: #2563eb; margin-right: 5px;"></i>Parameter OC Sales
+          </button>
+          <button type="button" class="tab-nav-link" data-pane="oc-pane-gr">
+            <i class="fa-solid fa-wrench" style="color: #16a34a; margin-right: 5px;"></i>Parameter OC GR
+          </button>
+          <button type="button" class="tab-nav-link" data-pane="oc-pane-benchmark">
+            <i class="fa-solid fa-ranking-star" style="color: #d97706; margin-right: 5px;"></i>Benchmark Tunas Toyota (2026)
+          </button>
+        </nav>
       </div>
     </div>
 
-    <!-- Sub-Tabs -->
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;">
-      <button type="button" class="oc-subtab-btn active" data-pane="oc-pane-overview">
-        <i class="fa-solid fa-chart-line"></i> Ringkasan &amp; Tren 2024–2026
-      </button>
-      <button type="button" class="oc-subtab-btn" data-pane="oc-pane-sales">
-        <i class="fa-solid fa-car"></i> Parameter OC Sales
-      </button>
-      <button type="button" class="oc-subtab-btn" data-pane="oc-pane-gr">
-        <i class="fa-solid fa-wrench"></i> Parameter OC GR
-      </button>
-      <button type="button" class="oc-subtab-btn" data-pane="oc-pane-benchmark">
-        <i class="fa-solid fa-ranking-star"></i> Benchmark Tunas Toyota (2026)
-      </button>
-    </div>
-
-    <!-- PANE 1: Overview & Multi-Year Trend -->
-    <div id="oc-pane-overview" class="oc-pane">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; margin-bottom: 20px;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
-          <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800;">PERBANDINGAN SKOR OC SALES VS GR (2024 – 2026)</h3>
-          <p style="margin: 0 0 14px 0; font-size: 12px; color: #64748b;">Garis merah putus-putus menandakan batas minimal Level Stable (2.61)</p>
-          <div style="height: 280px; position: relative;"><canvas id="chart-oc-yearly"></canvas></div>
+    <!-- PANE 1: Overview -->
+    <div id="oc-pane-overview" class="oc-pane active">
+      <div class="chart-panels-duo" style="margin-bottom: 22px;">
+        <div class="executive-panel">
+          <div class="panel-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+            <div class="panel-title-cluster">
+              <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+                Perbandingan Skor OC Sales vs GR (2024 – 2026)
+              </h3>
+              <p style="margin: 2px 0 0; font-size: 12px; color: #64748b;">
+                Garis merah putus-putus menandakan batas minimal Level Stable (2.61)
+              </p>
+            </div>
+          </div>
+          <div class="chart-canvas-shell" style="height: 280px; position: relative;">
+            <canvas id="chart-oc-yearly"></canvas>
+          </div>
         </div>
 
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
-          <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800;">PROGRESI LEVEL BULANAN (<span id="oc-prog-year-lbl">2026</span>)</h3>
-          <p style="margin: 0 0 14px 0; font-size: 12px; color: #64748b;">1 = Beginner, 2 = Practitioner, 3 = Stable</p>
-          <div style="height: 280px; position: relative;"><canvas id="chart-oc-monthly"></canvas></div>
+        <div class="executive-panel">
+          <div class="panel-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+            <div class="panel-title-cluster">
+              <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+                Progresi Level Bulanan (<span id="oc-prog-year-lbl">2026</span>)
+              </h3>
+              <p style="margin: 2px 0 0; font-size: 12px; color: #64748b;">
+                1 = Beginner, 2 = Practitioner, 3 = Stable
+              </p>
+            </div>
+          </div>
+          <div class="chart-canvas-shell" style="height: 280px; position: relative;">
+            <canvas id="chart-oc-monthly"></canvas>
+          </div>
         </div>
       </div>
 
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800;">REKAPITULASI HASIL OC KIARACONDONG (2024 – 2026)</h3>
-        <p style="margin: 0 0 12px 0; font-size: 12px; color: #64748b;">Ringkasan skor Result, skor Process, Level akhir, serta syarat pencapaian dari seluruh sheet evaluasi OC.</p>
-        <div class="table-scroller" style="overflow-x: auto;">
-          <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+      <!-- Summary Table -->
+      <div class="executive-panel" style="padding: 0; overflow: hidden; margin-bottom: 22px;">
+        <div style="padding: 16px 22px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+              Rekapitulasi Hasil OC Kiaracondong (2024 – 2026)
+            </h3>
+            <span style="font-size: 11.5px; color: #64748b;">Ringkasan skor Result, skor Process, Level akhir, serta syarat pencapaian dari seluruh sheet evaluasi OC</span>
+          </div>
+        </div>
+        <div class="table-scroller">
+          <table class="corporate-data-table">
             <thead>
               <tr>
                 <th>Divisi</th>
@@ -264,25 +375,34 @@
         </div>
       </div>
 
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
-        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800;">RINGKASAN EVALUASI PER KUARTAL / LAST QUARTER (<span id="oc-qtr-yr-lbl">2026</span>)</h3>
-        <p style="margin: 0 0 12px 0; font-size: 12px; color: #64748b;">Menunjukkan pencapaian level Outlet Classification pada tiap kuartal (sheet Last Quarter / Detail Q3).</p>
-        <div id="oc-quarters-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;"></div>
+      <!-- Quarterly Summary -->
+      <div class="executive-panel">
+        <div style="margin-bottom: 12px;">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+            Ringkasan Evaluasi per Kuartal / Last Quarter (<span id="oc-qtr-yr-lbl">2026</span>)
+          </h3>
+          <p style="margin: 2px 0 0; font-size: 12px; color: #64748b;">
+            Menunjukkan pencapaian level Outlet Classification pada tiap kuartal (sheet Last Quarter / Detail Q3)
+          </p>
+        </div>
+        <div id="oc-quarters-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;"></div>
       </div>
     </div>
 
     <!-- PANE 2: Parameter OC Sales -->
-    <div id="oc-pane-sales" class="oc-pane" style="display: none;">
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+    <div id="oc-pane-sales" class="oc-pane">
+      <div class="executive-panel" style="padding: 0; overflow: hidden; margin-bottom: 22px;">
+        <div style="padding: 16px 22px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <div>
-            <h3 style="margin: 0; font-size: 15px; font-weight: 800;">DETAIL PARAMETER RESULT OC SALES (<span id="oc-sales-yr-lbl">2026</span>)</h3>
-            <p id="oc-sales-sub" style="margin: 3px 0 0; font-size: 12px; color: #64748b;"></p>
+            <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+              Detail Parameter Result OC Sales (<span id="oc-sales-yr-lbl">2026</span>)
+            </h3>
+            <span id="oc-sales-sub" style="font-size: 11.5px; color: #64748b;"></span>
           </div>
           <span id="oc-sales-level-pill"></span>
         </div>
-        <div class="table-scroller" style="overflow-x: auto;">
-          <table class="corporate-data-table" style="width: 100%; font-size: 12.5px;">
+        <div class="table-scroller">
+          <table class="corporate-data-table">
             <thead>
               <tr>
                 <th style="width: 45px; text-align: center;">No</th>
@@ -299,11 +419,15 @@
         </div>
       </div>
 
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
-        <h3 style="margin: 0 0 4px 0; font-size: 14.5px; font-weight: 800;">DETAIL PARAMETER PROCESS OC SALES (<span id="oc-sales-proc-yr-lbl">2026</span>)</h3>
-        <p style="margin: 0 0 12px 0; font-size: 12px; color: #64748b;">Indikator kepatuhan proses operasional showroom dari sheet <strong>Detail Process</strong> (Produktivitas Sales, mQuote, Sertifikasi, &amp; Asuransi).</p>
-        <div class="table-scroller" style="overflow-x: auto;">
-          <table class="corporate-data-table" style="width: 100%; font-size: 12.5px;">
+      <div class="executive-panel" style="padding: 0; overflow: hidden;">
+        <div style="padding: 16px 22px; border-bottom: 1px solid #e2e8f0;">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+            Detail Parameter Process OC Sales (<span id="oc-sales-proc-yr-lbl">2026</span>)
+          </h3>
+          <span style="font-size: 11.5px; color: #64748b;">Indikator kepatuhan proses operasional showroom dari sheet Detail Process (Produktivitas Sales, mQuote, Sertifikasi, &amp; Asuransi)</span>
+        </div>
+        <div class="table-scroller">
+          <table class="corporate-data-table">
             <thead>
               <tr>
                 <th style="width: 45px; text-align: center;">No</th>
@@ -321,17 +445,19 @@
     </div>
 
     <!-- PANE 3: Parameter OC GR -->
-    <div id="oc-pane-gr" class="oc-pane" style="display: none;">
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+    <div id="oc-pane-gr" class="oc-pane">
+      <div class="executive-panel" style="padding: 0; overflow: hidden; margin-bottom: 22px;">
+        <div style="padding: 16px 22px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <div>
-            <h3 style="margin: 0; font-size: 15px; font-weight: 800;">DETAIL PARAMETER RESULT OC GR (<span id="oc-gr-yr-lbl">2026</span>)</h3>
-            <p id="oc-gr-sub" style="margin: 3px 0 0; font-size: 12px; color: #64748b;"></p>
+            <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+              Detail Parameter Result OC GR (<span id="oc-gr-yr-lbl">2026</span>)
+            </h3>
+            <span id="oc-gr-sub" style="font-size: 11.5px; color: #64748b;"></span>
           </div>
           <span id="oc-gr-level-pill"></span>
         </div>
-        <div class="table-scroller" style="overflow-x: auto;">
-          <table class="corporate-data-table" style="width: 100%; font-size: 12.5px;">
+        <div class="table-scroller">
+          <table class="corporate-data-table">
             <thead>
               <tr>
                 <th style="width: 45px; text-align: center;">No</th>
@@ -348,11 +474,15 @@
         </div>
       </div>
 
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
-        <h3 style="margin: 0 0 4px 0; font-size: 14.5px; font-weight: 800;">DETAIL PARAMETER PROCESS OC GR (<span id="oc-gr-proc-yr-lbl">2026</span>)</h3>
-        <p style="margin: 0 0 12px 0; font-size: 12px; color: #64748b;">Indikator kepatuhan proses operasional bengkel dari sheet <strong>Detail Process</strong> (Labor Utilization, SSC Overlook, Sertifikasi SA/Teknisi, mTOYOTA, &amp; Fasilitas).</p>
-        <div class="table-scroller" style="overflow-x: auto;">
-          <table class="corporate-data-table" style="width: 100%; font-size: 12.5px;">
+      <div class="executive-panel" style="padding: 0; overflow: hidden;">
+        <div style="padding: 16px 22px; border-bottom: 1px solid #e2e8f0;">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+            Detail Parameter Process OC GR (<span id="oc-gr-proc-yr-lbl">2026</span>)
+          </h3>
+          <span style="font-size: 11.5px; color: #64748b;">Indikator kepatuhan proses operasional bengkel dari sheet Detail Process (Labor Utilization, SSC Overlook, Sertifikasi SA/Teknisi, mTOYOTA, &amp; Fasilitas)</span>
+        </div>
+        <div class="table-scroller">
+          <table class="corporate-data-table">
             <thead>
               <tr>
                 <th style="width: 45px; text-align: center;">No</th>
@@ -370,12 +500,17 @@
     </div>
 
     <!-- PANE 4: Benchmark Tunas Toyota -->
-    <div id="oc-pane-benchmark" class="oc-pane" style="display: none;">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 20px;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
-          <h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 800;">KLASEMEN OC SALES TUNAS TOYOTA (YTM OKT 2026)</h3>
-          <div class="table-scroller" style="overflow-x: auto; max-height: 520px;">
-            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+    <div id="oc-pane-benchmark" class="oc-pane">
+      <div class="chart-panels-duo">
+        <div class="executive-panel" style="padding: 0; overflow: hidden;">
+          <div style="padding: 16px 22px; border-bottom: 1px solid #e2e8f0;">
+            <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+              Klasemen OC Sales Tunas Toyota (YTM Okt 2026)
+            </h3>
+            <span style="font-size: 11.5px; color: #64748b;">Perbandingan peringkat skor OC Sales antar cabang Tunas Toyota</span>
+          </div>
+          <div class="table-scroller" style="max-height: 540px;">
+            <table class="corporate-data-table">
               <thead>
                 <tr>
                   <th style="width: 45px; text-align: center;">Rank</th>
@@ -390,10 +525,15 @@
           </div>
         </div>
 
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
-          <h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 800;">KLASEMEN OC GR TUNAS TOYOTA (YTM OKT 2026)</h3>
-          <div class="table-scroller" style="overflow-x: auto; max-height: 520px;">
-            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+        <div class="executive-panel" style="padding: 0; overflow: hidden;">
+          <div style="padding: 16px 22px; border-bottom: 1px solid #e2e8f0;">
+            <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+              Klasemen OC GR Tunas Toyota (YTM Okt 2026)
+            </h3>
+            <span style="font-size: 11.5px; color: #64748b;">Perbandingan peringkat skor OC General Repair antar cabang Tunas Toyota</span>
+          </div>
+          <div class="table-scroller" style="max-height: 540px;">
+            <table class="corporate-data-table">
               <thead>
                 <tr>
                   <th style="width: 45px; text-align: center;">Rank</th>
@@ -409,6 +549,12 @@
         </div>
       </div>
     </div>
+
+    <footer class="corporate-footer">
+      <div class="footer-content">
+        <span>&copy; 2026 Tunas Toyota Kiaracondong &bull; Outlet Classification (OC) Intelligence Dashboard &bull; Branch #146</span>
+      </div>
+    </footer>
   </main>
 
   <script>
@@ -424,9 +570,9 @@
 
       function levelClass(lvl) {
         const l = String(lvl || '').toLowerCase();
-        if (l.includes('stable') || l.includes('mature') || l.includes('achieve') && !l.includes('not')) return 'stable';
+        if (l.includes('stable') || l.includes('mature') || (l.includes('achieve') && !l.includes('not'))) return 'stable';
         if (l.includes('practitioner')) return 'practitioner';
-        if (l.includes('improve')) return 'improve';
+        if (l.includes('improve') || l.includes('monitor')) return 'improve';
         if (l.includes('beginner') || l.includes('not')) return 'beginner';
         return 'neutral';
       }
@@ -452,22 +598,28 @@
         // KPIs
         document.getElementById('kpi-oc-sales-score').textContent = sYr.score.toFixed(2);
         document.getElementById('kpi-oc-sales-badge').innerHTML = badgeHtml(sYr.level);
-        document.getElementById('kpi-oc-sales-note').textContent = `${sYr.period} • ${sYr.requirement || 'Sesuai standar OC'}`;
+        document.getElementById('kpi-oc-sales-period').textContent = sYr.period;
+        document.getElementById('kpi-oc-sales-proc').textContent = sYr.processScore || '-';
+        document.getElementById('kpi-oc-sales-bar').style.width = `${Math.min(100, (sYr.score / 3) * 100)}%`;
 
         document.getElementById('kpi-oc-gr-score').textContent = gYr.score.toFixed(2);
         document.getElementById('kpi-oc-gr-badge').innerHTML = badgeHtml(gYr.level);
-        document.getElementById('kpi-oc-gr-note').textContent = `${gYr.period}${gYr.tsmFir ? ' • TSM FIR: ' + gYr.tsmFir : ''}`;
+        document.getElementById('kpi-oc-gr-period').textContent = gYr.period;
+        document.getElementById('kpi-oc-gr-proc').textContent = gYr.processScore || '-';
+        document.getElementById('kpi-oc-gr-bar').style.width = `${Math.min(100, (gYr.score / 3) * 100)}%`;
 
-        const avg = ((sYr.score + gYr.score) / 2);
+        const avg = (sYr.score + gYr.score) / 2;
         const avgLvl = avg >= 2.61 ? 'Stable' : (avg >= 2.01 ? 'Practitioner' : 'Beginner');
         document.getElementById('kpi-oc-avg-score').textContent = avg.toFixed(2);
         document.getElementById('kpi-oc-avg-badge').innerHTML = badgeHtml(avgLvl);
+        document.getElementById('kpi-oc-avg-bar').style.width = `${Math.min(100, (avg / 3) * 100)}%`;
 
         const gap = +(avg - 2.61).toFixed(2);
         document.getElementById('kpi-oc-gap-badge').innerHTML = `<span class="oc-badge ${gap >= 0 ? 'stable' : 'improve'}">${gap >= 0 ? '+' : ''}${gap.toFixed(2)} pts</span>`;
-        document.getElementById('kpi-oc-gap-note').textContent = gap >= 0 ? 'Rata-rata sudah di atas batas Stable' : `Butuh +${Math.abs(gap).toFixed(2)} poin lagi ke rata-rata Stable`;
+        document.getElementById('kpi-oc-gap-note').textContent = gap >= 0 ? 'Tercapai (Di atas 2.61)' : `Kurang ${Math.abs(gap).toFixed(2)} poin`;
 
-        // Charts
+        document.getElementById('oc-status-label').textContent = `OC Sales ${sYr.score.toFixed(2)} (${sYr.level}) • OC GR ${gYr.score.toFixed(2)} (${gYr.level})`;
+
         renderYearlyChart();
         renderMonthlyChart(yr, sYr, gYr);
 
@@ -567,7 +719,7 @@
             return `
               <tr class="${isKc ? 'oc-row-kc' : ''}">
                 <td style="text-align:center; font-weight:800;">#${idx + 1}</td>
-                <td style="font-weight:${isKc ? '800' : '600'}; color:#0f172a;">${esc(o.outlet)}${isKc ? ' <span class="oc-badge practitioner">Cabang Kita</span>' : ''}</td>
+                <td style="font-weight:${isKc ? '800' : '600'}; color:#0f172a;">${esc(o.outlet)}${isKc ? ' <span class="oc-badge practitioner" style="margin-left:4px;">Cabang Kita</span>' : ''}</td>
                 <td style="font-size:11.5px; color:#64748b;">${esc(o.area)}</td>
                 <td class="numeric" style="font-weight:800;">${o.score !== null ? o.score.toFixed(2) : '-'}</td>
                 <td style="text-align:center;">${badgeHtml(o.levelYtm)}</td>
@@ -589,15 +741,18 @@
           data: {
             labels: yrs,
             datasets: [
-              { label: 'OC Sales', data: yrs.map(y => ocData.sales[y]?.score || 0), backgroundColor: '#2563eb', borderRadius: 6 },
-              { label: 'OC GR', data: yrs.map(y => ocData.gr[y]?.score || 0), backgroundColor: '#16a34a', borderRadius: 6 },
-              { type: 'line', label: 'Batas Stable (2.61)', data: [2.61, 2.61, 2.61], borderColor: '#dc2626', borderDash: [6, 4], borderWidth: 2, pointRadius: 0 }
+              { label: 'OC Sales', data: yrs.map(y => ocData.sales[y]?.score || 0), backgroundColor: '#2563eb', borderRadius: 6, barPercentage: 0.65 },
+              { label: 'OC GR', data: yrs.map(y => ocData.gr[y]?.score || 0), backgroundColor: '#16a34a', borderRadius: 6, barPercentage: 0.65 },
+              { type: 'line', label: 'Batas Stable (2.61)', data: [2.61, 2.61, 2.61], borderColor: '#dc2626', borderDash: [6, 4], borderWidth: 2.2, pointRadius: 0 }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: { y: { min: 1, max: 3.1, ticks: { stepSize: 0.5 } } }
+            scales: {
+              y: { min: 1, max: 3.1, grid: { color: '#f1f5f9' }, ticks: { stepSize: 0.5 } },
+              x: { grid: { display: false } }
+            }
           }
         });
       }
@@ -617,8 +772,8 @@
           data: {
             labels: labels.length ? labels : ['YTM'],
             datasets: [
-              { label: 'OC Sales', data: labels.length ? labels.map(l => sMap[l] ?? null) : [levelToNum(sYr.level)], borderColor: '#2563eb', backgroundColor: '#2563eb', tension: 0.25, borderWidth: 2.5 },
-              { label: 'OC GR', data: labels.length ? labels.map(l => gMap[l] ?? null) : [levelToNum(gYr.level)], borderColor: '#16a34a', backgroundColor: '#16a34a', tension: 0.25, borderWidth: 2.5 }
+              { label: 'OC Sales', data: labels.length ? labels.map(l => sMap[l] ?? null) : [levelToNum(sYr.level)], borderColor: '#2563eb', backgroundColor: '#2563eb', tension: 0.25, borderWidth: 2.5, pointRadius: 4 },
+              { label: 'OC GR', data: labels.length ? labels.map(l => gMap[l] ?? null) : [levelToNum(gYr.level)], borderColor: '#16a34a', backgroundColor: '#16a34a', tension: 0.25, borderWidth: 2.5, pointRadius: 4 }
             ]
           },
           options: {
@@ -628,22 +783,24 @@
               y: {
                 min: 0.8,
                 max: 3.2,
+                grid: { color: '#f1f5f9' },
                 ticks: {
                   stepSize: 1,
                   callback: v => v === 3 ? 'Stable (3)' : (v === 2 ? 'Practitioner (2)' : (v === 1 ? 'Beginner (1)' : ''))
                 }
-              }
+              },
+              x: { grid: { display: false } }
             }
           }
         });
       }
 
-      document.querySelectorAll('.oc-subtab-btn').forEach(btn => {
+      document.querySelectorAll('.corporate-tab-bar .tab-nav-link').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.oc-subtab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.corporate-tab-bar .tab-nav-link').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           const target = btn.getAttribute('data-pane');
-          document.querySelectorAll('.oc-pane').forEach(p => { p.style.display = p.id === target ? 'block' : 'none'; });
+          document.querySelectorAll('.oc-pane').forEach(p => p.classList.toggle('active', p.id === target));
         });
       });
 
@@ -658,4 +815,3 @@
 </body>
 
 </html>
-
