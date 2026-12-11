@@ -475,17 +475,17 @@ module.exports = async (req, res) => {
           'Deal / Selesai': 155,
           'Tidak Tertarik': 15818
         },
-        do_count: 133,
-        funnel: { potency: 23764, cust_fu: 21639, connected: 12240, contacted: 6906, hot_prospect: 474, spk: 155, do_unit: 133 },
+        do_count: 143,
+        funnel: { potency: 23764, cust_fu: 21639, connected: 12240, contacted: 6906, hot_prospect: 474, spk: 155, do_unit: 143 },
         spvFunnels: {
-          FERYANTO: { potency: 9606, cust_fu: 8568, connected: 4920, contacted: 2770, hot_prospect: 277, spk: 75, do_unit: 65 },
-          ALVIN: { potency: 9367, cust_fu: 8936, connected: 5060, contacted: 2850, hot_prospect: 162, spk: 45, do_unit: 38 },
-          RIVA: { potency: 4335, cust_fu: 4135, connected: 2260, contacted: 1286, hot_prospect: 35, spk: 35, do_unit: 30 }
+          FERYANTO: { potency: 9606, cust_fu: 8568, connected: 4920, contacted: 2770, hot_prospect: 277, spk: 75, do_unit: 62 },
+          ALVIN: { potency: 9367, cust_fu: 8936, connected: 5060, contacted: 2850, hot_prospect: 162, spk: 45, do_unit: 44 },
+          RIVA: { potency: 4335, cust_fu: 4135, connected: 2260, contacted: 1286, hot_prospect: 35, spk: 35, do_unit: 37 }
         },
         spvPerformance: [
-          { name: 'Pak Ryan', sales_count: 24, total_allocated: 9606, processed_count: 8555, deal_count: 75, do_count: 65 },
-          { name: 'Pak Alvin', sales_count: 24, total_allocated: 9367, processed_count: 8936, deal_count: 45, do_count: 38 },
-          { name: 'Pak Riva', sales_count: 9, total_allocated: 4335, processed_count: 4135, deal_count: 35, do_count: 30 }
+          { name: 'Pak Ryan', sales_count: 24, total_allocated: 9606, processed_count: 8555, deal_count: 75, do_count: 62 },
+          { name: 'Pak Alvin', sales_count: 24, total_allocated: 9367, processed_count: 8936, deal_count: 45, do_count: 44 },
+          { name: 'Pak Riva', sales_count: 9, total_allocated: 4335, processed_count: 4135, deal_count: 35, do_count: 37 }
         ],
         salesPerformance: [
           { name: 'Yani', spv: 'Pak Ryan', total_assigned: 1643, processed_count: 1175, success_count: 17 },
