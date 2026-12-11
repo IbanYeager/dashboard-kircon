@@ -412,40 +412,77 @@
       });
     }
 
-    // Table 3: Per-SPV Target vs Actual
+    // Table 3: Per-SPV Target vs Actual (Monthly + Total YTD)
     const tbodySpv = document.getElementById('tbody-tgt-spv');
     if (tbodySpv) {
       const spvRows = [];
       yearsToShow.forEach(yr => {
         const rows = getRowsForYear(yr);
         const spvList = yr === '2024' ? ['FERYANTO', 'ALVIN', 'RIVA', 'ADRIAN'] : ['FERYANTO', 'ALVIN', 'RIVA'];
-        spvList.forEach(spvCode => {
-          if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
-          let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode).length;
-          if (yr === '2026') {
-            const s26Val = get2026SummarySpvActual(spvCode);
-            if (s26Val !== null && s26Val > actual) actual = s26Val;
-          }
-          const baseRS = ANNUAL_TARGETS[yr].rs;
-          const tgt = yr === '2026' && window.TARGET_CABANG_DATA?.spv?.[spvCode === 'FERYANTO' ? 'RYAN' : spvCode]?.retail?.ytdTarget
-            ? Number(window.TARGET_CABANG_DATA.spv[spvCode === 'FERYANTO' ? 'RYAN' : spvCode].retail.ytdTarget)
-            : Math.round(baseRS * (SPV_SHARES[spvCode] || 0.3));
-          spvRows.push({ year: yr, spv: spvLabel(spvCode), target: tgt, actual });
+
+        // Total YTD rows per SPV
+        if (monthFilter === 'ALL') {
+          spvList.forEach(spvCode => {
+            if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
+            let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode).length;
+            if (yr === '2026') {
+              const s26Val = get2026SummarySpvActual(spvCode);
+              if (s26Val !== null && s26Val > actual) actual = s26Val;
+            }
+            const baseRS = ANNUAL_TARGETS[yr].rs;
+            const tgt = yr === '2026' && window.TARGET_CABANG_DATA?.spv?.[spvCode === 'FERYANTO' ? 'RYAN' : spvCode]?.retail?.ytdTarget
+              ? Number(window.TARGET_CABANG_DATA.spv[spvCode === 'FERYANTO' ? 'RYAN' : spvCode].retail.ytdTarget)
+              : Math.round(baseRS * (SPV_SHARES[spvCode] || 0.3));
+            spvRows.push({ year: yr, month: 'Total YTD', spv: spvLabel(spvCode), target: tgt, actual, isSummary: true, isPending: false });
+          });
+        }
+
+        // Monthly rows per SPV
+        MONTHS.forEach((m, idx) => {
+          if (monthFilter !== 'ALL' && monthFilter !== m) return;
+          spvList.forEach(spvCode => {
+            if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
+            const share = SPV_SHARES[spvCode] || 0.3;
+            let baseM = 0;
+            if (yr === '2024') baseM = MONTHLY_TARGETS_2024[idx];
+            else if (yr === '2025') baseM = MONTHLY_TARGETS_2025[idx];
+            else {
+              const spvKey = spvCode === 'FERYANTO' ? 'RYAN' : spvCode;
+              const mObj = window.TARGET_CABANG_DATA?.spv?.[spvKey]?.retail?.monthly?.[m];
+              baseM = (mObj && mObj.target) ? Number(mObj.target) : Math.max(1, Math.round(get2026MonthlyTarget(m) * share));
+            }
+            const tgt = yr === '2026' && window.TARGET_CABANG_DATA?.spv?.[spvCode === 'FERYANTO' ? 'RYAN' : spvCode]?.retail?.monthly?.[m]?.target
+              ? baseM
+              : Math.max(1, Math.round(baseM * (yr === '2026' ? 1 : share)));
+
+            let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode && normMonth(r.Month || r.month) === m).length;
+            if (yr === '2026' && m === 'Nov') {
+              const s26Val = get2026SummarySpvActual(spvCode);
+              const janOctSum = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode && normMonth(r.Month || r.month) !== 'Nov' && normMonth(r.Month || r.month) !== 'Dec').length;
+              if (s26Val !== null && s26Val > janOctSum && actual < (s26Val - janOctSum)) {
+                actual = s26Val - janOctSum;
+              }
+            }
+            const isPending = (yr === '2026' && m === 'Dec' && actual === 0);
+            spvRows.push({ year: yr, month: FULL_MONTHS[idx], spv: spvLabel(spvCode), target: tgt, actual, isSummary: false, isPending });
+          });
         });
       });
 
       tbodySpv.innerHTML = spvRows.map((r, i) => {
         const gap = r.actual - r.target;
         const pct = r.target > 0 ? ((r.actual / r.target) * 100).toFixed(1) : '0.0';
+        const rowBg = r.isSummary ? 'background:#eff6ff; font-weight:800;' : (i % 2 === 1 ? 'background:#f8fafc;' : '');
         return `
-          <tr style="${i % 2 === 1 ? 'background:#f8fafc;' : ''}">
+          <tr style="${rowBg}">
             <td style="text-align:center; font-weight:700; color:#475569;">${r.year}</td>
+            <td style="font-weight:700; color:${r.isSummary ? '#1d4ed8' : '#334155'};">${r.month}</td>
             <td style="font-weight:800; color:#0f172a;">${r.spv}</td>
             <td class="numeric" style="font-weight:700; color:#475569;">${r.target.toLocaleString('id-ID')} Unit</td>
-            <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.actual.toLocaleString('id-ID')} Unit</td>
-            <td class="numeric" style="font-weight:700; color:${gap >= 0 ? '#15803d' : '#dc2626'};">${gap >= 0 ? '+' : ''}${gap}</td>
-            <td class="numeric" style="font-weight:800;">${pct}%</td>
-            <td style="text-align:center;">${statusBadge(r.actual, r.target, false)}</td>
+            <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.isPending ? '-' : r.actual.toLocaleString('id-ID') + ' Unit'}</td>
+            <td class="numeric" style="font-weight:700; color:${r.isPending ? '#94a3b8' : (gap >= 0 ? '#15803d' : '#dc2626')};">${r.isPending ? '-' : (gap >= 0 ? '+' : '') + gap}</td>
+            <td class="numeric" style="font-weight:800;">${r.isPending ? '-' : pct + '%'}</td>
+            <td style="text-align:center;">${statusBadge(r.actual, r.target, r.isPending)}</td>
           </tr>
         `;
       }).join('');
