@@ -8114,30 +8114,50 @@
   // 18. INITIALIZATION (INSTANT ZERO-LATENCY FIRST PAINT)
   // -------------------------------------------------------------
   async function initDashboard() {
+    // Hard safety cap: never leave #global-loading blocking the UI for more than 1.5s
+    const hideOverlay = () => {
+      if (!globalLoading || globalLoading.style.display === 'none') return;
+      globalLoading.style.opacity = '0';
+      setTimeout(() => {
+        if (globalLoading) globalLoading.style.display = 'none';
+      }, 100);
+    };
+    setTimeout(hideOverlay, 1500);
+
     try {
       console.log('Memuat data sales dashboard secara instan...');
 
-      // 1. Eagerly load synced localStorage cache or static files in parallel
+      // 1. Eagerly read localStorage caches synchronously (0ms)
       const cachedSales = loadSyncedCache('sales_tx');
       const cachedSpm = loadSyncedCache('spm_data');
+      const cachedSalesBase = loadSyncedCache('sales_base');
 
-      const [resSales, resTx, resSpm, tmResult, oaResult] = await Promise.all([
-        fetch('data/sales_data.json?v=20261211').catch(() => null),
-        (cachedSales && cachedSales.data && Array.isArray(cachedSales.data.transactions)) ? Promise.resolve(null) : fetch('data/sales_explorer_clean.json?v=20261211').catch(() => null),
-        (cachedSpm && cachedSpm.data) ? Promise.resolve(null) : fetch('data/spm_activity_data.json?v=20261211').catch(() => null),
-        loadTargetModelData().catch(() => null),
-        loadOneAccountData().catch(() => null),
-        loadFokusModelData().catch(() => null)
+      if (cachedSalesBase && cachedSalesBase.data) {
+        salesData = cachedSalesBase.data;
+      }
+      if (cachedSpm && cachedSpm.data) {
+        SPM_DATA_CACHE = cachedSpm.data;
+      }
+
+      const fetchWithTimeout = (url, ms = 2500) => {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), ms);
+        return fetch(url, { signal: ctrl.signal })
+          .finally(() => clearTimeout(tid))
+          .catch(() => null);
+      };
+
+      // Only await core sales files if not already cached in localStorage
+      const [resSales, resTx] = await Promise.all([
+        salesData ? Promise.resolve(null) : fetchWithTimeout('data/sales_data.json?v=20261211', 2500),
+        (cachedSales && cachedSales.data && Array.isArray(cachedSales.data.transactions))
+          ? Promise.resolve(null)
+          : fetchWithTimeout('data/sales_explorer_clean.json?v=20261211', 2500)
       ]);
 
       if (resSales && resSales.ok) {
         salesData = await resSales.json();
-      }
-
-      if (cachedSpm && cachedSpm.data) {
-        SPM_DATA_CACHE = cachedSpm.data;
-      } else if (resSpm && resSpm.ok) {
-        SPM_DATA_CACHE = await resSpm.json();
+        try { saveSyncedCache('sales_base', salesData); } catch (_) {}
       }
 
       if (cachedSales && cachedSales.data && Array.isArray(cachedSales.data.transactions) && cachedSales.data.transactions.length > 0) {
@@ -8181,17 +8201,23 @@
       }
 
       // 3. DISMISS LOADING OVERLAY IMMEDIATELY (User sees content instantly)
-      if (globalLoading) {
-        globalLoading.style.opacity = '0';
-        setTimeout(() => {
-          globalLoading.style.display = 'none';
-        }, 120);
-      }
+      hideOverlay();
 
-      // 4. In the background (non-blocking), revalidate with live Google Sheets immediately
-      setTimeout(() => {
+      // 4. Load secondary datasets & revalidate with Neon DB in the background (non-blocking)
+      setTimeout(async () => {
+        try {
+          const [resSpm] = await Promise.all([
+            SPM_DATA_CACHE ? Promise.resolve(null) : fetchWithTimeout('data/spm_activity_data.json?v=20261211', 5000),
+            loadTargetModelData().catch(() => null),
+            loadOneAccountData().catch(() => null),
+            loadFokusModelData().catch(() => null)
+          ]);
+          if (resSpm && resSpm.ok) {
+            SPM_DATA_CACHE = await resSpm.json();
+          }
+        } catch (_) {}
         window.syncDealerSpreadsheet(false);
-      }, 250);
+      }, 150);
 
       // 5. Periodic auto-sync every 60 seconds (silent background refresh)
       setInterval(() => {
