@@ -170,6 +170,8 @@
   let tx2026 = [];
   let txHist = [];
   let summary2026 = null;
+  let targetModelData = null;
+  let modelSpvView = 'SYNC'; // 'SYNC' (follows top filter), 'ALL', 'FERYANTO', 'ALVIN', 'RIVA'
   let customIssuesStore = loadLocalIssues();
   let isLoaded = false;
 
@@ -660,6 +662,143 @@
         }).join('');
       }
     }
+
+    // Table 5: Target vs Actual per Model (Cabang & Per SPV Ryan, Alvin, Riva)
+    renderModelTable(yearFilter, monthFilter, spvFilter);
+  }
+
+  function mapTxModelToTargetKey(r) {
+    const all = `${r.Model1 || r.model || ''} ${r.Model2 || ''} ${r.Model3 || ''}`.toUpperCase();
+    if (all.includes('AGYA')) return all.includes('GR') ? 'AGYA GR-S' : 'AGYA';
+    if (all.includes('ALPHARD')) return (all.includes('HYBRID') || all.includes('HEV') || all.includes('HV')) ? 'Alphard Hybrid' : 'ALPHARD';
+    if (all.includes('AVANZA')) return 'AVANZA NEW';
+    if (all.includes('CALYA')) return 'CALYA';
+    if (all.includes('FORTUNER')) return all.includes('4X4') ? 'FORTUNER 4X4' : 'FORTUNER 4X2';
+    if (all.includes('HIACE')) return all.includes('PREMIO') ? 'HIACE PREMIO' : 'HIACE';
+    if (all.includes('RANGGA')) return 'HILUX RANGGA';
+    if (all.includes('HILUX')) return 'HILUX D-CAB';
+    if (all.includes('ZENIX')) return (all.includes('HYBRID') || all.includes('HEV') || all.includes('HV')) ? 'Innova Zenix Hybrid' : 'Innova Zenix';
+    if (all.includes('INNOVA') || all.includes('REBORN')) return 'INNOVA';
+    if (all.includes('LANDCRUISER') || all.includes('LAND CRUISER')) return 'LANDCRUISER 300';
+    if (all.includes('RAIZE')) return 'RAIZE';
+    if (all.includes('RUSH')) return 'RUSH';
+    if (all.includes('VELLFIRE')) return 'Vellfire Hybrid';
+    if (all.includes('VELOZ')) return 'VELOZ HV';
+    if (all.includes('YARIS CROSS')) return (all.includes('HYBRID') || all.includes('HEV')) ? 'YARIS CROSS HYBRID' : 'YARIS CROSS GAS';
+    if (all.includes('YARIS')) return 'YARIS';
+    return String(r.Model1 || r.model || 'LAINNYA').trim().toUpperCase();
+  }
+
+  function renderModelTable(yearFilter, monthFilter, topSpvFilter) {
+    const tbody = document.getElementById('tbody-tgt-models');
+    if (!tbody || !targetModelData) return;
+
+    const effSpv = modelSpvView === 'SYNC' ? topSpvFilter : modelSpvView;
+    const targetYear = yearFilter === 'ALL' ? '2026' : yearFilter;
+    const rows = getRowsForYear(targetYear);
+    const hasDec = targetYear === '2026' && rows.some(r => normMonth(r.Month || r.month) === 'Dec');
+    const modelSearch = ((document.getElementById('tgt-model-search') || {}).value || '').trim().toLowerCase();
+
+    // Update quick pill states & sheet link
+    document.querySelectorAll('.tgt-model-spv-pill').forEach(btn => {
+      const val = btn.getAttribute('data-spv');
+      const isActive = (modelSpvView === 'SYNC' && val === topSpvFilter) || (modelSpvView !== 'SYNC' && val === modelSpvView);
+      btn.style.background = isActive ? '#0f172a' : '#f8fafc';
+      btn.style.color = isActive ? '#ffffff' : '#475569';
+      btn.style.borderColor = isActive ? '#0f172a' : '#cbd5e1';
+    });
+
+    const sheetLink = document.getElementById('tgt-model-sheet-link');
+    if (sheetLink) {
+      const gids = { FERYANTO: '1625655616', ALVIN: '196756535', RIVA: '349386653' };
+      const gid = gids[effSpv] || '162597759';
+      sheetLink.href = `https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=${gid}`;
+    }
+
+    const monthKeyMap = { Jan: 'jan', Feb: 'feb', Mar: 'mar', Apr: 'apr', May: 'mei', Jun: 'jun', Jul: 'jul', Aug: 'agu', Sep: 'sep', Oct: 'okt', Nov: 'nov', Dec: 'des' };
+    const spvNode = (effSpv !== 'ALL' && effSpv !== 'ADRIAN') ? targetModelData.spvs?.[effSpv] : null;
+    const sourceModels = spvNode?.models || targetModelData.models || {};
+
+    const actualByModel = {};
+    rows.forEach(r => {
+      const spvCode = normSpv(r.spv || r.Supervisor);
+      if (effSpv !== 'ALL' && spvCode !== effSpv) return;
+      const m = normMonth(r.Month || r.month);
+      if (monthFilter !== 'ALL' && m !== monthFilter) return;
+      const key = mapTxModelToTargetKey(r);
+      actualByModel[key] = (actualByModel[key] || 0) + 1;
+    });
+
+    const allModelKeys = new Set([
+      ...Object.keys(sourceModels).filter(k => !k.endsWith('_COMBINED')),
+      ...Object.keys(actualByModel)
+    ]);
+
+    const yearScale = targetYear === '2024' ? (500 / 863) : (targetYear === '2025' ? (610 / 863) : 1);
+    let modelRows = [...allModelKeys].map(k => {
+      const mObj = sourceModels[k];
+      let tgt = 0;
+      if (mObj) {
+        if (monthFilter !== 'ALL') {
+          tgt = Number(mObj.monthly?.[monthKeyMap[monthFilter]] || 0);
+        } else if (targetYear === '2026') {
+          tgt = hasDec ? Number(mObj.fullYear || 0) : Number(mObj.ytd11 || 0);
+        } else {
+          tgt = Math.round(Number(mObj.fullYear || 0) * yearScale);
+        }
+      }
+      const act = actualByModel[k] || 0;
+      return { model: k, target: tgt, actual: act };
+    }).filter(x => x.target > 0 || x.actual > 0);
+
+    if (modelSearch) {
+      modelRows = modelRows.filter(x => x.model.toLowerCase().includes(modelSearch));
+    }
+
+    modelRows.sort((a, b) => (b.actual - a.actual) || (b.target - a.target));
+
+    const lbl = document.getElementById('tgt-model-scope-lbl');
+    if (lbl) {
+      const spvTxt = effSpv === 'ALL' ? 'Cabang (Semua SPV)' : `Tim ${spvLabel(effSpv)}`;
+      const mTxt = monthFilter === 'ALL' ? (targetYear === '2026' ? `YTD (${hasDec ? 12 : 11} Bulan)` : 'Full Year') : FULL_MONTHS[MONTHS.indexOf(monthFilter)];
+      lbl.textContent = `${spvTxt} • Tahun ${targetYear} • ${mTxt} • ${modelRows.length} Model`;
+    }
+
+    if (modelRows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:#64748b;">Tidak ada data target/aktual model pada filter ini.</td></tr>';
+      return;
+    }
+
+    const totTgt = modelRows.reduce((a, r) => a + r.target, 0);
+    const totAct = modelRows.reduce((a, r) => a + r.actual, 0);
+    const totGap = totAct - totTgt;
+    const totPct = totTgt > 0 ? ((totAct / totTgt) * 100).toFixed(1) : (totAct > 0 ? '100.0' : '0.0');
+
+    tbody.innerHTML = modelRows.map((r, i) => {
+      const gap = r.actual - r.target;
+      const pct = r.target > 0 ? ((r.actual / r.target) * 100).toFixed(1) : (r.actual > 0 ? '100.0' : '0.0');
+      return `
+        <tr style="${i % 2 === 1 ? 'background:#f8fafc;' : ''}">
+          <td style="text-align:center; color:#64748b;">${i + 1}</td>
+          <td style="font-weight:800; color:#0f172a;">${esc(r.model)}</td>
+          <td class="numeric" style="font-weight:700; color:#475569;">${r.target} Unit</td>
+          <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.actual} Unit</td>
+          <td class="numeric" style="font-weight:700; color:${gap >= 0 ? '#15803d' : '#dc2626'};">${gap >= 0 ? '+' : ''}${gap}</td>
+          <td class="numeric" style="font-weight:800;">${pct}%</td>
+          <td style="text-align:center;">${statusBadge(r.actual, r.target, false)}</td>
+        </tr>
+      `;
+    }).join('') + `
+      <tr style="background:#f1f5f9; font-weight:800; border-top:2px solid #94a3b8;">
+        <td style="text-align:center;">-</td>
+        <td style="color:#0f172a;">Total Keseluruhan</td>
+        <td class="numeric">${totTgt.toLocaleString('id-ID')} Unit</td>
+        <td class="numeric" style="color:#1d4ed8;">${totAct.toLocaleString('id-ID')} Unit</td>
+        <td class="numeric" style="color:${totGap >= 0 ? '#15803d' : '#dc2626'};">${totGap >= 0 ? '+' : ''}${totGap.toLocaleString('id-ID')}</td>
+        <td class="numeric">${totPct}%</td>
+        <td style="text-align:center;">${statusBadge(totAct, totTgt, false)}</td>
+      </tr>
+    `;
   }
 
   function ensureIssueModal() {
@@ -806,14 +945,16 @@
       return;
     }
     try {
-      const [r26, rHist, rSum26] = await Promise.all([
+      const [r26, rHist, rSum26, rModel] = await Promise.all([
         fetch('data/sales_transactions.json').then(r => r.ok ? r.json() : []),
         fetch('data/sales_historical_2024_2025.json').then(r => r.ok ? r.json() : []),
-        fetch('data/summary_2026.json').then(r => r.ok ? r.json() : null)
+        fetch('data/summary_2026.json').then(r => r.ok ? r.json() : null),
+        fetch('data/target_per_model.json').then(r => r.ok ? r.json() : null)
       ]);
       tx2026 = Array.isArray(r26) ? r26 : [];
       txHist = Array.isArray(rHist) ? rHist : [];
       summary2026 = rSum26;
+      targetModelData = rModel;
       isLoaded = true;
       render();
       syncIssuesFromServer();
@@ -839,10 +980,23 @@
   function bindEvents() {
     ['tgt-filter-year', 'tgt-filter-spv', 'tgt-filter-month'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener('change', render);
+      if (el) el.addEventListener('change', () => {
+        if (id === 'tgt-filter-spv') modelSpvView = 'SYNC';
+        render();
+      });
     });
     const sEl = document.getElementById('tgt-sales-search');
     if (sEl) sEl.addEventListener('input', render);
+
+    const mEl = document.getElementById('tgt-model-search');
+    if (mEl) mEl.addEventListener('input', render);
+
+    document.querySelectorAll('.tgt-model-spv-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modelSpvView = btn.getAttribute('data-spv') || 'ALL';
+        render();
+      });
+    });
 
     const addBtn = document.getElementById('btn-tgt-add-issue');
     if (addBtn) {

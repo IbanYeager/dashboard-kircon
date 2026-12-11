@@ -2223,6 +2223,51 @@
           </div>
         </div>
       </div>
+
+      <!-- Table 5: Target vs Aktual per Model (Cabang & Per SPV Ryan, Alvin, Riva) -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-top: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+              <i class="fa-solid fa-car-side" style="color: #2563eb; margin-right: 6px;"></i>
+              Target vs Aktual per Model (Cabang &amp; SPV Ryan, Alvin, Riva)
+            </h3>
+            <p id="tgt-model-scope-lbl" style="margin: 2px 0 0; font-size: 11.5px; color: #64748b;"></p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+            <button type="button" class="tgt-model-spv-pill" data-spv="ALL"
+              style="padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; font-size: 11.5px; font-weight: 700; cursor: pointer;">Semua (Cabang)</button>
+            <button type="button" class="tgt-model-spv-pill" data-spv="FERYANTO"
+              style="padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; font-size: 11.5px; font-weight: 700; cursor: pointer;">SPV Ryan</button>
+            <button type="button" class="tgt-model-spv-pill" data-spv="ALVIN"
+              style="padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; font-size: 11.5px; font-weight: 700; cursor: pointer;">SPV Alvin</button>
+            <button type="button" class="tgt-model-spv-pill" data-spv="RIVA"
+              style="padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; font-size: 11.5px; font-weight: 700; cursor: pointer;">SPV Riva</button>
+            <input type="text" id="tgt-model-search" placeholder="Cari model..."
+              style="padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; width: 145px;">
+            <a id="tgt-model-sheet-link" href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=162597759"
+              target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" style="padding: 5px 10px; font-size: 11.5px;">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Sheet Target SPV
+            </a>
+          </div>
+        </div>
+        <div class="table-scroller" style="overflow-x: auto; max-height: 480px;">
+          <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+            <thead>
+              <tr>
+                <th style="width: 45px; text-align: center;">No</th>
+                <th>Model Kendaraan</th>
+                <th class="numeric">Target</th>
+                <th class="numeric">Aktual</th>
+                <th class="numeric">Gap</th>
+                <th class="numeric">% Achv</th>
+                <th style="text-align: center;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-tgt-models"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
 
@@ -6764,7 +6809,7 @@
   <script src="assets/js/prospect.js?v=20261202_dyn_sync_v1"></script>
   <script src="assets/js/summary_foa.js?v=20261211_779_v1"></script>
   <script src="assets/js/sumber_prospek.js?v=20261210_v1"></script>
-  <script src="assets/js/target_monitoring.js?v=20261211_v12_spv_sync"></script>
+  <script src="assets/js/target_monitoring.js?v=20261211_v13_models"></script>
   <script src="assets/js/districts_monthly_chart.js?v=20261210_target_v2"></script>
   <script src="assets/js/spk_outstanding.js?v=20261124_spk_v1"></script>
   <script src="assets/js/tbp_kontes.js?v=20261210_polreg_comp"></script>
