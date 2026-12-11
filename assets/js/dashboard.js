@@ -952,10 +952,6 @@
       if (typeof window.initSpkOutstandingTab === 'function') {
         window.initSpkOutstandingTab();
       }
-    } else if (targetId === 'pane-controlling') {
-      if (typeof window.initControllingTab === 'function') {
-        window.initControllingTab();
-      }
     }
   }
 

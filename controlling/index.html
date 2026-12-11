@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tunas Toyota Kiaracondong — Controlling Harian &amp; Mingguan Sales</title>
+  <link rel="icon" type="image/png" href="../favicon.png?v=20261202">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261130_tbp_dist_v2">
+  <link rel="stylesheet" href="../assets/css/spm.css?v=20261123_sheet_buttons_v2">
+  <style>
+    .portal-pill-tab.active.controlling {
+      background: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+    }
+    .portal-pill-tab.active.controlling svg { stroke: #ffffff; }
+  </style>
+</head>
+
+<body>
+  <!-- Main Navbar -->
+  <header class="main-navbar" role="banner">
+    <div class="navbar-inner">
+      <div class="brand-corporate-cluster">
+        <a href="../" class="brand-logo-link" title="Dashboard Tunas Toyota Kiaracondong">
+          <img src="../assets/img/tunas_toyota_official.png" alt="Tunas Toyota Official Logo" class="brand-official-logo">
+        </a>
+        <div class="brand-separator-line" aria-hidden="true"></div>
+        <div class="branch-meta-block">
+          <div class="branch-title-row">
+            <h1 class="branch-name-title">DEALER KIARACONDONG</h1>
+            <span class="branch-code-badge" title="Kode Cabang Resmi TAM">BRANCH #146</span>
+            <span class="branch-code-badge" style="background: #eef2ff; color: #1e3a8a; border-color: #c7d2fe;">Kepala Cabang: Dendi Holius</span>
+          </div>
+          <span class="branch-subtext">Controlling Harian &amp; Mingguan Sales &bull; Sinkronisasi 2 Arah Google Spreadsheet</span>
+        </div>
+      </div>
+
+      <div class="navbar-right-controls">
+        <div class="source-status-badge">
+          <span class="pulse-dot"></span>
+          <span id="ctrl-navbar-status">Controlling Sales 2-Way Sync</span>
+        </div>
+        <a href="https://docs.google.com/spreadsheets/d/1mYMEPVXSJidgDAf7no-k5Nm-yMwhDtLwiWCgKIk88UA/edit?gid=0#gid=0" target="_blank" class="btn-sheet-link" title="Buka Google Spreadsheet Controlling">
+          <i class="fa-solid fa-table" style="color: #16a34a;"></i>
+          <span>Google Sheet Controlling</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Portal Switcher Bar -->
+  <nav class="portal-subnav-bar" aria-label="Pilih Dashboard Utama Cabang">
+    <div class="portal-subnav-container">
+      <div class="portal-subnav-meta">
+        <span class="portal-subnav-badge">INTEGRATED BRANCH PORTAL</span>
+        <span class="portal-subnav-title">Pilih Unit Dashboard:</span>
+      </div>
+      <div class="portal-subnav-actions">
+        <a href="../" class="portal-pill-tab dealer" title="Dashboard Sales">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>SALES</span>
+        </a>
+        <a href="../bengkel/" class="portal-pill-tab bengkel" title="Dashboard Bengkel (Aftersales)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+          <span>AFTERSALES</span>
+        </a>
+        <a href="../finance/" class="portal-pill-tab finance" title="Dashboard Finance">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span>FINANCE</span>
+        </a>
+        <a href="../cr/" class="portal-pill-tab cr" title="Dashboard Customer Relations">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>CR</span>
+        </a>
+        <a href="../oc/" class="portal-pill-tab oc" title="Dashboard Outlet Classification">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="12" cy="8" r="7"></circle>
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+          </svg>
+          <span>OC</span>
+        </a>
+        <a href="./" class="portal-pill-tab active controlling" title="Dashboard Controlling Harian &amp; Mingguan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>CONTROLLING</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="workspace-wrapper" style="padding-top: 20px;">
+    <!-- Header & Sync Toolbar -->
+    <div style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; border-radius: 14px; padding: 18px 22px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 2px 8px rgba(37,99,235,0.06);">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 12px rgba(13,148,136,0.28);">
+          <i class="fa-solid fa-arrows-rotate"></i>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 9px; flex-wrap: wrap;">
+            <h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #0f172a;">Controlling Harian &amp; Mingguan Sales</h2>
+            <span id="ctrl-sync-badge" style="display: inline-flex; align-items: center; gap: 5px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;">
+              Memuat...
+            </span>
+          </div>
+          <p id="ctrl-sync-subtitle" style="margin: 4px 0 0; font-size: 12px; color: #475569;">
+            Sinkronisasi 2 arah antara Dashboard &amp; Google Spreadsheet Controlling Cabang
+          </p>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" id="ctrl-btn-sync" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 12px; font-weight: 700; cursor: pointer;">
+          <i class="fa-solid fa-rotate"></i> Sync Sekarang
+        </button>
+        <button type="button" id="ctrl-btn-setup" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid #0d9488; background: #0d9488; color: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer;">
+          <i class="fa-solid fa-plug"></i> Setup Sync 2 Arah
+        </button>
+        <a href="https://docs.google.com/spreadsheets/d/1mYMEPVXSJidgDAf7no-k5Nm-yMwhDtLwiWCgKIk88UA/edit?gid=0#gid=0" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid #16a34a; background: #f0fdf4; color: #15803d; font-size: 12px; font-weight: 700; text-decoration: none;">
+          <i class="fa-solid fa-table"></i> Buka Spreadsheet
+        </a>
+      </div>
+    </div>
+
+    <!-- Setup Panel (collapsible) -->
+    <div id="ctrl-setup-panel" style="display: none; background: #ffffff; border: 1px solid #99f6e4; border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(13,148,136,0.08);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a;">Hubungkan Sinkronisasi 2 Arah (Google Apps Script)</h3>
+        <button type="button" id="ctrl-btn-close-setup" style="background: none; border: none; font-size: 18px; cursor: pointer; color: #64748b;">&times;</button>
+      </div>
+      <ol style="margin: 0 0 12px 18px; padding: 0; font-size: 12px; color: #334155; line-height: 1.65;">
+        <li>Buka Google Sheet Controlling Anda, lalu klik menu <strong>Extensions &rarr; Apps Script</strong>.</li>
+        <li>Paste kode dari file <code>scripts/controlling_apps_script.gs</code> di repo ini, lalu klik <strong>Save</strong>.</li>
+        <li>Klik <strong>Deploy &rarr; New deployment &rarr; Web app</strong> (Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>).</li>
+        <li>Salin <strong>Web App URL</strong> (<code>https://script.google.com/macros/s/.../exec</code>) dan tempel di bawah ini:</li>
+      </ol>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <input type="url" id="ctrl-apps-script-input" placeholder="https://script.google.com/macros/s/.../exec" style="flex: 1; min-width: 260px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px;">
+        <button type="button" id="ctrl-btn-save-url" style="padding: 8px 16px; border-radius: 8px; border: none; background: #0f766e; color: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer;">
+          Simpan &amp; Hubungkan
+        </button>
+      </div>
+      <div id="ctrl-setup-msg" style="margin-top: 8px; font-size: 12px; font-weight: 600;"></div>
+    </div>
+
+    <!-- KPI Summary Cards -->
+    <div class="kpi-grid" style="margin-bottom: 18px;">
+      <div class="kpi-card">
+        <div class="kpi-header"><span class="kpi-label">Cabang Desember 2026</span><span class="tag-badge blue">CABANG</span></div>
+        <div class="kpi-value" id="ctrl-kpi-cabang-act">0 <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ 84 Unit</span></div>
+        <div class="kpi-description" id="ctrl-kpi-cabang-desc">Achievement: 0% &bull; Gap: -84 Unit</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header"><span class="kpi-label">Team Feryanto (Des)</span><span class="tag-badge blue">FERYANTO</span></div>
+        <div class="kpi-value" id="ctrl-kpi-fer-act">0 <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ 44 Unit</span></div>
+        <div class="kpi-description" id="ctrl-kpi-fer-desc">Achievement: 0% &bull; Gap: -44 Unit</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header"><span class="kpi-label">Team Alvin (Des)</span><span class="tag-badge green">ALVIN</span></div>
+        <div class="kpi-value" id="ctrl-kpi-alv-act">0 <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ 40 Unit</span></div>
+        <div class="kpi-description" id="ctrl-kpi-alv-desc">Achievement: 0% &bull; Gap: -40 Unit</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header"><span class="kpi-label">Status Sinkronisasi</span><span class="tag-badge amber" id="ctrl-kpi-mode-badge">LIVE</span></div>
+        <div class="kpi-value" id="ctrl-kpi-last-sync" style="font-size: 16px;">-</div>
+        <div class="kpi-description" id="ctrl-kpi-sync-desc">Edit angka langsung tersimpan ke Sheet</div>
+      </div>
+    </div>
+
+    <!-- Sub-View Switcher & Sheet Tabs -->
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+      <div id="ctrl-sheet-tabs" style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <button type="button" class="ctrl-subtab-btn active" data-view="cabang" style="padding: 7px 14px; border-radius: 8px; border: 1px solid #0f766e; background: #0f766e; color: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer;">
+          Controlling Cabang &amp; Tim (Des)
+        </button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <input type="text" id="ctrl-search-model" placeholder="Cari model / data..." style="padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; width: 200px;">
+        <label style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #475569; cursor: pointer;">
+          <input type="checkbox" id="ctrl-only-target"> Hanya model bertarget
+        </label>
+      </div>
+    </div>
+
+    <!-- Main Controlling Table Container -->
+    <div id="ctrl-content-area" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(15,23,42,0.04);">
+      <div style="padding: 28px; text-align: center; color: #64748b; font-size: 13px;">Memuat data controlling...</div>
+    </div>
+  </main>
+
+  <script src="../assets/js/controlling.js?v=20261211_v2"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof window.initControllingTab === 'function') {
+        window.initControllingTab();
+      }
+    });
+  </script>
+</body>
+
+</html>
