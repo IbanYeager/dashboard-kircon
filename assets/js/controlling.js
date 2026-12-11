@@ -231,6 +231,60 @@
     });
   }
 
+  function computeAutoDerivedUpdates(sh, rowIdx, colIdx) {
+    const extraUpdates = [];
+    if (!sh || !Array.isArray(sh.values)) return extraUpdates;
+    const values = sh.values;
+    const formulas = Array.isArray(sh.formulas) ? sh.formulas : [];
+    const rowArr = values[rowIdx];
+    if (!rowArr) return extraUpdates;
+
+    // 1. Find header row(s) with TGT / AKT / GAP triplets (e.g. TGT SPK, AKT SPK, GAP, TGT DO, AKT DO, GAP)
+    for (let hr = 0; hr < Math.min(10, values.length); hr++) {
+      const hRow = values[hr] || [];
+      for (let c = 0; c < hRow.length - 2; c++) {
+        const h0 = String(hRow[c] || '').toUpperCase().trim();
+        const h1 = String(hRow[c + 1] || '').toUpperCase().trim();
+        const h2 = String(hRow[c + 2] || '').toUpperCase().trim();
+        const isTriplet = (h0.includes('TGT') || h0.includes('TARGET')) &&
+                          (h1.includes('AKT') || h1.includes('ACTUAL')) &&
+                          h2.includes('GAP');
+        if (!isTriplet) continue;
+        if (rowIdx <= hr) continue;
+        if (colIdx !== c && colIdx !== c + 1) continue;
+
+        const tgt = toNum(rowArr[c]);
+        const akt = toNum(rowArr[c + 1]);
+        const gap = akt - tgt;
+        rowArr[c + 2] = String(gap);
+        const isGapFormula = Boolean(formulas[rowIdx] && formulas[rowIdx][c + 2]);
+        if (!isGapFormula) {
+          extraUpdates.push({ row: rowIdx + 1, col: c + 3, value: gap });
+        }
+      }
+    }
+
+    // 2. Auto-update any "Grand Total" / "Total" row in the same column if it's not a formula
+    for (let r = rowIdx + 1; r < values.length; r++) {
+      const rArr = values[r] || [];
+      const rowText = rArr.slice(0, Math.max(1, colIdx)).map(x => String(x || '').toUpperCase()).join(' ');
+      if (/\bGRAND TOTAL\b/.test(rowText)) {
+        let sum = 0;
+        for (let sr = 4; sr < r; sr++) {
+          sum += toNum((values[sr] || [])[colIdx]);
+        }
+        rArr[colIdx] = String(sum);
+        const isTotFormula = Boolean(formulas[r] && formulas[r][colIdx]);
+        if (!isTotFormula) {
+          extraUpdates.push({ row: r + 1, col: colIdx + 1, value: sum });
+        }
+        break;
+      }
+    }
+
+    return extraUpdates;
+  }
+
   async function pushCellUpdate(sheetName, row, col, value, inputEl) {
     const statusDot = inputEl ? inputEl.parentElement.querySelector('.ctrl-save-dot') : null;
     if (statusDot) {
@@ -238,18 +292,22 @@
       statusDot.style.color = '#d97706';
     }
 
+    const sh = state.sheets.find(s => s.name === sheetName);
+    if (sh && sh.values && sh.values[row - 1]) {
+      sh.values[row - 1][col - 1] = String(value);
+    }
+    const extraUpdates = computeAutoDerivedUpdates(sh, row - 1, col - 1);
+    const allUpdates = [{ row, col, value }, ...extraUpdates];
+
     try {
+      const payload = allUpdates.length > 1
+        ? { action: 'batchUpdate', sheetName, updates: allUpdates, appsScriptUrl: getSavedScriptUrl() }
+        : { action: 'updateCell', sheetName, row, col, value, appsScriptUrl: getSavedScriptUrl() };
+
       const res = await fetch('/api/controlling-data', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'updateCell',
-          sheetName,
-          row,
-          col,
-          value,
-          appsScriptUrl: getSavedScriptUrl()
-        })
+        body: JSON.stringify(payload)
       });
       const json = await res.json();
       if (!json.ok) {
@@ -266,15 +324,19 @@
         return false;
       }
 
-      // Update local state cache so KPI recalculates immediately
-      const sh = state.sheets.find(s => s.name === sheetName);
-      if (sh && sh.values && sh.values[row - 1]) {
-        sh.values[row - 1][col - 1] = String(value);
+      // If Apps Script returned recalculated sheet values & formulas, apply them!
+      if (sh && Array.isArray(json.values) && json.values.length > 0) {
+        sh.values = json.values;
+        if (Array.isArray(json.formulas)) sh.formulas = json.formulas;
       }
+
       state.syncedAt = json.syncedAt || new Date().toISOString();
       updateStatusUI();
       if (state.activeView === 'cabang') {
         updateKpiCards(parseCabangSheet(getCabangSheet()));
+      } else {
+        // Re-render raw sheet view so GAP & totals update immediately on screen
+        renderContent();
       }
       if (statusDot) {
         statusDot.textContent = '✓';
