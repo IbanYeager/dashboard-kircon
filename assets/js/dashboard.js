@@ -6249,12 +6249,41 @@
         oneAccountData = cached.data;
         return oneAccountData;
       }
+      // Fast-path: load static JSON immediately so initDashboard() never blocks on cold API
+      try {
+        const resLocal = await fetch('data/one_account_data.json?v=20261211');
+        if (resLocal.ok) {
+          oneAccountData = await resLocal.json();
+          // Background refresh from Neon DB API
+          setTimeout(async () => {
+            try {
+              const ctrl = new AbortController();
+              const tid = setTimeout(() => ctrl.abort(), 8000);
+              const res = await fetch('/api/one-account?t=' + Date.now(), { cache: 'no-store', signal: ctrl.signal });
+              clearTimeout(tid);
+              if (res.ok) {
+                const fresh = await res.json();
+                if (fresh) {
+                  oneAccountData = fresh;
+                  saveSyncedCache('one_account', oneAccountData);
+                }
+              }
+            } catch (e) {}
+          }, 400);
+          return oneAccountData;
+        }
+      } catch (e2) {
+        console.warn('Gagal memuat fallback data/one_account_data.json:', e2.message);
+      }
     }
-    
-    // First try the dynamic serverless endpoint /api/one-account (Neon DB snapshot or live Google Sheet)
+
+    // Force refresh or static fallback unavailable: query /api/one-account with timeout
     try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), forceRefresh ? 15000 : 8000);
       const url = '/api/one-account' + (forceRefresh ? '?refresh=1&t=' + Date.now() : '?t=' + Date.now());
-      const res = await fetch(url, { cache: 'no-store' });
+      const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(tid);
       if (res.ok) {
         oneAccountData = await res.json();
         saveSyncedCache('one_account', oneAccountData);
@@ -6262,17 +6291,6 @@
       }
     } catch (e) {
       console.warn('API /api/one-account tidak tersedia, gunakan fallback lokal:', e.message);
-    }
-
-    // Fallback to static JSON file
-    try {
-      const resLocal = await fetch('data/one_account_data.json?v=' + Date.now());
-      if (resLocal.ok) {
-        oneAccountData = await resLocal.json();
-        return oneAccountData;
-      }
-    } catch (e2) {
-      console.warn('Gagal memuat fallback data/one_account_data.json:', e2.message);
     }
 
     return null;
@@ -6286,10 +6304,36 @@
         fokusModelData = cached.data;
         return fokusModelData;
       }
+      // Fast-path: load static JSON immediately so initDashboard() never blocks
+      try {
+        const resLocal = await fetch('data/fokus_model.json?v=20261211');
+        if (resLocal.ok) {
+          fokusModelData = await resLocal.json();
+          setTimeout(async () => {
+            try {
+              const ctrl = new AbortController();
+              const tid = setTimeout(() => ctrl.abort(), 8000);
+              const res = await fetch('/api/target-model?t=' + Date.now(), { cache: 'no-store', signal: ctrl.signal });
+              clearTimeout(tid);
+              if (res.ok) {
+                const json = await res.json();
+                if (json && json.fokus_model) {
+                  fokusModelData = json.fokus_model;
+                  saveSyncedCache('fokus_model', fokusModelData);
+                }
+              }
+            } catch (e) {}
+          }, 500);
+          return fokusModelData;
+        }
+      } catch (e2) {}
     }
     try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), forceRefresh ? 15000 : 8000);
       const url = '/api/target-model' + (forceRefresh ? '?refresh=1&t=' + Date.now() : '?t=' + Date.now());
-      const res = await fetch(url, { cache: 'no-store' });
+      const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(tid);
       if (res.ok) {
         const json = await res.json();
         if (json && json.fokus_model) {
@@ -6299,13 +6343,6 @@
         }
       }
     } catch (e) {}
-    try {
-      const resLocal = await fetch('data/fokus_model.json?v=' + Date.now());
-      if (resLocal.ok) {
-        fokusModelData = await resLocal.json();
-        return fokusModelData;
-      }
-    } catch (e2) {}
     return null;
   }
 
@@ -7495,10 +7532,42 @@
         applyTargetModelData(cached.data);
         return cached.data;
       }
+      // Fast-path: load static JSON immediately so initDashboard() never blocks on cold API
+      try {
+        const resStatic = await fetch('data/target_per_model.json?v=20261211');
+        if (resStatic.ok) {
+          const json = await resStatic.json();
+          if (json && json.topModelTargetsYtd10) {
+            applyTargetModelData(json);
+            setTimeout(async () => {
+              try {
+                const ctrl = new AbortController();
+                const tid = setTimeout(() => ctrl.abort(), 8000);
+                const res = await fetch('/api/target-model?t=' + Date.now(), { cache: 'no-store', signal: ctrl.signal });
+                clearTimeout(tid);
+                if (res.ok) {
+                  const fresh = await res.json();
+                  if (fresh && fresh.topModelTargetsYtd10) {
+                    saveSyncedCache('target_model', fresh);
+                    applyTargetModelData(fresh);
+                    if (typeof renderModelTargetsTable === 'function') renderModelTargetsTable();
+                  }
+                }
+              } catch (e) {}
+            }, 350);
+            return json;
+          }
+        }
+      } catch (e2) {
+        console.warn('Fallback static target_per_model.json failed:', e2);
+      }
     }
     try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), forceRefresh ? 15000 : 8000);
       const url = '/api/target-model' + (forceRefresh ? '?refresh=1&t=' + Date.now() : '?t=' + Date.now());
-      const res = await fetch(url, { cache: 'no-store' });
+      const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(tid);
       if (res.ok) {
         const json = await res.json();
         if (json && json.topModelTargetsYtd10) {
@@ -7508,20 +7577,7 @@
         }
       }
     } catch (e) {
-      console.warn('API /api/target-model error, fallback to static:', e);
-    }
-
-    try {
-      const resStatic = await fetch('data/target_per_model.json?v=' + Date.now());
-      if (resStatic.ok) {
-        const json = await resStatic.json();
-        if (json && json.topModelTargetsYtd10) {
-          applyTargetModelData(json);
-          return json;
-        }
-      }
-    } catch (e2) {
-      console.warn('Fallback static target_per_model.json failed:', e2);
+      console.warn('API /api/target-model error:', e);
     }
   }
 
@@ -8066,9 +8122,9 @@
       const cachedSpm = loadSyncedCache('spm_data');
 
       const [resSales, resTx, resSpm, tmResult, oaResult] = await Promise.all([
-        fetch('data/sales_data.json?v=' + Date.now()).catch(() => null),
-        (cachedSales && cachedSales.data && Array.isArray(cachedSales.data.transactions)) ? Promise.resolve(null) : fetch('data/sales_explorer_clean.json?v=' + Date.now()).catch(() => null),
-        (cachedSpm && cachedSpm.data) ? Promise.resolve(null) : fetch('data/spm_activity_data.json?v=' + Date.now()).catch(() => null),
+        fetch('data/sales_data.json?v=20261211').catch(() => null),
+        (cachedSales && cachedSales.data && Array.isArray(cachedSales.data.transactions)) ? Promise.resolve(null) : fetch('data/sales_explorer_clean.json?v=20261211').catch(() => null),
+        (cachedSpm && cachedSpm.data) ? Promise.resolve(null) : fetch('data/spm_activity_data.json?v=20261211').catch(() => null),
         loadTargetModelData().catch(() => null),
         loadOneAccountData().catch(() => null),
         loadFokusModelData().catch(() => null)
