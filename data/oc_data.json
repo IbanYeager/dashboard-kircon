@@ -3,14 +3,30 @@
     "outlet": "Tunas Toyota Kiara Condong",
     "tonesCode": "TUT001356",
     "area": "Area 2 - West Java",
-    "updatedAt": "2026-12-10T12:21:50.960Z"
+    "updatedAt": "2026-12-11T02:10:23.358Z"
   },
   "sales": {
     "2024": {
       "period": "YTM Dec 2024",
       "score": 2.25,
+      "processScore": "37.5% (3/8)",
       "level": "Practitioner (Interim Q2)",
       "essentialOk": false,
+      "requirement": "Evaluasi tahun 2024: fokus peningkatan GP Sales Ratio, MSCP, & TCO Sales Amount.",
+      "quarters": [
+        {
+          "q": "Q2 (Apr-Jun)",
+          "level": "Practitioner"
+        },
+        {
+          "q": "Q3 (Jul-Sep)",
+          "level": "-"
+        },
+        {
+          "q": "Q4 (Oct-Dec)",
+          "level": "-"
+        }
+      ],
       "monthly": [
         {
           "month": "Apr",
@@ -27,70 +43,134 @@
       ],
       "parameters": [
         {
-          "name": "NPS",
+          "name": "NPS (Net Promoter Score)",
           "actual": "97.3%",
           "target": "≥ 85%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Tingkat kepuasan & rekomendasi pelanggan pasca serah terima unit baru."
         },
         {
           "name": "Sales Performance (RS/FOA)",
           "actual": "Achieve 2 KPI",
           "target": "Achieve ≥ 2 KPI",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Pencapaian volume Retail Sales (RS) & penetrasi Focus Operational Area (FOA)."
         },
         {
-          "name": "PMA (Market Share)",
+          "name": "PMA (Market Share Area)",
           "actual": "87.4%",
           "target": "Achieve",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Pangsa pasar Toyota di wilayah Primary Market Area (PMA) cabang."
         },
         {
           "name": "GP Sales Ratio",
           "actual": "86.8% vs Target",
           "target": "≥ 100%",
           "index": 1,
-          "status": "Not Achieve"
+          "status": "Not Achieve",
+          "desc": "Rasio Gross Profit penjualan unit dibandingkan target grup/regional."
         },
         {
           "name": "MSCP",
           "actual": "41.0%",
           "target": "≥ 75%",
           "index": 1,
-          "status": "Not Achieve"
+          "status": "Not Achieve",
+          "desc": "Monthly Sales Contact Plan — kepatuhan follow up prospek & database pelanggan."
         },
         {
           "name": "Toyota Insurance Share",
           "actual": "26.8%",
           "target": "≥ 15%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Persentase unit terjual yang menggunakan asuransi kolaborasi Toyota."
         },
         {
           "name": "TCO Sales Amount",
           "actual": "Rp 415.050 / unit",
           "target": "Target by Group",
           "index": 1,
-          "status": "Not Achieve"
+          "status": "Not Achieve",
+          "desc": "Rata-rata pendapatan penjualan aksesori resmi TCO per unit kendaraan."
         },
         {
           "name": "Trade-In Ratio",
           "actual": "19.4%",
           "target": "≥ 12%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Persentase penjualan unit baru yang berasal dari transaksi tukar tambah."
+        }
+      ],
+      "processParams": [
+        {
+          "name": "Salesman Productivity",
+          "actual": "37.5%",
+          "target": "≥ 3.5 unit/sales",
+          "status": "Achieve (O)",
+          "desc": "Rata-rata produktivitas penjualan unit per wiraniaga aktif per bulan."
+        },
+        {
+          "name": "mQuote Utilization",
+          "actual": "2.10",
+          "target": "≥ 0.50",
+          "status": "Achieve (O)",
+          "desc": "Tingkat pemanfaatan aplikasi digital mQuote oleh sales saat penawaran."
+        },
+        {
+          "name": "Cert. Salesperson PRO",
+          "actual": "0%",
+          "target": "100%",
+          "status": "Not Achieve (X)",
+          "desc": "Persentase wiraniaga yang telah lulus sertifikasi Salesperson PRO."
+        },
+        {
+          "name": "Cert. Salesperson KM",
+          "actual": "100%",
+          "target": "100%",
+          "status": "Achieve (O)",
+          "desc": "Persentase wiraniaga yang memiliki sertifikasi dasar Knowledge Management."
+        },
+        {
+          "name": "Insurance Type Collaboration",
+          "actual": "Submit",
+          "target": "Submit",
+          "status": "Achieve (O)",
+          "desc": "Kepatuhan pelaporan dan kolaborasi jenis asuransi resmi Toyota."
         }
       ]
     },
     "2025": {
       "period": "YTM Dec 2025 (Final)",
       "score": 2.43,
+      "processScore": "87.5% (7/8)",
       "levelByScore": "Practitioner",
       "level": "Beginner",
       "essentialOk": false,
-      "requirement": "Need to Achieve 1 Essential Parameter (Sales Performance)",
+      "requirement": "Skor rata-rata Practitioner (2.43), namun Final Level Beginner karena 1 Essential Parameter (Sales Performance) belum tercapai.",
+      "quarters": [
+        {
+          "q": "Q1 (Jan-Mar)",
+          "level": "Practitioner"
+        },
+        {
+          "q": "Q2 (Apr-Jun)",
+          "level": "Beginner"
+        },
+        {
+          "q": "Q3 (Jul-Sep)",
+          "level": "Practitioner"
+        },
+        {
+          "q": "Q4 (Oct-Dec)",
+          "level": "Beginner"
+        }
+      ],
       "monthly": [
         {
           "month": "Jan",
@@ -143,63 +223,129 @@
       ],
       "parameters": [
         {
-          "name": "NPS",
+          "name": "NPS (Net Promoter Score)",
           "actual": "100%",
           "target": "≥ 85%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Indeks kepuasan dan kesediaan pelanggan merekomendasikan showroom cabang."
         },
         {
-          "name": "Sales Performance",
+          "name": "Sales Performance (RS/MS/FOA)",
           "actual": "1 KPI",
           "target": "Achieve ≥ 2 KPI",
           "index": 1,
-          "status": "Not Achieve"
+          "status": "Not Achieve",
+          "desc": "Parameter wajib (Essential): pencapaian minimal 2 dari 3 KPI (RS, Market Share, FOA)."
         },
         {
           "name": "GP Sales Ratio",
           "actual": "4.08%",
           "target": "Target Region",
           "index": 1,
-          "status": "Not Achieve"
+          "status": "Not Achieve",
+          "desc": "Persentase margin Gross Profit penjualan unit terhadap standar regional."
         },
         {
           "name": "MSCP",
           "actual": "53.6%",
           "target": "≥ 75%",
           "index": 2,
-          "status": "Improve"
+          "status": "Improve",
+          "desc": "Rasio kepatuhan follow up prospek & aktivitas penjualan di sistem MSCP."
         },
         {
           "name": "Collaborated Insurance Share",
           "actual": "38.8%",
           "target": "≥ 25%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Pangsa pembiayaan asuransi resmi Toyota dari total penjualan kredit & tunai."
         },
         {
           "name": "TCO Sales Revenue / Unit",
           "actual": "Rp 191.743",
           "target": "Target Group",
           "index": 2,
-          "status": "Improve"
+          "status": "Improve",
+          "desc": "Rata-rata revenue penjualan aksesori TCO per unit kendaraan yang dikirim."
         },
         {
           "name": "Trade-In Ratio",
           "actual": "17.8%",
           "target": "≥ 12%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Kontribusi transaksi tukar tambah (Trade-In) terhadap total DO cabang."
+        }
+      ],
+      "processParams": [
+        {
+          "name": "Salesman Productivity",
+          "actual": "4.14 unit/sales",
+          "target": "≥ 3.25",
+          "status": "Achieve (O)",
+          "desc": "Rata-rata unit terjual per salesman per bulan sepanjang tahun 2025."
+        },
+        {
+          "name": "mQuote Utilization",
+          "actual": "76.0%",
+          "target": "≥ 50%",
+          "status": "Achieve (O)",
+          "desc": "Rasio penggunaan aplikasi mQuote dalam pembuatan penawaran harga."
+        },
+        {
+          "name": "Cert. Salesperson PRO",
+          "actual": "100%",
+          "target": "≥ 80%",
+          "status": "Achieve (O)",
+          "desc": "Persentase tenaga penjual bersertifikasi Salesperson PRO."
+        },
+        {
+          "name": "Cert. Salesperson KM",
+          "actual": "100%",
+          "target": "100%",
+          "status": "Achieve (O)",
+          "desc": "Kelulusan sertifikasi dasar Knowledge Management wiraniaga."
+        },
+        {
+          "name": "Insurance Type Collaboration",
+          "actual": "Submit",
+          "target": "Submit",
+          "status": "Achieve (O)",
+          "desc": "Kepatuhan pengisian dan pelaporan kolaborasi asuransi cabang."
+        },
+        {
+          "name": "Outlet Facility / Standar Proses",
+          "actual": "87.5%",
+          "target": "≥ 80%",
+          "status": "Achieve (O)",
+          "desc": "Total pencapaian seluruh indikator proses operasional showroom (7 dari 8 item)."
         }
       ]
     },
     "2026": {
       "period": "YTM Oct 2026 (Interim)",
       "score": 2.57,
+      "processScore": "85.7% (6/7)",
       "levelByScore": "Practitioner",
       "level": "Practitioner",
       "essentialOk": true,
-      "requirement": "Improve GP Sales Ratio & MSCP untuk naik ke Stable (≥ 2.61)",
+      "requirement": "Parameter wajib terpenuhi; tingkatkan GP Sales Ratio & MSCP agar skor ≥ 2.61 (naik ke Stable).",
+      "quarters": [
+        {
+          "q": "Q1 (Jan-Mar)",
+          "level": "Practitioner"
+        },
+        {
+          "q": "Q2 (Apr-Jun)",
+          "level": "Beginner"
+        },
+        {
+          "q": "Q3 (Jul-Sep)",
+          "level": "Stable"
+        }
+      ],
       "monthly": [
         {
           "month": "Jan",
@@ -244,53 +390,104 @@
       ],
       "parameters": [
         {
-          "name": "NPS",
+          "name": "NPS (Net Promoter Score)",
           "actual": "100%",
           "target": "≥ 85%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Skor kepuasan pelanggan Sales cabang dari survei iCare / VSP resmi TAM."
         },
         {
-          "name": "Sales Performance",
+          "name": "Sales Performance (RS/MS/FOA)",
           "actual": "2 KPI",
           "target": "Achieve ≥ 2 KPI",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Parameter wajib (Essential): pencapaian minimal 2 KPI utama penjualan."
         },
         {
           "name": "GP Sales Ratio",
-          "actual": "0.0%",
+          "actual": "0.0% (Interim)",
           "target": "Target Region",
           "index": 1,
-          "status": "Not Achieve"
+          "status": "Not Achieve",
+          "desc": "Rasio Gross Profit penjualan unit (masih menunggu finalisasi laporan GP)."
         },
         {
           "name": "MSCP",
           "actual": "54.2%",
           "target": "≥ 75%",
           "index": 2,
-          "status": "Improve"
+          "status": "Improve",
+          "desc": "Monthly Sales Contact Plan — konsistensi follow up database & prospek sales."
         },
         {
           "name": "Collaborated Insurance Share",
           "actual": "34.8%",
           "target": "≥ 25%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Penetrasi penjualan asuransi kolaborasi Toyota pada transaksi unit."
         },
         {
           "name": "TCO Sales Revenue / Unit",
           "actual": "Rp 457.158",
           "target": "Target Group",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Rata-rata nilai penjualan aksesori resmi TCO per unit kendaraan."
         },
         {
           "name": "Trade-In Ratio",
           "actual": "13.0%",
           "target": "≥ 12%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Rasio kontribusi unit Trade-In terhadap total penjualan cabang."
+        }
+      ],
+      "processParams": [
+        {
+          "name": "Salesman Productivity",
+          "actual": "19.27 / 3.25",
+          "target": "≥ 3.25",
+          "status": "Achieve (O)",
+          "desc": "Produktivitas rata-rata penjualan unit per wiraniaga cabang."
+        },
+        {
+          "name": "mQuote Utilization",
+          "actual": "31.7%",
+          "target": "≥ 50%",
+          "status": "Not Achieve (X)",
+          "desc": "Tingkat penggunaan aplikasi mQuote oleh sales saat membuat penawaran."
+        },
+        {
+          "name": "Cert. Salesperson PRO",
+          "actual": "100%",
+          "target": "≥ 85%",
+          "status": "Achieve (O)",
+          "desc": "Persentase salesman yang memiliki sertifikasi Salesperson PRO."
+        },
+        {
+          "name": "Cert. Salesperson KM",
+          "actual": "100%",
+          "target": "100%",
+          "status": "Achieve (O)",
+          "desc": "Sertifikasi wajib Knowledge Management seluruh wiraniaga aktif."
+        },
+        {
+          "name": "Insurance Type Collaboration",
+          "actual": "Submit",
+          "target": "Submit",
+          "status": "Achieve (O)",
+          "desc": "Kepatuhan submit laporan kolaborasi tipe asuransi ke sistem."
+        },
+        {
+          "name": "Total Process Score",
+          "actual": "85.7% (6/7)",
+          "target": "≥ 80%",
+          "status": "Achieve (O)",
+          "desc": "Skor kepatuhan proses operasional showroom (6 dari 7 indikator terpenuhi)."
         }
       ]
     }
@@ -299,8 +496,16 @@
     "2024": {
       "period": "YTM Dec 2024 (LQ)",
       "score": 2.6,
+      "processScore": "92.0%",
       "level": "Practitioner",
       "essentialOk": true,
+      "requirement": "Evaluasi GR 2024: perlu peningkatan pada SSC Completion agar menembus level Stable.",
+      "quarters": [
+        {
+          "q": "Q4 / LQ 2024",
+          "level": "Practitioner"
+        }
+      ],
       "monthly": [],
       "parameters": [
         {
@@ -308,46 +513,88 @@
           "actual": "Index 3",
           "target": "≥ 85%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Customer Paid Units Serviced — pencapaian volume unit masuk servis berbayar."
         },
         {
           "name": "PS DLR Nett",
           "actual": "Index 3",
           "target": "≥ 100%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Parts Sales Dealer Nett — pencapaian penjualan suku cadang resmi bengkel."
         },
         {
           "name": "SSC Completion",
           "actual": "Index 1",
           "target": "≥ 100%",
           "index": 1,
-          "status": "Not Achieve"
+          "status": "Not Achieve",
+          "desc": "Special Service Campaign — tingkat penyelesaian unit recall/campaign resmi."
         },
         {
           "name": "1st Service T-Care Lite (LCGC)",
           "actual": "Index 3",
           "target": "≥ 91%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Tingkat kehadiran servis pertama (1.000/10.000 km) paket T-Care Lite LCGC."
         },
         {
           "name": "GP Service Ratio",
           "actual": "Index 3",
           "target": "≥ 43%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Gross Profit Service Ratio — margin keuntungan jasa servis bengkel."
+        }
+      ],
+      "processParams": [
+        {
+          "name": "NPS Process / Delivery Service",
+          "actual": "100%",
+          "target": "≥ 98%",
+          "status": "Achieve (O)",
+          "desc": "Kepatuhan proses standar pelayanan konsumen di bengkel GR."
+        },
+        {
+          "name": "Labor Utilization",
+          "actual": "96.3%",
+          "target": "≥ 90%",
+          "status": "Achieve (O)",
+          "desc": "Tingkat pemanfaatan jam kerja produktif teknisi bengkel."
+        },
+        {
+          "name": "SSC Overlook",
+          "actual": "0.0%",
+          "target": "≤ 5%",
+          "status": "Achieve (O)",
+          "desc": "Persentase unit terdampak campaign SSC yang terlewat saat servis."
+        },
+        {
+          "name": "Cert. SA & Tech GR",
+          "actual": "100%",
+          "target": "100%",
+          "status": "Achieve (O)",
+          "desc": "Sertifikasi kompetensi resmi Service Advisor (SA) dan Teknisi GR."
         }
       ]
     },
     "2025": {
       "period": "YTM Dec 2025 (Final)",
       "score": 2.92,
+      "processScore": "100%",
       "levelByScore": "Stable",
       "level": "Stable",
       "essentialOk": true,
       "tsmFir": "Certified",
-      "requirement": "Semua parameter utama & TSM FIR terpenuhi (Stable)",
+      "requirement": "Seluruh parameter utama & sertifikasi TSM FIR terpenuhi dengan predikat akhir Stable (2.92).",
+      "quarters": [
+        {
+          "q": "FY 2025 Final",
+          "level": "Stable"
+        }
+      ],
       "monthly": [
         {
           "month": "Dec (Final)",
@@ -356,106 +603,167 @@
       ],
       "parameters": [
         {
-          "name": "NPS",
+          "name": "NPS (Net Promoter Score)",
           "actual": "100%",
           "target": "≥ 85%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Indeks kepuasan dan rekomendasi pelanggan bengkel General Repair."
         },
         {
           "name": "CPUS (% Actual vs Target)",
           "actual": "109.7%",
           "target": "≥ 85%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Customer Paid Units Serviced — realisasi unit masuk bengkel dibanding target."
         },
         {
           "name": "PS DLR Nett",
           "actual": "100.6%",
           "target": "≥ 100%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Parts Sales Dealer Nett — pencapaian target penjualan sparepart cabang."
         },
         {
           "name": "SSC Completion Rate",
           "actual": "165.5%",
           "target": "≥ 100%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Rasio penyelesaian Special Service Campaign dibanding target unit."
         },
         {
           "name": "1st Service T-Care Lite (LCGC)",
           "actual": "97.7%",
           "target": "≥ 91%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Retensi servis pertama pelanggan segmen LCGC program T-Care Lite."
         },
         {
           "name": "1st Service T-Care Rate (Non LCGC)",
           "actual": "90.7%",
           "target": "≥ 91%",
           "index": 2,
-          "status": "Improve"
+          "status": "Improve",
+          "desc": "Retensi servis pertama pelanggan segmen Non-LCGC program T-Care."
         },
         {
           "name": "2nd Service T-Care Lite (LCGC)",
           "actual": "84.8%",
           "target": "≥ 81%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Retensi servis kedua pelanggan segmen LCGC program T-Care Lite."
         },
         {
           "name": "2nd Service T-Care Rate (Non LCGC)",
           "actual": "93.9%",
           "target": "≥ 91%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Retensi servis kedua pelanggan segmen Non-LCGC program T-Care."
         },
         {
           "name": "PM Rate T-Care Lite 1st–7th",
           "actual": "82.6%",
           "target": "≥ 81%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Periodic Maintenance Rate servis ke-1 s/d ke-7 untuk unit LCGC."
         },
         {
           "name": "PM Rate T-Care 1st–7th",
           "actual": "91.2%",
           "target": "≥ 91%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Periodic Maintenance Rate servis ke-1 s/d ke-7 untuk unit Non-LCGC."
         },
         {
           "name": "GP Service Ratio",
           "actual": "50.9%",
           "target": "≥ 43%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Persentase Gross Profit pendapatan jasa bengkel General Repair."
         },
         {
           "name": "GP Parts Ratio",
           "actual": "27.6%",
           "target": "≥ 27%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Persentase Gross Profit penjualan suku cadang bengkel."
         },
         {
           "name": "TSM FIR Status",
           "actual": "Certified",
           "target": "Certified",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Toyota Service Management Fix It Right — sertifikasi kualitas hasil servis."
+        }
+      ],
+      "processParams": [
+        {
+          "name": "Labor Utilization",
+          "actual": "137.2%",
+          "target": "≥ 96%",
+          "status": "Achieve (O)",
+          "desc": "Efisiensi pemanfaatan kapasitas jam kerja teknisi di stall bengkel."
+        },
+        {
+          "name": "SSC Overlook",
+          "actual": "7.7%",
+          "target": "≤ 5%",
+          "status": "Monitor",
+          "desc": "Rasio kendaraan campaign SSC yang belum dikerjakan saat kunjungan servis."
+        },
+        {
+          "name": "Cert. SA GR (PRO)",
+          "actual": "100%",
+          "target": "100%",
+          "status": "Achieve (O)",
+          "desc": "Persentase Service Advisor GR bersertifikasi tingkat PRO."
+        },
+        {
+          "name": "Cert. Tech GR (PRO)",
+          "actual": "100%",
+          "target": "100%",
+          "status": "Achieve (O)",
+          "desc": "Persentase Teknisi GR bersertifikasi tingkat PRO."
+        },
+        {
+          "name": "Outlet Certification Facility (OFC)",
+          "actual": "Pass (O)",
+          "target": "Pass (O)",
+          "status": "Achieve (O)",
+          "desc": "Kesesuaian fasilitas & peralatan bengkel sesuai standar Toyota."
         }
       ]
     },
     "2026": {
-      "period": "YTM Oct 2026 (Interim)",
-      "score": 2.3,
-      "levelByScore": "Practitioner",
-      "level": "Practitioner",
+      "period": "YTM Oct 2026 (Final)",
+      "score": 2.7,
+      "processScore": "90.0%",
+      "levelByScore": "Stable",
+      "level": "Stable",
       "essentialOk": true,
       "tsmFir": "Certified",
-      "requirement": "Improve 1st-2nd T-Care Non-LCGC, PM Rate & GP Service/Parts untuk kembali ke Stable",
+      "requirement": "Skor Final YTM Okt 2026 mencapai 2.70 (Level Stable) setelah GP Service (48.9%) & GP Parts (27.5%) masuk. Pertahankan PM Rate T-Care.",
+      "quarters": [
+        {
+          "q": "Q2 (Apr-Jun)",
+          "level": "Stable"
+        },
+        {
+          "q": "Q3 (Jul-Sep)",
+          "level": "Stable"
+        }
+      ],
       "monthly": [
         {
           "month": "Jan",
@@ -495,86 +803,141 @@
         },
         {
           "month": "Oct",
-          "level": "Practitioner"
+          "level": "Stable"
         }
       ],
       "parameters": [
         {
-          "name": "NPS",
+          "name": "NPS (Net Promoter Score)",
           "actual": "100%",
           "target": "≥ 85%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Skor kepuasan pelanggan General Repair (Final YTM Okt 2026)."
         },
         {
           "name": "CPUS (% Actual vs Target)",
           "actual": "112.6%",
           "target": "≥ 85%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Customer Paid Units Serviced — pencapaian unit servis berbayar melebihi target."
         },
         {
           "name": "PS DLR Nett",
           "actual": "106.1%",
           "target": "≥ 100%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Parts Sales Dealer Nett — realisasi penjualan sparepart terhadap target cabang."
         },
         {
           "name": "SSC Completion Rate",
           "actual": "148.8%",
           "target": "≥ 100%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Tingkat penyelesaian kampanye servis khusus (Special Service Campaign)."
         },
         {
           "name": "1st–2nd Service T-Care Lite (LCGC)",
           "actual": "91.5%",
           "target": "≥ 91%",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Retensi servis ke-1 & ke-2 unit LCGC pada program T-Care Lite."
         },
         {
           "name": "1st–2nd Service T-Care Rate (Non LCGC)",
           "actual": "89.9%",
           "target": "≥ 91%",
           "index": 2,
-          "status": "Improve"
+          "status": "Improve",
+          "desc": "Retensi servis ke-1 & ke-2 unit Non-LCGC pada program T-Care."
         },
         {
           "name": "PM Rate T-Care Lite 1st–7th",
-          "actual": "71.2%",
+          "actual": "70.6%",
           "target": "≥ 81%",
           "index": 2,
-          "status": "Improve"
+          "status": "Improve",
+          "desc": "Periodic Maintenance Rate servis ke-1 s/d ke-7 untuk unit LCGC."
         },
         {
           "name": "PM Rate T-Care 1st–7th",
-          "actual": "86.4%",
+          "actual": "85.8%",
           "target": "≥ 91%",
           "index": 2,
-          "status": "Improve"
+          "status": "Improve",
+          "desc": "Periodic Maintenance Rate servis ke-1 s/d ke-7 untuk unit Non-LCGC."
         },
         {
           "name": "GP Service Ratio",
-          "actual": "0.0%",
+          "actual": "48.9%",
           "target": "≥ 43%",
-          "index": 1,
-          "status": "Not Achieve"
+          "index": 3,
+          "status": "Achieve",
+          "desc": "Rasio Gross Profit pendapatan jasa bengkel (Final YTM Okt 2026)."
         },
         {
           "name": "GP Parts Ratio",
-          "actual": "0.0%",
+          "actual": "27.5%",
           "target": "≥ 27%",
-          "index": 1,
-          "status": "Not Achieve"
+          "index": 3,
+          "status": "Achieve",
+          "desc": "Rasio Gross Profit penjualan suku cadang bengkel (Final YTM Okt 2026)."
         },
         {
           "name": "TSM FIR Status",
           "actual": "Certified",
           "target": "Certified",
           "index": 3,
-          "status": "Achieve"
+          "status": "Achieve",
+          "desc": "Sertifikasi Toyota Service Management Fix It Right cabang aktif."
+        }
+      ],
+      "processParams": [
+        {
+          "name": "Labor Utilization",
+          "actual": "150.6%",
+          "target": "≥ 91%",
+          "status": "Achieve (O)",
+          "desc": "Rasio produktivitas pemanfaatan jam kerja teknisi bengkel GR."
+        },
+        {
+          "name": "SSC Overlook",
+          "actual": "14.5%",
+          "target": "≤ 5%",
+          "status": "Not Achieve (X)",
+          "desc": "Rasio unit campaign SSC yang terlewat saat melakukan servis di bengkel."
+        },
+        {
+          "name": "Cert. SA GR (PRO)",
+          "actual": "100%",
+          "target": "100%",
+          "status": "Achieve (O)",
+          "desc": "Kelengkapan sertifikasi Service Advisor GR level PRO."
+        },
+        {
+          "name": "Cert. Tech GR (PRO)",
+          "actual": "100%",
+          "target": "100%",
+          "status": "Achieve (O)",
+          "desc": "Kelengkapan sertifikasi Teknisi GR level PRO."
+        },
+        {
+          "name": "mTOYOTA Activation",
+          "actual": "6.7%",
+          "target": "≥ 12%",
+          "status": "Not Achieve (X)",
+          "desc": "Rasio aktivasi akun mTOYOTA pada konsumen servis bengkel GR."
+        },
+        {
+          "name": "Outlet Certification Facility (OFC)",
+          "actual": "Pass (O)",
+          "target": "Pass (O)",
+          "status": "Achieve (O)",
+          "desc": "Kelayakan fasilitas, area penerimaan, dan stall bengkel standar Toyota."
         }
       ]
     }
@@ -773,222 +1136,222 @@
     ],
     "gr2026": [
       {
+        "outlet": "Tunas Toyota Lebak",
+        "area": "Area 1 - DKI 3",
+        "code": "TUT001358",
+        "score": 3,
+        "levelByScore": "Stable",
+        "levelYtm": "Stable",
+        "tsmFir": "Certified",
+        "improve": "-"
+      },
+      {
         "outlet": "Tunas Toyota Jatinegara",
         "area": "Area 1 - DKI 3",
         "code": "TUT001086",
-        "score": 2.3,
-        "levelByScore": "Practitioner",
-        "levelYtm": "Practitioner",
+        "score": 2.7,
+        "levelByScore": "Stable",
+        "levelYtm": "Stable",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Cinere",
         "area": "Area 1 - DKI 3",
         "code": "TUT001133",
-        "score": 2.3,
-        "levelByScore": "Practitioner",
-        "levelYtm": "Practitioner",
+        "score": 2.7,
+        "levelByScore": "Stable",
+        "levelYtm": "Stable",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Cimindi",
         "area": "Area 2 - West Java",
         "code": "TUT001106",
-        "score": 2.3,
-        "levelByScore": "Practitioner",
-        "levelYtm": "Practitioner",
+        "score": 2.7,
+        "levelByScore": "Stable",
+        "levelYtm": "Stable",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Kiara Condong",
         "area": "Area 2 - West Java",
         "code": "TUT001356",
-        "score": 2.3,
-        "levelByScore": "Practitioner",
-        "levelYtm": "Practitioner",
+        "score": 2.7,
+        "levelByScore": "Stable",
+        "levelYtm": "Stable",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Bandar Jaya Lampung",
         "area": "Area 3 - Southern Sumatera",
         "code": "TUT001248",
-        "score": 2.3,
-        "levelByScore": "Practitioner",
-        "levelYtm": "Practitioner",
+        "score": 2.7,
+        "levelByScore": "Stable",
+        "levelYtm": "Stable",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Serang",
         "area": "Area 1 - DKI 3",
         "code": "TUT001186",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Cilegon",
         "area": "Area 1 - DKI 3",
         "code": "TUT001080",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Tangerang",
         "area": "Area 1 - DKI 3",
         "code": "TUT001037",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Ciputat",
         "area": "Area 1 - DKI 3",
         "code": "TUT001073",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Balaraja",
         "area": "Area 1 - DKI 3",
         "code": "TUT001327",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Radin Inten",
         "area": "Area 1 - DKI 3",
         "code": "TUT001214",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Bintaro",
         "area": "Area 1 - DKI 3",
         "code": "TUT001109",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Kebayoran Lama",
         "area": "Area 1 - DKI 3",
         "code": "TUT001082",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Mampang",
         "area": "Area 1 - DKI 3",
         "code": "TUT001074",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Pasar Minggu",
         "area": "Area 1 - DKI 3",
         "code": "TUT001099",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Pecenongan",
         "area": "Area 1 - DKI 3",
         "code": "TUT001031",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Gatot Subroto",
         "area": "Area 2 - West Java",
         "code": "TUT001137",
-        "score": 2.2,
+        "score": 2.6,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
-      },
-      {
-        "outlet": "Tunas Toyota Lebak",
-        "area": "Area 1 - DKI 3",
-        "code": "TUT001358",
-        "score": 2.2,
-        "levelByScore": "Practitioner",
-        "levelYtm": "Practitioner",
-        "tsmFir": "Certified",
-        "improve": "-"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Cipondoh",
         "area": "Area 1 - DKI 3",
         "code": "TUT001305",
-        "score": 2.1,
+        "score": 2.5,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Dewi Sartika",
         "area": "Area 1 - DKI 3",
         "code": "TUT001081",
-        "score": 2.1,
+        "score": 2.5,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Jatiwaringin",
         "area": "Area 1 - DKI 3",
         "code": "TUT001194",
-        "score": 2.1,
+        "score": 2.5,
         "levelByScore": "Practitioner",
         "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "CPUS1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "CPUS1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       },
       {
         "outlet": "Tunas Toyota Latumenten",
         "area": "Area 1 - DKI 3",
         "code": "TUT001168",
-        "score": 2,
-        "levelByScore": "Beginner",
-        "levelYtm": "Beginner",
+        "score": 2.4,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
         "tsmFir": "Certified",
         "improve": "-"
       },
@@ -996,11 +1359,11 @@
         "outlet": "Tunas Toyota Bekasi",
         "area": "Area 1 - DKI 3",
         "code": "TUT001328",
-        "score": 2,
-        "levelByScore": "Beginner",
-        "levelYtm": "Beginner",
+        "score": 2.4,
+        "levelByScore": "Practitioner",
+        "levelYtm": "Practitioner",
         "tsmFir": "Certified",
-        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)GP Service RatioGP Parts Ratio"
+        "improve": "1st-2nd Service T-care Lite Rate (LCGC)1st-2nd Service T-care Lite Rate (non LCGC)PM Rate T-Care Lite 1st-7th Service (LCGC)PM Rate T-Care 1st-7th Service (Non LCGC)"
       }
     ]
   }

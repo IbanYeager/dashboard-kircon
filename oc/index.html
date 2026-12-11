@@ -159,7 +159,7 @@
       <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
         <label style="font-size: 11.5px; font-weight: 800; color: #64748b;">TAHUN EVALUASI:</label>
         <select id="oc-filter-year" style="padding: 6px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 700; background: #ffffff;">
-          <option value="2026">2026 (YTM Okt Interim)</option>
+          <option value="2026">2026 (GR Final Okt / Sales Interim)</option>
           <option value="2025">2025 (Final YTM Des)</option>
           <option value="2024">2024 (YTM Des)</option>
         </select>
@@ -243,8 +243,9 @@
         </div>
       </div>
 
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
-        <h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 800;">REKAPITULASI HASIL OC KIARACONDONG (2024 – 2026)</h3>
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800;">REKAPITULASI HASIL OC KIARACONDONG (2024 – 2026)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 12px; color: #64748b;">Ringkasan skor Result, skor Process, Level akhir, serta syarat pencapaian dari seluruh sheet evaluasi OC.</p>
         <div class="table-scroller" style="overflow-x: auto;">
           <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
             <thead>
@@ -252,23 +253,30 @@
                 <th>Divisi</th>
                 <th style="text-align: center;">Tahun</th>
                 <th>Periode Data</th>
-                <th class="numeric">Skor Total</th>
+                <th class="numeric">Skor Result</th>
+                <th style="text-align: center;">Skor Process</th>
                 <th style="text-align: center;">Level OC</th>
-                <th>Catatan / Area Perbaikan</th>
+                <th>Keterangan &amp; Area Perbaikan</th>
               </tr>
             </thead>
             <tbody id="tbody-oc-summary"></tbody>
           </table>
         </div>
       </div>
+
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800;">RINGKASAN EVALUASI PER KUARTAL / LAST QUARTER (<span id="oc-qtr-yr-lbl">2026</span>)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 12px; color: #64748b;">Menunjukkan pencapaian level Outlet Classification pada tiap kuartal (sheet Last Quarter / Detail Q3).</p>
+        <div id="oc-quarters-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;"></div>
+      </div>
     </div>
 
     <!-- PANE 2: Parameter OC Sales -->
     <div id="oc-pane-sales" class="oc-pane" style="display: none;">
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
           <div>
-            <h3 style="margin: 0; font-size: 15px; font-weight: 800;">DETAIL PARAMETER EVALUASI OC SALES (<span id="oc-sales-yr-lbl">2026</span>)</h3>
+            <h3 style="margin: 0; font-size: 15px; font-weight: 800;">DETAIL PARAMETER RESULT OC SALES (<span id="oc-sales-yr-lbl">2026</span>)</h3>
             <p id="oc-sales-sub" style="margin: 3px 0 0; font-size: 12px; color: #64748b;"></p>
           </div>
           <span id="oc-sales-level-pill"></span>
@@ -279,6 +287,7 @@
               <tr>
                 <th style="width: 45px; text-align: center;">No</th>
                 <th>Parameter Evaluasi Sales</th>
+                <th>Keterangan (Menunjukkan Data Apa)</th>
                 <th class="numeric">Aktual</th>
                 <th class="numeric">Target</th>
                 <th style="text-align: center;">Index (1–3)</th>
@@ -289,14 +298,34 @@
           </table>
         </div>
       </div>
+
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 14.5px; font-weight: 800;">DETAIL PARAMETER PROCESS OC SALES (<span id="oc-sales-proc-yr-lbl">2026</span>)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 12px; color: #64748b;">Indikator kepatuhan proses operasional showroom dari sheet <strong>Detail Process</strong> (Produktivitas Sales, mQuote, Sertifikasi, &amp; Asuransi).</p>
+        <div class="table-scroller" style="overflow-x: auto;">
+          <table class="corporate-data-table" style="width: 100%; font-size: 12.5px;">
+            <thead>
+              <tr>
+                <th style="width: 45px; text-align: center;">No</th>
+                <th>Parameter Process Sales</th>
+                <th>Keterangan (Menunjukkan Data Apa)</th>
+                <th class="numeric">Aktual</th>
+                <th class="numeric">Target</th>
+                <th style="text-align: center;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-oc-sales-process"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
     <!-- PANE 3: Parameter OC GR -->
     <div id="oc-pane-gr" class="oc-pane" style="display: none;">
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
           <div>
-            <h3 style="margin: 0; font-size: 15px; font-weight: 800;">DETAIL PARAMETER EVALUASI OC GR (<span id="oc-gr-yr-lbl">2026</span>)</h3>
+            <h3 style="margin: 0; font-size: 15px; font-weight: 800;">DETAIL PARAMETER RESULT OC GR (<span id="oc-gr-yr-lbl">2026</span>)</h3>
             <p id="oc-gr-sub" style="margin: 3px 0 0; font-size: 12px; color: #64748b;"></p>
           </div>
           <span id="oc-gr-level-pill"></span>
@@ -307,6 +336,7 @@
               <tr>
                 <th style="width: 45px; text-align: center;">No</th>
                 <th>Parameter Evaluasi General Repair (GR)</th>
+                <th>Keterangan (Menunjukkan Data Apa)</th>
                 <th class="numeric">Aktual</th>
                 <th class="numeric">Target</th>
                 <th style="text-align: center;">Index (1–3)</th>
@@ -314,6 +344,26 @@
               </tr>
             </thead>
             <tbody id="tbody-oc-gr-params"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 14.5px; font-weight: 800;">DETAIL PARAMETER PROCESS OC GR (<span id="oc-gr-proc-yr-lbl">2026</span>)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 12px; color: #64748b;">Indikator kepatuhan proses operasional bengkel dari sheet <strong>Detail Process</strong> (Labor Utilization, SSC Overlook, Sertifikasi SA/Teknisi, mTOYOTA, &amp; Fasilitas).</p>
+        <div class="table-scroller" style="overflow-x: auto;">
+          <table class="corporate-data-table" style="width: 100%; font-size: 12.5px;">
+            <thead>
+              <tr>
+                <th style="width: 45px; text-align: center;">No</th>
+                <th>Parameter Process GR</th>
+                <th>Keterangan (Menunjukkan Data Apa)</th>
+                <th class="numeric">Aktual</th>
+                <th class="numeric">Target</th>
+                <th style="text-align: center;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-oc-gr-process"></tbody>
           </table>
         </div>
       </div>
@@ -426,8 +476,8 @@
         ['2026', '2025', '2024'].forEach(y => {
           const s = ocData.sales[y];
           const g = ocData.gr[y];
-          if (s) summaryRows.push({ div: 'OC Sales', y, period: s.period, score: s.score, lvl: s.level, note: s.requirement || '-' });
-          if (g) summaryRows.push({ div: 'OC GR', y, period: g.period, score: g.score, lvl: g.level, note: g.requirement || '-' });
+          if (s) summaryRows.push({ div: 'OC Sales', y, period: s.period, score: s.score, proc: s.processScore || '-', lvl: s.level, note: s.requirement || '-' });
+          if (g) summaryRows.push({ div: 'OC GR', y, period: g.period, score: g.score, proc: g.processScore || '-', lvl: g.level, note: g.requirement || '-' });
         });
         document.getElementById('tbody-oc-summary').innerHTML = summaryRows.map(r => `
           <tr style="${r.y === yr ? 'background:#f8fafc;' : ''}">
@@ -435,19 +485,35 @@
             <td style="text-align:center; font-weight:700;">${r.y}</td>
             <td>${esc(r.period)}</td>
             <td class="numeric" style="font-weight:800;">${r.score.toFixed(2)}</td>
+            <td style="text-align:center; font-weight:700; color:#475569;">${esc(r.proc)}</td>
             <td style="text-align:center;">${badgeHtml(r.lvl)}</td>
             <td style="font-size:11.5px; color:#475569;">${esc(r.note)}</td>
           </tr>
         `).join('');
 
+        // Quarterly Cards
+        document.getElementById('oc-qtr-yr-lbl').textContent = yr;
+        const qCards = [
+          ...(sYr.quarters || []).map(q => ({ div: 'OC Sales', q: q.q, lvl: q.level, col: '#2563eb' })),
+          ...(gYr.quarters || []).map(q => ({ div: 'OC GR', q: q.q, lvl: q.level, col: '#16a34a' }))
+        ];
+        document.getElementById('oc-quarters-grid').innerHTML = qCards.map(item => `
+          <div style="border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; background:#f8fafc;">
+            <div style="font-size:11px; font-weight:800; color:${item.col};">${item.div} &bull; ${esc(item.q)}</div>
+            <div style="margin-top:6px;">${badgeHtml(item.lvl)}</div>
+          </div>
+        `).join('');
+
         // Sales Parameters
         document.getElementById('oc-sales-yr-lbl').textContent = yr;
-        document.getElementById('oc-sales-sub').textContent = `${sYr.period} • Skor Total: ${sYr.score.toFixed(2)}`;
+        document.getElementById('oc-sales-proc-yr-lbl').textContent = yr;
+        document.getElementById('oc-sales-sub').textContent = `${sYr.period} • Skor Result: ${sYr.score.toFixed(2)} • Skor Process: ${sYr.processScore || '-'}`;
         document.getElementById('oc-sales-level-pill').innerHTML = badgeHtml(sYr.level);
         document.getElementById('tbody-oc-sales-params').innerHTML = sYr.parameters.map((p, i) => `
           <tr>
             <td style="text-align:center; color:#64748b;">${i + 1}</td>
             <td style="font-weight:700; color:#0f172a;">${esc(p.name)}</td>
+            <td style="font-size:11.5px; color:#475569; max-width:340px;">${esc(p.desc || '-')}</td>
             <td class="numeric" style="font-weight:800; color:#1d4ed8;">${esc(p.actual)}</td>
             <td class="numeric" style="color:#475569;">${esc(p.target)}</td>
             <td style="text-align:center; font-weight:800;">${p.index}</td>
@@ -455,17 +521,41 @@
           </tr>
         `).join('');
 
+        document.getElementById('tbody-oc-sales-process').innerHTML = (sYr.processParams || []).map((p, i) => `
+          <tr>
+            <td style="text-align:center; color:#64748b;">${i + 1}</td>
+            <td style="font-weight:700; color:#0f172a;">${esc(p.name)}</td>
+            <td style="font-size:11.5px; color:#475569; max-width:340px;">${esc(p.desc || '-')}</td>
+            <td class="numeric" style="font-weight:800; color:#1d4ed8;">${esc(p.actual)}</td>
+            <td class="numeric" style="color:#475569;">${esc(p.target)}</td>
+            <td style="text-align:center;">${badgeHtml(p.status)}</td>
+          </tr>
+        `).join('');
+
         // GR Parameters
         document.getElementById('oc-gr-yr-lbl').textContent = yr;
-        document.getElementById('oc-gr-sub').textContent = `${gYr.period} • Skor Total: ${gYr.score.toFixed(2)}`;
+        document.getElementById('oc-gr-proc-yr-lbl').textContent = yr;
+        document.getElementById('oc-gr-sub').textContent = `${gYr.period} • Skor Result: ${gYr.score.toFixed(2)} • Skor Process: ${gYr.processScore || '-'}`;
         document.getElementById('oc-gr-level-pill').innerHTML = badgeHtml(gYr.level);
         document.getElementById('tbody-oc-gr-params').innerHTML = gYr.parameters.map((p, i) => `
           <tr>
             <td style="text-align:center; color:#64748b;">${i + 1}</td>
             <td style="font-weight:700; color:#0f172a;">${esc(p.name)}</td>
+            <td style="font-size:11.5px; color:#475569; max-width:340px;">${esc(p.desc || '-')}</td>
             <td class="numeric" style="font-weight:800; color:#16a34a;">${esc(p.actual)}</td>
             <td class="numeric" style="color:#475569;">${esc(p.target)}</td>
             <td style="text-align:center; font-weight:800;">${p.index}</td>
+            <td style="text-align:center;">${badgeHtml(p.status)}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('tbody-oc-gr-process').innerHTML = (gYr.processParams || []).map((p, i) => `
+          <tr>
+            <td style="text-align:center; color:#64748b;">${i + 1}</td>
+            <td style="font-weight:700; color:#0f172a;">${esc(p.name)}</td>
+            <td style="font-size:11.5px; color:#475569; max-width:340px;">${esc(p.desc || '-')}</td>
+            <td class="numeric" style="font-weight:800; color:#16a34a;">${esc(p.actual)}</td>
+            <td class="numeric" style="color:#475569;">${esc(p.target)}</td>
             <td style="text-align:center;">${badgeHtml(p.status)}</td>
           </tr>
         `).join('');
@@ -568,3 +658,4 @@
 </body>
 
 </html>
+
