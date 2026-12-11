@@ -9,6 +9,7 @@
   let tiktokData = null;
   let chartMonthly = null;
   let chartShare = null;
+  let chartModels = null;
 
   function getSavedGid() {
     try { return localStorage.getItem(LS_GID_KEY) || ''; } catch (e) { return ''; }
@@ -190,7 +191,7 @@
             labels: months.map(m => m.label),
             datasets: [
               { label: 'DO Aktual TikTok', data: months.map(m => m.actual.do), backgroundColor: '#1d4ed8', borderRadius: 4 },
-              { label: 'Target DO (25/bln)', type: 'line', data: months.map(m => m.target.do), borderColor: '#dc2626', borderDash: [5, 4], borderWidth: 2, pointRadius: 2.5, fill: false }
+              { label: 'Target DO (15/bln)', type: 'line', data: months.map(m => m.target.do), borderColor: '#dc2626', borderDash: [5, 4], borderWidth: 2, pointRadius: 2.5, fill: false }
             ]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
@@ -209,6 +210,31 @@
             ]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, max: 35 } } }
+        });
+      }
+
+      const ctx3 = document.getElementById('tiktok-chart-models');
+      if (ctx3) {
+        if (chartModels) chartModels.destroy();
+        const palette = ['#2563eb', '#0d9488', '#7c3aed', '#d97706', '#16a34a', '#e11d48', '#0284c7', '#64748b'];
+        chartModels = new Chart(ctx3, {
+          type: 'bar',
+          data: {
+            labels: modelList.map(([name]) => name),
+            datasets: [{
+              label: 'Unit DO Live TikTok',
+              data: modelList.map(([, qty]) => qty),
+              backgroundColor: modelList.map((_, i) => palette[i % palette.length]),
+              borderRadius: 4
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+          }
         });
       }
     }
