@@ -185,118 +185,9 @@
   </style>
   <link rel="stylesheet" href="assets/css/olx.css?v=20261120_olx_v1">
   <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-  <link rel="stylesheet" href="assets/css/pin_lock.css?v=20261202_pin_fast_v2">
-  <script>
-    (function () {
-      try {
-        var token = localStorage.getItem('kc_dashboard_auth_token') || sessionStorage.getItem('kc_dashboard_auth_token');
-        var exp = parseInt(localStorage.getItem('kc_dashboard_auth_exp') || sessionStorage.getItem('kc_dashboard_auth_exp') || '0', 10);
-        if (!token || Date.now() > exp) {
-          document.documentElement.classList.add('kc-pin-locked');
-        } else {
-          document.documentElement.classList.add('kc-pin-preunlocked');
-        }
-      } catch (e) {
-        document.documentElement.classList.add('kc-pin-locked');
-      }
-    })();
-  </script>
 </head>
 
 <body>
-
-  <!-- High Security PIN Protection Overlay -->
-  <div id="dashboardPinOverlay">
-    <div class="pin-auth-card" id="pinAuthCard">
-      <!-- Clean Brand Identity Header -->
-      <div class="pin-brand-header">
-        <img src="assets/img/tunas_toyota_official.png" alt="Tunas Toyota Logo" class="pin-brand-logo">
-        <div class="pin-branch-sub">
-          <span>DEALER KIARACONDONG</span>
-          <span class="pin-dot-sep">•</span>
-          <span>BRANCH #146</span>
-        </div>
-      </div>
-
-      <div class="pin-title-block">
-        <h2 class="pin-card-title">Verifikasi Akses</h2>
-        <p class="pin-card-desc">Masukkan 4 digit PIN otorisasi untuk membuka dashboard</p>
-      </div>
-
-      <!-- Hidden Real Input -->
-      <input type="password" id="pinHiddenInput" class="pin-hidden-input" maxlength="8" autocomplete="off"
-        inputmode="numeric">
-
-      <!-- Minimalist PIN Dots (Apple/Banking style) -->
-      <div class="pin-dots-container" id="pinDotsContainer">
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-      </div>
-
-      <div class="pin-status-msg" id="pinStatusMsg"></div>
-
-      <!-- Circular Tactile Numpad Grid (Authentic iOS/App Style) -->
-      <div class="pin-keypad-grid">
-        <button type="button" class="pin-key-btn" data-val="1">
-          <span class="key-num">1</span>
-        </button>
-        <button type="button" class="pin-key-btn" data-val="2">
-          <span class="key-num">2</span>
-          <span class="key-sub">ABC</span>
-        </button>
-        <button type="button" class="pin-key-btn" data-val="3">
-          <span class="key-num">3</span>
-          <span class="key-sub">DEF</span>
-        </button>
-        <button type="button" class="pin-key-btn" data-val="4">
-          <span class="key-num">4</span>
-          <span class="key-sub">GHI</span>
-        </button>
-        <button type="button" class="pin-key-btn" data-val="5">
-          <span class="key-num">5</span>
-          <span class="key-sub">JKL</span>
-        </button>
-        <button type="button" class="pin-key-btn" data-val="6">
-          <span class="key-num">6</span>
-          <span class="key-sub">MNO</span>
-        </button>
-        <button type="button" class="pin-key-btn" data-val="7">
-          <span class="key-num">7</span>
-          <span class="key-sub">PQRS</span>
-        </button>
-        <button type="button" class="pin-key-btn" data-val="8">
-          <span class="key-num">8</span>
-          <span class="key-sub">TUV</span>
-        </button>
-        <button type="button" class="pin-key-btn" data-val="9">
-          <span class="key-num">9</span>
-          <span class="key-sub">WXYZ</span>
-        </button>
-        <button type="button" class="pin-key-btn action-btn clear-btn" id="btnPinClear" title="Hapus">
-          <span class="key-label">Hapus</span>
-        </button>
-        <button type="button" class="pin-key-btn" data-val="0">
-          <span class="key-num">0</span>
-        </button>
-        <button type="button" class="pin-key-btn action-btn" id="btnPinBack" title="Hapus Satu Digit">
-          <i class="fa-solid fa-delete-left"></i>
-        </button>
-      </div>
-
-      <button type="button" class="pin-submit-btn" id="pinSubmitBtn">
-        <i class="fa-solid fa-lock-open"></i> Buka Dashboard
-      </button>
-
-      <div class="pin-footer-hint">
-        <span>PT Tunas Ridean Tbk</span>
-        <span class="pin-dot-sep">•</span>
-        <span>Akses Khusus Internal</span>
-      </div>
-    </div>
-  </div>
-
 
   <!-- Loading State Overlay -->
   <div id="global-loading"
@@ -374,11 +265,6 @@
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           <span>Buka Master Spreadsheet</span>
         </a>
-
-        <button type="button" class="btn-lock-nav" id="btnLockDashboard" title="Kunci Dashboard untuk Keamanan Data">
-          <i class="fa-solid fa-lock"></i>
-          <span>Kunci</span>
-        </button>
 
       </div>
     </div>
@@ -6882,7 +6768,6 @@
   <script src="assets/js/districts_monthly_chart.js?v=20261210_target_v2"></script>
   <script src="assets/js/spk_outstanding.js?v=20261124_spk_v1"></script>
   <script src="assets/js/tbp_kontes.js?v=20261210_polreg_comp"></script>
-  <script src="assets/js/pin_lock.js?v=20261202_pin_fast_v2"></script>
 </body>
 
 </html>
