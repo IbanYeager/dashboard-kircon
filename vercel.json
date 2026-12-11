@@ -42,6 +42,10 @@
     {
       "source": "/api/spm-fleet",
       "destination": "/api/spm-data?type=fleet"
+    },
+    {
+      "source": "/api/controlling-data",
+      "destination": "/api/market-issues?__controlling=1"
     }
   ]
 }

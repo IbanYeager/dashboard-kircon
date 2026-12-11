@@ -63,6 +63,9 @@ function parseBody(req) {
 }
 
 module.exports = async (req, res) => {
+  if (String(req.url || '').includes('__controlling=1')) {
+    return require('../lib/controlling_handler')(req, res);
+  }
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
 
