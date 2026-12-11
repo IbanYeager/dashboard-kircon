@@ -19,7 +19,8 @@
 
   const MONTHLY_TARGETS_2024 = [38, 40, 42, 40, 42, 42, 42, 42, 42, 43, 43, 44]; // 500
   const MONTHLY_TARGETS_2025 = [48, 50, 48, 50, 50, 50, 52, 52, 52, 52, 53, 53]; // 610
-  const MONTHLY_TARGETS_2026_DEFAULT = [75, 79, 62, 73, 73, 68, 70, 70, 70, 70, 70, 70];
+  // Identical to MONTHLY_CABANG_TARGETS in dashboard.js (Jan-Oct=710, Jan-Nov=779, Jan-Dec=863)
+  const MONTHLY_TARGETS_2026_DEFAULT = [75, 79, 62, 73, 72, 69, 70, 72, 68, 70, 69, 84];
 
   const SPV_SHARES = {
     FERYANTO: 305 / 713,
@@ -224,10 +225,8 @@
   }
 
   function get2026MonthlyTarget(m) {
-    const tcd = window.TARGET_CABANG_DATA?.cabang?.retail?.monthly;
-    if (tcd && tcd[m] && tcd[m].target) return Number(tcd[m].target);
     const idx = MONTHS.indexOf(m);
-    return idx >= 0 ? MONTHLY_TARGETS_2026_DEFAULT[idx] : 70;
+    return idx >= 0 ? MONTHLY_TARGETS_2026_DEFAULT[idx] : 69;
   }
 
   function getIssue(year, monthShort) {

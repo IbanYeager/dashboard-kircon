@@ -134,6 +134,10 @@
     const tbodyRS = document.getElementById('tbody-sum-rs');
     if (tbodyRS) {
       const orderedRS = orderTotalLast(data.sourcesRS);
+      const runningTgt2026 = 779; // Jan-Nov running target matching dashboard.js & target_monitoring.js
+      const baseTotalRS = (orderedRS.find(r => String(r.kpi || '').toUpperCase() === 'RS' || String(r.kpi || '').toUpperCase() === 'TOTAL') || {}).targetCabang || 711;
+      const rsScale = currentYear === '2026' && baseTotalRS > 0 && baseTotalRS !== runningTgt2026 ? (runningTgt2026 / baseTotalRS) : 1;
+
       tbodyRS.innerHTML = orderedRS.map((s, idx) => {
         const isTotal = String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL';
         const label = isTotal ? 'Total' : s.kpi;
@@ -141,16 +145,17 @@
           ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;'
           : (idx % 2 === 1 ? 'background: #f8fafc;' : '');
 
-        const achv = s.targetCabang > 0 ? ((s.actualRS / s.targetCabang) * 100).toFixed(1) : (s.actualRS > 0 ? '100.0' : '0.0');
+        const rowTarget = isTotal && currentYear === '2026' ? runningTgt2026 : Math.round((s.targetCabang || 0) * rsScale);
+        const achv = rowTarget > 0 ? ((s.actualRS / rowTarget) * 100).toFixed(1) : (s.actualRS > 0 ? '100.0' : '0.0');
         const badgeStyle = parseFloat(achv) >= 100
           ? 'background: #ecfdf5; color: #047857; font-weight: 800; padding: 2px 7px; border-radius: 5px;'
           : 'background: #fee2e2; color: #b91c1c; font-weight: 800; padding: 2px 7px; border-radius: 5px;';
-        const spvTgt = buildSpvTargets(s.targetCabang);
+        const spvTgt = buildSpvTargets(rowTarget);
 
         return `
           <tr style="${rowStyle}">
             <td style="font-weight: 800; color: #0f172a;">${label}</td>
-            <td class="numeric" style="font-weight: 700; color: #475569;">${s.targetCabang > 0 ? s.targetCabang.toLocaleString('id-ID') : '-'}</td>
+            <td class="numeric" style="font-weight: 700; color: #475569;">${rowTarget > 0 ? rowTarget.toLocaleString('id-ID') : '-'}</td>
             <td class="numeric" style="font-weight: 800; color: #1d4ed8; background: #eff6ff;">${s.actualRS.toLocaleString('id-ID')}</td>
             <td style="text-align: center;"><span style="${badgeStyle}">${achv}%</span></td>
             ${renderSpvCell(s.actualRyan, spvTgt.ryan, '#6d28d9')}
