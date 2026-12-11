@@ -399,7 +399,7 @@
     if (filteredBengkel.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="10" style="text-align: center; padding: 40px; color: #64748b; font-size: 13px;">
+          <td colspan="8" style="text-align: center; padding: 40px; color: #64748b; font-size: 13px;">
             <i class="fa-solid fa-folder-open" style="font-size: 32px; color: #cbd5e1; margin-bottom: 10px; display: block;"></i>
             Tidak ada data piutang bengkel yang sesuai filter.
           </td>
@@ -434,8 +434,6 @@
           <td style="padding: 10px 14px; color: #dc2626; font-weight: 600;">${jatuhTempo}</td>
           <td style="padding: 10px 14px; font-weight: 700; color: #2563eb;">${noPol}</td>
           <td style="padding: 10px 14px; font-weight: 600; color: #0f172a;">${r.customer || '-'}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600; color: #1e293b;">${formatRp(r.inv_amount)}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #dc2626;">${formatRp(r.balance)}</td>
           <td style="padding: 10px 14px;">${agingBadge}</td>
           <td style="padding: 10px 14px; color: #64748b; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${r.remark}">${r.remark || '-'}</td>
         </tr>
