@@ -244,9 +244,14 @@
       }
     }
 
+    // Running target follows active (non-pending) months for 2026
+    const runningTargetRS = year === '2026'
+      ? monthlyRows.filter(r => !r.isPending).reduce((a, r) => a + r.target, 0)
+      : targetRS;
+
     return {
       year,
-      targetRS,
+      targetRS: runningTargetRS,
       actualRS: totalActualRS,
       targetFOA,
       actualFOA: totalActualFOA,
@@ -420,8 +425,10 @@
         const rows = getRowsForYear(yr);
         const spvList = yr === '2024' ? ['FERYANTO', 'ALVIN', 'RIVA', 'ADRIAN'] : ['FERYANTO', 'ALVIN', 'RIVA'];
 
-        // Total YTD rows per SPV
+        // Total YTD rows per SPV (following active months)
         if (monthFilter === 'ALL') {
+          const activeCount26 = 11; // Jan-Nov active in 2026
+          const runningCabang26 = MONTHS.slice(0, activeCount26).reduce((a, m) => a + get2026MonthlyTarget(m), 0);
           spvList.forEach(spvCode => {
             if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
             let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode).length;
@@ -429,10 +436,8 @@
               const s26Val = get2026SummarySpvActual(spvCode);
               if (s26Val !== null && s26Val > actual) actual = s26Val;
             }
-            const baseRS = ANNUAL_TARGETS[yr].rs;
-            const tgt = yr === '2026' && window.TARGET_CABANG_DATA?.spv?.[spvCode === 'FERYANTO' ? 'RYAN' : spvCode]?.retail?.ytdTarget
-              ? Number(window.TARGET_CABANG_DATA.spv[spvCode === 'FERYANTO' ? 'RYAN' : spvCode].retail.ytdTarget)
-              : Math.round(baseRS * (SPV_SHARES[spvCode] || 0.3));
+            const baseRS = yr === '2026' ? runningCabang26 : ANNUAL_TARGETS[yr].rs;
+            const tgt = Math.round(baseRS * (SPV_SHARES[spvCode] || 0.3));
             spvRows.push({ year: yr, month: 'Total YTD', spv: spvLabel(spvCode), target: tgt, actual, isSummary: true, isPending: false });
           });
         }

@@ -73,6 +73,11 @@
     return maxIdx + 1;
   }
 
+  function getRunningCabangTarget2026(activeCount) {
+    const count = activeCount || getActiveMonths2026Count();
+    return MONTHLY_CABANG_TARGETS.slice(0, count).reduce((a, b) => a + b, 0);
+  }
+
   // Target resmi dari Sheet Target Per Model (Spreadsheet Master - Total Target)
   const MASTER_TOP_MODEL_TARGETS = {
     'AVANZA': 112, 'CALYA': 107, 'VELOZ': 163, 'INNOVA ZENIX HYBRID': 84,
@@ -1041,7 +1046,7 @@
     const activeMonthsList2026 = MONTHS.slice(0, activeMonths2026);
     const s26 = window.dealerSyncSummary2026 || null;
     const isFull2026Unfiltered = (STATE.year === '2026' || !STATE.year) && STATE.month === 'all' && STATE.quarter === 'all' && STATE.payment === 'all';
-    let target = (s26 && s26.rsTarget) ? s26.rsTarget : 711;
+    let target = getRunningCabangTarget2026(activeMonths2026);
     if (STATE.year === '2026') {
       if (STATE.month !== 'all') {
         const idx = MONTHS.indexOf(STATE.month);
@@ -1051,7 +1056,7 @@
         const start = qIdx * 3;
         target = MONTHLY_CABANG_TARGETS.slice(start, start + 3).reduce((a, b) => a + b, 0);
       } else {
-        target = (s26 && s26.rsTarget) ? s26.rsTarget : 711;
+        target = getRunningCabangTarget2026(activeMonths2026);
       }
     } else if (STATE.year === '2025') {
       target = 610;
@@ -1279,21 +1284,22 @@
       if (STATE.spv !== 'all') {
         const spvKey = normalizeSpvCode(STATE.spv);
         const spvS26 = s26 && s26.spvs && s26.spvs[spvKey];
+        const runScale = getRunningCabangTarget2026(activeMonths2026) / 711;
         if (spvKey === 'FERYANTO') {
-          retailTarget = (spvS26 && spvS26.rsTarget) || 299;
+          retailTarget = Math.round(((spvS26 && spvS26.rsTarget) || 299) * runScale);
           baseFoaTarget = (spvS26 && spvS26.foaTarget) || 233;
           ytdFoaActual = (spvS26 && spvS26.foaActual) || foaActual2026Filtered;
         } else if (spvKey === 'ALVIN') {
-          retailTarget = (spvS26 && spvS26.rsTarget) || 213;
+          retailTarget = Math.round(((spvS26 && spvS26.rsTarget) || 213) * runScale);
           baseFoaTarget = (spvS26 && spvS26.foaTarget) || 167;
           ytdFoaActual = (spvS26 && spvS26.foaActual) || foaActual2026Filtered;
         } else if (spvKey === 'RIVA') {
-          retailTarget = (spvS26 && spvS26.rsTarget) || 199;
+          retailTarget = Math.round(((spvS26 && spvS26.rsTarget) || 199) * runScale);
           baseFoaTarget = (spvS26 && spvS26.foaTarget) || 156;
           ytdFoaActual = (spvS26 && spvS26.foaActual) || foaActual2026Filtered;
         }
       } else {
-        retailTarget = (s26 && s26.rsTarget) || 711;
+        retailTarget = getRunningCabangTarget2026(activeMonths2026);
       }
       foaTarget = STATE.month !== 'all'
         ? Math.round(baseFoaTarget / activeMonths2026)
