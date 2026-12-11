@@ -29,6 +29,13 @@
     ADRIAN: 140 / 500
   };
 
+  // Identical to SPV_TARGETS_MONTHLY in dashboard.js so Executive & Target menu match 100%
+  const SPV_TARGETS_MONTHLY_2026 = {
+    FERYANTO: { Jan: 25, Feb: 27, Mar: 21, Apr: 25, May: 25, Jun: 25, Jul: 25, Aug: 26, Sep: 25, Oct: 26, Nov: 25, Dec: 30 },
+    ALVIN: { Jan: 23, Feb: 25, Mar: 20, Apr: 23, May: 22, Jun: 20, Jul: 20, Aug: 21, Sep: 20, Oct: 21, Nov: 20, Dec: 26 },
+    RIVA: { Jan: 22, Feb: 21, Mar: 17, Apr: 20, May: 20, Jun: 19, Jul: 19, Aug: 19, Sep: 18, Oct: 18, Nov: 18, Dec: 20 }
+  };
+
   // Monthly Target DO per Sales Person (from Google Sheet gid=0, applied equally across all months)
   const SALES_MONTHLY_DO_TARGETS = {
     // Ryan / Feryanto
@@ -314,12 +321,17 @@
     const targetFOA = spvFilter === 'ALL' ? baseTgtFOA : Math.round(baseTgtFOA * spvShare);
 
     const monthlyRows = MONTHS.map((m, idx) => {
-      let baseM = 0;
-      if (year === '2024') baseM = MONTHLY_TARGETS_2024[idx];
-      else if (year === '2025') baseM = MONTHLY_TARGETS_2025[idx];
-      else baseM = get2026MonthlyTarget(m);
+      let mTgt = 0;
+      if (year === '2024') {
+        mTgt = spvFilter === 'ALL' ? MONTHLY_TARGETS_2024[idx] : Math.max(1, Math.round(MONTHLY_TARGETS_2024[idx] * spvShare));
+      } else if (year === '2025') {
+        mTgt = spvFilter === 'ALL' ? MONTHLY_TARGETS_2025[idx] : Math.max(1, Math.round(MONTHLY_TARGETS_2025[idx] * spvShare));
+      } else {
+        mTgt = (spvFilter !== 'ALL' && SPV_TARGETS_MONTHLY_2026[spvFilter])
+          ? (SPV_TARGETS_MONTHLY_2026[spvFilter][m] || 25)
+          : get2026MonthlyTarget(m);
+      }
 
-      const mTgt = spvFilter === 'ALL' ? baseM : Math.max(1, Math.round(baseM * spvShare));
       let mAct = monthlyActual[m] || 0;
       if (year === '2026' && spvFilter === 'ALL' && totalActualRS >= 868) {
         const tcd = window.TARGET_CABANG_DATA?.cabang?.retail?.monthly?.[m];
@@ -332,7 +344,7 @@
     });
 
     // If 2026 ALL SPV and Nov is missing from static JSON, ensure Nov reflects difference so sum matches 868
-    if (year === '2026' && spvFilter === 'ALL') {
+    if (year === '2026') {
       const novRow = monthlyRows.find(r => r.month === 'Nov');
       const janOctSum = monthlyRows.filter(r => r.month !== 'Nov' && r.month !== 'Dec').reduce((a, r) => a + r.actual, 0);
       if (novRow && totalActualRS > janOctSum && novRow.actual < (totalActualRS - janOctSum)) {
@@ -521,11 +533,10 @@
         const rows = getRowsForYear(yr);
         const spvList = yr === '2024' ? ['FERYANTO', 'ALVIN', 'RIVA', 'ADRIAN'] : ['FERYANTO', 'ALVIN', 'RIVA'];
 
-        // Total YTD rows per SPV (following active months)
+        // Total YTD rows per SPV (exact sum of active monthly SPV targets)
         if (monthFilter === 'ALL') {
           const hasDec = yr === '2026' && rows.some(r => normMonth(r.Month || r.month) === 'Dec');
           const activeCount26 = hasDec ? 12 : 11;
-          const runningCabang26 = MONTHS.slice(0, activeCount26).reduce((a, m) => a + get2026MonthlyTarget(m), 0);
           spvList.forEach(spvCode => {
             if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
             let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode).length;
@@ -533,8 +544,9 @@
               const s26Val = get2026SummarySpvActual(spvCode);
               if (s26Val !== null && s26Val > actual) actual = s26Val;
             }
-            const baseRS = yr === '2026' ? runningCabang26 : ANNUAL_TARGETS[yr].rs;
-            const tgt = Math.round(baseRS * (SPV_SHARES[spvCode] || 0.3));
+            const tgt = (yr === '2026' && SPV_TARGETS_MONTHLY_2026[spvCode])
+              ? MONTHS.slice(0, activeCount26).reduce((a, m) => a + (SPV_TARGETS_MONTHLY_2026[spvCode][m] || 0), 0)
+              : Math.round(ANNUAL_TARGETS[yr].rs * (SPV_SHARES[spvCode] || 0.3));
             spvRows.push({ year: yr, month: 'Total YTD', spv: spvLabel(spvCode), target: tgt, actual, isSummary: true, isPending: false });
           });
         }
@@ -545,17 +557,14 @@
           spvList.forEach(spvCode => {
             if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
             const share = SPV_SHARES[spvCode] || 0.3;
-            let baseM = 0;
-            if (yr === '2024') baseM = MONTHLY_TARGETS_2024[idx];
-            else if (yr === '2025') baseM = MONTHLY_TARGETS_2025[idx];
+            let tgt = 0;
+            if (yr === '2024') tgt = Math.max(1, Math.round(MONTHLY_TARGETS_2024[idx] * share));
+            else if (yr === '2025') tgt = Math.max(1, Math.round(MONTHLY_TARGETS_2025[idx] * share));
             else {
-              const spvKey = spvCode === 'FERYANTO' ? 'RYAN' : spvCode;
-              const mObj = window.TARGET_CABANG_DATA?.spv?.[spvKey]?.retail?.monthly?.[m];
-              baseM = (mObj && mObj.target) ? Number(mObj.target) : Math.max(1, Math.round(get2026MonthlyTarget(m) * share));
+              tgt = (SPV_TARGETS_MONTHLY_2026[spvCode] && SPV_TARGETS_MONTHLY_2026[spvCode][m])
+                ? SPV_TARGETS_MONTHLY_2026[spvCode][m]
+                : Math.max(1, Math.round(get2026MonthlyTarget(m) * share));
             }
-            const tgt = yr === '2026' && window.TARGET_CABANG_DATA?.spv?.[spvCode === 'FERYANTO' ? 'RYAN' : spvCode]?.retail?.monthly?.[m]?.target
-              ? baseM
-              : Math.max(1, Math.round(baseM * (yr === '2026' ? 1 : share)));
 
             let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode && normMonth(r.Month || r.month) === m).length;
             if (yr === '2026' && m === 'Nov') {
