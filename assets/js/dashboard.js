@@ -220,12 +220,12 @@
     "GALIH HARISTIANTO": "FERYANTO",
     "ISNA NURHAYATI": "FERYANTO",
     "JAJANG NURJAMAN": "FERYANTO",
-    "KHARISMA GALIH PUTRA": "FERYANTO",
+    "KHARISMA GALIH PUTRA": "RIVA",
     "NOFIA NURIFAH": "FERYANTO",
     "RAHMAWATI": "FERYANTO",
     "REGYAWAN KURNIA": "FERYANTO",
     "REZA PAHLEVI PUTRA PRIBADI": "FERYANTO",
-    "SHOVIA SYAFANY": "FERYANTO",
+    "SHOVIA SYAFANY": "RIVA",
     "TOPIK HIDAYAT": "FERYANTO",
     "WENDI KANDAYAN": "FERYANTO",
     "YANI ANDRIYANI": "FERYANTO",
@@ -241,7 +241,7 @@
     "MUHAMMAD FADIL FAHMI RUSTANDI": "ALVIN",
     "NOVA KHAIRUNNISA SUMARNA": "ALVIN",
     "REVALDO PANJAITAN": "ALVIN",
-    "RIZAL SAEPUL ROHMAN": "ALVIN",
+    "RIZAL SAEPUL ROHMAN": "RIVA",
     "RIZKI RISMAWAN": "ALVIN",
     "YENI": "ALVIN"
   };
@@ -5091,46 +5091,29 @@
     };
 
     const spMap = {};
-    const isDecFilter = STATE.month === 'Des';
-    const activeRosterMap = isDecFilter ? DECEMBER_SALES_SPV_MAP : CURRENT_SALES_SPV_MAP;
+    const activeRosterMap = DECEMBER_SALES_SPV_MAP;
 
-    // Jika filter bulan Desember aktif, muat daftar resmi 30 sales Desember (SPV Feryanto & Alvin)
-    if (isDecFilter) {
-      Object.entries(DECEMBER_SALES_SPV_MAP).forEach(([salesName, spvCode]) => {
-        if (STATE.spv !== 'all' && !spvCode.includes(STATE.spv.toUpperCase())) return;
-        spMap[salesName] = {
-          name: salesName,
-          spv: spvCode,
-          _spvCounts: { [spvCode]: 1 },
-          units: 0,
-          credit: 0,
-          cash: 0,
-          months: {},
-          models: {}
-        };
-        MONTHS.forEach(m => spMap[salesName].months[m] = 0);
-      });
-    }
+    // Gunakan roster resmi 30 sales aktif untuk Sales Person Leaderboard
+    Object.entries(DECEMBER_SALES_SPV_MAP).forEach(([salesName, spvCode]) => {
+      if (STATE.spv !== 'all' && !spvCode.includes(STATE.spv.toUpperCase())) return;
+      spMap[salesName] = {
+        name: salesName,
+        spv: spvCode,
+        _spvCounts: { [spvCode]: 1 },
+        units: 0,
+        credit: 0,
+        cash: 0,
+        months: {},
+        models: {}
+      };
+      MONTHS.forEach(m => spMap[salesName].months[m] = 0);
+    });
 
     const addTxToSpMap = (t, forcedSpName) => {
       const rawSp = (t.sales_person || 'SALES').toUpperCase().trim();
-      const sp = forcedSpName || ((isFeryantoLeaderboard && !isDecFilter) ? formatFeryantoDisplayName(rawSp) : rawSp);
-      const txSpv = (isDecFilter && DECEMBER_SALES_SPV_MAP[rawSp]) ? DECEMBER_SALES_SPV_MAP[rawSp] : normalizeSpvCode(t.spv);
-      if (!spMap[sp]) {
-        let spvName = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (activeRosterMap[rawSp] || txSpv));
-
-        spMap[sp] = {
-          name: sp,
-          spv: forcedSpName ? 'FERYANTO' : (spvName || 'CABANG'),
-          _spvCounts: {},
-          units: 0,
-          credit: 0,
-          cash: 0,
-          months: {},
-          models: {}
-        };
-        MONTHS.forEach(m => spMap[sp].months[m] = 0);
-      }
+      const sp = forcedSpName || rawSp;
+      if (!spMap[sp]) return; // Hanya tampilkan 30 sales aktif dari roster
+      const txSpv = activeRosterMap[rawSp] || normalizeSpvCode(t.spv);
       if (!forcedSpName) {
         let curSpv = (STATE.spv !== 'all' ? (txSpv || STATE.spv) : (activeRosterMap[sp] || txSpv));
         if (curSpv) spMap[sp]._spvCounts[curSpv] = (spMap[sp]._spvCounts[curSpv] || 0) + 1;
@@ -5148,17 +5131,6 @@
     };
 
     sourceTxs.forEach(t => addTxToSpMap(t, null));
-
-    if (isFeryantoLeaderboard && !isDecFilter) {
-      allTransactions.forEach(t => {
-        if (!isYearInFilter(t.year) || !isMonthInFilter(t.month) || !isPaymentInFilter(t.mop)) return;
-        if (normalizeSpvCode(t.spv) === 'FERYANTO') return;
-        const rawSp = (t.sales_person || '').toUpperCase().trim();
-        if (rawSp.includes('RAHMAWATI') || rawSp === 'RAHMA') addTxToSpMap(t, 'RAHMAWATI');
-        else if (rawSp.includes('INDAH')) addTxToSpMap(t, 'INDAH PITALOKA');
-        else if (rawSp.includes('RIZKI') || rawSp.includes('RIZKY')) addTxToSpMap(t, 'RIZKI RISMAWAN');
-      });
-    }
 
     const list = Object.values(spMap).map(sp => {
       if (STATE.spv === 'all' && activeRosterMap[sp.name]) {
