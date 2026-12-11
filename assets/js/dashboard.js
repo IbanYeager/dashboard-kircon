@@ -7442,7 +7442,10 @@
 
       if (res.ok) {
         const payload = await res.json();
-        if (payload.transactions && Array.isArray(payload.transactions) && (payload.transactions.length >= 2345 || forceRefresh)) {
+        const net2026Payload = (payload.transactions || [])
+          .filter(t => String(t.year) === '2026')
+          .reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0);
+        if (payload.transactions && Array.isArray(payload.transactions) && (net2026Payload >= 868 || forceRefresh)) {
           allTransactions = payload.transactions;
           filteredTransactions = [...allTransactions];
           window.dealerSyncMeta = payload.meta;
@@ -8126,7 +8129,10 @@
 
       // 1. Eagerly read synced localStorage cache or static files in parallel (no cold API blocking)
       const rawCachedSales = loadSyncedCache('sales_tx');
-      const cachedSales = (rawCachedSales && rawCachedSales.data && Array.isArray(rawCachedSales.data.transactions) && rawCachedSales.data.transactions.length >= 2345) ? rawCachedSales : null;
+      const cached2026Units = (rawCachedSales && rawCachedSales.data && Array.isArray(rawCachedSales.data.transactions))
+        ? rawCachedSales.data.transactions.filter(t => String(t.year) === '2026').reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0)
+        : 0;
+      const cachedSales = cached2026Units >= 868 ? rawCachedSales : null;
       const cachedSpm = loadSyncedCache('spm_data');
 
       const [resSales, resTx, resSpm] = await Promise.all([
