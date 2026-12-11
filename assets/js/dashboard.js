@@ -4125,19 +4125,7 @@
   }
 
   async function loadSPMData(forceRefresh = false) {
-    if (!forceRefresh) {
-      const cached = loadSyncedCache('spm_data');
-      if (cached && cached.data) {
-        SPM_DATA_CACHE = cached.data;
-        syncSpmMonthListWithData();
-        if (!STATE || !STATE.month || STATE.month === 'all') {
-          SPM_ACTIVE_MONTH = getLatestSPMMonth();
-        }
-        renderSPMTable();
-        return SPM_DATA_CACHE;
-      }
-    }
-
+    // Always prioritize Neon DB (/api/spm-data) on normal load, or Google Sheets -> Neon DB when forceRefresh=true
     try {
       const url = forceRefresh ? '/api/spm-data?all=true&sync=true' : '/api/spm-data?all=true';
       const res = await fetch(url + '&_t=' + Date.now(), { cache: 'no-store' });
@@ -4148,14 +4136,25 @@
           saveSyncedCache('spm_data', SPM_DATA_CACHE);
           syncSpmMonthListWithData();
           if (!STATE || !STATE.month || STATE.month === 'all') {
-            SPM_ACTIVE_MONTH = getLatestSPMMonth();
+            if (!SPM_ACTIVE_MONTH) SPM_ACTIVE_MONTH = getLatestSPMMonth();
           }
-          renderSPMTable();
+          renderSPMTable(true);
           return SPM_DATA_CACHE;
         }
       }
     } catch (e) {
-      console.warn('Gagal memuat /api/spm-data, mencoba fallback data lokal:', e);
+      console.warn('Gagal memuat /api/spm-data, mencoba fallback cache/lokal:', e);
+    }
+
+    const cached = loadSyncedCache('spm_data');
+    if (cached && cached.data) {
+      SPM_DATA_CACHE = cached.data;
+      syncSpmMonthListWithData();
+      if (!STATE || !STATE.month || STATE.month === 'all') {
+        if (!SPM_ACTIVE_MONTH) SPM_ACTIVE_MONTH = getLatestSPMMonth();
+      }
+      renderSPMTable(true);
+      return SPM_DATA_CACHE;
     }
 
     try {
@@ -7308,28 +7307,26 @@
   async function loadDealerSalesData(forceRefresh = false) {
     const statusLabel = document.getElementById('source-status-label');
 
-    // If manual force refresh requested, use the live sync directly
-    if (forceRefresh) {
-      const live = await fetchLiveSpreadsheetData(true, 15000);
-      if (live) return live;
-    } else {
-      const cachedSales = loadSyncedCache('sales_tx');
-      if (cachedSales && cachedSales.data && Array.isArray(cachedSales.data.transactions) && cachedSales.data.transactions.length > 0) {
-        allTransactions = cachedSales.data.transactions;
-        filteredTransactions = [...allTransactions];
-        if (cachedSales.data.meta) window.dealerSyncMeta = cachedSales.data.meta;
-        if (cachedSales.data.summary) window.dealerSyncSummary = cachedSales.data.summary;
-        if (cachedSales.data.summary2026) window.dealerSyncSummary2026 = cachedSales.data.summary2026;
-        if (cachedSales.data.model_targets) {
-          salesData = salesData || {};
-          salesData.model_targets = cachedSales.data.model_targets;
-        }
-        if (statusLabel) {
-          const netU3 = allTransactions.reduce((acc, t) => acc + (t.qty !== undefined ? t.qty : 1), 0);
-          statusLabel.textContent = `Data Tersinkronkan (${netU3} Unit)`;
-        }
-        return cachedSales.data;
+    // Always query /api/sales-data: reads Neon DB on normal load, or syncs Google Sheets -> Neon DB when forceRefresh=true
+    const liveOrDb = await fetchLiveSpreadsheetData(forceRefresh, forceRefresh ? 15000 : 10000);
+    if (liveOrDb) return liveOrDb;
+
+    const cachedSales = loadSyncedCache('sales_tx');
+    if (cachedSales && cachedSales.data && Array.isArray(cachedSales.data.transactions) && cachedSales.data.transactions.length > 0) {
+      allTransactions = cachedSales.data.transactions;
+      filteredTransactions = [...allTransactions];
+      if (cachedSales.data.meta) window.dealerSyncMeta = cachedSales.data.meta;
+      if (cachedSales.data.summary) window.dealerSyncSummary = cachedSales.data.summary;
+      if (cachedSales.data.summary2026) window.dealerSyncSummary2026 = cachedSales.data.summary2026;
+      if (cachedSales.data.model_targets) {
+        salesData = salesData || {};
+        salesData.model_targets = cachedSales.data.model_targets;
       }
+      if (statusLabel) {
+        const netU3 = allTransactions.reduce((acc, t) => acc + (t.qty !== undefined ? t.qty : 1), 0);
+        statusLabel.textContent = `Data Tersinkronkan (${netU3} Unit)`;
+      }
+      return cachedSales.data;
     }
 
     // Fast-path: Load local static clean transactions JSON immediately (< 20ms)
