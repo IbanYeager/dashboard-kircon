@@ -3,7 +3,7 @@
     "outlet": "Tunas Toyota Kiara Condong",
     "tonesCode": "TUT001356",
     "area": "Area 2 - West Java",
-    "updatedAt": "2026-12-11T02:16:59.144Z"
+    "updatedAt": "2026-12-11T02:22:10.695Z"
   },
   "sales": {
     "2024": {
@@ -325,13 +325,13 @@
       ]
     },
     "2026": {
-      "period": "YTM Oct 2026 (Interim)",
-      "score": 2.57,
+      "period": "YTM Oct 2026 (Final)",
+      "score": 2.86,
       "processScore": "85.7% (6/7)",
-      "levelByScore": "Practitioner",
-      "level": "Practitioner",
+      "levelByScore": "Stable",
+      "level": "Stable",
       "essentialOk": true,
-      "requirement": "Parameter wajib terpenuhi; tingkatkan GP Sales Ratio & MSCP agar skor ≥ 2.61 (naik ke Stable).",
+      "requirement": "Skor Final YTM Okt 2026 mencapai 2.86 (Level Stable) setelah GP Sales Ratio (4.5%) memenuhi target 3.0%. Pertahankan MSCP.",
       "quarters": [
         {
           "q": "Q1 (Jan-Mar)",
@@ -385,7 +385,7 @@
         },
         {
           "month": "Oct",
-          "level": "Practitioner"
+          "level": "Stable"
         }
       ],
       "parameters": [
@@ -407,11 +407,11 @@
         },
         {
           "name": "GP Sales Ratio",
-          "actual": "0.0%",
-          "target": "Target Region",
-          "index": 1,
-          "status": "Not Achieve",
-          "desc": "Rasio Gross Profit penjualan unit terhadap standar regional."
+          "actual": "4.5%",
+          "target": "≥ 3.0%",
+          "index": 3,
+          "status": "Achieve",
+          "desc": "Rasio Gross Profit penjualan unit (Rp 11,47 M / Rp 255,32 M) memenuhi target 3.0% (Final YTM Okt 2026)."
         },
         {
           "name": "MSCP",
@@ -456,14 +456,14 @@
         },
         {
           "name": "mQuote Utilization",
-          "actual": "31.7%",
+          "actual": "32.4%",
           "target": "≥ 50%",
-          "status": "Achieve (O)",
+          "status": "Not Achieve (X)",
           "desc": "Tingkat penggunaan aplikasi mQuote oleh sales saat membuat penawaran."
         },
         {
           "name": "Cert. Salesperson PRO",
-          "actual": "85.0%",
+          "actual": "100.0%",
           "target": "≥ 85%",
           "status": "Achieve (O)",
           "desc": "Persentase salesman yang memiliki sertifikasi Salesperson PRO."
@@ -948,10 +948,10 @@
         "outlet": "Tunas Toyota Kiara Condong",
         "area": "Area - West Java",
         "code": "TUT001356",
-        "score": 2.57,
-        "levelByScore": "Practitioner",
-        "levelYtm": "Practitioner",
-        "improve": "GP Sales Ratio, MSCP"
+        "score": 2.86,
+        "levelByScore": "Stable",
+        "levelYtm": "Stable",
+        "improve": "MSCP"
       },
       {
         "outlet": "Tunas Toyota Radin Inten",
