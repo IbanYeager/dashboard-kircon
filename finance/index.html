@@ -126,10 +126,10 @@
       color: #ffffff;
     }
 
-    /* Finance KPI Grid (6 Columns Identical to Reference) */
+    /* Finance KPI Grid (4 Columns: Revenue, GP, Opex, PBT) */
     .fin-kpi-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
       margin-bottom: 24px;
     }
@@ -474,29 +474,6 @@
         </div>
         <div class="fin-tunas-bar" id="fin-kpi-ebt-tunas">
           TUNAS 3,77%
-        </div>
-      </div>
-
-      <!-- CARD 5: TOTAL PENJUALAN (SOLID RED CARD WITH YELLOW TEXT) -->
-      <div class="fin-kpi-card-red">
-        <div>
-          <div class="kpi-main-label">TOTAL PENJUALAN</div>
-          <div class="kpi-giant-number" id="fin-kpi-vol" style="margin: 10px 0 4px; color: #fef08a !important; font-size: 20px; line-height: 1.25;">769 Unit</div>
-        </div>
-        <div class="kpi-description" id="fin-kpi-gross-sales" style="font-size: 11.5px; font-weight: 700;">
-          Revenue: Rp 268,03 M
-        </div>
-      </div>
-
-      <!-- CARD 6: TUNAI / CREDIT (SOLID RED CARD WITH YELLOW TEXT) -->
-      <div class="fin-kpi-card-red" style="justify-content: center; gap: 10px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px dashed rgba(254, 240, 138, 0.4); padding-bottom: 8px;">
-          <span id="fin-kpi-cash-label" style="font-size: 11px; font-weight: 900; color: #fef08a; letter-spacing: 0.4px; flex-shrink: 0;">SHOWROOM</span>
-          <span id="fin-kpi-cash" style="font-size: 12.5px; font-weight: 800; color: #ffffff; text-align: right; white-space: nowrap;">157 (20.4%)</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 2px;">
-          <span id="fin-kpi-credit-label" style="font-size: 11px; font-weight: 900; color: #fef08a; letter-spacing: 0.4px; flex-shrink: 0;">AFTERSALES</span>
-          <span id="fin-kpi-credit" style="font-size: 12.5px; font-weight: 800; color: #ffffff; text-align: right; white-space: nowrap;">612 (79.6%)</span>
         </div>
       </div>
 
