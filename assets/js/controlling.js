@@ -1,0 +1,590 @@
+/**
+ * Controlling Harian & Mingguan Sales — 2-Way Sync Engine
+ * Syncs with Google Spreadsheet 1mYMEPVXSJidgDAf7no-k5Nm-yMwhDtLwiWCgKIk88UA
+ * via /api/controlling-data + Google Apps Script Web App.
+ */
+(function () {
+  const LS_SCRIPT_KEY = 'tunas_controlling_apps_script_url';
+
+  let state = {
+    initialized: false,
+    loading: false,
+    mode: 'loading',
+    appsScriptConfigured: false,
+    syncedAt: null,
+    sheets: [],
+    activeView: 'cabang', // 'cabang' | sheetName
+    search: '',
+    onlyTargeted: false
+  };
+
+  function getSavedScriptUrl() {
+    try {
+      return localStorage.getItem(LS_SCRIPT_KEY) || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function saveScriptUrlLocal(url) {
+    try {
+      if (url) localStorage.setItem(LS_SCRIPT_KEY, url);
+    } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function toNum(v) {
+    if (v === '' || v == null) return 0;
+    const n = Number(String(v).replace(/,/g, '').trim());
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function formatSyncTime(iso) {
+    if (!iso) return '-';
+    try {
+      const d = new Date(iso);
+      return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function updateStatusUI() {
+    const badge = document.getElementById('ctrl-sync-badge');
+    const kpiBadge = document.getElementById('ctrl-kpi-mode-badge');
+    const kpiTime = document.getElementById('ctrl-kpi-last-sync');
+    const kpiDesc = document.getElementById('ctrl-kpi-sync-desc');
+
+    if (badge) {
+      if (state.mode === 'two_way_apps_script') {
+        badge.style.background = '#dcfce7';
+        badge.style.color = '#15803d';
+        badge.style.borderColor = '#86efac';
+        badge.textContent = 'Sync 2 Arah Aktif';
+      } else if (state.mode === 'live_csv_readonly') {
+        badge.style.background = '#dbeafe';
+        badge.style.color = '#1d4ed8';
+        badge.style.borderColor = '#93c5fd';
+        badge.textContent = 'Baca Live (Setup Sync 2 Arah untuk Edit)';
+      } else {
+        badge.style.background = '#fef3c7';
+        badge.style.color = '#92400e';
+        badge.style.borderColor = '#fde68a';
+        badge.textContent = 'Snapshot Lokal';
+      }
+    }
+
+    if (kpiBadge) {
+      kpiBadge.textContent = state.mode === 'two_way_apps_script' ? '2-WAY LIVE' : 'READ ONLY';
+      kpiBadge.className = 'tag-badge ' + (state.mode === 'two_way_apps_script' ? 'green' : 'amber');
+    }
+    if (kpiTime) kpiTime.textContent = formatSyncTime(state.syncedAt);
+    if (kpiDesc) {
+      kpiDesc.textContent = state.mode === 'two_way_apps_script'
+        ? 'Perubahan di dashboard otomatis masuk ke Google Sheet'
+        : 'Klik "Setup Sync 2 Arah" agar edit tersimpan ke Sheet';
+    }
+  }
+
+  function getCabangSheet() {
+    return state.sheets.find(s => /cabang/i.test(s.name)) || state.sheets[0] || null;
+  }
+
+  function parseCabangSheet(sheet) {
+    if (!sheet || !Array.isArray(sheet.values)) return { rows: [], totals: null };
+    const values = sheet.values;
+    const formulas = Array.isArray(sheet.formulas) ? sheet.formulas : [];
+    const byModel = new Map();
+
+    const ensureEntry = (model) => {
+      const key = model.trim().toUpperCase();
+      if (!byModel.has(key)) {
+        byModel.set(key, {
+          model: model.trim(),
+          cabang: { target: 0, actual: 0, targetCell: null, actualCell: null },
+          feryanto: { target: 0, actual: 0, targetCell: null, actualCell: null },
+          alvin: { target: 0, actual: 0, targetCell: null, actualCell: null }
+        });
+      }
+      return byModel.get(key);
+    };
+
+    const makeCellMeta = (rIdx, cIdx, rawVal) => ({
+      row: rIdx + 1,
+      col: cIdx + 1,
+      raw: rawVal == null ? '' : String(rawVal),
+      isFormula: Boolean(formulas[rIdx] && formulas[rIdx][cIdx])
+    });
+
+    let totals = {
+      cabang: { target: 0, actual: 0 },
+      feryanto: { target: 0, actual: 0 },
+      alvin: { target: 0, actual: 0 }
+    };
+
+    for (let r = 4; r < values.length; r++) {
+      const row = values[r] || [];
+      // Cabang: cols 0, 1, 2
+      const mCab = (row[0] || '').trim();
+      if (mCab) {
+        if (/^grand total$/i.test(mCab)) {
+          totals.cabang.target = toNum(row[1]);
+          totals.cabang.actual = toNum(row[2]);
+        } else {
+          const e = ensureEntry(mCab);
+          e.cabang.target = toNum(row[1]);
+          e.cabang.actual = toNum(row[2]);
+          e.cabang.targetCell = makeCellMeta(r, 1, row[1]);
+          e.cabang.actualCell = makeCellMeta(r, 2, row[2]);
+        }
+      }
+
+      // Feryanto: cols 3, 4, 5
+      const mFer = (row[3] || '').trim();
+      if (mFer) {
+        if (/^grand total$/i.test(mFer)) {
+          totals.feryanto.target = toNum(row[4]);
+          totals.feryanto.actual = toNum(row[5]);
+        } else {
+          const e = ensureEntry(mFer);
+          e.feryanto.target = toNum(row[4]);
+          e.feryanto.actual = toNum(row[5]);
+          e.feryanto.targetCell = makeCellMeta(r, 4, row[4]);
+          e.feryanto.actualCell = makeCellMeta(r, 5, row[5]);
+        }
+      }
+
+      // Alvin: cols 6, 7, 8
+      const mAlv = (row[6] || '').trim();
+      if (mAlv) {
+        if (/^grand total$/i.test(mAlv)) {
+          totals.alvin.target = toNum(row[7]);
+          totals.alvin.actual = toNum(row[8]);
+        } else {
+          const e = ensureEntry(mAlv);
+          e.alvin.target = toNum(row[7]);
+          e.alvin.actual = toNum(row[8]);
+          e.alvin.targetCell = makeCellMeta(r, 7, row[7]);
+          e.alvin.actualCell = makeCellMeta(r, 8, row[8]);
+        }
+      }
+    }
+
+    const list = Array.from(byModel.values());
+    // Recompute totals dynamically from rows if sheet totals were stale
+    const sumField = (team, field) => list.reduce((acc, it) => acc + (it[team][field] || 0), 0);
+    totals = {
+      cabang: { target: sumField('cabang', 'target') || totals.cabang.target, actual: sumField('cabang', 'actual') },
+      feryanto: { target: sumField('feryanto', 'target') || totals.feryanto.target, actual: sumField('feryanto', 'actual') },
+      alvin: { target: sumField('alvin', 'target') || totals.alvin.target, actual: sumField('alvin', 'actual') }
+    };
+
+    return { sheetName: sheet.name, rows: list, totals };
+  }
+
+  function updateKpiCards(parsed) {
+    if (!parsed || !parsed.totals) return;
+    const t = parsed.totals;
+    const setCard = (actId, descId, act, tgt) => {
+      const elAct = document.getElementById(actId);
+      const elDesc = document.getElementById(descId);
+      const pct = tgt > 0 ? ((act / tgt) * 100).toFixed(1) : '0.0';
+      const gap = act - tgt;
+      if (elAct) elAct.innerHTML = `${act} <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ ${tgt} Unit</span>`;
+      if (elDesc) elDesc.textContent = `Achievement: ${pct}% • Gap: ${gap >= 0 ? '+' : ''}${gap} Unit`;
+    };
+    setCard('ctrl-kpi-cabang-act', 'ctrl-kpi-cabang-desc', t.cabang.actual, t.cabang.target);
+    setCard('ctrl-kpi-fer-act', 'ctrl-kpi-fer-desc', t.feryanto.actual, t.feryanto.target);
+    setCard('ctrl-kpi-alv-act', 'ctrl-kpi-alv-desc', t.alvin.actual, t.alvin.target);
+  }
+
+  function renderSubTabs() {
+    const container = document.getElementById('ctrl-sheet-tabs');
+    if (!container) return;
+
+    const btns = [{ key: 'cabang', label: 'Controlling Cabang & Tim (Des)' }];
+    state.sheets.forEach(s => {
+      btns.push({ key: s.name, label: `Tab: ${s.name}` });
+    });
+
+    container.innerHTML = btns.map(b => {
+      const active = state.activeView === b.key;
+      return `<button type="button" class="ctrl-subtab-btn ${active ? 'active' : ''}" data-view="${esc(b.key)}" style="padding: 7px 14px; border-radius: 8px; border: 1px solid ${active ? '#0f766e' : '#cbd5e1'}; background: ${active ? '#0f766e' : '#ffffff'}; color: ${active ? '#ffffff' : '#334155'}; font-size: 12px; font-weight: 700; cursor: pointer;">${esc(b.label)}</button>`;
+    }).join('');
+
+    container.querySelectorAll('.ctrl-subtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeView = btn.getAttribute('data-view');
+        renderSubTabs();
+        renderContent();
+      });
+    });
+  }
+
+  async function pushCellUpdate(sheetName, row, col, value, inputEl) {
+    const statusDot = inputEl ? inputEl.parentElement.querySelector('.ctrl-save-dot') : null;
+    if (statusDot) {
+      statusDot.textContent = '...';
+      statusDot.style.color = '#d97706';
+    }
+
+    try {
+      const res = await fetch('/api/controlling-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'updateCell',
+          sheetName,
+          row,
+          col,
+          value,
+          appsScriptUrl: getSavedScriptUrl()
+        })
+      });
+      const json = await res.json();
+      if (!json.ok) {
+        if (json.needsAppsScript) {
+          const setupPanel = document.getElementById('ctrl-setup-panel');
+          if (setupPanel) setupPanel.style.display = 'block';
+        }
+        if (statusDot) {
+          statusDot.textContent = '!';
+          statusDot.style.color = '#dc2626';
+          statusDot.title = json.error || 'Gagal menyimpan';
+        }
+        alert(json.error || 'Gagal menyimpan ke Google Sheet.');
+        return false;
+      }
+
+      // Update local state cache so KPI recalculates immediately
+      const sh = state.sheets.find(s => s.name === sheetName);
+      if (sh && sh.values && sh.values[row - 1]) {
+        sh.values[row - 1][col - 1] = String(value);
+      }
+      state.syncedAt = json.syncedAt || new Date().toISOString();
+      updateStatusUI();
+      if (state.activeView === 'cabang') {
+        updateKpiCards(parseCabangSheet(getCabangSheet()));
+      }
+      if (statusDot) {
+        statusDot.textContent = '✓';
+        statusDot.style.color = '#16a34a';
+        statusDot.title = 'Tersimpan ke Google Sheet';
+      }
+      return true;
+    } catch (err) {
+      if (statusDot) {
+        statusDot.textContent = '!';
+        statusDot.style.color = '#dc2626';
+      }
+      alert('Error koneksi: ' + err.message);
+      return false;
+    }
+  }
+
+  function renderEditableNumberCell(sheetName, cellMeta, val, accentColor) {
+    if (!cellMeta) {
+      return `<td class="numeric" style="color: #cbd5e1;">-</td>`;
+    }
+    if (cellMeta.isFormula) {
+      return `<td class="numeric" style="font-weight: 700; color: ${accentColor}; background: #f8fafc;" title="Sel rumus otomatis dari Google Sheet">${val}</td>`;
+    }
+    return `
+      <td class="numeric" style="white-space: nowrap;">
+        <div style="display: inline-flex; align-items: center; gap: 3px;">
+          <input type="number" min="0" value="${esc(val)}" data-sheet="${esc(sheetName)}" data-row="${cellMeta.row}" data-col="${cellMeta.col}"
+            class="ctrl-cell-input"
+            style="width: 54px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 6px; text-align: right; font-weight: 700; font-size: 12px; color: #0f172a; background: #ffffff;">
+          <span class="ctrl-save-dot" style="font-size: 11px; font-weight: 800; width: 12px; display: inline-block; text-align: center;"></span>
+        </div>
+      </td>
+    `;
+  }
+
+  function renderCabangView() {
+    const area = document.getElementById('ctrl-content-area');
+    const sheet = getCabangSheet();
+    if (!sheet) {
+      area.innerHTML = '<div style="padding: 28px; text-align: center; color: #64748b;">Sheet Cabang tidak ditemukan.</div>';
+      return;
+    }
+
+    const parsed = parseCabangSheet(sheet);
+    updateKpiCards(parsed);
+
+    const q = state.search.trim().toLowerCase();
+    const rows = parsed.rows.filter(r => {
+      if (q && !r.model.toLowerCase().includes(q)) return false;
+      if (state.onlyTargeted && r.cabang.target === 0 && r.feryanto.target === 0 && r.alvin.target === 0 &&
+          r.cabang.actual === 0 && r.feryanto.actual === 0 && r.alvin.actual === 0) {
+        return false;
+      }
+      return true;
+    });
+
+    const t = parsed.totals;
+    area.innerHTML = `
+      <div style="overflow-x: auto;">
+        <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
+          <thead>
+            <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+              <th style="padding: 10px 12px; text-align: left; font-weight: 800; color: #0f172a;">Model</th>
+              <th class="numeric" style="padding: 10px 10px; background: #eff6ff; color: #1e40af;">Cabang Target</th>
+              <th class="numeric" style="padding: 10px 10px; background: #dbeafe; color: #1d4ed8;">Cabang Actual</th>
+              <th class="numeric" style="padding: 10px 10px; background: #f0f9ff; color: #0369a1;">Feryanto Target</th>
+              <th class="numeric" style="padding: 10px 10px; background: #e0f2fe; color: #0284c7;">Feryanto Actual</th>
+              <th class="numeric" style="padding: 10px 10px; background: #f0fdf4; color: #166534;">Alvin Target</th>
+              <th class="numeric" style="padding: 10px 10px; background: #dcfce7; color: #15803d;">Alvin Actual</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, idx) => `
+              <tr style="border-bottom: 1px solid #f1f5f9; ${idx % 2 === 1 ? 'background: #fafbfc;' : ''}">
+                <td style="padding: 8px 12px; font-weight: 700; color: #0f172a;">${esc(r.model)}</td>
+                ${renderEditableNumberCell(parsed.sheetName, r.cabang.targetCell, r.cabang.target, '#1e40af')}
+                ${renderEditableNumberCell(parsed.sheetName, r.cabang.actualCell, r.cabang.actual, '#1d4ed8')}
+                ${renderEditableNumberCell(parsed.sheetName, r.feryanto.targetCell, r.feryanto.target, '#0369a1')}
+                ${renderEditableNumberCell(parsed.sheetName, r.feryanto.actualCell, r.feryanto.actual, '#0284c7')}
+                ${renderEditableNumberCell(parsed.sheetName, r.alvin.targetCell, r.alvin.target, '#166534')}
+                ${renderEditableNumberCell(parsed.sheetName, r.alvin.actualCell, r.alvin.actual, '#15803d')}
+              </tr>
+            `).join('')}
+          </tbody>
+          <tfoot>
+            <tr style="background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;">
+              <td style="padding: 10px 12px; color: #0f172a;">GRAND TOTAL (${rows.length} Model)</td>
+              <td class="numeric" style="padding: 10px; color: #1e40af;">${t.cabang.target}</td>
+              <td class="numeric" style="padding: 10px; color: #1d4ed8;">${t.cabang.actual}</td>
+              <td class="numeric" style="padding: 10px; color: #0369a1;">${t.feryanto.target}</td>
+              <td class="numeric" style="padding: 10px; color: #0284c7;">${t.feryanto.actual}</td>
+              <td class="numeric" style="padding: 10px; color: #166534;">${t.alvin.target}</td>
+              <td class="numeric" style="padding: 10px; color: #15803d;">${t.alvin.actual}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    `;
+
+    bindCellInputs(area);
+  }
+
+  function renderRawSheetView(sheetName) {
+    const area = document.getElementById('ctrl-content-area');
+    const sheet = state.sheets.find(s => s.name === sheetName);
+    if (!sheet || !Array.isArray(sheet.values)) {
+      area.innerHTML = '<div style="padding: 28px; text-align: center; color: #64748b;">Tab tidak ditemukan.</div>';
+      return;
+    }
+
+    const q = state.search.trim().toLowerCase();
+    const formulas = Array.isArray(sheet.formulas) ? sheet.formulas : [];
+    const maxCols = sheet.cols || Math.max(1, ...sheet.values.map(r => r.length));
+
+    const bodyRows = [];
+    for (let r = 0; r < sheet.values.length; r++) {
+      const rowArr = sheet.values[r] || [];
+      if (q && !rowArr.some(c => String(c || '').toLowerCase().includes(q))) continue;
+      bodyRows.push({ rIdx: r, rowArr });
+    }
+
+    area.innerHTML = `
+      <div style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <span style="font-size: 12px; font-weight: 700; color: #334155;">Tab: ${esc(sheet.name)} (${sheet.rows} baris &times; ${maxCols} kolom) — Klik sel mana saja untuk edit langsung</span>
+      </div>
+      <div style="overflow-x: auto; max-height: 620px;">
+        <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 12px;">
+          <tbody>
+            ${bodyRows.map(({ rIdx, rowArr }) => `
+              <tr style="border-bottom: 1px solid #f1f5f9; ${rIdx < 3 ? 'background: #f8fafc; font-weight: 700;' : ''}">
+                <td style="padding: 5px 8px; color: #94a3b8; font-size: 11px; text-align: center; width: 34px; border-right: 1px solid #e2e8f0;">${rIdx + 1}</td>
+                ${Array.from({ length: maxCols }, (_, cIdx) => {
+                  const val = rowArr[cIdx] == null ? '' : String(rowArr[cIdx]);
+                  const isFormula = Boolean(formulas[rIdx] && formulas[rIdx][cIdx]);
+                  if (isFormula) {
+                    return `<td style="padding: 5px 8px; background: #f8fafc; font-weight: 700; color: #1d4ed8;" title="Sel rumus">${esc(val)}</td>`;
+                  }
+                  return `
+                    <td style="padding: 3px 5px; min-width: 90px;">
+                      <div style="display: flex; align-items: center; gap: 2px;">
+                        <input type="text" value="${esc(val)}" data-sheet="${esc(sheet.name)}" data-row="${rIdx + 1}" data-col="${cIdx + 1}"
+                          class="ctrl-cell-input"
+                          style="width: 100%; padding: 4px 6px; border: 1px solid transparent; border-radius: 4px; font-size: 12px; background: transparent; color: #0f172a;">
+                        <span class="ctrl-save-dot" style="font-size: 10px; font-weight: 800; width: 10px;"></span>
+                      </div>
+                    </td>
+                  `;
+                }).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    bindCellInputs(area);
+  }
+
+  function bindCellInputs(container) {
+    container.querySelectorAll('.ctrl-cell-input').forEach(inp => {
+      let initialVal = inp.value;
+      inp.addEventListener('focus', () => {
+        initialVal = inp.value;
+        inp.style.borderColor = '#0d9488';
+        inp.style.background = '#ffffff';
+      });
+      inp.addEventListener('blur', () => {
+        inp.style.borderColor = inp.type === 'number' ? '#cbd5e1' : 'transparent';
+        if (inp.value !== initialVal) {
+          const sheetName = inp.getAttribute('data-sheet');
+          const row = Number(inp.getAttribute('data-row'));
+          const col = Number(inp.getAttribute('data-col'));
+          const val = inp.type === 'number' && inp.value !== '' ? Number(inp.value) : inp.value;
+          pushCellUpdate(sheetName, row, col, val, inp);
+          initialVal = inp.value;
+        }
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          inp.blur();
+        }
+      });
+    });
+  }
+
+  function renderContent() {
+    if (state.activeView === 'cabang') {
+      renderCabangView();
+    } else {
+      renderRawSheetView(state.activeView);
+    }
+  }
+
+  async function loadControllingData() {
+    if (state.loading) return;
+    state.loading = true;
+    const syncBtn = document.getElementById('ctrl-btn-sync');
+    if (syncBtn) syncBtn.disabled = true;
+
+    try {
+      const savedUrl = getSavedScriptUrl();
+      const qs = savedUrl ? `?appsScriptUrl=${encodeURIComponent(savedUrl)}` : '';
+      const res = await fetch('/api/controlling-data' + qs, { cache: 'no-store' });
+      const json = await res.json();
+      if (json && json.ok && Array.isArray(json.sheets)) {
+        state.mode = json.mode || 'live_csv_readonly';
+        state.appsScriptConfigured = Boolean(json.appsScriptConfigured);
+        state.syncedAt = json.syncedAt;
+        state.sheets = json.sheets;
+        updateStatusUI();
+        renderSubTabs();
+        renderContent();
+      }
+    } catch (err) {
+      const area = document.getElementById('ctrl-content-area');
+      if (area) area.innerHTML = `<div style="padding: 24px; color: #dc2626;">Gagal memuat data controlling: ${esc(err.message)}</div>`;
+    } finally {
+      state.loading = false;
+      if (syncBtn) syncBtn.disabled = false;
+    }
+  }
+
+  function bindToolbarEvents() {
+    const btnSync = document.getElementById('ctrl-btn-sync');
+    if (btnSync && !btnSync._bound) {
+      btnSync._bound = true;
+      btnSync.addEventListener('click', loadControllingData);
+    }
+
+    const btnSetup = document.getElementById('ctrl-btn-setup');
+    const setupPanel = document.getElementById('ctrl-setup-panel');
+    const btnCloseSetup = document.getElementById('ctrl-btn-close-setup');
+    const inputUrl = document.getElementById('ctrl-apps-script-input');
+
+    if (btnSetup && setupPanel && !btnSetup._bound) {
+      btnSetup._bound = true;
+      btnSetup.addEventListener('click', () => {
+        setupPanel.style.display = setupPanel.style.display === 'none' ? 'block' : 'none';
+        if (inputUrl && !inputUrl.value) inputUrl.value = getSavedScriptUrl();
+      });
+    }
+    if (btnCloseSetup && setupPanel && !btnCloseSetup._bound) {
+      btnCloseSetup._bound = true;
+      btnCloseSetup.addEventListener('click', () => { setupPanel.style.display = 'none'; });
+    }
+
+    const btnSaveUrl = document.getElementById('ctrl-btn-save-url');
+    const setupMsg = document.getElementById('ctrl-setup-msg');
+    if (btnSaveUrl && inputUrl && !btnSaveUrl._bound) {
+      btnSaveUrl._bound = true;
+      btnSaveUrl.addEventListener('click', async () => {
+        const url = inputUrl.value.trim();
+        if (!url) return;
+        saveScriptUrlLocal(url);
+        if (setupMsg) {
+          setupMsg.style.color = '#0369a1';
+          setupMsg.textContent = 'Menyimpan & menguji koneksi...';
+        }
+        try {
+          const res = await fetch('/api/controlling-data', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'saveConfig', appsScriptUrl: url })
+          });
+          const json = await res.json();
+          if (json.ok) {
+            if (setupMsg) {
+              setupMsg.style.color = '#15803d';
+              setupMsg.textContent = 'Berhasil tersambung! Menyinkronkan data...';
+            }
+            await loadControllingData();
+            if (setupPanel) setupPanel.style.display = 'none';
+          } else {
+            if (setupMsg) {
+              setupMsg.style.color = '#dc2626';
+              setupMsg.textContent = json.error || 'Gagal menyimpan URL.';
+            }
+          }
+        } catch (err) {
+          if (setupMsg) {
+            setupMsg.style.color = '#dc2626';
+            setupMsg.textContent = 'Error: ' + err.message;
+          }
+        }
+      });
+    }
+
+    const searchInput = document.getElementById('ctrl-search-model');
+    if (searchInput && !searchInput._bound) {
+      searchInput._bound = true;
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value || '';
+        renderContent();
+      });
+    }
+
+    const onlyTargetChk = document.getElementById('ctrl-only-target');
+    if (onlyTargetChk && !onlyTargetChk._bound) {
+      onlyTargetChk._bound = true;
+      onlyTargetChk.addEventListener('change', (e) => {
+        state.onlyTargeted = Boolean(e.target.checked);
+        renderContent();
+      });
+    }
+  }
+
+  window.initControllingTab = function () {
+    bindToolbarEvents();
+    if (!state.initialized) {
+      state.initialized = true;
+      loadControllingData();
+    }
+  };
+})();
