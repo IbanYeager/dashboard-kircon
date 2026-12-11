@@ -467,7 +467,7 @@
       }
     }
 
-    let periodText = isYtd ? `Tahun ${yearLabel} (YTD)` : `Tahun ${yearLabel} (Full Year)`;
+    let periodText = `Tahun ${yearLabel}`;
     if (STATE.year === 'all') periodText = 'Seluruh Periode (2024–2026)';
 
     if (STATE.month !== 'all') {
@@ -5763,7 +5763,7 @@
     let curAccShare = s.tco_share_percent;
     let curMercShare = s.merchandise_share_percent;
     let curSurplus = s.total_surplus_deficit || (s.total_actual_revenue - s.total_target_revenue);
-    let curPeriodLabel = 'Akumulasi Feb - Okt 2026';
+    let curPeriodLabel = 'Akumulasi Periode Berjalan';
 
     let activeMonthlyTco = monthlyData;
     if (STATE.month !== 'all') {

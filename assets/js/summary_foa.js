@@ -89,8 +89,8 @@
     const subTitle = document.getElementById('sum-header-subtitle');
     if (subTitle) {
       subTitle.textContent = currentYear === '2026'
-        ? 'Tampilan resmi lembar kerja Summary Performance 2026 & Focus Operational Area (FOA) Tunas Toyota Kiaracondong (Jan–Nov 2026)'
-        : 'Tampilan resmi lembar kerja Summary Performance 2025 & Focus Operational Area (FOA) Tunas Toyota Kiaracondong (Full Year 2025)';
+        ? 'Tampilan resmi lembar kerja Summary Performance 2026 & Focus Operational Area (FOA) Tunas Toyota Kiaracondong'
+        : 'Tampilan resmi lembar kerja Summary Performance 2025 & Focus Operational Area (FOA) Tunas Toyota Kiaracondong';
     }
 
     const sumSheetBtn = document.getElementById('sum-btn-sheet-link');
@@ -362,7 +362,7 @@
             <th style="min-width: 170px;">Kecamatan Kota Bandung</th>
             <th style="text-align: center; width: 120px;">Kategori Wilayah</th>
             <th class="numeric" style="background: #f8fafc; color: #64748b; min-width: 100px;">Volume 2025</th>
-            <th class="numeric" style="background: #eff6ff; color: #1d4ed8; font-weight: 800; min-width: 110px;">Volume 2026 (YTD)</th>
+            <th class="numeric" style="background: #eff6ff; color: #1d4ed8; font-weight: 800; min-width: 110px;">Volume 2026</th>
             <th class="numeric" style="background: #f0fdf4; color: #166534; font-weight: 800; min-width: 115px; text-align: center;">Target FOA (1/bln)</th>
             <th class="numeric" style="min-width: 110px;">Pertumbuhan</th>
             <th style="text-align: center; min-width: 120px;">Status</th>
