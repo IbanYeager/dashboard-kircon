@@ -331,15 +331,27 @@ module.exports = async (req, res) => {
     const csvText = await fetchUrl(csvUrl);
     const parsed = parseFinancePnlCsv(csvText, year);
 
-    // Preserve 2026 Tunas benchmarks if local JSON exists
-    if (year === '2026') {
+    // Preserve Tunas benchmarks (ytd & monthly) if local JSON exists (2025 & 2026)
+    if (year === '2026' || year === '2025') {
       try {
-        const local2026 = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'finance_epicor_2026.json'), 'utf8'));
+        const localYear = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', `finance_epicor_${year}.json`), 'utf8'));
         ['showroom', 'workshop', 'total'].forEach(s => {
-          if (local2026.ytd && local2026.ytd[s] && local2026.ytd[s].tunasBenchmark) {
-            parsed.ytd[s].tunasBenchmark = local2026.ytd[s].tunasBenchmark;
+          if (localYear.ytd && localYear.ytd[s] && localYear.ytd[s].tunasBenchmark && parsed.ytd && parsed.ytd[s]) {
+            parsed.ytd[s].tunasBenchmark = localYear.ytd[s].tunasBenchmark;
           }
         });
+        if (Array.isArray(localYear.monthly) && Array.isArray(parsed.monthly)) {
+          parsed.monthly.forEach(pm => {
+            const lm = localYear.monthly.find(x => x.month === pm.month || x.code === pm.code);
+            if (lm) {
+              ['showroom', 'workshop', 'total'].forEach(s => {
+                if (lm[s] && lm[s].tunasBenchmark && pm[s]) {
+                  pm[s].tunasBenchmark = lm[s].tunasBenchmark;
+                }
+              });
+            }
+          });
+        }
       } catch (_) { /* ignore */ }
     }
 
