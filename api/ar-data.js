@@ -264,25 +264,53 @@ module.exports = async (req, res) => {
       fetchCsv('812990235')
     ]);
 
-    // 1. Process Showroom
+    // 1. Process Showroom (matches gid=1304926310: NO, Inv/CN No, Transaction Date, Due Date, DO No, Customer, Sales Person, Financing Company, Keterangan, Monitoring Kacab)
+    const SALES_TO_SPV = {
+      'RAHMAWATI': 'FERYANTO', 'REGYAWAN KURNIA': 'FERYANTO', 'JAJANG NURJAMAN': 'FERYANTO',
+      'DENI ALFIAN': 'FERYANTO', 'ERICK JANUAR LISAPALY': 'FERYANTO', 'GALIH HARISTIANTO': 'FERYANTO',
+      'ISNA NURHAYATI': 'FERYANTO', 'KHARISMA GALIH PUTRA': 'FERYANTO', 'YANI ANDRIYANI': 'FERYANTO',
+      'WENDI KANDAYAN': 'FERYANTO', 'RIZAL SAEPUL ROHMAN': 'FERYANTO', 'REZA PAHLEVI PUTRA PRIBADI': 'FERYANTO',
+      'NOFIA NURIFAH': 'FERYANTO', 'FREDERICK NEO KAIAMAN': 'FERYANTO', 'FANI PERMANI': 'FERYANTO',
+      'JUARNA KARMAN PUTRA': 'FERYANTO', 'DADAN DARMADI': 'FERYANTO', 'SENOAJI': 'FERYANTO',
+      'INDAH PITALOKA': 'ALVIN', 'RIZKI RISMAWAN': 'ALVIN', 'MUHAMMAD FADIL FAHMI RUSTANDI': 'ALVIN',
+      'ANDRI JAYA LAKSANA': 'ALVIN', 'ARDIAN PURNAMA': 'ALVIN', 'DADI SOBARI': 'ALVIN',
+      'DENO': 'ALVIN', 'DERI NURSANDI': 'ALVIN', 'YENI': 'ALVIN',
+      'NOVA KHAIRUNNISA SUMARNA': 'ALVIN', 'TOPIK HIDAYAT': 'ALVIN', 'ERI SISWANTO': 'ALVIN',
+      'REVALDO PANJAITAN': 'ALVIN', 'FADHIL MUHAMMAD': 'ALVIN', 'LUVITA DAMAYANTI': 'ALVIN',
+      'SHOVIA SYAFANY': 'RIVA', 'GIYONO': 'RIVA', 'RIDWAN MUSTOFA': 'RIVA', 'RIDWAN EFENDI': 'RIVA',
+      'RIDWAN DWI AZHARI': 'RIVA', 'AGUS SUPARMAN': 'RIVA', 'BADII ADITIA': 'RIVA'
+    };
+
     const showroomRows = parseCsv(showroomRaw);
     let showroomHeaderIdx = -1;
     for (let i = 0; i < showroomRows.length; i++) {
-      if (showroomRows[i][0] === 'NO' || showroomRows[i][1]?.includes('Inv')) {
+      if (showroomRows[i][0] === 'NO' || (showroomRows[i][1] && showroomRows[i][1].includes('Inv'))) {
         showroomHeaderIdx = i;
         break;
       }
     }
+
+    const srHdrs = (showroomRows[showroomHeaderIdx] || []).map(h => String(h || '').toLowerCase().trim());
+    const hasExplicitAmountCols = srHdrs.some(h => h.includes('nilai') || h.includes('invoice amount') || h.includes('sisa piutang'));
 
     const showroomData = [];
     for (let i = showroomHeaderIdx + 1; i < showroomRows.length; i++) {
       const r = showroomRows[i];
       if (!r[1] || r[1] === '') continue;
 
-      let spv = (r[7] || '').trim().toUpperCase();
-      if (spv.includes('FERYANTO') || spv.includes('RYAN')) spv = 'FERYANTO';
-      else if (spv.includes('ALVIN')) spv = 'ALVIN';
-      else if (spv.includes('RIVA') || spv.includes('CAISARIVA')) spv = 'RIVA';
+      const salesName = (r[6] || '-').trim();
+      const salesUpper = salesName.toUpperCase();
+      let spv = SALES_TO_SPV[salesUpper] || '';
+      if (!spv) {
+        for (const [k, v] of Object.entries(SALES_TO_SPV)) {
+          if (salesUpper.includes(k) || k.includes(salesUpper)) { spv = v; break; }
+        }
+      }
+      if (!spv) spv = 'CABANG';
+
+      const financing = hasExplicitAmountCols ? (r[8] || 'TUNAI / DIRECT') : (r[7] || 'TUNAI / DIRECT');
+      const ket = hasExplicitAmountCols ? (r[15] || '-') : (r[8] || '-');
+      const monKacab = hasExplicitAmountCols ? '-' : (r[9] || '-');
 
       showroomData.push({
         no: parseInt(r[0], 10) || (showroomData.length + 1),
@@ -293,17 +321,18 @@ module.exports = async (req, res) => {
         jatuh_tempo: r[3],
         do_no: r[4] || '-',
         customer: r[5] || '-',
-        sales_person: r[6] || '-',
+        sales_person: salesName,
         spv: spv,
-        spv_display: spv === 'FERYANTO' ? 'Tim Feryanto (Ryan)' : spv === 'ALVIN' ? 'Tim Alvin' : spv === 'RIVA' ? 'Tim Riva' : spv,
-        leasing: r[8] || 'TUNAI/DIRECT',
-        inv_amount: cleanNum(r[9]),
-        leasing_balance: cleanNum(r[10]),
-        total_receipt: cleanNum(r[11]),
-        balance: cleanNum(r[12]),
-        leasing_inv_amount: cleanNum(r[13]),
-        leasing_receipt: cleanNum(r[14]),
-        keterangan: r[15] || '-'
+        spv_display: spv === 'FERYANTO' ? 'Tim Feryanto' : spv === 'ALVIN' ? 'Tim Alvin' : spv === 'RIVA' ? 'Tim Riva' : 'Cabang',
+        leasing: financing || 'TUNAI / DIRECT',
+        inv_amount: hasExplicitAmountCols ? cleanNum(r[9]) : 0,
+        leasing_balance: hasExplicitAmountCols ? cleanNum(r[10]) : 0,
+        total_receipt: hasExplicitAmountCols ? cleanNum(r[11]) : 0,
+        balance: hasExplicitAmountCols ? cleanNum(r[12]) : 0,
+        leasing_inv_amount: hasExplicitAmountCols ? cleanNum(r[13]) : 0,
+        leasing_receipt: hasExplicitAmountCols ? cleanNum(r[14]) : 0,
+        keterangan: ket || '-',
+        monitoring_kacab: monKacab || '-'
       });
     }
 

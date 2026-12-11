@@ -70,30 +70,40 @@
       const rowsSr = parseClientCsv(csvSr);
       const rowsBk = parseClientCsv(csvBk);
 
-      // Parse Showroom (start row 2)
+      // Parse Showroom (gid=1304926310: NO, Inv, TransDate, DueDate, DO, Customer, SalesPerson, FinancingCompany, Keterangan, MonitoringKacab)
+      const SALES_SPV_CLIENT = {
+        'RAHMAWATI': 'FERYANTO', 'REGYAWAN KURNIA': 'FERYANTO', 'JAJANG NURJAMAN': 'FERYANTO',
+        'DENI ALFIAN': 'FERYANTO', 'ERICK JANUAR LISAPALY': 'FERYANTO', 'GALIH HARISTIANTO': 'FERYANTO',
+        'ISNA NURHAYATI': 'FERYANTO', 'KHARISMA GALIH PUTRA': 'FERYANTO', 'YANI ANDRIYANI': 'FERYANTO',
+        'WENDI KANDAYAN': 'FERYANTO', 'RIZAL SAEPUL ROHMAN': 'FERYANTO', 'REZA PAHLEVI PUTRA PRIBADI': 'FERYANTO',
+        'NOFIA NURIFAH': 'FERYANTO', 'INDAH PITALOKA': 'ALVIN', 'RIZKI RISMAWAN': 'ALVIN',
+        'MUHAMMAD FADIL FAHMI RUSTANDI': 'ALVIN', 'ANDRI JAYA LAKSANA': 'ALVIN', 'ARDIAN PURNAMA': 'ALVIN',
+        'DADI SOBARI': 'ALVIN', 'DENO': 'ALVIN', 'DERI NURSANDI': 'ALVIN', 'YENI': 'ALVIN',
+        'NOVA KHAIRUNNISA SUMARNA': 'ALVIN', 'TOPIK HIDAYAT': 'ALVIN', 'ERI SISWANTO': 'ALVIN'
+      };
+      let srStart = rowsSr.findIndex(r => r[0] === 'NO' || (r[1] && r[1].includes('Inv')));
+      if (srStart < 0) srStart = 1;
       const showroom = [];
-      for (let i = 2; i < rowsSr.length; i++) {
+      for (let i = srStart + 1; i < rowsSr.length; i++) {
         const r = rowsSr[i];
-        if (!r[0] && !r[1]) continue;
-        const parseNum = v => parseFloat((v || '').replace(/[^0-9.-]/g, '')) || 0;
-        let spv = (r[7] || '').toUpperCase().trim();
-        if (spv.includes('FERYANTO') || spv.includes('RYAN')) spv = 'FERYANTO';
-        else if (spv.includes('ALVIN')) spv = 'ALVIN';
-        else if (spv.includes('RIVA') || spv.includes('CAISARIVA')) spv = 'RIVA';
+        if (!r[1]) continue;
+        const spName = (r[6] || '-').trim();
+        const spv = SALES_SPV_CLIENT[spName.toUpperCase()] || 'CABANG';
         showroom.push({
-          inv_no: r[0] || '',
-          tgl_transaksi: r[1] || '',
-          jatuh_tempo: r[2] || '',
-          do_no: r[3] || '',
-          customer: r[4] || '',
-          sales_person: r[5] || '',
-          sales_name: r[6] || '',
+          inv_no: r[1] || '',
+          tgl_transaksi: r[2] || '',
+          jatuh_tempo: r[3] || '',
+          do_no: r[4] || '-',
+          customer: r[5] || '-',
+          sales_person: spName,
+          sales_name: spName,
           spv: spv,
-          leasing: r[8] || '',
-          inv_amount: parseNum(r[9]),
-          leasing_balance: parseNum(r[10]),
-          balance: parseNum(r[11]),
-          keterangan: r[12] || ''
+          leasing: r[7] || 'TUNAI / DIRECT',
+          inv_amount: 0,
+          leasing_balance: 0,
+          balance: 0,
+          keterangan: r[8] || '-',
+          monitoring_kacab: r[9] || '-'
         });
       }
 
@@ -300,9 +310,8 @@
             <span style="display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; color: ${spvBadgeColor}">${r.spv || 'CABANG'}</span>
           </td>
           <td style="padding: 10px 14px; font-weight: 600; color: #2563eb;">${r.leasing || '-'}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600; color: #1e293b;">${formatRp(r.inv_amount)}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #ea580c;">${formatRp(r.leasing_balance)}</td>
-          <td style="padding: 10px 14px; color: #64748b; max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${r.keterangan}">${r.keterangan || '-'}</td>
+          <td style="padding: 10px 14px; color: #334155; font-weight: 600;">${r.keterangan || '-'}</td>
+          <td style="padding: 10px 14px; color: #64748b;">${r.monitoring_kacab || '-'}</td>
         </tr>
       `;
     });
