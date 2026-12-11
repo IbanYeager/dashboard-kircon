@@ -1543,7 +1543,7 @@
 
         if (STATE.spv !== 'all') {
           if (STATE.year === '2026' || !STATE.year) {
-            tgt = SPV_TARGETS_MONTHLY[STATE.spv]?.[m] || (SPV_TARGETS_YTD[STATE.spv] ? Math.round(tgt * (SPV_TARGETS_YTD[STATE.spv] / 710)) : 0);
+            tgt = SPV_TARGETS_MONTHLY[STATE.spv]?.[m] ?? (SPV_TARGETS_YTD[STATE.spv] ? Math.round(tgt * (SPV_TARGETS_YTD[STATE.spv] / 710)) : 0);
           } else {
             const spvShare = (SPV_TARGETS_YTD[STATE.spv] || 250) / 710;
             tgt = Math.round(tgt * spvShare);
@@ -2164,7 +2164,7 @@
 
         if (STATE.spv !== 'all') {
           if (STATE.year === '2026' || !STATE.year) {
-            tgt = SPV_TARGETS_MONTHLY[STATE.spv]?.[m] || (SPV_TARGETS_YTD[STATE.spv] ? Math.round(tgt * (SPV_TARGETS_YTD[STATE.spv] / 710)) : 0);
+            tgt = SPV_TARGETS_MONTHLY[STATE.spv]?.[m] ?? (SPV_TARGETS_YTD[STATE.spv] ? Math.round(tgt * (SPV_TARGETS_YTD[STATE.spv] / 710)) : 0);
           } else {
             const spvShare = (SPV_TARGETS_YTD[STATE.spv] || 250) / 710;
             tgt = Math.round(tgt * spvShare);
