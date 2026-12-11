@@ -7180,6 +7180,10 @@
     if (typeof renderSPMTable === 'function') renderSPMTable();
     if (typeof renderTcoTab === 'function') renderTcoTab();
     if (typeof renderOneAccountTab === 'function') renderOneAccountTab();
+    window.__kirconAllTransactions = allTransactions;
+    if (window.TargetMonitoring && typeof window.TargetMonitoring.refreshFromDashboard === 'function') {
+      window.TargetMonitoring.refreshFromDashboard(allTransactions, window.dealerSyncSummary2026 || null);
+    }
   }
 
   // -------------------------------------------------------------

@@ -1,37 +1,96 @@
 /**
  * Target Monitoring Module (2024 - 2026)
- * Shows all Targets vs Actuals (Cabang RS, FOA, Monthly, and per SPV)
- * with achievement status (Tercapai / Belum Tercapai).
+ * Syncs with live dashboard transactions & summary_2026 (868 RS, 601 FOA, SPV 388/312/168),
+ * provides editable monthly issues (/api/market-issues) for missed targets,
+ * and includes per-Sales Person monthly Target vs Actual breakdown.
  */
 (function () {
   'use strict';
 
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const FULL_MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const ISSUE_STORAGE_KEY = 'kircon_custom_market_issues_v1';
 
-  // Official branch & FOA targets matching dashboard.js
   const ANNUAL_TARGETS = {
     '2024': { rs: 500, foa: 350 },
     '2025': { rs: 610, foa: 426 },
     '2026': { rs: 711, foa: 556 }
   };
 
-  // Monthly target distribution for 2024 (sum 500) and 2025 (sum 610)
-  const MONTHLY_TARGETS_2024 = [38, 40, 42, 40, 42, 42, 42, 42, 42, 43, 43, 44]; // sum = 500
-  const MONTHLY_TARGETS_2025 = [48, 50, 48, 50, 50, 50, 52, 52, 52, 52, 53, 53]; // sum = 610
-  // 2026 monthly targets from TARGET_CABANG_DATA (Jan-Oct) + Nov (70) + Dec (70)
+  const MONTHLY_TARGETS_2024 = [38, 40, 42, 40, 42, 42, 42, 42, 42, 43, 43, 44]; // 500
+  const MONTHLY_TARGETS_2025 = [48, 50, 48, 50, 50, 50, 52, 52, 52, 52, 53, 53]; // 610
   const MONTHLY_TARGETS_2026_DEFAULT = [75, 79, 62, 73, 73, 68, 70, 70, 70, 70, 70, 70];
 
   const SPV_SHARES = {
     FERYANTO: 305 / 713,
     ALVIN: 215 / 713,
     RIVA: 193 / 713,
-    ADRIAN: 140 / 500 // 2024 only
+    ADRIAN: 140 / 500
+  };
+
+  const DEFAULT_MONTHLY_ISSUES_2026 = {
+    Jan: {
+      title: 'Pasar Masih Sepi Pasca Promo Akhir Tahun',
+      desc: 'Penjualan di awal tahun cenderung melambat karena banyak konsumen sudah membeli kendaraan saat promo besar di akhir tahun sebelumnya.'
+    },
+    Feb: {
+      title: 'Konsumen Menahan Pembelian Jelang Ramadan',
+      desc: 'Sebagian calon pembeli memilih menunda transaksi sambil menunggu program promo menjelang bulan Ramadan.'
+    },
+    Mar: {
+      title: 'Libur Panjang & Cuti Bersama Lebaran',
+      desc: 'Banyaknya tanggal merah dan cuti bersama Idul Fitri membuat hari kerja efektif dan aktivitas transaksi berkurang cukup signifikan.'
+    },
+    Apr: {
+      title: 'Masa Pemulihan Aktivitas Pasca-Lebaran',
+      desc: 'Aktivitas dealer, pengiriman unit, dan minat belanja konsumen baru mulai berjalan normal kembali secara bertahap setelah libur Lebaran.'
+    },
+    May: {
+      title: 'Banyak Libur Nasional & Sikap Menunggu Konsumen',
+      desc: 'Banyaknya hari libur nasional serta situasi di lapangan yang sempat kurang kondusif di awal bulan membuat konsumen lebih berhati-hati dan memilih menunggu.'
+    },
+    Jun: {
+      title: 'Kehati-hatian Daya Beli Konsumen',
+      desc: 'Situasi ekonomi dan kekhawatiran soal kenaikan biaya kebutuhan membuat sebagian konsumen lebih selektif sebelum membeli mobil.'
+    }
+  };
+
+  const DEFAULT_MONTHLY_ISSUES_2025 = {
+    Sep: {
+      title: 'Daya Beli Konsumen Sedang Melemah',
+      desc: 'Minat pembelian di bulan ini melambat karena tekanan ekonomi membuat konsumen menahan pengeluaran untuk pembelian kendaraan.'
+    }
   };
 
   let tx2026 = [];
   let txHist = [];
+  let summary2026 = null;
+  let customIssuesStore = loadLocalIssues();
   let isLoaded = false;
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function loadLocalIssues() {
+    try {
+      const raw = localStorage.getItem(ISSUE_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveLocalIssues(store) {
+    try {
+      localStorage.setItem(ISSUE_STORAGE_KEY, JSON.stringify(store));
+    } catch (e) {}
+  }
 
   function normMonth(m) {
     const s = String(m || '').trim().slice(0, 3).toLowerCase();
@@ -68,17 +127,48 @@
   }
 
   function get2026MonthlyTarget(m) {
-    const tcd = window.TARGET_CABANG_DATA && window.TARGET_CABANG_DATA.cabang && window.TARGET_CABANG_DATA.cabang.retail && window.TARGET_CABANG_DATA.cabang.retail.monthly;
+    const tcd = window.TARGET_CABANG_DATA?.cabang?.retail?.monthly;
     if (tcd && tcd[m] && tcd[m].target) return Number(tcd[m].target);
     const idx = MONTHS.indexOf(m);
     return idx >= 0 ? MONTHLY_TARGETS_2026_DEFAULT[idx] : 70;
   }
 
-  function buildYearData(year, spvFilter) {
-    const rows = year === '2026'
-      ? tx2026
-      : txHist.filter(r => String(r.year) === year);
+  function getIssue(year, monthShort) {
+    const custom = customIssuesStore[year]?.monthly?.[monthShort];
+    if (custom && (custom.title || custom.desc)) {
+      return { title: custom.title || `Catatan ${monthShort}`, desc: custom.desc || '', isCustom: true };
+    }
+    const base = year === '2026' ? DEFAULT_MONTHLY_ISSUES_2026 : (year === '2025' ? DEFAULT_MONTHLY_ISSUES_2025 : {});
+    if (base[monthShort]) return { ...base[monthShort], isCustom: false };
+    return null;
+  }
 
+  function getRowsForYear(year) {
+    if (year === '2026') {
+      if (Array.isArray(window.__kirconAllTransactions) && window.__kirconAllTransactions.length > 0) {
+        const live26 = window.__kirconAllTransactions.filter(r => String(r.Thn || r.year || '2026') === '2026');
+        if (live26.length >= tx2026.length) return live26;
+      }
+      return tx2026;
+    }
+    if (Array.isArray(window.__kirconAllTransactions) && window.__kirconAllTransactions.length > 0) {
+      const liveHist = window.__kirconAllTransactions.filter(r => String(r.year || r.Thn || '') === year);
+      if (liveHist.length > 0) return liveHist;
+    }
+    return txHist.filter(r => String(r.year) === year);
+  }
+
+  function get2026SummarySpvActual(spvCode) {
+    const s26 = window.dealerSyncSummary2026 || summary2026;
+    if (!s26 || !s26.spvs) return null;
+    if (s26.spvs[spvCode] && typeof s26.spvs[spvCode].rsActual === 'number') {
+      return s26.spvs[spvCode].rsActual;
+    }
+    return null;
+  }
+
+  function buildYearData(year, spvFilter) {
+    const rows = getRowsForYear(year);
     const filteredRows = spvFilter === 'ALL'
       ? rows
       : rows.filter(r => normSpv(r.spv || r.Supervisor) === spvFilter);
@@ -102,17 +192,21 @@
       }
     });
 
-    // If 2026 ALL SPV, allow live #kpi-rs-val to reflect total actual if higher than static JSON
+    const s26 = window.dealerSyncSummary2026 || summary2026;
     let totalActualRS = filteredRows.length;
-    if (year === '2026' && spvFilter === 'ALL') {
-      const kpiRsText = (document.getElementById('kpi-rs-val') || {}).textContent || '';
-      const liveRs = parseInt(kpiRsText.replace(/[^\d]/g, ''), 10);
-      if (liveRs > totalActualRS) totalActualRS = liveRs;
-    }
-
     let totalActualFOA = Object.values(monthlyFoaActual).reduce((a, b) => a + b, 0);
-    if (year === '2026' && spvFilter === 'ALL' && totalActualRS >= 868) {
-      totalActualFOA = 601;
+
+    if (year === '2026') {
+      if (spvFilter === 'ALL') {
+        if (s26 && typeof s26.actualUnits === 'number' && s26.actualUnits > totalActualRS) totalActualRS = s26.actualUnits;
+        if (s26 && typeof s26.actualFoaUnits === 'number') totalActualFOA = s26.actualFoaUnits;
+        const kpiRsText = (document.getElementById('kpi-rs-val') || {}).textContent || '';
+        const liveRs = parseInt(kpiRsText.replace(/[^\d]/g, ''), 10);
+        if (liveRs > totalActualRS) totalActualRS = liveRs;
+      } else if (s26 && s26.spvs && s26.spvs[spvFilter]) {
+        if (typeof s26.spvs[spvFilter].rsActual === 'number') totalActualRS = s26.spvs[spvFilter].rsActual;
+        if (typeof s26.spvs[spvFilter].foaActual === 'number') totalActualFOA = s26.spvs[spvFilter].foaActual;
+      }
     } else if (year === '2025' && spvFilter === 'ALL') {
       totalActualFOA = 411;
     }
@@ -141,6 +235,15 @@
       return { year, month: m, fullMonth: FULL_MONTHS[idx], target: mTgt, actual: mAct, isPending };
     });
 
+    // If 2026 ALL SPV and Nov is missing from static JSON, ensure Nov reflects difference so sum matches 868
+    if (year === '2026' && spvFilter === 'ALL') {
+      const novRow = monthlyRows.find(r => r.month === 'Nov');
+      const janOctSum = monthlyRows.filter(r => r.month !== 'Nov' && r.month !== 'Dec').reduce((a, r) => a + r.actual, 0);
+      if (novRow && totalActualRS > janOctSum && novRow.actual < (totalActualRS - janOctSum)) {
+        novRow.actual = totalActualRS - janOctSum;
+      }
+    }
+
     return {
       year,
       targetRS,
@@ -163,8 +266,10 @@
   }
 
   function render() {
-    const yearFilter = (document.getElementById('tgt-filter-year') || {}).value || 'ALL';
+    const yearFilter = (document.getElementById('tgt-filter-year') || {}).value || '2026';
     const spvFilter = (document.getElementById('tgt-filter-spv') || {}).value || 'ALL';
+    const monthFilter = (document.getElementById('tgt-filter-month') || {}).value || 'ALL';
+    const salesSearch = ((document.getElementById('tgt-sales-search') || {}).value || '').trim().toLowerCase();
 
     const yearsToShow = yearFilter === 'ALL' ? ['2024', '2025', '2026'] : [yearFilter];
     const yearSummaries = ['2024', '2025', '2026'].map(y => buildYearData(y, spvFilter));
@@ -244,38 +349,83 @@
       `;
     }
 
-    // Table 2: Monthly Target vs Actual
+    // Table 2: Monthly Target vs Actual (chronological Jan -> Dec) + Editable Issues
     const tbodyMonthly = document.getElementById('tbody-tgt-monthly');
     if (tbodyMonthly) {
-      const mRows = scopedSummaries.slice().reverse().flatMap(s => s.monthlyRows);
+      let mRows = scopedSummaries.flatMap(s => s.monthlyRows);
+      if (monthFilter !== 'ALL') {
+        mRows = mRows.filter(r => r.month === monthFilter);
+      }
+
       tbodyMonthly.innerHTML = mRows.map((r, i) => {
         const gap = r.actual - r.target;
         const pct = r.target > 0 ? ((r.actual / r.target) * 100).toFixed(1) : '0.0';
-        const bg = i % 2 === 1 ? 'background:#f8fafc;' : '';
+        const isMissed = !r.isPending && r.actual < r.target;
+        const issue = getIssue(r.year, r.month);
+
+        let issueHtml = '<span style="color:#94a3b8; font-size:11px;">-</span>';
+        if (issue) {
+          issueHtml = `
+            <div style="font-size:11.5px; font-weight:700; color:${isMissed ? '#991b1b' : '#1e40af'};">${esc(issue.title)}</div>
+            <div style="font-size:11px; color:#475569; line-height:1.35;">${esc(issue.desc)}</div>
+          `;
+        } else if (isMissed) {
+          issueHtml = '<span style="font-size:11px; color:#b91c1c; font-style:italic;">Belum ada catatan issue. Klik Edit untuk menambahkan.</span>';
+        }
+
+        const bg = isMissed ? 'background:#fef2f2;' : (i % 2 === 1 ? 'background:#f8fafc;' : '');
+        const actionBtns = r.isPending ? '' : `
+          <div style="display:flex; gap:4px; justify-content:center;">
+            <button type="button" class="btn-tgt-edit-issue" data-year="${r.year}" data-month="${r.month}" title="Tambah / Edit Issue"
+              style="border:1px solid #cbd5e1; background:#ffffff; color:#1d4ed8; border-radius:5px; padding:3px 7px; font-size:11px; cursor:pointer;">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            ${issue && issue.isCustom ? `
+              <button type="button" class="btn-tgt-del-issue" data-year="${r.year}" data-month="${r.month}" title="Hapus Issue Custom"
+                style="border:1px solid #fecaca; background:#fef2f2; color:#dc2626; border-radius:5px; padding:3px 7px; font-size:11px; cursor:pointer;">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            ` : ''}
+          </div>
+        `;
+
         return `
           <tr style="${bg}">
             <td style="text-align:center; font-weight:700; color:#475569;">${r.year}</td>
             <td style="font-weight:700; color:#0f172a;">${r.fullMonth}</td>
-            <td class="numeric" style="font-weight:700; color:#475569;">${r.target.toLocaleString('id-ID')} Unit</td>
-            <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.isPending ? '-' : r.actual.toLocaleString('id-ID') + ' Unit'}</td>
+            <td class="numeric" style="font-weight:700; color:#475569;">${r.target.toLocaleString('id-ID')}</td>
+            <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.isPending ? '-' : r.actual.toLocaleString('id-ID')}</td>
             <td class="numeric" style="font-weight:700; color:${r.isPending ? '#94a3b8' : (gap >= 0 ? '#15803d' : '#dc2626')};">${r.isPending ? '-' : (gap >= 0 ? '+' : '') + gap}</td>
             <td class="numeric" style="font-weight:800;">${r.isPending ? '-' : pct + '%'}</td>
             <td style="text-align:center;">${statusBadge(r.actual, r.target, r.isPending)}</td>
+            <td style="min-width:220px;">${issueHtml}</td>
+            <td style="text-align:center;">${actionBtns}</td>
           </tr>
         `;
       }).join('');
+
+      tbodyMonthly.querySelectorAll('.btn-tgt-edit-issue').forEach(btn => {
+        btn.addEventListener('click', () => openIssueModal(btn.getAttribute('data-year'), btn.getAttribute('data-month')));
+      });
+      tbodyMonthly.querySelectorAll('.btn-tgt-del-issue').forEach(btn => {
+        btn.addEventListener('click', () => deleteIssue(btn.getAttribute('data-year'), btn.getAttribute('data-month')));
+      });
     }
 
-    // Table 3: Per-SPV Target vs Actual (2024 - 2026)
+    // Table 3: Per-SPV Target vs Actual
     const tbodySpv = document.getElementById('tbody-tgt-spv');
     if (tbodySpv) {
       const spvRows = [];
       yearsToShow.forEach(yr => {
-        const rows = yr === '2026' ? tx2026 : txHist.filter(r => String(r.year) === yr);
+        const rows = getRowsForYear(yr);
         const spvList = yr === '2024' ? ['FERYANTO', 'ALVIN', 'RIVA', 'ADRIAN'] : ['FERYANTO', 'ALVIN', 'RIVA'];
         spvList.forEach(spvCode => {
           if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
-          const actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode).length;
+          let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode).length;
+          if (yr === '2026') {
+            const s26Val = get2026SummarySpvActual(spvCode);
+            if (s26Val !== null && s26Val > actual) actual = s26Val;
+          }
           const baseRS = ANNUAL_TARGETS[yr].rs;
           const tgt = yr === '2026' && window.TARGET_CABANG_DATA?.spv?.[spvCode === 'FERYANTO' ? 'RYAN' : spvCode]?.retail?.ytdTarget
             ? Number(window.TARGET_CABANG_DATA.spv[spvCode === 'FERYANTO' ? 'RYAN' : spvCode].retail.ytdTarget)
@@ -300,6 +450,196 @@
         `;
       }).join('');
     }
+
+    // Table 4: Per-Sales Person Monthly / YTD Target vs Actual
+    const tbodySales = document.getElementById('tbody-tgt-sales');
+    if (tbodySales) {
+      const targetYear = yearFilter === 'ALL' ? '2026' : yearFilter;
+      const rows = getRowsForYear(targetYear);
+      const activeMonths = targetYear === '2026' ? 11 : 12;
+      const salesTargetUnit = monthFilter === 'ALL' ? (2 * activeMonths) : 2; // 2 units/mo standard per salesperson
+
+      const map = {};
+      rows.forEach(r => {
+        const spvCode = normSpv(r.spv || r.Supervisor);
+        if (spvFilter !== 'ALL' && spvCode !== spvFilter) return;
+        const m = normMonth(r.Month || r.month);
+        if (monthFilter !== 'ALL' && m !== monthFilter) return;
+        const salesName = String(r['Sales Person'] || r.sales_person || '').trim().toUpperCase();
+        if (!salesName || salesName === '-') return;
+        if (!map[salesName]) map[salesName] = { name: salesName, spv: spvLabel(spvCode), actual: 0 };
+        map[salesName].actual += 1;
+      });
+
+      let list = Object.values(map).sort((a, b) => b.actual - a.actual);
+      if (salesSearch) {
+        list = list.filter(s => s.name.toLowerCase().includes(salesSearch) || s.spv.toLowerCase().includes(salesSearch));
+      }
+
+      const salesLbl = document.getElementById('tgt-sales-scope-lbl');
+      if (salesLbl) {
+        const mLabel = monthFilter === 'ALL' ? 'YTD (Semua Bulan)' : FULL_MONTHS[MONTHS.indexOf(monthFilter)];
+        salesLbl.textContent = `Tahun ${targetYear} • ${mLabel} • ${list.length} Sales Person (Target standar: ${salesTargetUnit} Unit)`;
+      }
+
+      if (list.length === 0) {
+        tbodySales.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:#64748b;">Tidak ada transaksi sales pada filter ini.</td></tr>';
+      } else {
+        tbodySales.innerHTML = list.map((s, idx) => {
+          const gap = s.actual - salesTargetUnit;
+          const pct = salesTargetUnit > 0 ? ((s.actual / salesTargetUnit) * 100).toFixed(1) : '0.0';
+          return `
+            <tr style="${idx % 2 === 1 ? 'background:#f8fafc;' : ''}">
+              <td style="text-align:center; color:#64748b;">${idx + 1}</td>
+              <td style="font-weight:800; color:#0f172a;">${esc(s.name)}</td>
+              <td style="font-size:11.5px; font-weight:600; color:#475569;">${esc(s.spv)}</td>
+              <td class="numeric" style="font-weight:700; color:#475569;">${salesTargetUnit} Unit</td>
+              <td class="numeric" style="font-weight:800; color:#1d4ed8;">${s.actual} Unit</td>
+              <td class="numeric" style="font-weight:700; color:${gap >= 0 ? '#15803d' : '#dc2626'};">${gap >= 0 ? '+' : ''}${gap}</td>
+              <td style="text-align:center;">${statusBadge(s.actual, salesTargetUnit, false)} <span style="font-size:11px; font-weight:700; color:#475569; margin-left:4px;">${pct}%</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+  }
+
+  function ensureIssueModal() {
+    if (document.getElementById('tgt-issue-modal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'tgt-issue-modal';
+    modal.style.cssText = 'display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:99999; align-items:center; justify-content:center; backdrop-filter:blur(3px);';
+    modal.innerHTML = `
+      <div style="background:#ffffff; border-radius:12px; width:92%; max-width:480px; box-shadow:0 20px 40px rgba(0,0,0,0.22); border:1px solid #e2e8f0; overflow:hidden;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:#f8fafc; border-bottom:1px solid #e2e8f0;">
+          <h4 style="margin:0; font-size:14.5px; font-weight:800; color:#0f172a;">
+            <i class="fa-solid fa-pen-to-square" style="color:#2563eb; margin-right:6px;"></i>Input / Edit Issue Bulanan Target
+          </h4>
+          <button type="button" id="tgt-modal-close" style="background:none; border:none; font-size:20px; cursor:pointer; color:#64748b;">&times;</button>
+        </div>
+        <form id="tgt-issue-form" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">Tahun</label>
+              <select id="tgt-modal-year" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px; font-weight:700;">
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">Bulan</label>
+              <select id="tgt-modal-month" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px; font-weight:700;">
+                ${MONTHS.map((m, idx) => `<option value="${m}">${FULL_MONTHS[idx]}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">Judul Issue</label>
+            <input type="text" id="tgt-modal-title" required placeholder="Contoh: Libur Panjang / Daya Beli..."
+              style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;">
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">Penjelasan Detail</label>
+            <textarea id="tgt-modal-desc" rows="3" required placeholder="Jelaskan penyebab target tidak tercapai atau catatan bulan ini..."
+              style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px; resize:vertical;"></textarea>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:10px; border-top:1px solid #f1f5f9;">
+            <button type="button" id="tgt-modal-delete" style="padding:7px 12px; border-radius:6px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-size:12px; font-weight:700; cursor:pointer;">Hapus Issue</button>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="tgt-modal-cancel" style="padding:7px 14px; border-radius:6px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; font-size:12px; font-weight:700; cursor:pointer;">Batal</button>
+              <button type="submit" id="tgt-modal-save" style="padding:7px 16px; border-radius:6px; border:none; background:#2563eb; color:#ffffff; font-size:12px; font-weight:700; cursor:pointer;">Simpan Issue</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => { modal.style.display = 'none'; };
+    document.getElementById('tgt-modal-close').addEventListener('click', close);
+    document.getElementById('tgt-modal-cancel').addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+
+    const syncFields = () => {
+      const yr = document.getElementById('tgt-modal-year').value;
+      const mo = document.getElementById('tgt-modal-month').value;
+      const info = getIssue(yr, mo);
+      document.getElementById('tgt-modal-title').value = info ? info.title : '';
+      document.getElementById('tgt-modal-desc').value = info ? info.desc : '';
+    };
+    document.getElementById('tgt-modal-year').addEventListener('change', syncFields);
+    document.getElementById('tgt-modal-month').addEventListener('change', syncFields);
+
+    document.getElementById('tgt-issue-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const year = document.getElementById('tgt-modal-year').value;
+      const month = document.getElementById('tgt-modal-month').value;
+      const title = document.getElementById('tgt-modal-title').value.trim();
+      const desc = document.getElementById('tgt-modal-desc').value.trim();
+
+      if (!customIssuesStore[year]) customIssuesStore[year] = { quarterly: {}, monthly: {} };
+      if (!customIssuesStore[year].monthly) customIssuesStore[year].monthly = {};
+      customIssuesStore[year].monthly[month] = { title, desc };
+      saveLocalIssues(customIssuesStore);
+
+      try {
+        await fetch('/api/market-issues', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save', year, kind: 'monthly', key: month, title, desc })
+        });
+      } catch (err) {}
+      close();
+      render();
+    });
+
+    document.getElementById('tgt-modal-delete').addEventListener('click', async () => {
+      const year = document.getElementById('tgt-modal-year').value;
+      const month = document.getElementById('tgt-modal-month').value;
+      await deleteIssue(year, month);
+      close();
+    });
+  }
+
+  function openIssueModal(year, month) {
+    ensureIssueModal();
+    const yr = year && year !== 'ALL' ? year : '2026';
+    const mo = month && month !== 'ALL' ? month : 'Jan';
+    document.getElementById('tgt-modal-year').value = yr;
+    document.getElementById('tgt-modal-month').value = mo;
+    const info = getIssue(yr, mo);
+    document.getElementById('tgt-modal-title').value = info ? info.title : '';
+    document.getElementById('tgt-modal-desc').value = info ? info.desc : '';
+    document.getElementById('tgt-issue-modal').style.display = 'flex';
+  }
+
+  async function deleteIssue(year, month) {
+    if (customIssuesStore[year]?.monthly?.[month]) {
+      delete customIssuesStore[year].monthly[month];
+      saveLocalIssues(customIssuesStore);
+    }
+    try {
+      await fetch('/api/market-issues', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete', year, kind: 'monthly', key: month })
+      });
+    } catch (err) {}
+    render();
+  }
+
+  async function syncIssuesFromServer() {
+    try {
+      const res = await fetch('/api/market-issues');
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json && json.success && json.data && typeof json.data === 'object') {
+        customIssuesStore = { ...customIssuesStore, ...json.data };
+        saveLocalIssues(customIssuesStore);
+        render();
+      }
+    } catch (e) {}
   }
 
   async function loadTargetData() {
@@ -308,24 +648,51 @@
       return;
     }
     try {
-      const [r26, rHist] = await Promise.all([
+      const [r26, rHist, rSum26] = await Promise.all([
         fetch('data/sales_transactions.json').then(r => r.ok ? r.json() : []),
-        fetch('data/sales_historical_2024_2025.json').then(r => r.ok ? r.json() : [])
+        fetch('data/sales_historical_2024_2025.json').then(r => r.ok ? r.json() : []),
+        fetch('data/summary_2026.json').then(r => r.ok ? r.json() : null)
       ]);
       tx2026 = Array.isArray(r26) ? r26 : [];
       txHist = Array.isArray(rHist) ? rHist : [];
+      summary2026 = rSum26;
       isLoaded = true;
       render();
+      syncIssuesFromServer();
     } catch (e) {
       console.error('Error loading target monitoring data:', e);
     }
   }
 
+  function refreshFromDashboard(allTxs, s26) {
+    if (s26) summary2026 = s26;
+    if (Array.isArray(allTxs) && allTxs.length > 0) {
+      window.__kirconAllTransactions = allTxs;
+    }
+    render();
+  }
+
+  window.TargetMonitoring = {
+    refreshFromDashboard,
+    render,
+    openIssueModal
+  };
+
   function bindEvents() {
-    const yf = document.getElementById('tgt-filter-year');
-    const sf = document.getElementById('tgt-filter-spv');
-    if (yf) yf.addEventListener('change', render);
-    if (sf) sf.addEventListener('change', render);
+    ['tgt-filter-year', 'tgt-filter-spv', 'tgt-filter-month'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', render);
+    });
+    const sEl = document.getElementById('tgt-sales-search');
+    if (sEl) sEl.addEventListener('input', render);
+
+    const addBtn = document.getElementById('btn-tgt-add-issue');
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        const yf = (document.getElementById('tgt-filter-year') || {}).value || '2026';
+        openIssueModal(yf, 'Jan');
+      });
+    }
 
     const tabBtn = document.querySelector('.tab-nav-link[data-target="pane-target"]');
     if (tabBtn) tabBtn.addEventListener('click', loadTargetData);

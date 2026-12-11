@@ -2166,10 +2166,26 @@
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
           <select id="tgt-filter-year"
             style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 700; background: #ffffff;">
-            <option value="ALL">Semua Tahun (2024–2026)</option>
             <option value="2026">Tahun 2026</option>
             <option value="2025">Tahun 2025</option>
             <option value="2024">Tahun 2024</option>
+            <option value="ALL">Semua Tahun (2024–2026)</option>
+          </select>
+          <select id="tgt-filter-month"
+            style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 700; background: #ffffff;">
+            <option value="ALL">Semua Bulan (Jan–Des)</option>
+            <option value="Jan">Januari</option>
+            <option value="Feb">Februari</option>
+            <option value="Mar">Maret</option>
+            <option value="Apr">April</option>
+            <option value="May">Mei</option>
+            <option value="Jun">Juni</option>
+            <option value="Jul">Juli</option>
+            <option value="Aug">Agustus</option>
+            <option value="Sep">September</option>
+            <option value="Oct">Oktober</option>
+            <option value="Nov">November</option>
+            <option value="Dec">Desember</option>
           </select>
           <select id="tgt-filter-spv"
             style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 700; background: #ffffff;">
@@ -2233,37 +2249,46 @@
         </div>
       </div>
 
-      <!-- 2-Column Grid: Monthly & Per-SPV -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
-          <h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+      <!-- Rincian Target vs Aktual Bulanan + Issue (Full Width) -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
             <i class="fa-solid fa-chart-column" style="color: #0891b2; margin-right: 6px;"></i>
-            Rincian Target vs Aktual Bulanan
+            Rincian Target vs Aktual Bulanan &amp; Issue
           </h3>
-          <div class="table-scroller" style="overflow-x: auto; max-height: 460px;">
-            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
-              <thead>
-                <tr>
-                  <th style="text-align: center;">Tahun</th>
-                  <th>Bulan</th>
-                  <th class="numeric">Target</th>
-                  <th class="numeric">Aktual</th>
-                  <th class="numeric">Gap</th>
-                  <th class="numeric">% Achv</th>
-                  <th style="text-align: center;">Status</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-tgt-monthly"></tbody>
-            </table>
-          </div>
+          <button type="button" id="btn-tgt-add-issue"
+            style="padding: 6px 12px; border-radius: 7px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 700; cursor: pointer;">
+            <i class="fa-solid fa-plus" style="margin-right: 4px;"></i>Tambah / Edit Issue Bulan
+          </button>
         </div>
+        <div class="table-scroller" style="overflow-x: auto; max-height: 480px;">
+          <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+            <thead>
+              <tr>
+                <th style="text-align: center;">Tahun</th>
+                <th>Bulan</th>
+                <th class="numeric">Target</th>
+                <th class="numeric">Aktual</th>
+                <th class="numeric">Gap</th>
+                <th class="numeric">% Achv</th>
+                <th style="text-align: center;">Status</th>
+                <th>Issue / Penyebab</th>
+                <th style="text-align: center;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-tgt-monthly"></tbody>
+          </table>
+        </div>
+      </div>
 
+      <!-- 2-Column Grid: Per-SPV & Per-Sales Person (Bulanan) -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px;">
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
           <h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
             <i class="fa-solid fa-users" style="color: #6d28d9; margin-right: 6px;"></i>
             Pencapaian Target per Tim Supervisor (2024 – 2026)
           </h3>
-          <div class="table-scroller" style="overflow-x: auto; max-height: 460px;">
+          <div class="table-scroller" style="overflow-x: auto; max-height: 480px;">
             <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
               <thead>
                 <tr>
@@ -2277,6 +2302,36 @@
                 </tr>
               </thead>
               <tbody id="tbody-tgt-spv"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div>
+              <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+                <i class="fa-solid fa-user-tie" style="color: #2563eb; margin-right: 6px;"></i>
+                Target vs Aktual per Sales Person (Bulanan)
+              </h3>
+              <p id="tgt-sales-scope-lbl" style="margin: 2px 0 0; font-size: 11.5px; color: #64748b;"></p>
+            </div>
+            <input type="text" id="tgt-sales-search" placeholder="Cari nama sales..."
+              style="padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; width: 170px;">
+          </div>
+          <div class="table-scroller" style="overflow-x: auto; max-height: 440px;">
+            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+              <thead>
+                <tr>
+                  <th style="width: 40px; text-align: center;">No</th>
+                  <th>Sales Person</th>
+                  <th>SPV</th>
+                  <th class="numeric">Target</th>
+                  <th class="numeric">Aktual</th>
+                  <th class="numeric">Gap</th>
+                  <th style="text-align: center;">Status &amp; %</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-tgt-sales"></tbody>
             </table>
           </div>
         </div>
@@ -6810,7 +6865,7 @@
   </div>
 
   <script src="assets/js/target_cabang_data.js?v=20261123_data_sync_904_703"></script>
-  <script src="assets/js/dashboard.js?v=20261210_polreg_tab_v1"></script>
+  <script src="assets/js/dashboard.js?v=20261211_tgt_sync_v1"></script>
   <script src="assets/js/marketshare.js?v=20261210_do_sync_v1"></script>
   <script src="assets/js/database_fu.js?v=20261203_sales_spv_v1"></script>
   <script src="assets/js/salesforce_360.js?v=20261210_funnel_export_v1"></script>
@@ -6822,7 +6877,7 @@
   <script src="assets/js/prospect.js?v=20261202_dyn_sync_v1"></script>
   <script src="assets/js/summary_foa.js?v=20261210_total_spv_v1"></script>
   <script src="assets/js/sumber_prospek.js?v=20261210_v1"></script>
-  <script src="assets/js/target_monitoring.js?v=20261210_v1"></script>
+  <script src="assets/js/target_monitoring.js?v=20261211_v2"></script>
   <script src="assets/js/districts_monthly_chart.js?v=20261210_target_v2"></script>
   <script src="assets/js/spk_outstanding.js?v=20261124_spk_v1"></script>
   <script src="assets/js/tbp_kontes.js?v=20261210_polreg_comp"></script>
