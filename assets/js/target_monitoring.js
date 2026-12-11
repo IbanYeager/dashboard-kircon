@@ -28,6 +28,69 @@
     ADRIAN: 140 / 500
   };
 
+  // Monthly Target DO per Sales Person (from Google Sheet gid=0, applied equally across all months)
+  const SALES_MONTHLY_DO_TARGETS = {
+    // Ryan / Feryanto
+    'REGYAWAN KURNIA': 7, 'EGY': 7,
+    'REZA PAHLEVI PUTRA PRIBADI': 3, 'REZA': 3,
+    'ERICK JANUAR LISAPALY': 4, 'ERICK': 4,
+    'DENI ALFIAN': 4, 'DENI A': 4,
+    'YANI ANDRIYANI': 3, 'YANI': 3,
+    'DENO': 6,
+    'JAJANG NURJAMAN': 5, 'JAJANG': 5,
+    'GALIH HARISTIANTO': 3, 'GALIH': 3,
+    'FANI PERMANI': 4, 'FANNY': 4,
+    'WENDI KANDAYAN': 2, 'WENDY': 2,
+    'NOFIA NURIFAH': 3, 'FIA': 3,
+    'KHARISMA GALIH PUTRA': 4, 'GALIH PUTRA': 4,
+    'DADAN DARMADI': 2, 'DADAN': 2,
+    'JUARNA KARMAN PUTRA': 3, 'JUARNA': 3,
+    'AGUS SUPARMAN': 3, 'AGUS': 3,
+    'DENI SETIAWAN': 3, 'DENI S': 3,
+    'TAMA': 2,
+    'GIYONO': 5,
+    'IGO': 2,
+    'HADI': 1,
+    // Alvin
+    'DADI SOBARI': 4, 'DADI': 4,
+    'TOPIK HIDAYAT': 4, 'TOPIK': 4,
+    'INDAH PITALOKA': 5, 'INDAH': 5,
+    'ANDRI JAYA LAKSANA': 5, 'ANDRI': 5,
+    'RIZKI RISMAWAN': 5, 'RIZKI': 5,
+    'ARDIAN PURNAMA': 4, 'ARDIAN': 4,
+    'MUHAMMAD FADIL FAHMI RUSTANDI': 3, 'FADIL': 3,
+    'UDIL': 3,
+    'YENI': 5,
+    'NOVA KHAIRUNNISA SUMARNA': 3, 'NOVA': 3,
+    'DERI NURSANDI': 5, 'DERI': 5,
+    'ERI': 3, 'ARIEF PRABOWO': 3,
+    'REVALDO PANJAITAN': 3, 'ALDO': 3,
+    'OPHIE': 3, 'ROBI': 3,
+    'SHOVIA SYAFANY': 3, 'SHOVIA': 3,
+    'EMMA': 3,
+    'INTAN OCTAVIA': 2, 'INTAN': 2,
+    'ERLAN': 2,
+    'LUVITA DAMAYANTI': 2, 'LUVITA': 2,
+    'RICO ADE SAPUTRA': 2, 'RICO': 2,
+    'KURNIA': 2, 'THIA': 2, 'FARIS': 2, 'DAVID': 2, 'ADANG': 2, 'GUGUM': 2,
+    // Rahma (Coaching under Ryan)
+    'ISNA NURHAYATI': 5, 'ISNA': 5,
+    'FREDERICK NEO KAIAMAN': 5, 'NEO': 5,
+    'RIZAL SAEPUL ROHMAN': 5, 'RIZAL': 5,
+    'DEAN NUR IMAN': 5, 'DEAN': 5,
+    'FIRZI': 3, 'TIAN': 3,
+    'RAHMAWATI': 7, 'RAHMA': 7
+  };
+
+  function getSalesMonthlyTarget(salesName) {
+    const up = String(salesName || '').trim().toUpperCase();
+    if (SALES_MONTHLY_DO_TARGETS[up] !== undefined) return SALES_MONTHLY_DO_TARGETS[up];
+    for (const [k, val] of Object.entries(SALES_MONTHLY_DO_TARGETS)) {
+      if (k.length >= 4 && (up.includes(k) || k.includes(up))) return val;
+    }
+    return 2;
+  }
+
   const DEFAULT_MONTHLY_ISSUES_2026 = {
     Jan: {
       title: 'Pasar Masih Sepi Pasca Promo Akhir Tahun',
@@ -499,8 +562,9 @@
     if (tbodySales) {
       const targetYear = yearFilter === 'ALL' ? '2026' : yearFilter;
       const rows = getRowsForYear(targetYear);
-      const activeMonths = targetYear === '2026' ? 11 : 12;
-      const salesTargetUnit = monthFilter === 'ALL' ? (2 * activeMonths) : 2; // 2 units/mo standard per salesperson
+      const hasDec = targetYear === '2026' && rows.some(r => normMonth(r.Month || r.month) === 'Dec');
+      const activeMonths = targetYear === '2026' ? (hasDec ? 12 : 11) : 12;
+      const monthMult = monthFilter === 'ALL' ? activeMonths : 1;
 
       const map = {};
       rows.forEach(r => {
@@ -510,7 +574,10 @@
         if (monthFilter !== 'ALL' && m !== monthFilter) return;
         const salesName = String(r['Sales Person'] || r.sales_person || '').trim().toUpperCase();
         if (!salesName || salesName === '-') return;
-        if (!map[salesName]) map[salesName] = { name: salesName, spv: spvLabel(spvCode), actual: 0 };
+        if (!map[salesName]) {
+          const monthlyTgt = getSalesMonthlyTarget(salesName);
+          map[salesName] = { name: salesName, spv: spvLabel(spvCode), monthlyTgt, target: monthlyTgt * monthMult, actual: 0 };
+        }
         map[salesName].actual += 1;
       });
 
@@ -521,25 +588,25 @@
 
       const salesLbl = document.getElementById('tgt-sales-scope-lbl');
       if (salesLbl) {
-        const mLabel = monthFilter === 'ALL' ? 'YTD (Semua Bulan)' : FULL_MONTHS[MONTHS.indexOf(monthFilter)];
-        salesLbl.textContent = `Tahun ${targetYear} • ${mLabel} • ${list.length} Sales Person (Target standar: ${salesTargetUnit} Unit)`;
+        const mLabel = monthFilter === 'ALL' ? `YTD (${activeMonths} Bulan)` : FULL_MONTHS[MONTHS.indexOf(monthFilter)];
+        salesLbl.textContent = `Tahun ${targetYear} • ${mLabel} • ${list.length} Sales Person (Target DO per sales dari Sheet Master)`;
       }
 
       if (list.length === 0) {
         tbodySales.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:#64748b;">Tidak ada transaksi sales pada filter ini.</td></tr>';
       } else {
         tbodySales.innerHTML = list.map((s, idx) => {
-          const gap = s.actual - salesTargetUnit;
-          const pct = salesTargetUnit > 0 ? ((s.actual / salesTargetUnit) * 100).toFixed(1) : '0.0';
+          const gap = s.actual - s.target;
+          const pct = s.target > 0 ? ((s.actual / s.target) * 100).toFixed(1) : '0.0';
           return `
             <tr style="${idx % 2 === 1 ? 'background:#f8fafc;' : ''}">
               <td style="text-align:center; color:#64748b;">${idx + 1}</td>
               <td style="font-weight:800; color:#0f172a;">${esc(s.name)}</td>
               <td style="font-size:11.5px; font-weight:600; color:#475569;">${esc(s.spv)}</td>
-              <td class="numeric" style="font-weight:700; color:#475569;">${salesTargetUnit} Unit</td>
+              <td class="numeric" style="font-weight:700; color:#475569;">${s.target} Unit <span style="font-size:10px; color:#94a3b8;">(${s.monthlyTgt}/bln)</span></td>
               <td class="numeric" style="font-weight:800; color:#1d4ed8;">${s.actual} Unit</td>
               <td class="numeric" style="font-weight:700; color:${gap >= 0 ? '#15803d' : '#dc2626'};">${gap >= 0 ? '+' : ''}${gap}</td>
-              <td style="text-align:center;">${statusBadge(s.actual, salesTargetUnit, false)} <span style="font-size:11px; font-weight:700; color:#475569; margin-left:4px;">${pct}%</span></td>
+              <td style="text-align:center;">${statusBadge(s.actual, s.target, false)} <span style="font-size:11px; font-weight:700; color:#475569; margin-left:4px;">${pct}%</span></td>
             </tr>
           `;
         }).join('');
