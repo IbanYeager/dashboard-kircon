@@ -5267,7 +5267,12 @@
       });
 
       if (counterEl) {
-        counterEl.textContent = 'Menampilkan ' + filtered.length + ' dari ' + list.length + ' Wiraniaga Aktif';
+        const activeRosterUnits = list.reduce((a, sp) => a + sp.units, 0);
+        const diffUnits = Math.max(0, sourceTxs.length - activeRosterUnits);
+        counterEl.innerHTML = 'Menampilkan ' + filtered.length + ' dari ' + list.length + ' Wiraniaga Aktif' +
+          (diffUnits > 0
+            ? ' &bull; Total <strong>' + formatNum(activeRosterUnits) + ' Unit</strong> <span style="color:#64748b;">(selisih ' + formatNum(diffUnits) + ' Unit dari total cabang ' + formatNum(sourceTxs.length) + ' Unit berasal dari wiraniaga yang sudah resign/mutasi)</span>'
+            : '');
       }
 
       tbody.innerHTML = filtered.map((sp, idx) => {

@@ -622,7 +622,13 @@
       const salesLbl = document.getElementById('tgt-sales-scope-lbl');
       if (salesLbl) {
         const mLabel = monthFilter === 'ALL' ? `YTD (${activeMonths} Bulan)` : FULL_MONTHS[MONTHS.indexOf(monthFilter)];
-        salesLbl.textContent = `Tahun ${targetYear} • ${mLabel} • ${list.length} Sales Aktif (Roster Sales Desember + Target DO)`;
+        const activeUnitsSum = list.reduce((a, s) => a + s.actual, 0);
+        const totalScopeUnits = (yearFilter === '2026' && monthFilter === 'ALL' && spvFilter === 'ALL')
+          ? sumActRS
+          : rows.filter(r => (monthFilter === 'ALL' || normMonth(r.Month || r.month) === monthFilter) && (spvFilter === 'ALL' || normSpv(r.spv || r.Supervisor) === spvFilter)).length;
+        const diffUnits = Math.max(0, totalScopeUnits - activeUnitsSum);
+        salesLbl.textContent = `Tahun ${targetYear} • ${mLabel} • ${list.length} Sales Aktif (${activeUnitsSum} Unit` +
+          (diffUnits > 0 ? `, selisih ${diffUnits} Unit dari total ${totalScopeUnits} Unit berasal dari sales yang sudah resign/mutasi)` : ')');
       }
 
       if (list.length === 0) {
