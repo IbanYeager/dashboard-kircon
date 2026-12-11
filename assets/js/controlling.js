@@ -192,17 +192,20 @@
   function updateKpiCards(parsed) {
     if (!parsed || !parsed.totals) return;
     const t = parsed.totals;
-    const setCard = (actId, descId, act, tgt) => {
+    const setCard = (actId, descId, barId, act, tgt) => {
       const elAct = document.getElementById(actId);
       const elDesc = document.getElementById(descId);
+      const elBar = document.getElementById(barId);
+      const pctNum = tgt > 0 ? Math.min(100, (act / tgt) * 100) : 0;
       const pct = tgt > 0 ? ((act / tgt) * 100).toFixed(1) : '0.0';
       const gap = act - tgt;
       if (elAct) elAct.innerHTML = `${act} <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ ${tgt} Unit</span>`;
       if (elDesc) elDesc.textContent = `Achievement: ${pct}% • Gap: ${gap >= 0 ? '+' : ''}${gap} Unit`;
+      if (elBar) elBar.style.width = `${pctNum.toFixed(1)}%`;
     };
-    setCard('ctrl-kpi-cabang-act', 'ctrl-kpi-cabang-desc', t.cabang.actual, t.cabang.target);
-    setCard('ctrl-kpi-fer-act', 'ctrl-kpi-fer-desc', t.feryanto.actual, t.feryanto.target);
-    setCard('ctrl-kpi-alv-act', 'ctrl-kpi-alv-desc', t.alvin.actual, t.alvin.target);
+    setCard('ctrl-kpi-cabang-act', 'ctrl-kpi-cabang-desc', 'ctrl-kpi-cabang-bar', t.cabang.actual, t.cabang.target);
+    setCard('ctrl-kpi-fer-act', 'ctrl-kpi-fer-desc', 'ctrl-kpi-fer-bar', t.feryanto.actual, t.feryanto.target);
+    setCard('ctrl-kpi-alv-act', 'ctrl-kpi-alv-desc', 'ctrl-kpi-alv-bar', t.alvin.actual, t.alvin.target);
   }
 
   function renderSubTabs() {
@@ -289,19 +292,21 @@
     }
   }
 
-  function renderEditableNumberCell(sheetName, cellMeta, val, accentColor) {
+  function renderEditableNumberCell(sheetName, cellMeta, val, accentColor, withStepper = false) {
     if (!cellMeta) {
-      return `<td class="numeric" style="color: #cbd5e1;">-</td>`;
+      return `<td style="text-align: center; color: #cbd5e1; padding: 8px 6px;">-</td>`;
     }
     if (cellMeta.isFormula) {
-      return `<td class="numeric" style="font-weight: 700; color: ${accentColor}; background: #f8fafc;" title="Sel rumus otomatis dari Google Sheet">${val}</td>`;
+      return `<td style="text-align: right; padding: 8px 12px; font-weight: 800; color: ${accentColor}; background: #f8fafc;" title="Sel rumus otomatis dari Google Sheet">${val}</td>`;
     }
     return `
-      <td class="numeric" style="white-space: nowrap;">
-        <div style="display: inline-flex; align-items: center; gap: 3px;">
+      <td style="text-align: right; padding: 6px 8px; white-space: nowrap;">
+        <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px;">
+          ${withStepper ? `<button type="button" class="ctrl-step-btn" data-delta="-1" title="Kurangi 1">-</button>` : ''}
           <input type="number" min="0" value="${esc(val)}" data-sheet="${esc(sheetName)}" data-row="${cellMeta.row}" data-col="${cellMeta.col}"
             class="ctrl-cell-input"
-            style="width: 54px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 6px; text-align: right; font-weight: 700; font-size: 12px; color: #0f172a; background: #ffffff;">
+            style="width: 50px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 6px; text-align: right; font-weight: 700; font-size: 12px; color: #0f172a; background: #ffffff;">
+          ${withStepper ? `<button type="button" class="ctrl-step-btn" data-delta="1" title="Tambah 1">+</button>` : ''}
           <span class="ctrl-save-dot" style="font-size: 11px; font-weight: 800; width: 12px; display: inline-block; text-align: center;"></span>
         </div>
       </td>
@@ -330,42 +335,58 @@
     });
 
     const t = parsed.totals;
+    const totCabPct = t.cabang.target > 0 ? ((t.cabang.actual / t.cabang.target) * 100).toFixed(1) : '0.0';
     area.innerHTML = `
-      <div style="overflow-x: auto;">
-        <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
-          <thead>
-            <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
-              <th style="padding: 10px 12px; text-align: left; font-weight: 800; color: #0f172a;">Model</th>
-              <th class="numeric" style="padding: 10px 10px; background: #eff6ff; color: #1e40af;">Cabang Target</th>
-              <th class="numeric" style="padding: 10px 10px; background: #dbeafe; color: #1d4ed8;">Cabang Actual</th>
-              <th class="numeric" style="padding: 10px 10px; background: #f0f9ff; color: #0369a1;">Feryanto Target</th>
-              <th class="numeric" style="padding: 10px 10px; background: #e0f2fe; color: #0284c7;">Feryanto Actual</th>
-              <th class="numeric" style="padding: 10px 10px; background: #f0fdf4; color: #166534;">Alvin Target</th>
-              <th class="numeric" style="padding: 10px 10px; background: #dcfce7; color: #15803d;">Alvin Actual</th>
+      <div style="overflow-x: auto; max-height: 680px;">
+        <table class="data-table ctrl-table" style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
+          <thead style="position: sticky; top: 0; z-index: 5;">
+            <tr>
+              <th rowspan="2" style="padding: 10px 14px; text-align: left; font-weight: 800; color: #0f172a; background: #f8fafc; border-bottom: 2px solid #cbd5e1; border-right: 1px solid #e2e8f0; min-width: 170px;">Model Kendaraan</th>
+              <th colspan="3" style="padding: 7px 10px; text-align: center; font-weight: 800; color: #1e40af; background: #eff6ff; border-bottom: 1px solid #bfdbfe; border-right: 1px solid #e2e8f0;">CABANG DESEMBER 2026</th>
+              <th colspan="2" style="padding: 7px 10px; text-align: center; font-weight: 800; color: #0369a1; background: #f0f9ff; border-bottom: 1px solid #bae6fd; border-right: 1px solid #e2e8f0;">TEAM FERYANTO</th>
+              <th colspan="2" style="padding: 7px 10px; text-align: center; font-weight: 800; color: #166534; background: #f0fdf4; border-bottom: 1px solid #bbf7d0;">TEAM ALVIN</th>
+            </tr>
+            <tr style="border-bottom: 2px solid #cbd5e1;">
+              <th style="padding: 7px 10px; text-align: right; background: #eff6ff; color: #1e40af; font-size: 11px;">Target</th>
+              <th style="padding: 7px 10px; text-align: right; background: #dbeafe; color: #1d4ed8; font-size: 11px;">Actual</th>
+              <th style="padding: 7px 10px; text-align: center; background: #eff6ff; color: #1e40af; font-size: 11px; border-right: 1px solid #e2e8f0;">Ach</th>
+              <th style="padding: 7px 10px; text-align: right; background: #f0f9ff; color: #0369a1; font-size: 11px;">Target</th>
+              <th style="padding: 7px 10px; text-align: right; background: #e0f2fe; color: #0284c7; font-size: 11px; border-right: 1px solid #e2e8f0;">Actual</th>
+              <th style="padding: 7px 10px; text-align: right; background: #f0fdf4; color: #166534; font-size: 11px;">Target</th>
+              <th style="padding: 7px 10px; text-align: right; background: #dcfce7; color: #15803d; font-size: 11px;">Actual</th>
             </tr>
           </thead>
           <tbody>
-            ${rows.map((r, idx) => `
-              <tr style="border-bottom: 1px solid #f1f5f9; ${idx % 2 === 1 ? 'background: #fafbfc;' : ''}">
-                <td style="padding: 8px 12px; font-weight: 700; color: #0f172a;">${esc(r.model)}</td>
-                ${renderEditableNumberCell(parsed.sheetName, r.cabang.targetCell, r.cabang.target, '#1e40af')}
-                ${renderEditableNumberCell(parsed.sheetName, r.cabang.actualCell, r.cabang.actual, '#1d4ed8')}
-                ${renderEditableNumberCell(parsed.sheetName, r.feryanto.targetCell, r.feryanto.target, '#0369a1')}
-                ${renderEditableNumberCell(parsed.sheetName, r.feryanto.actualCell, r.feryanto.actual, '#0284c7')}
-                ${renderEditableNumberCell(parsed.sheetName, r.alvin.targetCell, r.alvin.target, '#166534')}
-                ${renderEditableNumberCell(parsed.sheetName, r.alvin.actualCell, r.alvin.actual, '#15803d')}
+            ${rows.map((r, idx) => {
+              const ach = r.cabang.target > 0 ? ((r.cabang.actual / r.cabang.target) * 100).toFixed(0) : (r.cabang.actual > 0 ? '100' : '0');
+              const achBg = Number(ach) >= 100 ? '#dcfce7' : (Number(ach) > 0 ? '#fef3c7' : '#f1f5f9');
+              const achCol = Number(ach) >= 100 ? '#15803d' : (Number(ach) > 0 ? '#b45309' : '#64748b');
+              return `
+              <tr style="border-bottom: 1px solid #f1f5f9; ${idx % 2 === 1 ? 'background: #fafbfc;' : 'background: #ffffff;'}">
+                <td style="padding: 8px 14px; font-weight: 700; color: #0f172a; border-right: 1px solid #f1f5f9;">${esc(r.model)}</td>
+                ${renderEditableNumberCell(parsed.sheetName, r.cabang.targetCell, r.cabang.target, '#1e40af', false)}
+                ${renderEditableNumberCell(parsed.sheetName, r.cabang.actualCell, r.cabang.actual, '#1d4ed8', true)}
+                <td style="text-align: center; padding: 6px 8px; border-right: 1px solid #f1f5f9;">
+                  <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: ${achBg}; color: ${achCol};">${ach}%</span>
+                </td>
+                ${renderEditableNumberCell(parsed.sheetName, r.feryanto.targetCell, r.feryanto.target, '#0369a1', false)}
+                ${renderEditableNumberCell(parsed.sheetName, r.feryanto.actualCell, r.feryanto.actual, '#0284c7', true)}
+                ${renderEditableNumberCell(parsed.sheetName, r.alvin.targetCell, r.alvin.target, '#166534', false)}
+                ${renderEditableNumberCell(parsed.sheetName, r.alvin.actualCell, r.alvin.actual, '#15803d', true)}
               </tr>
-            `).join('')}
+              `;
+            }).join('')}
           </tbody>
           <tfoot>
             <tr style="background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;">
-              <td style="padding: 10px 12px; color: #0f172a;">GRAND TOTAL (${rows.length} Model)</td>
-              <td class="numeric" style="padding: 10px; color: #1e40af;">${t.cabang.target}</td>
-              <td class="numeric" style="padding: 10px; color: #1d4ed8;">${t.cabang.actual}</td>
-              <td class="numeric" style="padding: 10px; color: #0369a1;">${t.feryanto.target}</td>
-              <td class="numeric" style="padding: 10px; color: #0284c7;">${t.feryanto.actual}</td>
-              <td class="numeric" style="padding: 10px; color: #166534;">${t.alvin.target}</td>
-              <td class="numeric" style="padding: 10px; color: #15803d;">${t.alvin.actual}</td>
+              <td style="padding: 11px 14px; color: #0f172a; border-right: 1px solid #cbd5e1;">GRAND TOTAL (${rows.length} Model)</td>
+              <td style="text-align: right; padding: 11px 12px; color: #1e40af;">${t.cabang.target}</td>
+              <td style="text-align: right; padding: 11px 12px; color: #1d4ed8;">${t.cabang.actual}</td>
+              <td style="text-align: center; padding: 11px 8px; color: #1e40af; border-right: 1px solid #cbd5e1;">${totCabPct}%</td>
+              <td style="text-align: right; padding: 11px 12px; color: #0369a1;">${t.feryanto.target}</td>
+              <td style="text-align: right; padding: 11px 12px; color: #0284c7; border-right: 1px solid #cbd5e1;">${t.feryanto.actual}</td>
+              <td style="text-align: right; padding: 11px 12px; color: #166534;">${t.alvin.target}</td>
+              <td style="text-align: right; padding: 11px 12px; color: #15803d;">${t.alvin.actual}</td>
             </tr>
           </tfoot>
         </table>
@@ -455,6 +476,22 @@
           e.preventDefault();
           inp.blur();
         }
+      });
+    });
+
+    container.querySelectorAll('.ctrl-step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const delta = Number(btn.getAttribute('data-delta')) || 0;
+        const inp = btn.parentElement.querySelector('.ctrl-cell-input');
+        if (!inp) return;
+        const cur = Number(inp.value) || 0;
+        const next = Math.max(0, cur + delta);
+        if (next === cur) return;
+        inp.value = String(next);
+        const sheetName = inp.getAttribute('data-sheet');
+        const row = Number(inp.getAttribute('data-row'));
+        const col = Number(inp.getAttribute('data-col'));
+        pushCellUpdate(sheetName, row, col, next, inp);
       });
     });
   }

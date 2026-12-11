@@ -19,6 +19,111 @@
       box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
     }
     .portal-pill-tab.active.controlling svg { stroke: #ffffff; }
+
+    .ctrl-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 1080px) {
+      .ctrl-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .ctrl-kpi-grid { grid-template-columns: 1fr; }
+    }
+    .ctrl-kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ctrl-kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3.5px;
+      background: #0d9488;
+    }
+    .ctrl-kpi-card.blue::before { background: #2563eb; }
+    .ctrl-kpi-card.sky::before { background: #0284c7; }
+    .ctrl-kpi-card.green::before { background: #16a34a; }
+    .ctrl-kpi-card.teal::before { background: #0d9488; }
+    .ctrl-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ctrl-kpi-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .ctrl-kpi-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+    .ctrl-kpi-sub {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .ctrl-progress-track {
+      width: 100%;
+      height: 6px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .ctrl-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .ctrl-table th, .ctrl-table td {
+      vertical-align: middle;
+    }
+    .ctrl-table tbody tr:hover td {
+      background: #f8fafc !important;
+    }
+    .ctrl-step-btn {
+      width: 22px;
+      height: 24px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: all 0.15s;
+    }
+    .ctrl-step-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .ctrl-cell-input:focus {
+      outline: none;
+      border-color: #0d9488 !important;
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18);
+    }
   </style>
 </head>
 
@@ -166,26 +271,42 @@
     </div>
 
     <!-- KPI Summary Cards -->
-    <div class="kpi-grid" style="margin-bottom: 18px;">
-      <div class="kpi-card">
-        <div class="kpi-header"><span class="kpi-label">Cabang Desember 2026</span><span class="tag-badge blue">CABANG</span></div>
-        <div class="kpi-value" id="ctrl-kpi-cabang-act">0 <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ 84 Unit</span></div>
-        <div class="kpi-description" id="ctrl-kpi-cabang-desc">Achievement: 0% &bull; Gap: -84 Unit</div>
+    <div class="ctrl-kpi-grid">
+      <div class="ctrl-kpi-card blue">
+        <div class="ctrl-kpi-top">
+          <span class="ctrl-kpi-title">Cabang Desember 2026</span>
+          <span class="tag-badge blue">CABANG</span>
+        </div>
+        <div class="ctrl-kpi-val" id="ctrl-kpi-cabang-act">0 <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ 84 Unit</span></div>
+        <div class="ctrl-progress-track"><div class="ctrl-progress-fill" id="ctrl-kpi-cabang-bar" style="background: #2563eb;"></div></div>
+        <div class="ctrl-kpi-sub" id="ctrl-kpi-cabang-desc">Achievement: 0% &bull; Gap: -84 Unit</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-header"><span class="kpi-label">Team Feryanto (Des)</span><span class="tag-badge blue">FERYANTO</span></div>
-        <div class="kpi-value" id="ctrl-kpi-fer-act">0 <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ 44 Unit</span></div>
-        <div class="kpi-description" id="ctrl-kpi-fer-desc">Achievement: 0% &bull; Gap: -44 Unit</div>
+      <div class="ctrl-kpi-card sky">
+        <div class="ctrl-kpi-top">
+          <span class="ctrl-kpi-title">Team Feryanto (Des)</span>
+          <span class="tag-badge blue">FERYANTO</span>
+        </div>
+        <div class="ctrl-kpi-val" id="ctrl-kpi-fer-act">0 <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ 44 Unit</span></div>
+        <div class="ctrl-progress-track"><div class="ctrl-progress-fill" id="ctrl-kpi-fer-bar" style="background: #0284c7;"></div></div>
+        <div class="ctrl-kpi-sub" id="ctrl-kpi-fer-desc">Achievement: 0% &bull; Gap: -44 Unit</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-header"><span class="kpi-label">Team Alvin (Des)</span><span class="tag-badge green">ALVIN</span></div>
-        <div class="kpi-value" id="ctrl-kpi-alv-act">0 <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ 40 Unit</span></div>
-        <div class="kpi-description" id="ctrl-kpi-alv-desc">Achievement: 0% &bull; Gap: -40 Unit</div>
+      <div class="ctrl-kpi-card green">
+        <div class="ctrl-kpi-top">
+          <span class="ctrl-kpi-title">Team Alvin (Des)</span>
+          <span class="tag-badge green">ALVIN</span>
+        </div>
+        <div class="ctrl-kpi-val" id="ctrl-kpi-alv-act">0 <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ 40 Unit</span></div>
+        <div class="ctrl-progress-track"><div class="ctrl-progress-fill" id="ctrl-kpi-alv-bar" style="background: #16a34a;"></div></div>
+        <div class="ctrl-kpi-sub" id="ctrl-kpi-alv-desc">Achievement: 0% &bull; Gap: -40 Unit</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-header"><span class="kpi-label">Status Sinkronisasi</span><span class="tag-badge amber" id="ctrl-kpi-mode-badge">LIVE</span></div>
-        <div class="kpi-value" id="ctrl-kpi-last-sync" style="font-size: 16px;">-</div>
-        <div class="kpi-description" id="ctrl-kpi-sync-desc">Edit angka langsung tersimpan ke Sheet</div>
+      <div class="ctrl-kpi-card teal">
+        <div class="ctrl-kpi-top">
+          <span class="ctrl-kpi-title">Status Sinkronisasi</span>
+          <span class="tag-badge amber" id="ctrl-kpi-mode-badge">LIVE</span>
+        </div>
+        <div class="ctrl-kpi-val" id="ctrl-kpi-last-sync" style="font-size: 22px;">-</div>
+        <div class="ctrl-progress-track"><div class="ctrl-progress-fill" style="width: 100%; background: #0d9488;"></div></div>
+        <div class="ctrl-kpi-sub" id="ctrl-kpi-sync-desc">Edit angka langsung tersimpan ke Sheet</div>
       </div>
     </div>
 
@@ -210,7 +331,7 @@
     </div>
   </main>
 
-  <script src="../assets/js/controlling.js?v=20261211_v2"></script>
+  <script src="../assets/js/controlling.js?v=20261211_v3"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (typeof window.initControllingTab === 'function') {
