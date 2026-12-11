@@ -82,6 +82,40 @@
     'RAHMAWATI': 7, 'RAHMA': 7
   };
 
+  // Active 30-person Sales Roster & official SPV from sales desember.xlsx
+  const SALES_DESEMBER_ROSTER = {
+    'ANDRI JAYA LAKSANA': 'ALVIN',
+    'ARDIAN PURNAMA': 'ALVIN',
+    'DADI SOBARI': 'ALVIN',
+    'DENO': 'ALVIN',
+    'DERI NURSANDI': 'ALVIN',
+    'ERI SISWANTO': 'ALVIN',
+    'FADHIL MUHAMMAD': 'ALVIN',
+    'INDAH PITALOKA': 'ALVIN',
+    'MUHAMMAD FADIL FAHMI RUSTANDI': 'ALVIN',
+    'NOVA KHAIRUNNISA SUMARNA': 'ALVIN',
+    'REVALDO PANJAITAN': 'ALVIN',
+    'RIZAL SAEPUL ROHMAN': 'ALVIN',
+    'RIZKI RISMAWAN': 'ALVIN',
+    'YENI': 'ALVIN',
+    'DENI ALFIAN': 'FERYANTO',
+    'ERICK JANUAR LISAPALY': 'FERYANTO',
+    'FANI PERMANI': 'FERYANTO',
+    'FREDERICK NEO KAIAMAN': 'FERYANTO',
+    'GALIH HARISTIANTO': 'FERYANTO',
+    'ISNA NURHAYATI': 'FERYANTO',
+    'JAJANG NURJAMAN': 'FERYANTO',
+    'KHARISMA GALIH PUTRA': 'FERYANTO',
+    'NOFIA NURIFAH': 'FERYANTO',
+    'RAHMAWATI': 'FERYANTO',
+    'REGYAWAN KURNIA': 'FERYANTO',
+    'REZA PAHLEVI PUTRA PRIBADI': 'FERYANTO',
+    'SHOVIA SYAFANY': 'FERYANTO',
+    'TOPIK HIDAYAT': 'FERYANTO',
+    'WENDI KANDAYAN': 'FERYANTO',
+    'YANI ANDRIYANI': 'FERYANTO'
+  };
+
   function getSalesMonthlyTarget(salesName) {
     const up = String(salesName || '').trim().toUpperCase();
     if (SALES_MONTHLY_DO_TARGETS[up] !== undefined) return SALES_MONTHLY_DO_TARGETS[up];
@@ -557,7 +591,7 @@
       }).join('');
     }
 
-    // Table 4: Per-Sales Person Monthly / YTD Target vs Actual
+    // Table 4: Per-Sales Person Monthly / YTD Target vs Actual (using sales desember.xlsx roster & SPV)
     const tbodySales = document.getElementById('tbody-tgt-sales');
     if (tbodySales) {
       const targetYear = yearFilter === 'ALL' ? '2026' : yearFilter;
@@ -567,17 +601,17 @@
       const monthMult = monthFilter === 'ALL' ? activeMonths : 1;
 
       const map = {};
-      rows.forEach(r => {
-        const spvCode = normSpv(r.spv || r.Supervisor);
+      Object.entries(SALES_DESEMBER_ROSTER).forEach(([salesName, spvCode]) => {
         if (spvFilter !== 'ALL' && spvCode !== spvFilter) return;
+        const monthlyTgt = getSalesMonthlyTarget(salesName);
+        map[salesName] = { name: salesName, spv: spvLabel(spvCode), monthlyTgt, target: monthlyTgt * monthMult, actual: 0 };
+      });
+
+      rows.forEach(r => {
         const m = normMonth(r.Month || r.month);
         if (monthFilter !== 'ALL' && m !== monthFilter) return;
         const salesName = String(r['Sales Person'] || r.sales_person || '').trim().toUpperCase();
-        if (!salesName || salesName === '-') return;
-        if (!map[salesName]) {
-          const monthlyTgt = getSalesMonthlyTarget(salesName);
-          map[salesName] = { name: salesName, spv: spvLabel(spvCode), monthlyTgt, target: monthlyTgt * monthMult, actual: 0 };
-        }
+        if (!salesName || !map[salesName]) return;
         map[salesName].actual += 1;
       });
 
@@ -589,7 +623,7 @@
       const salesLbl = document.getElementById('tgt-sales-scope-lbl');
       if (salesLbl) {
         const mLabel = monthFilter === 'ALL' ? `YTD (${activeMonths} Bulan)` : FULL_MONTHS[MONTHS.indexOf(monthFilter)];
-        salesLbl.textContent = `Tahun ${targetYear} • ${mLabel} • ${list.length} Sales Person (Target DO per sales dari Sheet Master)`;
+        salesLbl.textContent = `Tahun ${targetYear} • ${mLabel} • ${list.length} Sales Aktif (Roster Sales Desember + Target DO)`;
       }
 
       if (list.length === 0) {
