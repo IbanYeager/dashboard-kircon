@@ -7442,7 +7442,7 @@
 
       if (res.ok) {
         const payload = await res.json();
-        if (payload.transactions && Array.isArray(payload.transactions) && payload.transactions.length > 0) {
+        if (payload.transactions && Array.isArray(payload.transactions) && (payload.transactions.length >= 2345 || forceRefresh)) {
           allTransactions = payload.transactions;
           filteredTransactions = [...allTransactions];
           window.dealerSyncMeta = payload.meta;
@@ -8125,12 +8125,13 @@
       console.log('Memuat data sales dashboard secara instan...');
 
       // 1. Eagerly read synced localStorage cache or static files in parallel (no cold API blocking)
-      const cachedSales = loadSyncedCache('sales_tx');
+      const rawCachedSales = loadSyncedCache('sales_tx');
+      const cachedSales = (rawCachedSales && rawCachedSales.data && Array.isArray(rawCachedSales.data.transactions) && rawCachedSales.data.transactions.length >= 2345) ? rawCachedSales : null;
       const cachedSpm = loadSyncedCache('spm_data');
 
       const [resSales, resTx, resSpm] = await Promise.all([
         fetch('data/sales_data.json?v=20261211').catch(() => null),
-        (cachedSales && cachedSales.data && Array.isArray(cachedSales.data.transactions)) ? Promise.resolve(null) : fetch('data/sales_explorer_clean.json?v=20261211').catch(() => null),
+        cachedSales ? Promise.resolve(null) : fetch('data/sales_explorer_clean.json?v=20261211').catch(() => null),
         (cachedSpm && cachedSpm.data) ? Promise.resolve(null) : fetch('data/spm_activity_data.json?v=20261211').catch(() => null),
         loadTargetModelData().catch(() => null),
         loadOneAccountData().catch(() => null),
