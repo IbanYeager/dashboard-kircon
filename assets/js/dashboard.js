@@ -952,6 +952,10 @@
       if (typeof window.initSpkOutstandingTab === 'function') {
         window.initSpkOutstandingTab();
       }
+    } else if (targetId === 'pane-tiktok') {
+      if (window.TiktokModule && typeof window.TiktokModule.init === 'function') {
+        window.TiktokModule.init();
+      }
     }
   }
 
@@ -7866,7 +7870,8 @@
         safeExec(() => (window.TbpKontes && typeof window.TbpKontes.sync === 'function' ? window.TbpKontes.sync() : null), 'TbpKontes'),
         safeExec(() => (typeof window.initArFinanceModule === 'function' ? window.initArFinanceModule(true) : null), 'FinanceAR'),
         safeExec(() => (window.BengkelService && typeof window.BengkelService.sync === 'function' ? window.BengkelService.sync() : null), 'BengkelAftersales'),
-        safeExec(() => (window.DistrictsMonthlyChart && typeof window.DistrictsMonthlyChart.sync === 'function' ? window.DistrictsMonthlyChart.sync() : null), 'DistrictsMonthly')
+        safeExec(() => (window.DistrictsMonthlyChart && typeof window.DistrictsMonthlyChart.sync === 'function' ? window.DistrictsMonthlyChart.sync() : null), 'DistrictsMonthly'),
+        safeExec(() => (window.TiktokModule && typeof window.TiktokModule.sync === 'function' ? window.TiktokModule.sync() : null), 'LiveTikTok')
       ]);
 
       // 2. Re-apply global filters and re-render core dashboard views

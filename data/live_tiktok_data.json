@@ -1,0 +1,552 @@
+﻿{
+    "meta":  {
+                 "source":  "FUNNEL TIKTOK.xlsx",
+                 "spreadsheet_id":  "1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4",
+                 "gid":  "",
+                 "last_updated":  "2026-12-11T16:44:31.7821047+07:00"
+             },
+    "months":  [
+                   {
+                       "month":  "Jan",
+                       "label":  "Januari",
+                       "actual":  {
+                                      "prospek":  40,
+                                      "leads":  100,
+                                      "hot":  30,
+                                      "do":  17,
+                                      "spk":  22
+                                  },
+                       "target":  {
+                                      "prospek":  50,
+                                      "leads":  125,
+                                      "hot":  40,
+                                      "do":  25,
+                                      "spk":  30
+                                  },
+                       "total_do_cabang":  73,
+                       "share_pct":  23.3,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  7
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "HIACE",
+                                          "qty":  2
+                                      }
+                                  ]
+                   },
+                   {
+                       "month":  "Feb",
+                       "label":  "Februari",
+                       "actual":  {
+                                      "prospek":  41,
+                                      "leads":  105,
+                                      "hot":  31,
+                                      "do":  18,
+                                      "spk":  23
+                                  },
+                       "target":  {
+                                      "prospek":  50,
+                                      "leads":  125,
+                                      "hot":  40,
+                                      "do":  25,
+                                      "spk":  30
+                                  },
+                       "total_do_cabang":  79,
+                       "share_pct":  22.8,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  8
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  3
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "HIACE",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "FORTUNER",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "RAIZE",
+                                          "qty":  1
+                                      }
+                                  ]
+                   },
+                   {
+                       "month":  "Mar",
+                       "label":  "Maret",
+                       "actual":  {
+                                      "prospek":  30,
+                                      "leads":  70,
+                                      "hot":  20,
+                                      "do":  7,
+                                      "spk":  11
+                                  },
+                       "target":  {
+                                      "prospek":  50,
+                                      "leads":  125,
+                                      "hot":  40,
+                                      "do":  25,
+                                      "spk":  30
+                                  },
+                       "total_do_cabang":  52,
+                       "share_pct":  13.5,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "VELOZ",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "HILUX",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "RAIZE",
+                                          "qty":  1
+                                      }
+                                  ]
+                   },
+                   {
+                       "month":  "Apr",
+                       "label":  "April",
+                       "actual":  {
+                                      "prospek":  37,
+                                      "leads":  80,
+                                      "hot":  26,
+                                      "do":  13,
+                                      "spk":  21
+                                  },
+                       "target":  {
+                                      "prospek":  50,
+                                      "leads":  125,
+                                      "hot":  40,
+                                      "do":  25,
+                                      "spk":  30
+                                  },
+                       "total_do_cabang":  72,
+                       "share_pct":  18.1,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "VELOZ",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "RUSH",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "AGYA",
+                                          "qty":  1
+                                      }
+                                  ]
+                   },
+                   {
+                       "month":  "May",
+                       "label":  "Mei",
+                       "actual":  {
+                                      "prospek":  32,
+                                      "leads":  81,
+                                      "hot":  23,
+                                      "do":  9,
+                                      "spk":  19
+                                  },
+                       "target":  {
+                                      "prospek":  47,
+                                      "leads":  116,
+                                      "hot":  34,
+                                      "do":  25,
+                                      "spk":  27
+                                  },
+                       "total_do_cabang":  65,
+                       "share_pct":  13.8,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "VELOZ",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "RUSH",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "FORTUNER",
+                                          "qty":  1
+                                      }
+                                  ]
+                   },
+                   {
+                       "month":  "Jun",
+                       "label":  "Juni",
+                       "actual":  {
+                                      "prospek":  42,
+                                      "leads":  88,
+                                      "hot":  30,
+                                      "do":  22,
+                                      "spk":  20
+                                  },
+                       "target":  {
+                                      "prospek":  47,
+                                      "leads":  116,
+                                      "hot":  34,
+                                      "do":  25,
+                                      "spk":  27
+                                  },
+                       "total_do_cabang":  95,
+                       "share_pct":  23.2,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  6
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "VELOZ",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "RUSH",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "HIACE",
+                                          "qty":  2
+                                      }
+                                  ]
+                   },
+                   {
+                       "month":  "Jul",
+                       "label":  "Juli",
+                       "actual":  {
+                                      "prospek":  48,
+                                      "leads":  86,
+                                      "hot":  30,
+                                      "do":  14,
+                                      "spk":  20
+                                  },
+                       "target":  {
+                                      "prospek":  47,
+                                      "leads":  116,
+                                      "hot":  34,
+                                      "do":  25,
+                                      "spk":  27
+                                  },
+                       "total_do_cabang":  76,
+                       "share_pct":  18.4,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  3
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "VELOZ",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "HIACE",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "RAIZE",
+                                          "qty":  1
+                                      }
+                                  ]
+                   },
+                   {
+                       "month":  "Aug",
+                       "label":  "Agustus",
+                       "actual":  {
+                                      "prospek":  50,
+                                      "leads":  90,
+                                      "hot":  35,
+                                      "do":  17,
+                                      "spk":  25
+                                  },
+                       "target":  {
+                                      "prospek":  47,
+                                      "leads":  116,
+                                      "hot":  34,
+                                      "do":  25,
+                                      "spk":  27
+                                  },
+                       "total_do_cabang":  91,
+                       "share_pct":  18.7,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  3
+                                      },
+                                      {
+                                          "model":  "VELOZ",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "HIACE",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "HILUX",
+                                          "qty":  2
+                                      }
+                                  ]
+                   },
+                   {
+                       "month":  "Sep",
+                       "label":  "September",
+                       "actual":  {
+                                      "prospek":  52,
+                                      "leads":  95,
+                                      "hot":  38,
+                                      "do":  19,
+                                      "spk":  25
+                                  },
+                       "target":  {
+                                      "prospek":  47,
+                                      "leads":  116,
+                                      "hot":  34,
+                                      "do":  25,
+                                      "spk":  27
+                                  },
+                       "total_do_cabang":  91,
+                       "share_pct":  20.9,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  3
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  3
+                                      },
+                                      {
+                                          "model":  "VELOZ",
+                                          "qty":  5
+                                      },
+                                      {
+                                          "model":  "HIACE",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "AGYA",
+                                          "qty":  1
+                                      }
+                                  ]
+                   },
+                   {
+                       "month":  "Oct",
+                       "label":  "Oktober",
+                       "actual":  {
+                                      "prospek":  58,
+                                      "leads":  98,
+                                      "hot":  40,
+                                      "do":  20,
+                                      "spk":  26
+                                  },
+                       "target":  {
+                                      "prospek":  47,
+                                      "leads":  116,
+                                      "hot":  34,
+                                      "do":  25,
+                                      "spk":  27
+                                  },
+                       "total_do_cabang":  89,
+                       "share_pct":  22.5,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  3
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "VELOZ",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "HIACE",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "RUSH",
+                                          "qty":  2
+                                      }
+                                  ]
+                   },
+                   {
+                       "month":  "Nov",
+                       "label":  "November",
+                       "actual":  {
+                                      "prospek":  54,
+                                      "leads":  97,
+                                      "hot":  42,
+                                      "do":  20,
+                                      "spk":  20
+                                  },
+                       "target":  {
+                                      "prospek":  47,
+                                      "leads":  116,
+                                      "hot":  34,
+                                      "do":  25,
+                                      "spk":  27
+                                  },
+                       "total_do_cabang":  85,
+                       "share_pct":  23.5,
+                       "models":  [
+                                      {
+                                          "model":  "AVANZA",
+                                          "qty":  4
+                                      },
+                                      {
+                                          "model":  "CALYA",
+                                          "qty":  5
+                                      },
+                                      {
+                                          "model":  "INNOVA",
+                                          "qty":  1
+                                      },
+                                      {
+                                          "model":  "ZENIX",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "VELOZ",
+                                          "qty":  5
+                                      },
+                                      {
+                                          "model":  "HIACE",
+                                          "qty":  2
+                                      },
+                                      {
+                                          "model":  "RUSH",
+                                          "qty":  1
+                                      }
+                                  ]
+                   }
+               ]
+}

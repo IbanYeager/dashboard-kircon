@@ -675,6 +675,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-pameran">
             Pameran
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-tiktok">
+            Live TikTok
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-ao-report">
             AO Report
           </button>
@@ -6786,6 +6789,89 @@
     </div>
 
 
+    <!-- TAB: LIVE TIKTOK FUNNEL & DO CONTRIBUTION -->
+    <div id="pane-tiktok" class="tab-pane-container">
+      <div style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; border-radius: 14px; padding: 18px 22px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #0f172a;">Live TikTok Funnel &amp; Kontribusi DO</h2>
+            <span id="tiktok-sync-badge" class="tag-badge green">Neon DB Live</span>
+          </div>
+          <p style="margin: 4px 0 0; font-size: 12px; color: #475569;">Monitoring Leads, Prospek, Hot Prospek, SPK &amp; DO Live TikTok (Januari &ndash; November 2026)</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <select id="tiktok-month-filter" style="padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; font-weight: 700;">
+            <option value="ALL">Semua Bulan (YTD)</option>
+          </select>
+          <button type="button" id="tiktok-btn-sync" style="padding: 7px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer;">
+            <i class="fa-solid fa-rotate"></i> Sync Live
+          </button>
+          <button type="button" id="tiktok-btn-set-gid" style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12px; font-weight: 700; cursor: pointer;" title="Atur GID tab Live TikTok di Spreadsheet Master">
+            <i class="fa-solid fa-link"></i> Atur GID Sheet
+          </button>
+          <a id="tiktok-sheet-btn" href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 8px; border: 1px solid #16a34a; background: #f0fdf4; color: #15803d; font-size: 12px; font-weight: 700; text-decoration: none;">
+            <i class="fa-solid fa-table"></i> Buka Sheet Live TikTok
+          </a>
+        </div>
+      </div>
+
+      <div id="tiktok-kpi-grid" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px;"></div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px;">
+        <div class="chart-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
+          <h3 style="margin: 0 0 10px; font-size: 14px; font-weight: 800; color: #0f172a;">Tren DO Live TikTok vs Target (25 Unit/Bln)</h3>
+          <div style="height: 240px;"><canvas id="tiktok-chart-funnel"></canvas></div>
+        </div>
+        <div class="chart-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
+          <h3 style="margin: 0 0 10px; font-size: 14px; font-weight: 800; color: #0f172a;">Kontribusi DO TikTok terhadap DO Cabang (%)</h3>
+          <div style="height: 240px;"><canvas id="tiktok-chart-share"></canvas></div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+          <div style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; font-weight: 800; font-size: 13.5px; color: #0f172a;">Rekap Funnel Bulanan Live TikTok (2026)</div>
+          <div style="overflow-x: auto;">
+            <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 12px;">
+              <thead>
+                <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                  <th style="padding: 9px 12px; text-align: left;">Bulan</th>
+                  <th class="numeric">Leads</th>
+                  <th class="numeric">Prospek</th>
+                  <th class="numeric">Hot</th>
+                  <th class="numeric">SPK</th>
+                  <th class="numeric">DO</th>
+                  <th style="text-align: center;">Ach DO</th>
+                  <th class="numeric">DO Cab</th>
+                  <th style="text-align: center;">Share</th>
+                  <th style="padding: 9px 10px;">Model DO</th>
+                </tr>
+              </thead>
+              <tbody id="tiktok-monthly-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+          <div style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; font-weight: 800; font-size: 13.5px; color: #0f172a;">Kontribusi DO per Model</div>
+          <div style="overflow-x: auto;">
+            <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 12px;">
+              <thead>
+                <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                  <th style="text-align: center; width: 34px;">#</th>
+                  <th style="text-align: left;">Model</th>
+                  <th class="numeric">Unit DO</th>
+                  <th style="text-align: center;">Share</th>
+                </tr>
+              </thead>
+              <tbody id="tiktok-models-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
   </main>
 
   <!-- Modal Detail Transaksi AFI Master Popup -->
@@ -6823,6 +6909,7 @@
   <script src="assets/js/districts_monthly_chart.js?v=20261210_target_v2"></script>
   <script src="assets/js/spk_outstanding.js?v=20261124_spk_v1"></script>
   <script src="assets/js/tbp_kontes.js?v=20261210_polreg_comp"></script>
+  <script src="assets/js/tiktok.js?v=20261211_v1"></script>
 </body>
 
 </html>

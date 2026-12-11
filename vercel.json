@@ -58,6 +58,10 @@
     {
       "source": "/api/target-model",
       "destination": "/api/market-issues?__target=1"
+    },
+    {
+      "source": "/api/tiktok-data",
+      "destination": "/api/market-issues?__tiktok=1"
     }
   ]
 }
