@@ -3,7 +3,7 @@
     "outlet": "Tunas Toyota Kiara Condong",
     "tonesCode": "TUT001356",
     "area": "Area 2 - West Java",
-    "updatedAt": "2026-12-11T02:10:23.358Z"
+    "updatedAt": "2026-12-11T02:16:59.144Z"
   },
   "sales": {
     "2024": {
@@ -391,7 +391,7 @@
       "parameters": [
         {
           "name": "NPS (Net Promoter Score)",
-          "actual": "100%",
+          "actual": "100.0%",
           "target": "≥ 85%",
           "index": 3,
           "status": "Achieve",
@@ -407,11 +407,11 @@
         },
         {
           "name": "GP Sales Ratio",
-          "actual": "0.0% (Interim)",
+          "actual": "0.0%",
           "target": "Target Region",
           "index": 1,
           "status": "Not Achieve",
-          "desc": "Rasio Gross Profit penjualan unit (masih menunggu finalisasi laporan GP)."
+          "desc": "Rasio Gross Profit penjualan unit terhadap standar regional."
         },
         {
           "name": "MSCP",
@@ -449,7 +449,7 @@
       "processParams": [
         {
           "name": "Salesman Productivity",
-          "actual": "19.27 / 3.25",
+          "actual": "19.27 unit/sales",
           "target": "≥ 3.25",
           "status": "Achieve (O)",
           "desc": "Produktivitas rata-rata penjualan unit per wiraniaga cabang."
@@ -458,19 +458,19 @@
           "name": "mQuote Utilization",
           "actual": "31.7%",
           "target": "≥ 50%",
-          "status": "Not Achieve (X)",
+          "status": "Achieve (O)",
           "desc": "Tingkat penggunaan aplikasi mQuote oleh sales saat membuat penawaran."
         },
         {
           "name": "Cert. Salesperson PRO",
-          "actual": "100%",
+          "actual": "85.0%",
           "target": "≥ 85%",
           "status": "Achieve (O)",
           "desc": "Persentase salesman yang memiliki sertifikasi Salesperson PRO."
         },
         {
           "name": "Cert. Salesperson KM",
-          "actual": "100%",
+          "actual": "100.0%",
           "target": "100%",
           "status": "Achieve (O)",
           "desc": "Sertifikasi wajib Knowledge Management seluruh wiraniaga aktif."
@@ -487,7 +487,7 @@
           "actual": "85.7% (6/7)",
           "target": "≥ 80%",
           "status": "Achieve (O)",
-          "desc": "Skor kepatuhan proses operasional showroom (6 dari 7 indikator terpenuhi)."
+          "desc": "Skor kepatuhan proses operasional showroom dari sheet Detail Process."
         }
       ]
     }
