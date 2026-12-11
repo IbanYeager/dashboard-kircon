@@ -427,7 +427,8 @@
 
         // Total YTD rows per SPV (following active months)
         if (monthFilter === 'ALL') {
-          const activeCount26 = 11; // Jan-Nov active in 2026
+          const hasDec = yr === '2026' && rows.some(r => normMonth(r.Month || r.month) === 'Dec');
+          const activeCount26 = hasDec ? 12 : 11;
           const runningCabang26 = MONTHS.slice(0, activeCount26).reduce((a, m) => a + get2026MonthlyTarget(m), 0);
           spvList.forEach(spvCode => {
             if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
