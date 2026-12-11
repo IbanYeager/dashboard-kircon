@@ -256,7 +256,8 @@ async function loadDashboardData() {
           }
           const dlBtn = document.getElementById('btn-download-json');
           if (dlBtn) dlBtn.style.display = 'inline-block';
-          applyCachedWsMatrix();
+          const loadedFromDb = await syncWsMatrixFromServerDb();
+          if (!loadedFromDb) applyCachedWsMatrix();
           populateFilterOptions();
           renderAll();
           return;
@@ -273,7 +274,8 @@ async function loadDashboardData() {
       if (statusLabel) {
         statusLabel.textContent = 'DASH KIARACONDONG 24-26.xlsx';
       }
-      applyCachedWsMatrix();
+      const loadedFromDb = await syncWsMatrixFromServerDb();
+      if (!loadedFromDb) applyCachedWsMatrix();
       populateFilterOptions();
       renderAll();
       return;
@@ -6352,6 +6354,38 @@ window.selectAreaFilter = function (areaKey) {
     }
   }
 
+  async function syncWsMatrixFromServerDb() {
+    if (!dashboardData) return false;
+    try {
+      const resp = await fetch('api/snapshot?key=ws_matrix&v=' + Date.now(), { cache: 'no-store' });
+      if (!resp.ok) return false;
+      const dbWs = await resp.json();
+      if (dbWs && Array.isArray(dbWs.rows) && dbWs.rows.length > 0) {
+        dashboardData.ws_matrix_kabeng = dbWs;
+        dashboardData.ws_matrix_excel = {
+          '2026': dbWs.rows,
+          'kabeng': dbWs
+        };
+        try {
+          localStorage.setItem('bengkel_custom_ws_matrix', JSON.stringify(dbWs));
+        } catch (e) {}
+        const fileBadge = document.getElementById('ws-matrix-file-badge');
+        if (fileBadge) {
+          const fileName = dbWs.source_file ? dbWs.source_file.split('/').pop().split('\\').pop() : 'KPI Dashboard Kabeng GR.xlsx';
+          fileBadge.textContent = `Excel: ${fileName} (Neon DB Live)`;
+          fileBadge.className = 'tag-badge green';
+        }
+        if (typeof renderWSPerformanceTable === 'function') {
+          renderWSPerformanceTable();
+        }
+        return true;
+      }
+    } catch (e) {
+      console.warn('Could not fetch WS Matrix from Neon DB:', e);
+    }
+    return false;
+  }
+
   // -------------------------------------------------------------------
   // 9B-2. DEDICATED WORKSHOP PERFORMANCE MATRIX (KABENG GR) IMPORTER
   // -------------------------------------------------------------------
@@ -6692,10 +6726,24 @@ window.selectAreaFilter = function (areaKey) {
             }
           });
 
-          // 4. Update file source badge in UI
+          // 4. Save permanently to Neon Postgres (/bengkel/api/snapshot?key=ws_matrix)
+          let savedToDb = false;
+          try {
+            const dbRes = await fetch('api/snapshot?key=ws_matrix', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(pendingKabengData)
+            });
+            const dbJson = await dbRes.json().catch(() => ({}));
+            if (dbRes.ok && dbJson && dbJson.ok) savedToDb = true;
+          } catch (_) {}
+
+          // 5. Update file source badge in UI
           const fileBadge = document.getElementById('ws-matrix-file-badge');
           if (fileBadge) {
-            fileBadge.textContent = `Excel: ${pendingFile.name} (Diperbarui)`;
+            fileBadge.textContent = savedToDb
+              ? `Excel: ${pendingFile.name} (Neon DB Live)`
+              : `Excel: ${pendingFile.name} (Diperbarui)`;
             fileBadge.className = 'tag-badge green';
           }
 

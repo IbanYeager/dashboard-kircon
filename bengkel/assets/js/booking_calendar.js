@@ -351,8 +351,8 @@
     loading = true;
     renderCalendar();
     try {
-      const url = '/api/ar-data?type=booking-calendar' + (forceRefresh ? '&refresh=1&_t=' + Date.now() : '');
-      const res = await fetch(url);
+      const url = '/api/ar-data?type=booking-calendar&refresh=1&_t=' + Date.now();
+      const res = await fetch(url, { cache: 'no-store' });
       if (res.ok) {
         const json = await res.json();
         if (json && Array.isArray(json.records)) {

@@ -62,6 +62,14 @@
     {
       "source": "/api/tiktok-data",
       "destination": "/api/market-issues?__tiktok=1"
+    },
+    {
+      "source": "/api/snapshot",
+      "destination": "/api/market-issues?__snapshot=1"
+    },
+    {
+      "source": "/bengkel/api/snapshot",
+      "destination": "/api/market-issues?__snapshot=1"
     }
   ]
 }
