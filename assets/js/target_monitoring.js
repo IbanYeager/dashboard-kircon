@@ -527,8 +527,6 @@
           const activeCount26 = hasDec ? 12 : 11;
           spvList.forEach(spvCode => {
             if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
-            // SPV Riva keluar di bulan Desember, jadi data Riva stop sampai November
-            if (yr === '2026' && m === 'Dec' && spvCode === 'RIVA') return;
             let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode).length;
             if (yr === '2026') {
               const s26Val = get2026SummarySpvActual(spvCode);
