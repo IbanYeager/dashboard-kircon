@@ -221,7 +221,7 @@
   }
 
   function spvLabel(code) {
-    if (code === 'FERYANTO') return 'Ryan / Feryanto';
+    if (code === 'FERYANTO') return 'Ryan';
     if (code === 'ALVIN') return 'Alvin';
     if (code === 'RIVA') return 'Riva';
     if (code === 'ADRIAN') return 'Adrian Dwi Hartanto';
