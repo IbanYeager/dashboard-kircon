@@ -56,9 +56,9 @@
   const SPVS = ['FERYANTO', 'ALVIN', 'RIVA'];
   const SPV_TARGETS_YTD = { FERYANTO: 299, ALVIN: 213, RIVA: 199 };
   const SPV_TARGETS_MONTHLY = {
-    FERYANTO: { Jan: 25, Feb: 27, Mar: 21, Apr: 25, May: 25, Jun: 25, Jul: 25, Aug: 26, Sep: 25, Oct: 26, Nov: 25, Dec: 30 },
-    ALVIN: { Jan: 23, Feb: 25, Mar: 20, Apr: 23, May: 22, Jun: 20, Jul: 20, Aug: 21, Sep: 20, Oct: 21, Nov: 20, Dec: 26 },
-    RIVA: { Jan: 22, Feb: 21, Mar: 17, Apr: 20, May: 20, Jun: 19, Jul: 19, Aug: 19, Sep: 18, Oct: 18, Nov: 18, Dec: 20 }
+    FERYANTO: { Jan: 25, Feb: 27, Mar: 21, Apr: 25, May: 25, Jun: 25, Jul: 25, Aug: 26, Sep: 25, Oct: 26, Nov: 25, Dec: 37 },
+    ALVIN: { Jan: 23, Feb: 25, Mar: 20, Apr: 23, May: 22, Jun: 20, Jul: 20, Aug: 21, Sep: 20, Oct: 21, Nov: 20, Dec: 39 },
+    RIVA: { Jan: 22, Feb: 21, Mar: 17, Apr: 20, May: 20, Jun: 19, Jul: 19, Aug: 19, Sep: 18, Oct: 18, Nov: 18, Dec: 0 }
   };
   const MONTHLY_CABANG_TARGETS = [75, 79, 62, 73, 72, 69, 70, 72, 68, 70, 69, 84];
 

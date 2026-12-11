@@ -4157,11 +4157,11 @@
             "sep": 2,
             "okt": 2,
             "nov": 2,
-            "des": 6
+            "des": 7
           },
           "ytd10": 41,
           "ytd11": 43,
-          "fullYear": 49
+          "fullYear": 50
         },
         "CALYA": {
           "name": "CALYA",
@@ -4217,11 +4217,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 2
           },
           "ytd10": 9,
           "ytd11": 10,
-          "fullYear": 11
+          "fullYear": 12
         },
         "HIACE PREMIO": {
           "name": "HIACE PREMIO",
@@ -4237,11 +4237,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 2
           },
           "ytd10": 12,
           "ytd11": 13,
-          "fullYear": 14
+          "fullYear": 15
         },
         "HILUX D-CAB": {
           "name": "HILUX D-CAB",
@@ -4257,11 +4257,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 2
           },
           "ytd10": 9,
           "ytd11": 10,
-          "fullYear": 11
+          "fullYear": 12
         },
         "HILUX RANGGA": {
           "name": "HILUX RANGGA",
@@ -4337,11 +4337,11 @@
             "sep": 4,
             "okt": 4,
             "nov": 4,
-            "des": 4
+            "des": 5
           },
           "ytd10": 40,
           "ytd11": 44,
-          "fullYear": 48
+          "fullYear": 49
         },
         "LANDCRUISER 300": {
           "name": "LANDCRUISER 300",
@@ -4437,11 +4437,11 @@
             "sep": 5,
             "okt": 5,
             "nov": 5,
-            "des": 7
+            "des": 9
           },
           "ytd10": 52,
           "ytd11": 57,
-          "fullYear": 64
+          "fullYear": 66
         },
         "HIACE_COMBINED": {
           "name": "HIACE",
@@ -4668,11 +4668,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 2
           },
           "ytd10": 9,
           "ytd11": 10,
-          "fullYear": 11
+          "fullYear": 12
         },
         "AGYA GR-S": {
           "name": "AGYA GR-S",
@@ -4728,11 +4728,11 @@
             "sep": 3,
             "okt": 4,
             "nov": 4,
-            "des": 4
+            "des": 6
           },
           "ytd10": 30,
           "ytd11": 34,
-          "fullYear": 38
+          "fullYear": 40
         },
         "CALYA": {
           "name": "CALYA",
@@ -4748,11 +4748,11 @@
             "sep": 3,
             "okt": 4,
             "nov": 3,
-            "des": 7
+            "des": 9
           },
           "ytd10": 30,
           "ytd11": 33,
-          "fullYear": 40
+          "fullYear": 42
         },
         "FORTUNER 4X2": {
           "name": "FORTUNER 4X2",
@@ -4768,11 +4768,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 2
           },
           "ytd10": 7,
           "ytd11": 8,
-          "fullYear": 9
+          "fullYear": 10
         },
         "HIACE": {
           "name": "HIACE",
@@ -4908,11 +4908,11 @@
             "sep": 2,
             "okt": 2,
             "nov": 2,
-            "des": 2
+            "des": 3
           },
           "ytd10": 19,
           "ytd11": 21,
-          "fullYear": 23
+          "fullYear": 24
         },
         "RAIZE": {
           "name": "RAIZE",
@@ -4928,11 +4928,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 2
           },
           "ytd10": 8,
           "ytd11": 9,
-          "fullYear": 10
+          "fullYear": 11
         },
         "RUSH": {
           "name": "RUSH",
@@ -4948,11 +4948,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 2
           },
           "ytd10": 15,
           "ytd11": 16,
-          "fullYear": 17
+          "fullYear": 18
         },
         "Vellfire Hybrid": {
           "name": "Vellfire Hybrid",
@@ -4988,11 +4988,11 @@
             "sep": 3,
             "okt": 3,
             "nov": 3,
-            "des": 4
+            "des": 6
           },
           "ytd10": 47,
           "ytd11": 50,
-          "fullYear": 54
+          "fullYear": 56
         },
         "HIACE_COMBINED": {
           "name": "HIACE",
@@ -5076,11 +5076,11 @@
             "sep": 0,
             "okt": 0,
             "nov": 0,
-            "des": 0
+            "des": 2
           },
           "ytd10": 3,
           "ytd11": 3,
-          "fullYear": 3
+          "fullYear": 5
         }
       },
       "topModelTargets": {
@@ -5216,11 +5216,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 0
           },
           "ytd10": 10,
           "ytd11": 11,
-          "fullYear": 12
+          "fullYear": 11
         },
         "AGYA GR-S": {
           "name": "AGYA GR-S",
@@ -5256,11 +5256,11 @@
             "sep": 3,
             "okt": 3,
             "nov": 3,
-            "des": 3
+            "des": 0
           },
           "ytd10": 26,
           "ytd11": 29,
-          "fullYear": 32
+          "fullYear": 29
         },
         "CALYA": {
           "name": "CALYA",
@@ -5276,11 +5276,11 @@
             "sep": 2,
             "okt": 2,
             "nov": 2,
-            "des": 2
+            "des": 0
           },
           "ytd10": 26,
           "ytd11": 28,
-          "fullYear": 30
+          "fullYear": 28
         },
         "FORTUNER 4X2": {
           "name": "FORTUNER 4X2",
@@ -5296,11 +5296,11 @@
             "sep": 0,
             "okt": 0,
             "nov": 0,
-            "des": 1
+            "des": 0
           },
           "ytd10": 1,
           "ytd11": 1,
-          "fullYear": 2
+          "fullYear": 1
         },
         "HIACE": {
           "name": "HIACE",
@@ -5316,11 +5316,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 0
           },
           "ytd10": 8,
           "ytd11": 9,
-          "fullYear": 10
+          "fullYear": 9
         },
         "HIACE PREMIO": {
           "name": "HIACE PREMIO",
@@ -5336,11 +5336,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 0
           },
           "ytd10": 7,
           "ytd11": 8,
-          "fullYear": 9
+          "fullYear": 8
         },
         "HILUX D-CAB": {
           "name": "HILUX D-CAB",
@@ -5356,11 +5356,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 0
           },
           "ytd10": 7,
           "ytd11": 8,
-          "fullYear": 9
+          "fullYear": 8
         },
         "HILUX RANGGA": {
           "name": "HILUX RANGGA",
@@ -5416,11 +5416,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 2
+            "des": 0
           },
           "ytd10": 13,
           "ytd11": 14,
-          "fullYear": 16
+          "fullYear": 14
         },
         "RAIZE": {
           "name": "RAIZE",
@@ -5436,11 +5436,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 0
           },
           "ytd10": 12,
           "ytd11": 13,
-          "fullYear": 14
+          "fullYear": 13
         },
         "RUSH": {
           "name": "RUSH",
@@ -5456,11 +5456,11 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
+            "des": 0
           },
           "ytd10": 12,
           "ytd11": 13,
-          "fullYear": 14
+          "fullYear": 13
         },
         "VELOZ HV": {
           "name": "VELOZ HV",
@@ -5476,11 +5476,11 @@
             "sep": 4,
             "okt": 4,
             "nov": 4,
-            "des": 4
+            "des": 0
           },
           "ytd10": 45,
           "ytd11": 49,
-          "fullYear": 53
+          "fullYear": 49
         },
         "HIACE_COMBINED": {
           "name": "HIACE",
@@ -5496,8 +5496,9 @@
             "sep": 2,
             "okt": 2,
             "nov": 2,
-            "des": 2
-          }
+            "des": 0
+          },
+          "fullYear": 17
         },
         "HILUX_COMBINED": {
           "name": "HILUX",
@@ -5513,8 +5514,9 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
-          }
+            "des": 0
+          },
+          "fullYear": 11
         },
         "AGYA_COMBINED": {
           "name": "AGYA",
@@ -5530,8 +5532,9 @@
             "sep": 1,
             "okt": 1,
             "nov": 1,
-            "des": 1
-          }
+            "des": 0
+          },
+          "fullYear": 15
         },
         "FORTUNER_COMBINED": {
           "name": "FORTUNER",
@@ -5547,8 +5550,9 @@
             "sep": 0,
             "okt": 0,
             "nov": 0,
-            "des": 1
-          }
+            "des": 0
+          },
+          "fullYear": 1
         },
         "YARIS CROSS GAS": {
           "name": "YARIS CROSS GAS",
@@ -5564,11 +5568,11 @@
             "sep": 2,
             "okt": 2,
             "nov": 2,
-            "des": 2
+            "des": 0
           },
           "ytd10": 15,
           "ytd11": 17,
-          "fullYear": 19
+          "fullYear": 17
         }
       },
       "topModelTargets": {

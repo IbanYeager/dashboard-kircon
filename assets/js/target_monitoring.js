@@ -31,9 +31,9 @@
 
   // Identical to SPV_TARGETS_MONTHLY in dashboard.js so Executive & Target menu match 100%
   const SPV_TARGETS_MONTHLY_2026 = {
-    FERYANTO: { Jan: 25, Feb: 27, Mar: 21, Apr: 25, May: 25, Jun: 25, Jul: 25, Aug: 26, Sep: 25, Oct: 26, Nov: 25, Dec: 30 },
-    ALVIN: { Jan: 23, Feb: 25, Mar: 20, Apr: 23, May: 22, Jun: 20, Jul: 20, Aug: 21, Sep: 20, Oct: 21, Nov: 20, Dec: 26 },
-    RIVA: { Jan: 22, Feb: 21, Mar: 17, Apr: 20, May: 20, Jun: 19, Jul: 19, Aug: 19, Sep: 18, Oct: 18, Nov: 18, Dec: 20 }
+    FERYANTO: { Jan: 25, Feb: 27, Mar: 21, Apr: 25, May: 25, Jun: 25, Jul: 25, Aug: 26, Sep: 25, Oct: 26, Nov: 25, Dec: 37 },
+    ALVIN: { Jan: 23, Feb: 25, Mar: 20, Apr: 23, May: 22, Jun: 20, Jul: 20, Aug: 21, Sep: 20, Oct: 21, Nov: 20, Dec: 39 },
+    RIVA: { Jan: 22, Feb: 21, Mar: 17, Apr: 20, May: 20, Jun: 19, Jul: 19, Aug: 19, Sep: 18, Oct: 18, Nov: 18, Dec: 0 }
   };
 
   // Monthly Target DO per Sales Person (from Google Sheet gid=0, applied equally across all months)
@@ -138,10 +138,6 @@
       title: 'Pasar Masih Sepi Pasca Promo Akhir Tahun',
       desc: 'Penjualan di awal tahun cenderung melambat karena banyak konsumen sudah membeli kendaraan saat promo besar di akhir tahun sebelumnya.'
     },
-    Feb: {
-      title: 'Konsumen Menahan Pembelian Jelang Ramadan',
-      desc: 'Sebagian calon pembeli memilih menunda transaksi sambil menunggu program promo menjelang bulan Ramadan.'
-    },
     Mar: {
       title: 'Libur Panjang & Cuti Bersama Lebaran',
       desc: 'Banyaknya tanggal merah dan cuti bersama Idul Fitri membuat hari kerja efektif dan aktivitas transaksi berkurang cukup signifikan.'
@@ -153,10 +149,6 @@
     May: {
       title: 'Banyak Libur Nasional & Sikap Menunggu Konsumen',
       desc: 'Banyaknya hari libur nasional serta situasi di lapangan yang sempat kurang kondusif di awal bulan membuat konsumen lebih berhati-hati dan memilih menunggu.'
-    },
-    Jun: {
-      title: 'Kehati-hatian Daya Beli Konsumen',
-      desc: 'Situasi ekonomi dan kekhawatiran soal kenaikan biaya kebutuhan membuat sebagian konsumen lebih selektif sebelum membeli mobil.'
     }
   };
 
@@ -334,13 +326,7 @@
           : get2026MonthlyTarget(m);
       }
 
-      let mAct = monthlyActual[m] || 0;
-      if (year === '2026' && spvFilter === 'ALL' && totalActualRS >= 868) {
-        const tcd = window.TARGET_CABANG_DATA?.cabang?.retail?.monthly?.[m];
-        if (tcd && tcd.actual && m !== 'Nov' && m !== 'Dec') {
-          mAct = Math.max(mAct, Number(tcd.actual));
-        }
-      }
+      const mAct = monthlyActual[m] || 0;
       const isPending = (year === '2026' && m === 'Dec' && mAct === 0);
       return { year, month: m, fullMonth: FULL_MONTHS[idx], target: mTgt, actual: mAct, isPending };
     });
@@ -476,12 +462,12 @@
         const gap = r.actual - r.target;
         const pct = r.target > 0 ? ((r.actual / r.target) * 100).toFixed(1) : '0.0';
         const isMissed = !r.isPending && r.actual < r.target;
-        const issue = getIssue(r.year, r.month);
+        const issue = isMissed ? getIssue(r.year, r.month) : null;
 
         let issueHtml = '<span style="color:#94a3b8; font-size:11px;">-</span>';
-        if (issue) {
+        if (isMissed && issue) {
           issueHtml = `
-            <div style="font-size:11.5px; font-weight:700; color:${isMissed ? '#991b1b' : '#1e40af'};">${esc(issue.title)}</div>
+            <div style="font-size:11.5px; font-weight:700; color:#991b1b;">${esc(issue.title)}</div>
             <div style="font-size:11px; color:#475569; line-height:1.35;">${esc(issue.desc)}</div>
           `;
         } else if (isMissed) {
@@ -489,7 +475,7 @@
         }
 
         const bg = isMissed ? 'background:#fef2f2;' : (i % 2 === 1 ? 'background:#f8fafc;' : '');
-        const actionBtns = r.isPending ? '' : `
+        const actionBtns = !isMissed ? '' : `
           <div style="display:flex; gap:4px; justify-content:center;">
             <button type="button" class="btn-tgt-edit-issue" data-year="${r.year}" data-month="${r.month}" title="Tambah / Edit Issue"
               style="border:1px solid #cbd5e1; background:#ffffff; color:#1d4ed8; border-radius:5px; padding:3px 7px; font-size:11px; cursor:pointer;">
@@ -541,6 +527,8 @@
           const activeCount26 = hasDec ? 12 : 11;
           spvList.forEach(spvCode => {
             if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
+            // SPV Riva keluar di bulan Desember, jadi data Riva stop sampai November
+            if (yr === '2026' && m === 'Dec' && spvCode === 'RIVA') return;
             let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode).length;
             if (yr === '2026') {
               const s26Val = get2026SummarySpvActual(spvCode);
@@ -558,6 +546,8 @@
           if (monthFilter !== 'ALL' && monthFilter !== m) return;
           spvList.forEach(spvCode => {
             if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
+            // SPV Riva keluar di bulan Desember, jadi data Riva stop sampai November
+            if (yr === '2026' && m === 'Dec' && spvCode === 'RIVA') return;
             const share = SPV_SHARES[spvCode] || 0.3;
             let tgt = 0;
             if (yr === '2024') tgt = Math.max(1, Math.round(MONTHLY_TARGETS_2024[idx] * share));

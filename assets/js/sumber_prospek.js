@@ -29,7 +29,7 @@
       invDate: String(r['Invoice Date'] || '-').trim(),
       invNo: String(r['Invoice No.'] || r['SPK No.'] || '-').trim(),
       customer: String(r['Customer'] || '-').trim(),
-      sumber: String(r['Sumber Prospek'] || '-').trim() || '-',
+      sumber: String(r['Sumber Prospek'] || r['SUMBE PROSPEK'] || '-').trim() || '-',
       model: String(r['Model1'] || r['Model2'] || '-').trim(),
       city: String(r['CITY'] || '-').trim(),
       district: String(r['Owner District'] || '-').trim(),
@@ -229,3 +229,4 @@
     loadSumberRawData();
   }
 })();
+

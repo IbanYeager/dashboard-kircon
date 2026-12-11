@@ -202,3 +202,4 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Failed to load prospect data', message: e.message });
   }
 };
+

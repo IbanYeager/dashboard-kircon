@@ -1,0 +1,589 @@
+{
+  "generatedAt": "2026-12-11T06:32:04.394Z",
+  "summary": {
+    "datasetsChecked": 25,
+    "totalRecords": 17932,
+    "totalChecks": 49,
+    "passCount": 46,
+    "warningCount": 22,
+    "errorCount": 0,
+    "consistencyPct": 93.9
+  },
+  "datasetResults": [
+    {
+      "file": "data/sales_transactions.json",
+      "rows": 868,
+      "cols": 65,
+      "missing": 0,
+      "duplicates": 13,
+      "status": "WARNING",
+      "note": "1757.9 KB"
+    },
+    {
+      "file": "data/sales_historical_2024_2025.json",
+      "rows": 1477,
+      "cols": 24,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "WARNING",
+      "note": "948.7 KB | Dates: MMM YYYY/DD/MM/YY"
+    },
+    {
+      "file": "data/prospect_data.json",
+      "rows": 1561,
+      "cols": 21,
+      "missing": 4,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "960.1 KB"
+    },
+    {
+      "file": "data/one_account_data.json",
+      "rows": 763,
+      "cols": 11,
+      "missing": 0,
+      "duplicates": 2,
+      "status": "WARNING",
+      "note": "283.6 KB"
+    },
+    {
+      "file": "data/marketshare_bandung.json",
+      "rows": 15,
+      "cols": 23,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "21.3 KB"
+    },
+    {
+      "file": "data/spk_outstanding.json",
+      "rows": 134,
+      "cols": 23,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "106.8 KB"
+    },
+    {
+      "file": "data/branch_summary_foa.json",
+      "rows": 1,
+      "cols": 3,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (3 top-level keys, 33 KB)"
+    },
+    {
+      "file": "data/districts_monthly_sales_30.json",
+      "rows": 1,
+      "cols": 12,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (12 top-level keys, 15.2 KB)"
+    },
+    {
+      "file": "data/districts_monthly_sales_30_2025.json",
+      "rows": 1,
+      "cols": 6,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (6 top-level keys, 29.7 KB)"
+    },
+    {
+      "file": "data/target_per_model.json",
+      "rows": 1,
+      "cols": 13,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (13 top-level keys, 132.2 KB)"
+    },
+    {
+      "file": "data/pameran_data.json",
+      "rows": 97,
+      "cols": 15,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "39.4 KB"
+    },
+    {
+      "file": "data/fu_database.json",
+      "rows": 7492,
+      "cols": 21,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "2135.1 KB"
+    },
+    {
+      "file": "data/polreg_districts.json",
+      "rows": 1,
+      "cols": 2,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (2 top-level keys, 1567.8 KB)"
+    },
+    {
+      "file": "data/olx_tradein_analytics.json",
+      "rows": 1,
+      "cols": 9,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (9 top-level keys, 80.1 KB)"
+    },
+    {
+      "file": "data/tco_merchandise.json",
+      "rows": 1,
+      "cols": 6,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (6 top-level keys, 147.2 KB)"
+    },
+    {
+      "file": "data/cr_nps_data.json",
+      "rows": 1,
+      "cols": 7,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (7 top-level keys, 109.2 KB)"
+    },
+    {
+      "file": "data/cr_icare_data.json",
+      "rows": 1,
+      "cols": 8,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (8 top-level keys, 283.6 KB)"
+    },
+    {
+      "file": "data/oc_data.json",
+      "rows": 1,
+      "cols": 4,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (4 top-level keys, 43.7 KB)"
+    },
+    {
+      "file": "data/finance_epicor_2024.json",
+      "rows": 1,
+      "cols": 3,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (3 top-level keys, 41.8 KB)"
+    },
+    {
+      "file": "data/finance_epicor_2025.json",
+      "rows": 1,
+      "cols": 3,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (3 top-level keys, 52.5 KB)"
+    },
+    {
+      "file": "data/finance_epicor_2026.json",
+      "rows": 1,
+      "cols": 3,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (3 top-level keys, 70.7 KB)"
+    },
+    {
+      "file": "bengkel/data/dashboard_data.json",
+      "rows": 1,
+      "cols": 16,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "Object (16 top-level keys, 2321.5 KB)"
+    },
+    {
+      "file": "bengkel/data/sbi_data.json",
+      "rows": 2324,
+      "cols": 48,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "3519.2 KB"
+    },
+    {
+      "file": "bengkel/data/tcare_data.json",
+      "rows": 2319,
+      "cols": 23,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "1881.5 KB"
+    },
+    {
+      "file": "data/live_sync_sales_latest.csv",
+      "rows": 868,
+      "cols": 65,
+      "missing": 0,
+      "duplicates": 0,
+      "status": "PASS",
+      "note": "CSV snapshot"
+    }
+  ],
+  "kpiComparisons": [
+    {
+      "kpi": "Total DO 2024 (Historical JSON vs Target/Executive)",
+      "rawVal": 703,
+      "dashVal": 703,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Total DO 2025 (Historical JSON vs Executive/YoY)",
+      "rawVal": 774,
+      "dashVal": 774,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Total DO 2026 (Static sales_transactions.json vs Live/Summary 868)",
+      "rawVal": 868,
+      "dashVal": 868,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Total FOA 2026 (Static Owner City=KOTA BANDUNG vs Summary 601)",
+      "rawVal": 601,
+      "dashVal": 601,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Sum SPV (Ryan 388 + Alvin 312 + Riva 168) vs RS Total 2026",
+      "rawVal": 868,
+      "dashVal": 868,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "30 Kecamatan Kota Bandung YTD (Sum Monthly vs GrandTotal)",
+      "rawVal": 601,
+      "dashVal": 601,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "30 Kecamatan YTD vs FOA Aktual (Summary FOA)",
+      "rawVal": 601,
+      "dashVal": 601,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Market Share YoY — Kiaracondong 2025 Volume vs DO 2025",
+      "rawVal": 774,
+      "dashVal": 774,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Market Share YoY — Kiaracondong 2026 Volume vs DO 2026",
+      "rawVal": 868,
+      "dashVal": 868,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Target Cabang RS 2026 (Jan–Nov Sum vs Dashboard KPI & Target Menu)",
+      "rawVal": 779,
+      "dashVal": 779,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "M-Toyota Total VDO Sales (one_account_data.json)",
+      "rawVal": 763,
+      "dashVal": 763,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "M-Toyota Terdaftar Sales (one_account_data.json)",
+      "rawVal": 638,
+      "dashVal": 638,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "CR Branch NPS 2026 Average (Jan–Nov)",
+      "rawVal": 100,
+      "dashVal": 100,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "OC Sales 2026 Score (Final YTM Oct)",
+      "rawVal": 2.86,
+      "dashVal": 2.86,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "OC GR 2026 Score (Final YTM Oct)",
+      "rawVal": 2.7,
+      "dashVal": 2.7,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Pameran DO 2026 Total (pameran_data.json vs Meta/Live)",
+      "rawVal": 97,
+      "dashVal": 97,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Pameran DO 2026 Fokus 8 Kecamatan (pameran_data.json vs Meta/Live)",
+      "rawVal": 32,
+      "dashVal": 32,
+      "diff": 0,
+      "status": "PASS"
+    }
+  ],
+  "crossPageChecks": [
+    {
+      "metric": "Total Penjualan RS 2026",
+      "pageA": "Ringkasan Eksekutif (868)",
+      "pageB": "Sumber Prospek & Menu Target (868)",
+      "status": "PASS",
+      "note": "Sama-sama bersumber dari Summary/Live DO 2026"
+    },
+    {
+      "metric": "Total Penjualan RS 2026 vs Fallback JSON",
+      "pageA": "Dashboard Live / Summary (868)",
+      "pageB": "Raw Data JSON Statis (868)",
+      "status": "PASS",
+      "note": "Fallback JSON statis sudah sinkron dengan live Google Sheets (868 transaksi)."
+    },
+    {
+      "metric": "Target Cabang RS 2026 (Jan–Nov)",
+      "pageA": "Ringkasan Eksekutif (779)",
+      "pageB": "Menu Target & Sumber Prospek (779)",
+      "status": "PASS",
+      "note": "Otomatis mengikuti bulan berjalan (11 bulan)"
+    },
+    {
+      "metric": "Volume FOA Kota Bandung 2026",
+      "pageA": "Ringkasan Eksekutif (601)",
+      "pageB": "Grafik 30 Kecamatan & Menu Target (601)",
+      "status": "PASS",
+      "note": "Konsisten 601 Unit"
+    },
+    {
+      "metric": "Volume Kiaracondong YoY (2025 vs 2026)",
+      "pageA": "Executive KPI (774 / 868)",
+      "pageB": "Market Share YoY (774 / 868)",
+      "status": "PASS",
+      "note": "Disinkronkan dari DO 2025 & 2026"
+    },
+    {
+      "metric": "M-Toyota Sales (VDO & Terdaftar)",
+      "pageA": "Dashboard Sales M-Toyota (763 / 638)",
+      "pageB": "Dashboard CR M-Toyota (763 / 638)",
+      "status": "PASS",
+      "note": "Menggunakan endpoint /api/one-account & fallback one_account_data.json yang sama"
+    },
+    {
+      "metric": "Sales Person Leaderboard vs Menu Target",
+      "pageA": "Sales Leaderboard (30 Sales Aktif)",
+      "pageB": "Menu Target Per Sales (30 Sales Aktif)",
+      "status": "PASS",
+      "note": "Sama-sama menggunakan roster 30 sales aktif (755 unit, selisih 113 unit dari sales resign/mutasi)"
+    }
+  ],
+  "anomalies": [
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 784",
+      "column": "Invoice No.",
+      "value": "146ARI2610-1309",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 785",
+      "column": "Invoice No.",
+      "value": "146ARI2610-1313",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 786",
+      "column": "Invoice No.",
+      "value": "146ARI2610-1331",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 787",
+      "column": "Invoice No.",
+      "value": "146ARI2610-1333",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 788",
+      "column": "Invoice No.",
+      "value": "146ARI2610-1334",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 789",
+      "column": "Invoice No.",
+      "value": "146ARI2610-1336",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 790",
+      "column": "Invoice No.",
+      "value": "146ARI2610-0841",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 791",
+      "column": "Invoice No.",
+      "value": "146ARI2610-1174",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 792",
+      "column": "Invoice No.",
+      "value": "146ARI2610-1263",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 793",
+      "column": "Invoice No.",
+      "value": "146ARI2610-1271",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 795",
+      "column": "Invoice No.",
+      "value": "146ARI2610-0372",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 796",
+      "column": "Invoice No.",
+      "value": "146ARI2610-0898",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_transactions.json",
+      "rowOrId": "Row 797",
+      "column": "Invoice No.",
+      "value": "146ARI2610-0321",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/sales_historical_2024_2025.json",
+      "rowOrId": "Multiple",
+      "column": "inv_date",
+      "value": "MMM YYYY, DD/MM/YY",
+      "issue": "Format tanggal tidak konsisten dalam satu dataset"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/prospect_data.json",
+      "rowOrId": "Row 520",
+      "column": "sales_person",
+      "value": "",
+      "issue": "Missing / empty required field"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/prospect_data.json",
+      "rowOrId": "Row 777",
+      "column": "sales_person",
+      "value": "",
+      "issue": "Missing / empty required field"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/prospect_data.json",
+      "rowOrId": "Row 1433",
+      "column": "sales_person",
+      "value": "",
+      "issue": "Missing / empty required field"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/prospect_data.json",
+      "rowOrId": "Row 1546",
+      "column": "sales_person",
+      "value": "",
+      "issue": "Missing / empty required field"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/one_account_data.json",
+      "rowOrId": "Row 382",
+      "column": "chassis",
+      "value": "JTFST22P6T0055439",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/one_account_data.json",
+      "rowOrId": "Row 642",
+      "column": "chassis",
+      "value": "MHFABBAA2T0482187",
+      "issue": "Duplicate ID record"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/marketshare_bandung.json",
+      "rowOrId": "Schema",
+      "column": "Columns",
+      "value": "23, 21",
+      "issue": "Struktur kolom antar-baris bervariasi"
+    },
+    {
+      "severity": "WARNING",
+      "file": "data/fu_database.json",
+      "rowOrId": "Schema",
+      "column": "Columns",
+      "value": "21, 20, 18, 17, 16, 15, 14, 9",
+      "issue": "Struktur kolom antar-baris bervariasi"
+    }
+  ]
+}
