@@ -95,9 +95,18 @@
     }
     .ctrl-table th, .ctrl-table td {
       vertical-align: middle;
+      border: 1px solid #cbd5e1;
     }
     .ctrl-table tbody tr:hover td {
-      background: #f8fafc !important;
+      background: #f1f5f9 !important;
+    }
+    .ctrl-raw-table th, .ctrl-raw-table td {
+      border: 1px solid #cbd5e1;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .ctrl-raw-table tbody tr:hover td {
+      background: #f0fdfa !important;
     }
     .ctrl-step-btn {
       width: 22px;
@@ -331,7 +340,7 @@
     </div>
   </main>
 
-  <script src="../assets/js/controlling.js?v=20261211_v3"></script>
+  <script src="../assets/js/controlling.js?v=20261211_v4"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (typeof window.initControllingTab === 'function') {

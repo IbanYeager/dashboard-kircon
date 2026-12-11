@@ -415,35 +415,75 @@
       bodyRows.push({ rIdx: r, rowArr });
     }
 
+    const isHeaderLikeRow = (rIdx, rowArr) => {
+      const joined = rowArr.map(x => String(x || '').toUpperCase()).join('|');
+      if (rIdx === 0 && !joined.replace(/\|/g, '').trim()) return false;
+      return /\b(NO|MODEL|TARGET|ACTUAL|TGT SPK|AKT SPK|GAP|KETERANGAN|CUSTOMER|LEASING|DESEMBER|HARIAN)\b/.test(joined);
+    };
+
     area.innerHTML = `
-      <div style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-        <span style="font-size: 12px; font-weight: 700; color: #334155;">Tab: ${esc(sheet.name)} (${sheet.rows} baris &times; ${maxCols} kolom) — Klik sel mana saja untuk edit langsung</span>
+      <div style="padding: 12px 16px; border-bottom: 1px solid #cbd5e1; background: linear-gradient(90deg, #f0fdfa 0%, #eff6ff 100%); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <span style="font-size: 12.5px; font-weight: 800; color: #0f766e;"><i class="fa-solid fa-table-cells" style="margin-right: 6px;"></i>Tab: ${esc(sheet.name)} (${sheet.rows} baris &times; ${maxCols} kolom) — Klik sel mana saja untuk edit langsung</span>
+        <span style="font-size: 11px; color: #475569; font-weight: 600;">Sel biru = Rumus otomatis &bull; Enter / klik luar untuk simpan ke Google Sheet</span>
       </div>
-      <div style="overflow-x: auto; max-height: 620px;">
-        <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 12px;">
+      <div style="overflow: auto; max-height: 660px;">
+        <table class="data-table ctrl-raw-table" style="width: 100%; border-collapse: collapse; font-size: 12px;">
           <tbody>
-            ${bodyRows.map(({ rIdx, rowArr }) => `
-              <tr style="border-bottom: 1px solid #f1f5f9; ${rIdx < 3 ? 'background: #f8fafc; font-weight: 700;' : ''}">
-                <td style="padding: 5px 8px; color: #94a3b8; font-size: 11px; text-align: center; width: 34px; border-right: 1px solid #e2e8f0;">${rIdx + 1}</td>
+            ${bodyRows.map(({ rIdx, rowArr }) => {
+              const joinedUpper = rowArr.map(x => String(x || '').toUpperCase()).join('|');
+              const isHdr = isHeaderLikeRow(rIdx, rowArr);
+              const isTotal = /\b(GRAND TOTAL|TOTAL)\b/.test(joinedUpper);
+              const isEmptyRow = !joinedUpper.replace(/\|/g, '').trim();
+              const rowBg = isHdr ? '#e0f2fe' : (isTotal ? '#dcfce7' : (isEmptyRow ? '#f8fafc' : (rIdx % 2 === 1 ? '#ffffff' : '#f8fafc')));
+
+              return `
+              <tr style="background: ${rowBg}; ${isHdr || isTotal ? 'font-weight: 800;' : ''}">
+                <td style="padding: 5px 8px; color: #64748b; font-size: 11px; font-weight: 700; text-align: center; width: 34px; background: #f1f5f9;">${rIdx + 1}</td>
                 ${Array.from({ length: maxCols }, (_, cIdx) => {
                   const val = rowArr[cIdx] == null ? '' : String(rowArr[cIdx]);
+                  const trimmed = val.trim();
                   const isFormula = Boolean(formulas[rIdx] && formulas[rIdx][cIdx]);
-                  if (isFormula) {
-                    return `<td style="padding: 5px 8px; background: #f8fafc; font-weight: 700; color: #1d4ed8;" title="Sel rumus">${esc(val)}</td>`;
+                  const isNeg = /^-\d+/.test(trimmed);
+                  const isBaik = /\bBAIK\b/i.test(trimmed);
+                  const isBuruk = /\bBURUK\b/i.test(trimmed);
+
+                  let cellBg = '';
+                  let cellColor = '#0f172a';
+                  if (isHdr) {
+                    cellBg = '#e0f2fe';
+                    cellColor = '#0c4a6e';
+                  } else if (isTotal) {
+                    cellBg = '#dcfce7';
+                    cellColor = '#14532d';
+                  } else if (isNeg || isBuruk) {
+                    cellBg = '#fef2f2';
+                    cellColor = '#dc2626';
+                  } else if (isBaik) {
+                    cellBg = '#f0fdf4';
+                    cellColor = '#15803d';
+                  } else if (isFormula) {
+                    cellBg = '#eff6ff';
+                    cellColor = '#1d4ed8';
                   }
+
+                  if (isFormula) {
+                    return `<td style="padding: 6px 10px; background: ${cellBg}; font-weight: 700; color: ${cellColor}; text-align: ${/^-?\d/.test(trimmed) ? 'right' : 'left'};" title="Sel rumus">${esc(val)}</td>`;
+                  }
+                  const isNumeric = /^-?\d+(\.\d+)?$/.test(trimmed);
                   return `
-                    <td style="padding: 3px 5px; min-width: 90px;">
+                    <td style="padding: 3px 6px; min-width: 72px; ${cellBg ? 'background:' + cellBg + ';' : ''}">
                       <div style="display: flex; align-items: center; gap: 2px;">
                         <input type="text" value="${esc(val)}" data-sheet="${esc(sheet.name)}" data-row="${rIdx + 1}" data-col="${cIdx + 1}"
                           class="ctrl-cell-input"
-                          style="width: 100%; padding: 4px 6px; border: 1px solid transparent; border-radius: 4px; font-size: 12px; background: transparent; color: #0f172a;">
+                          style="width: 100%; min-width: ${Math.max(54, Math.min(200, trimmed.length * 8 + 16))}px; padding: 4px 6px; border: 1px solid transparent; border-radius: 4px; font-size: 12px; font-weight: ${isHdr || isTotal || isNeg ? '700' : '500'}; text-align: ${isNumeric ? 'right' : 'left'}; background: transparent; color: ${cellColor};">
                         <span class="ctrl-save-dot" style="font-size: 10px; font-weight: 800; width: 10px;"></span>
                       </div>
                     </td>
                   `;
                 }).join('')}
               </tr>
-            `).join('')}
+              `;
+            }).join('')}
           </tbody>
         </table>
       </div>
