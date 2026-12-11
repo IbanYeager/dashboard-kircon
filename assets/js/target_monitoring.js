@@ -71,7 +71,7 @@
     'YENI': 5,
     'NOVA KHAIRUNNISA SUMARNA': 3, 'NOVA': 3,
     'DERI NURSANDI': 5, 'DERI': 5,
-    'ERI': 3, 'ARIEF PRABOWO': 3,
+    'ERI': 3, 'ERI SISWANTO': 3, 'ARIEF PRABOWO': 3,
     'REVALDO PANJAITAN': 3, 'ALDO': 3,
     'OPHIE': 3, 'ROBI': 3,
     'SHOVIA SYAFANY': 3, 'SHOVIA': 3,
@@ -90,38 +90,35 @@
     'RAHMAWATI': 7, 'RAHMA': 7
   };
 
-  // Active 30-person Sales Roster & official SPV from sales desember.xlsx
+  // Active 25-person Sales Roster (Team Feryanto & Team Alvin - SPV Riva keluar/pindah per Desember)
   const SALES_DESEMBER_ROSTER = {
+    // TEAM FERYANTO (13 Sales)
+    'RAHMAWATI': 'FERYANTO',
+    'REGYAWAN KURNIA': 'FERYANTO',
+    'JAJANG NURJAMAN': 'FERYANTO',
+    'DENI ALFIAN': 'FERYANTO',
+    'ERICK JANUAR LISAPALY': 'FERYANTO',
+    'GALIH HARISTIANTO': 'FERYANTO',
+    'ISNA NURHAYATI': 'FERYANTO',
+    'KHARISMA GALIH PUTRA': 'FERYANTO',
+    'YANI ANDRIYANI': 'FERYANTO',
+    'WENDI KANDAYAN': 'FERYANTO',
+    'RIZAL SAEPUL ROHMAN': 'FERYANTO',
+    'REZA PAHLEVI PUTRA PRIBADI': 'FERYANTO',
+    'NOFIA NURIFAH': 'FERYANTO',
+    // TEAM ALVIN (12 Sales)
+    'INDAH PITALOKA': 'ALVIN',
+    'RIZKI RISMAWAN': 'ALVIN',
+    'MUHAMMAD FADIL FAHMI RUSTANDI': 'ALVIN',
     'ANDRI JAYA LAKSANA': 'ALVIN',
     'ARDIAN PURNAMA': 'ALVIN',
     'DADI SOBARI': 'ALVIN',
-    'DENO': 'FERYANTO',
+    'DENO': 'ALVIN',
     'DERI NURSANDI': 'ALVIN',
-    'JUARNA KARMAN PUTRA': 'FERYANTO',
-    'FADHIL MUHAMMAD': 'ALVIN',
-    'INDAH PITALOKA': 'ALVIN',
-    'MUHAMMAD FADIL FAHMI RUSTANDI': 'ALVIN',
-    'NOVA KHAIRUNNISA SUMARNA': 'ALVIN',
-    'REVALDO PANJAITAN': 'ALVIN',
-    'RIZAL SAEPUL ROHMAN': 'RIVA',
-    'RIZKI RISMAWAN': 'ALVIN',
     'YENI': 'ALVIN',
-    'DENI ALFIAN': 'FERYANTO',
-    'ERICK JANUAR LISAPALY': 'FERYANTO',
-    'FANI PERMANI': 'FERYANTO',
-    'FREDERICK NEO KAIAMAN': 'FERYANTO',
-    'GALIH HARISTIANTO': 'FERYANTO',
-    'ISNA NURHAYATI': 'FERYANTO',
-    'JAJANG NURJAMAN': 'FERYANTO',
-    'KHARISMA GALIH PUTRA': 'RIVA',
-    'NOFIA NURIFAH': 'FERYANTO',
-    'RAHMAWATI': 'FERYANTO',
-    'REGYAWAN KURNIA': 'FERYANTO',
-    'REZA PAHLEVI PUTRA PRIBADI': 'FERYANTO',
-    'SHOVIA SYAFANY': 'RIVA',
-    'TOPIK HIDAYAT': 'FERYANTO',
-    'WENDI KANDAYAN': 'FERYANTO',
-    'YANI ANDRIYANI': 'FERYANTO'
+    'NOVA KHAIRUNNISA SUMARNA': 'ALVIN',
+    'TOPIK HIDAYAT': 'ALVIN',
+    'ERI SISWANTO': 'ALVIN'
   };
 
   function getSalesMonthlyTarget(salesName) {
@@ -709,10 +706,15 @@
 
     const actualByModel = {};
     rows.forEach(r => {
-      const spvCode = normSpv(r.spv || r.Supervisor);
-      if (effSpv !== 'ALL' && spvCode !== effSpv) return;
       const m = normMonth(r.Month || r.month);
       if (monthFilter !== 'ALL' && m !== monthFilter) return;
+      let spvCode = normSpv(r.spv || r.Supervisor);
+      if (m === 'Dec') {
+        const spName = String(r['Sales Person'] || r.sales_person || '').trim().toUpperCase();
+        if (spName && SALES_DESEMBER_ROSTER[spName]) spvCode = SALES_DESEMBER_ROSTER[spName];
+        else if (spvCode === 'RIVA') spvCode = '';
+      }
+      if (effSpv !== 'ALL' && spvCode !== effSpv) return;
       const key = mapTxModelToTargetKey(r);
       actualByModel[key] = (actualByModel[key] || 0) + 1;
     });

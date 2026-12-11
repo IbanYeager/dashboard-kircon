@@ -210,40 +210,35 @@
     }
     return '';
   }
-  // Daftar resmi 30 Sales Desember 2026 (sesuai sales desember.xlsx - SPV Riva keluar/pindah)
+  // Daftar resmi 25 Sales Aktif (Team Feryanto & Team Alvin - SPV Riva keluar/pindah per Desember)
   const DECEMBER_SALES_SPV_MAP = {
-    // TIM FERYANTO (16 Sales)
-    "DENI ALFIAN": "FERYANTO",
-    "ERICK JANUAR LISAPALY": "FERYANTO",
-    "FANI PERMANI": "FERYANTO",
-    "FREDERICK NEO KAIAMAN": "FERYANTO",
-    "GALIH HARISTIANTO": "FERYANTO",
-    "ISNA NURHAYATI": "FERYANTO",
-    "JAJANG NURJAMAN": "FERYANTO",
-    "KHARISMA GALIH PUTRA": "RIVA",
-    "NOFIA NURIFAH": "FERYANTO",
+    // TEAM FERYANTO (13 Sales)
     "RAHMAWATI": "FERYANTO",
     "REGYAWAN KURNIA": "FERYANTO",
-    "REZA PAHLEVI PUTRA PRIBADI": "FERYANTO",
-    "SHOVIA SYAFANY": "RIVA",
-    "TOPIK HIDAYAT": "FERYANTO",
-    "WENDI KANDAYAN": "FERYANTO",
+    "JAJANG NURJAMAN": "FERYANTO",
+    "DENI ALFIAN": "FERYANTO",
+    "ERICK JANUAR LISAPALY": "FERYANTO",
+    "GALIH HARISTIANTO": "FERYANTO",
+    "ISNA NURHAYATI": "FERYANTO",
+    "KHARISMA GALIH PUTRA": "FERYANTO",
     "YANI ANDRIYANI": "FERYANTO",
-    // TIM ALVIN (14 Sales)
+    "WENDI KANDAYAN": "FERYANTO",
+    "RIZAL SAEPUL ROHMAN": "FERYANTO",
+    "REZA PAHLEVI PUTRA PRIBADI": "FERYANTO",
+    "NOFIA NURIFAH": "FERYANTO",
+    // TEAM ALVIN (12 Sales)
+    "INDAH PITALOKA": "ALVIN",
+    "RIZKI RISMAWAN": "ALVIN",
+    "MUHAMMAD FADIL FAHMI RUSTANDI": "ALVIN",
     "ANDRI JAYA LAKSANA": "ALVIN",
     "ARDIAN PURNAMA": "ALVIN",
     "DADI SOBARI": "ALVIN",
-    "DENO": "FERYANTO",
+    "DENO": "ALVIN",
     "DERI NURSANDI": "ALVIN",
-    "JUARNA KARMAN PUTRA": "FERYANTO",
-    "FADHIL MUHAMMAD": "ALVIN",
-    "INDAH PITALOKA": "ALVIN",
-    "MUHAMMAD FADIL FAHMI RUSTANDI": "ALVIN",
+    "YENI": "ALVIN",
     "NOVA KHAIRUNNISA SUMARNA": "ALVIN",
-    "REVALDO PANJAITAN": "ALVIN",
-    "RIZAL SAEPUL ROHMAN": "RIVA",
-    "RIZKI RISMAWAN": "ALVIN",
-    "YENI": "ALVIN"
+    "TOPIK HIDAYAT": "ALVIN",
+    "ERI SISWANTO": "ALVIN"
   };
 
   window.getOaRecordSpv = getOaRecordSpv;
@@ -265,10 +260,12 @@
     if (!t) return '';
     const sp = (t.sales_person || t['Sales Person'] || t.sales || t.salesman || '').toUpperCase().trim();
     const mShort = String(t.month || '').trim().slice(0, 3);
-    if (mShort === 'Des' && sp && DECEMBER_SALES_SPV_MAP[sp]) {
+    const isDec = (mShort === 'Dec' || mShort === 'Des');
+    if (isDec && sp && DECEMBER_SALES_SPV_MAP[sp]) {
       return DECEMBER_SALES_SPV_MAP[sp];
     }
     const explicit = normalizeSpvCode(t.spv || t['Supervisor (SPV)'] || t.Supervisor || '');
+    if (isDec && explicit === 'RIVA') return '';
     if (explicit) return explicit;
     if (sp && CURRENT_SALES_SPV_MAP[sp]) {
       return CURRENT_SALES_SPV_MAP[sp];
@@ -386,7 +383,9 @@
   function isSpvInFilter(spvName, salesPersonName, year) {
     if (STATE.spv === 'all') return true;
     const sp = (salesPersonName || '').toUpperCase().trim();
-    if (STATE.month === 'Des' && sp && DECEMBER_SALES_SPV_MAP[sp]) {
+    const isDecFilter = (STATE.month === 'Dec' || STATE.month === 'Des');
+    if (isDecFilter && STATE.spv.toUpperCase() === 'RIVA') return false;
+    if (isDecFilter && sp && DECEMBER_SALES_SPV_MAP[sp]) {
       return DECEMBER_SALES_SPV_MAP[sp].toUpperCase().includes(STATE.spv.toUpperCase());
     }
     const explicit = normalizeSpvCode(spvName);
@@ -411,6 +410,16 @@
     if (adrianOpt) adrianOpt.style.display = isAdrianAllowed ? '' : 'none';
 
     if (!isAdrianAllowed && STATE.spv === 'ADRIAN') {
+      STATE.spv = 'all';
+    }
+
+    // Dynamic SPV Riva toggle: Riva is not SPV Kiaracondong in December
+    const isDecSelected = (STATE.month === 'Dec' || STATE.month === 'Des');
+    const rivaPill = document.querySelector('#spv-quick-pills button[data-spv="RIVA"], .btn-seg-pill[data-spv="RIVA"]');
+    const rivaOpt = document.querySelector('#filter-spv option[value="RIVA"]');
+    if (rivaPill) rivaPill.style.display = isDecSelected ? 'none' : 'inline-flex';
+    if (rivaOpt) rivaOpt.style.display = isDecSelected ? 'none' : '';
+    if (isDecSelected && STATE.spv === 'RIVA') {
       STATE.spv = 'all';
     }
 
@@ -3712,8 +3721,11 @@
       if (totalSpvEl) totalSpvEl.textContent = `${formatNum(totActual)} / ${formatNum(totTarget)} Unit`;
     } else if (effectiveSpvCode === 'ALL') {
       // MODE 1: Semua Tim SPV (Penjualan Per Bulan: Tim Feryanto vs Tim Alvin vs Tim Riva + Target)
+      const isDecOnly = (STATE.month === 'Dec' || STATE.month === 'Des');
       if (headingSpvEl) headingSpvEl.textContent = 'PENJUALAN PER TIM SUPERVISOR (BULANAN)';
-      if (subheadingSpvEl) subheadingSpvEl.textContent = 'Perbandingan penjualan per bulan & target: Tim Feryanto vs Tim Alvin vs Tim Riva';
+      if (subheadingSpvEl) subheadingSpvEl.textContent = isDecOnly
+        ? 'Perbandingan penjualan bulan Desember & target: Tim Feryanto vs Tim Alvin'
+        : 'Perbandingan penjualan per bulan & target: Tim Feryanto vs Tim Alvin vs Tim Riva';
 
       const spvMonthly = {
         FERYANTO: new Array(12).fill(0),
@@ -3727,14 +3739,19 @@
         const spv = getEffectiveSpv(t);
         if (spv.includes('FERYANTO') || spv.includes('RYAN')) spvMonthly.FERYANTO[mi] += qty;
         else if (spv.includes('ALVIN')) spvMonthly.ALVIN[mi] += qty;
-        else if (spv.includes('RIVA') || spv.includes('CAISARIVA')) spvMonthly.RIVA[mi] += qty;
+        else if ((spv.includes('RIVA') || spv.includes('CAISARIVA')) && mi !== 11) spvMonthly.RIVA[mi] += qty;
       });
 
-      const spvKeys = [
-        { key: 'FERYANTO', label: 'Tim Feryanto', color: '#2563eb' },
-        { key: 'ALVIN', label: 'Tim Alvin', color: '#10b981' },
-        { key: 'RIVA', label: 'Tim Riva', color: '#f59e0b' }
-      ];
+      const spvKeys = isDecOnly
+        ? [
+            { key: 'FERYANTO', label: 'Tim Feryanto', color: '#2563eb' },
+            { key: 'ALVIN', label: 'Tim Alvin', color: '#10b981' }
+          ]
+        : [
+            { key: 'FERYANTO', label: 'Tim Feryanto', color: '#2563eb' },
+            { key: 'ALVIN', label: 'Tim Alvin', color: '#10b981' },
+            { key: 'RIVA', label: 'Tim Riva', color: '#f59e0b' }
+          ];
 
       spvLabels = spvKeys.map(k => k.label);
       spvColors = spvKeys.map(k => k.color);
@@ -3761,7 +3778,7 @@
       });
 
       const totUnits = spvData.reduce((a, b) => a + b, 0);
-      if (totalSpvEl) totalSpvEl.textContent = '3 Tim SPV (' + formatNum(totUnits) + ' Unit)';
+      if (totalSpvEl) totalSpvEl.textContent = `${spvKeys.length} Tim SPV (${formatNum(totUnits)} Unit)`;
     } else {
       // MODE 2: SPV Terpilih (Grafik Penjualan Bulanan Tim SPV Terpilih vs Target Tim / Bulan)
       const spvDisplayName = effectiveSpvCode === 'FERYANTO' ? 'Feryanto' : (effectiveSpvCode === 'ALVIN' ? 'Alvin' : 'Riva');
@@ -4669,7 +4686,9 @@
     const yearTxs = getYearTransactions();
     const totalCabangUnits = yearTxs.reduce((sum, t) => sum + (t.qty !== undefined ? t.qty : 1), 0);
 
-    container.innerHTML = SPVS.map(spvName => {
+    const isDecFilter = (STATE.month === 'Dec' || STATE.month === 'Des');
+    const activeSpvsForCards = isDecFilter ? SPVS.filter(s => s !== 'RIVA') : SPVS;
+    container.innerHTML = activeSpvsForCards.map(spvName => {
       const data = radar[spvName];
       const txs = data.spvAll;
       const count = txs.reduce((sum, t) => sum + (t.qty !== undefined ? t.qty : 1), 0);
@@ -4805,10 +4824,19 @@
 
     const spokeLabels = RADAR_PILLARS.map(p => p.label);
 
-    // 1. Render 3 Individual Cards
+    // 1. Render 3 Individual Cards (hide Riva in December)
+    const isDecRadar = (STATE.month === 'Dec' || STATE.month === 'Des');
     configs.forEach(cfg => {
       const canvas = document.getElementById(cfg.canvasId);
       if (!canvas) return;
+      const cardEl = canvas.closest('.sa-radar-card') || canvas.parentElement?.parentElement;
+      if (cfg.spv === 'RIVA' && cardEl) {
+        cardEl.style.display = isDecRadar ? 'none' : '';
+      }
+      if (cfg.spv === 'RIVA' && isDecRadar) {
+        if (charts[cfg.chartKey]) { charts[cfg.chartKey].destroy(); charts[cfg.chartKey] = null; }
+        return;
+      }
 
       const calc = radar[cfg.spv];
       if (!calc) return;
