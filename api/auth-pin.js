@@ -4,7 +4,7 @@ const path = require('path');
 
 const SECRET_KEY = process.env.AUTH_SECRET || 'tunas-toyota-kc-auth-secret-key-2026-secure';
 const PIN_FILE_PATH = path.join(__dirname, '.pin_secret.json');
-const DEFAULT_FALLBACK_PIN = '2026';
+const DEFAULT_FALLBACK_PIN = '1993';
 
 // In-memory rate limiting map: ip -> { count: number, lockedUntil: number }
 const rateLimitMap = new Map();
