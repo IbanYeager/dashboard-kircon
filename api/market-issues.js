@@ -63,8 +63,18 @@ function parseBody(req) {
 }
 
 module.exports = async (req, res) => {
-  if (String(req.url || '').includes('__controlling=1')) {
+  const reqUrl = String(req.url || '');
+  if (reqUrl.includes('__controlling=1')) {
     return require('../lib/controlling_handler')(req, res);
+  }
+  if (reqUrl.includes('__spm=1')) {
+    return require('../lib/spm_handler')(req, res);
+  }
+  if (reqUrl.includes('__sales=1')) {
+    return require('../lib/sales_handler')(req, res);
+  }
+  if (reqUrl.includes('__target=1')) {
+    return require('../lib/target_model_handler')(req, res);
   }
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');

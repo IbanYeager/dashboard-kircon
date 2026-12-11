@@ -7877,7 +7877,7 @@
       renderAll();
 
       // 3. Re-render active sub-views based on current pane
-      if (typeof renderSPMTable === 'function') renderSPMTable();
+      if (typeof renderSPMTable === 'function') renderSPMTable(true);
       if (typeof renderTcoTab === 'function') renderTcoTab();
       if (typeof renderOneAccountTab === 'function') renderOneAccountTab();
       if (window.OlxTradeIn && typeof window.OlxTradeIn.renderTab === 'function') {

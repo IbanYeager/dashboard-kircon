@@ -46,6 +46,18 @@
     {
       "source": "/api/controlling-data",
       "destination": "/api/market-issues?__controlling=1"
+    },
+    {
+      "source": "/api/spm-data",
+      "destination": "/api/market-issues?__spm=1"
+    },
+    {
+      "source": "/api/sales-data",
+      "destination": "/api/market-issues?__sales=1"
+    },
+    {
+      "source": "/api/target-model",
+      "destination": "/api/market-issues?__target=1"
     }
   ]
 }
