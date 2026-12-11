@@ -190,7 +190,12 @@
           data: {
             labels: months.map(m => m.label),
             datasets: [
-              { label: 'DO Aktual TikTok', data: months.map(m => m.actual.do), backgroundColor: '#1d4ed8', borderRadius: 4 },
+              {
+                label: 'DO Aktual TikTok (Biru: Capai, Merah: Belum)',
+                data: months.map(m => m.actual.do),
+                backgroundColor: months.map(m => (m.actual.do >= m.target.do ? '#1d4ed8' : '#dc2626')),
+                borderRadius: 4
+              },
               { label: 'Target DO (15/bln)', type: 'line', data: months.map(m => m.target.do), borderColor: '#dc2626', borderDash: [5, 4], borderWidth: 2, pointRadius: 2.5, fill: false }
             ]
           },
