@@ -1292,7 +1292,8 @@
       foaTarget = Math.round((1322 / (STATE.month !== 'all' ? 12 : (STATE.quarter !== 'all' ? 4 : 1))) * spvShare2024_2025);
       foaActual = (STATE.spv !== 'all' || STATE.month !== 'all' || STATE.quarter !== 'all') ? foaActual2026Filtered : foaAllBase;
     } else {
-      let baseFoaTarget = (s26 && s26.targetFoaUnits) ? s26.targetFoaUnits : 556;
+      const runningScaleFoa = getRunningCabangTarget2026(activeMonths2026) / 779;
+      let baseFoaTarget = (s26 && s26.targetFoaUnits) ? Math.round(s26.targetFoaUnits * runningScaleFoa) : Math.round(556 * runningScaleFoa);
       let ytdFoaActual = (s26 && s26.actualFoaUnits) ? s26.actualFoaUnits : foaActual2026Filtered;
       if (STATE.spv !== 'all') {
         const spvKey = normalizeSpvCode(STATE.spv);
@@ -1398,38 +1399,47 @@
         card3SheetBtn.title = 'Buka Sheet Data Penjualan Unit (Metode Bayar & Leasing 2026) di Google Sheets';
       }
       if (card4SheetBtn) {
-        card4SheetBtn.href = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=1065438983';
-        card4SheetBtn.title = 'Buka Sheet M-Toyota Adoption 2026 di Google Sheets';
+        card4SheetBtn.href = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=0';
+        card4SheetBtn.title = 'Buka Sheet Data Penjualan Unit (PMA 2026) di Google Sheets';
       }
 
-      // 2026: Tampilkan M-TOYOTA ADOPTION (TAM Digital ID)
-      if (card4Label) card4Label.textContent = 'M-Toyota Adoption';
-      if (card4Desc) card4Desc.textContent = 'Rasio akun digital M-Toyota terdaftar (Google Sheets)';
-      if (card4Unit) card4Unit.textContent = 'Akun Terdaftar';
-      if (card4Cap1) card4Cap1.textContent = 'Belum Terdaftar';
-      if (card4Cap2) card4Cap2.textContent = 'Total Delivery';
+      // 2026: Tampilkan AKTUAL PMA (menggantikan M-Toyota Adoption)
+      const pmaCities26 = ['KOTA BANDUNG', 'KAB. BANDUNG', 'KAB. BANDUNG BARAT', 'KOTA CIMAHI'];
+      const pmaUnits26 = txs.filter(t => {
+        const oc = (t.owner_city || '').trim().toUpperCase();
+        const cityStr = oc || (t.city || '').trim().toUpperCase();
+        return pmaCities26.some(c => cityStr.includes(c));
+      }).reduce((sum, t) => sum + (t.qty !== undefined ? t.qty : 1), 0);
+      const nonPmaUnits26 = Math.max(0, count - pmaUnits26);
+      const basePmaTarget26 = Math.round(681 * (getRunningCabangTarget2026(activeMonths2026) / 779));
+      const spvPmaShare = STATE.spv !== 'all' ? ((SPV_TARGETS_YTD[normalizeSpvCode(STATE.spv)] || 299) / 711) : 1;
+      const pmaTarget26 = Math.round(
+        (STATE.month !== 'all'
+          ? (basePmaTarget26 / activeMonths2026)
+          : (STATE.quarter !== 'all' ? (basePmaTarget26 * 3) / activeMonths2026 : basePmaTarget26)) * spvPmaShare
+      );
+      const pmaAchPct26 = pmaTarget26 > 0 ? (pmaUnits26 / pmaTarget26) * 100 : 100;
+      const isPmaGood26 = pmaUnits26 >= pmaTarget26;
 
-      if (oaVal) oaVal.textContent = formatNum(oaRegistered);
-      const isOaGood = oaPct >= 80;
-      const oaDiffFromTarget = oaPct - 80.0;
+      if (card4Label) card4Label.textContent = 'Aktual PMA';
+      if (card4Desc) card4Desc.textContent = 'Realisasi 4 wilayah Primary Market Area';
+      if (card4Unit) card4Unit.textContent = 'Unit PMA';
+      if (card4Cap1) card4Cap1.textContent = 'Target PMA';
+      if (card4Cap2) card4Cap2.textContent = 'Luar PMA';
+
+      if (oaVal) oaVal.textContent = formatNum(pmaUnits26);
       if (oaGrowth) {
-        if (yoyStats.hasLyData) {
-          const sign = oaDiffFromTarget >= 0 ? '+' : '';
-          oaGrowth.textContent = `${sign}${oaDiffFromTarget.toFixed(1).replace('.', ',')} ppt`;
-          oaGrowth.className = 'kpi-growth-badge ' + (isOaGood ? 'positive' : 'negative');
-        } else {
-          oaGrowth.textContent = oaPct.toFixed(1) + '% Rate';
-          oaGrowth.className = 'kpi-growth-badge ' + (isOaGood ? 'positive' : 'negative');
-        }
+        oaGrowth.textContent = `${pmaAchPct26.toFixed(1)}% Target`;
+        oaGrowth.className = 'kpi-growth-badge ' + (isPmaGood26 ? 'positive' : 'negative');
       }
       if (oaBar) {
-        oaBar.style.width = Math.min(100, oaPct) + '%';
-        oaBar.style.background = isOaGood ? '#059669' : '#dc2626';
+        oaBar.style.width = Math.min(100, pmaAchPct26) + '%';
+        oaBar.style.background = isPmaGood26 ? '#16a34a' : '#dc2626';
       }
-      if (oaTarget) oaTarget.textContent = formatNum(oaPending) + ' Unit (' + (100 - oaPct).toFixed(1) + '%)';
+      if (oaTarget) oaTarget.textContent = formatNum(pmaTarget26) + ' Unit';
       if (oaLy) {
-        oaLy.textContent = formatNum(oaTotal) + ' Unit (VDO)';
-        oaLy.style.color = isOaGood ? '#059669' : '#dc2626';
+        oaLy.textContent = formatNum(nonPmaUnits26) + ' Unit';
+        oaLy.style.color = '#0f172a';
       }
     } else {
       // Dynamic link update for non-2026 (2025, 2024, all)
