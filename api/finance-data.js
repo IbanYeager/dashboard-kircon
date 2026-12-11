@@ -331,8 +331,8 @@ module.exports = async (req, res) => {
     const csvText = await fetchUrl(csvUrl);
     const parsed = parseFinancePnlCsv(csvText, year);
 
-    // Preserve Tunas benchmarks (ytd & monthly) if local JSON exists (2025 & 2026)
-    if (year === '2026' || year === '2025') {
+    // Preserve Tunas benchmarks (ytd & monthly) if local JSON exists (2024, 2025 & 2026)
+    if (year === '2026' || year === '2025' || year === '2024') {
       try {
         const localYear = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', `finance_epicor_${year}.json`), 'utf8'));
         ['showroom', 'workshop', 'total'].forEach(s => {

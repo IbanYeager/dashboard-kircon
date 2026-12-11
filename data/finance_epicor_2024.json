@@ -1,1758 +1,1956 @@
 {
-  "meta": {
-    "title": "Finance & Profit Loss Executive Dashboard",
-    "branch": "TR BANDUNG - KIARACONDONG (#146)",
-    "year": "2024",
-    "period": "Maret - Desember 2024",
-    "source": "Google Sheets Profit & Loss 2024 (Live Epicor KC)",
-    "updatedAt": "2026-12-10T07:04:26.876Z"
-  },
-  "ytd": {
-    "showroom": {
-      "units": 669,
-      "unitsBudget": 0,
-      "sales": 211924500648,
-      "salesBudget": 0,
-      "revenue": 198595706580,
-      "revenueBudget": 0,
-      "cogs": -190222560505,
-      "gp": 8373146075,
-      "gpBudget": 0,
-      "opex": -5423492065,
-      "opexBudget": 0,
-      "oi": 1260925604,
-      "oe": -15518592,
-      "pbt": 4195061023,
-      "pbtBudget": 0,
-      "ratioGp": 4.22,
-      "ratioPbt": 2.11,
-      "ratioOpex": -2.73,
-      "ratioOi": 0.63
-    },
-    "workshop": {
-      "entries": 7133,
-      "entriesBudget": 0,
-      "salesSvc": 3234515022,
-      "salesPart": 3036172641,
-      "salesMat": 539998835,
-      "salesOil": 1912726263,
-      "sales": 8723412761,
-      "salesBudget": 0,
-      "revenue": 8257930152,
-      "revenueBudget": 0,
-      "cogs": -5274371725,
-      "gp": 2983558427,
-      "gpBudget": 0,
-      "opex": -1942362094,
-      "opexBudget": 0,
-      "oi": 156723,
-      "oe": -1112607,
-      "pbt": 1040240448,
-      "pbtBudget": 0,
-      "ratioGp": 36.13,
-      "ratioPbt": 12.6,
-      "ratioOpex": -23.52,
-      "ratioOi": 0
-    },
-    "total": {
-      "units": 669,
-      "entries": 7133,
-      "sales": 220647913409,
-      "salesBudget": 0,
-      "revenue": 206853636732,
-      "revenueBudget": 0,
-      "cogs": -195496932231,
-      "gp": 11356704502,
-      "gpBudget": 0,
-      "opex": -7365854159,
-      "opexBudget": 0,
-      "oi": 1261082327,
-      "oe": -16631199,
-      "pbt": 5235301471,
-      "pbtBudget": 0,
-      "ratioGp": 5.49,
-      "ratioPbt": 2.53,
-      "ratioOpex": -3.56,
-      "ratioOi": 0.61
-    },
-    "expenseDetails": {
-      "salaries": {
-        "label": "Salaries & Allowance",
-        "actual": -3893850075,
-        "budget": 0
-      },
-      "maintenance": {
-        "label": "Repair & Maintenance",
-        "actual": -824334601,
-        "budget": 0
-      },
-      "travelling": {
-        "label": "Travelling",
-        "actual": -17415597,
-        "budget": 0
-      },
-      "stationeries": {
-        "label": "Stationeries",
-        "actual": -74384968,
-        "budget": 0
-      },
-      "rent": {
-        "label": "Rent",
-        "actual": -78901088,
-        "budget": 0
-      },
-      "communication": {
-        "label": "Communication",
-        "actual": -51027865,
-        "budget": 0
-      },
-      "electricity": {
-        "label": "Electricity & Water",
-        "actual": -189468456,
-        "budget": 0
-      },
-      "insurance": {
-        "label": "Insurance",
-        "actual": -46010131,
-        "budget": 0
-      },
-      "recruitment": {
-        "label": "Recruitment & Training",
-        "actual": -10477500,
-        "budget": 0
-      },
-      "legal_tax": {
-        "label": "Legal & Tax",
-        "actual": -74263857,
-        "budget": 0
-      },
-      "depreciation": {
-        "label": "Depreciation",
-        "actual": -933208716,
-        "budget": 0
-      },
-      "consultant": {
-        "label": "Consultant",
-        "actual": 0,
-        "budget": 0
-      },
-      "doubtful": {
-        "label": "Allowance for Doubtful",
-        "actual": -151541168,
-        "budget": 0
-      },
-      "advertising": {
-        "label": "Advertising",
-        "actual": -212097099,
-        "budget": 0
-      },
-      "sales_expense": {
-        "label": "Sales Expense",
-        "actual": -441101085,
-        "budget": 0
-      },
-      "office": {
-        "label": "Office Expense",
-        "actual": -367771953,
-        "budget": 0
-      },
-      "lost": {
-        "label": "Lost / Misc",
-        "actual": 0,
-        "budget": 0
-      }
-    }
-  },
-  "monthly": [
-    {
-      "month": "Mar",
-      "monthName": "Maret",
-      "code": "03",
-      "showroom": {
-        "units": 51,
-        "unitsBudget": 0,
-        "sales": 15628086910,
-        "salesBudget": 0,
-        "revenue": 14563493204,
-        "revenueBudget": 0,
-        "cogs": -14341635597,
-        "gp": 221857607,
-        "gpBudget": 0,
-        "opex": -650492693,
-        "opexBudget": 0,
-        "oi": 58477605,
-        "oe": -1455506,
-        "pbt": -371612987,
-        "pbtBudget": 0,
-        "ratioGp": 1.52,
-        "ratioPbt": -2.55,
-        "ratioOpex": -4.47,
-        "ratioOi": 0.4
-      },
-      "workshop": {
-        "entries": 636,
-        "entriesBudget": 0,
-        "salesSvc": 258386917,
-        "salesPart": 197290584,
-        "salesMat": 50657295,
-        "salesOil": 139519407,
-        "sales": 645854203,
-        "salesBudget": 0,
-        "revenue": 603387698,
-        "revenueBudget": 0,
-        "cogs": -440128320,
-        "gp": 163259378,
-        "gpBudget": 0,
-        "opex": -202685601,
-        "opexBudget": 0,
-        "oi": 3260,
-        "oe": -102949,
-        "pbt": -39525913,
-        "pbtBudget": 0,
-        "ratioGp": 27.06,
-        "ratioPbt": -6.55,
-        "ratioOpex": -33.59,
-        "ratioOi": 0
-      },
-      "total": {
-        "units": 51,
-        "entries": 636,
-        "sales": 16273941113,
-        "salesBudget": 0,
-        "revenue": 15166880902,
-        "revenueBudget": 0,
-        "cogs": -14781763918,
-        "gp": 385116984,
-        "gpBudget": 0,
-        "opex": -853178295,
-        "opexBudget": 0,
-        "oi": 58480865,
-        "oe": -1558455,
-        "pbt": -411138901,
-        "pbtBudget": 0,
-        "ratioGp": 2.54,
-        "ratioPbt": -2.71,
-        "ratioOpex": -5.63,
-        "ratioOi": 0.39
-      },
-      "expensesBreakdown": {
-        "salaries": {
-          "label": "Salaries & Allowance",
-          "actual": -340900299,
-          "budget": 0
-        },
-        "maintenance": {
-          "label": "Repair & Maintenance",
-          "actual": -238454238,
-          "budget": 0
-        },
-        "travelling": {
-          "label": "Travelling",
-          "actual": -519000,
-          "budget": 0
-        },
-        "stationeries": {
-          "label": "Stationeries",
-          "actual": -7249910,
-          "budget": 0
-        },
-        "rent": {
-          "label": "Rent",
-          "actual": -1028400,
-          "budget": 0
-        },
-        "communication": {
-          "label": "Communication",
-          "actual": -5788020,
-          "budget": 0
-        },
-        "electricity": {
-          "label": "Electricity & Water",
-          "actual": -17288111,
-          "budget": 0
-        },
-        "insurance": {
-          "label": "Insurance",
-          "actual": -10998993,
-          "budget": 0
-        },
-        "recruitment": {
-          "label": "Recruitment & Training",
-          "actual": 0,
-          "budget": 0
-        },
-        "legal_tax": {
-          "label": "Legal & Tax",
-          "actual": -1706667,
-          "budget": 0
-        },
-        "depreciation": {
-          "label": "Depreciation",
-          "actual": -145236450,
-          "budget": 0
-        },
-        "consultant": {
-          "label": "Consultant",
-          "actual": 0,
-          "budget": 0
-        },
-        "doubtful": {
-          "label": "Allowance for Doubtful",
-          "actual": 0,
-          "budget": 0
-        },
-        "advertising": {
-          "label": "Advertising",
-          "actual": -6211607,
-          "budget": 0
-        },
-        "sales_expense": {
-          "label": "Sales Expense",
-          "actual": -25416614,
-          "budget": 0
-        },
-        "office": {
-          "label": "Office Expense",
-          "actual": -52379986,
-          "budget": 0
-        },
-        "lost": {
-          "label": "Lost / Misc",
-          "actual": 0,
-          "budget": 0
-        }
-      }
-    },
-    {
-      "month": "Apr",
-      "monthName": "April",
-      "code": "04",
-      "showroom": {
-        "units": 65,
-        "unitsBudget": 0,
-        "sales": 16852676727,
-        "salesBudget": 0,
-        "revenue": 15746550596,
-        "revenueBudget": 0,
-        "cogs": -15201611372,
-        "gp": 544939224,
-        "gpBudget": 0,
-        "opex": -484767299,
-        "opexBudget": 0,
-        "oi": 83322261,
-        "oe": -1227095,
-        "pbt": 142267091,
-        "pbtBudget": 0,
-        "ratioGp": 3.46,
-        "ratioPbt": 0.9,
-        "ratioOpex": -3.08,
-        "ratioOi": 0.53
-      },
-      "workshop": {
-        "entries": 601,
-        "entriesBudget": 0,
-        "salesSvc": 303795566,
-        "salesPart": 347772156,
-        "salesMat": 47101455,
-        "salesOil": 169016933,
-        "sales": 867686110,
-        "salesBudget": 0,
-        "revenue": 791636470,
-        "revenueBudget": 0,
-        "cogs": -538345771,
-        "gp": 253290699,
-        "gpBudget": 0,
-        "opex": -188094733,
-        "opexBudget": 0,
-        "oi": 16093,
-        "oe": -56859,
-        "pbt": 65155202,
-        "pbtBudget": 0,
-        "ratioGp": 32,
-        "ratioPbt": 8.23,
-        "ratioOpex": -23.76,
-        "ratioOi": 0
-      },
-      "total": {
-        "units": 65,
-        "entries": 601,
-        "sales": 17720362837,
-        "salesBudget": 0,
-        "revenue": 16538187066,
-        "revenueBudget": 0,
-        "cogs": -15739957142,
-        "gp": 798229924,
-        "gpBudget": 0,
-        "opex": -672862032,
-        "opexBudget": 0,
-        "oi": 83338354,
-        "oe": -1283953,
-        "pbt": 207422293,
-        "pbtBudget": 0,
-        "ratioGp": 4.83,
-        "ratioPbt": 1.25,
-        "ratioOpex": -4.07,
-        "ratioOi": 0.5
-      },
-      "expensesBreakdown": {
-        "salaries": {
-          "label": "Salaries & Allowance",
-          "actual": -390279745,
-          "budget": 0
-        },
-        "maintenance": {
-          "label": "Repair & Maintenance",
-          "actual": -73350775,
-          "budget": 0
-        },
-        "travelling": {
-          "label": "Travelling",
-          "actual": -1565500,
-          "budget": 0
-        },
-        "stationeries": {
-          "label": "Stationeries",
-          "actual": -3056900,
-          "budget": 0
-        },
-        "rent": {
-          "label": "Rent",
-          "actual": -7439355,
-          "budget": 0
-        },
-        "communication": {
-          "label": "Communication",
-          "actual": -3803010,
-          "budget": 0
-        },
-        "electricity": {
-          "label": "Electricity & Water",
-          "actual": -20658092,
-          "budget": 0
-        },
-        "insurance": {
-          "label": "Insurance",
-          "actual": -4364454,
-          "budget": 0
-        },
-        "recruitment": {
-          "label": "Recruitment & Training",
-          "actual": 0,
-          "budget": 0
-        },
-        "legal_tax": {
-          "label": "Legal & Tax",
-          "actual": -1292667,
-          "budget": 0
-        },
-        "depreciation": {
-          "label": "Depreciation",
-          "actual": -78398137,
-          "budget": 0
-        },
-        "consultant": {
-          "label": "Consultant",
-          "actual": 0,
-          "budget": 0
-        },
-        "doubtful": {
-          "label": "Allowance for Doubtful",
-          "actual": 0,
-          "budget": 0
-        },
-        "advertising": {
-          "label": "Advertising",
-          "actual": -12367788,
-          "budget": 0
-        },
-        "sales_expense": {
-          "label": "Sales Expense",
-          "actual": -41259378,
-          "budget": 0
-        },
-        "office": {
-          "label": "Office Expense",
-          "actual": -35026231,
-          "budget": 0
-        },
-        "lost": {
-          "label": "Lost / Misc",
-          "actual": 0,
-          "budget": 0
-        }
-      }
-    },
-    {
-      "month": "Mei",
-      "monthName": "Mei",
-      "code": "05",
-      "showroom": {
-        "units": 69,
-        "unitsBudget": 0,
-        "sales": 19146412632,
-        "salesBudget": 0,
-        "revenue": 17952269380,
-        "revenueBudget": 0,
-        "cogs": -17182539197,
-        "gp": 769730183,
-        "gpBudget": 0,
-        "opex": -562824691,
-        "opexBudget": 0,
-        "oi": 124888393,
-        "oe": -1279747,
-        "pbt": 330514138,
-        "pbtBudget": 0,
-        "ratioGp": 4.29,
-        "ratioPbt": 1.84,
-        "ratioOpex": -3.14,
-        "ratioOi": 0.7
-      },
-      "workshop": {
-        "entries": 707,
-        "entriesBudget": 0,
-        "salesSvc": 315101596,
-        "salesPart": 241524698,
-        "salesMat": 53293000,
-        "salesOil": 206082925,
-        "sales": 816002219,
-        "salesBudget": 0,
-        "revenue": 790246199,
-        "revenueBudget": 0,
-        "cogs": -491418586,
-        "gp": 298827613,
-        "gpBudget": 0,
-        "opex": -195592565,
-        "opexBudget": 0,
-        "oi": 14094,
-        "oe": -116493,
-        "pbt": 103132650,
-        "pbtBudget": 0,
-        "ratioGp": 37.81,
-        "ratioPbt": 13.05,
-        "ratioOpex": -24.75,
-        "ratioOi": 0
-      },
-      "total": {
-        "units": 69,
-        "entries": 707,
-        "sales": 19962414851,
-        "salesBudget": 0,
-        "revenue": 18742515579,
-        "revenueBudget": 0,
-        "cogs": -17673957782,
-        "gp": 1068557797,
-        "gpBudget": 0,
-        "opex": -758417256,
-        "opexBudget": 0,
-        "oi": 124902487,
-        "oe": -1396240,
-        "pbt": 433646787,
-        "pbtBudget": 0,
-        "ratioGp": 5.7,
-        "ratioPbt": 2.31,
-        "ratioOpex": -4.05,
-        "ratioOi": 0.67
-      },
-      "expensesBreakdown": {
-        "salaries": {
-          "label": "Salaries & Allowance",
-          "actual": -365467075,
-          "budget": 0
-        },
-        "maintenance": {
-          "label": "Repair & Maintenance",
-          "actual": -163482395,
-          "budget": 0
-        },
-        "travelling": {
-          "label": "Travelling",
-          "actual": -1560420,
-          "budget": 0
-        },
-        "stationeries": {
-          "label": "Stationeries",
-          "actual": -7332750,
-          "budget": 0
-        },
-        "rent": {
-          "label": "Rent",
-          "actual": -10093333,
-          "budget": 0
-        },
-        "communication": {
-          "label": "Communication",
-          "actual": -5149610,
-          "budget": 0
-        },
-        "electricity": {
-          "label": "Electricity & Water",
-          "actual": -20138744,
-          "budget": 0
-        },
-        "insurance": {
-          "label": "Insurance",
-          "actual": -4543940,
-          "budget": 0
-        },
-        "recruitment": {
-          "label": "Recruitment & Training",
-          "actual": 0,
-          "budget": 0
-        },
-        "legal_tax": {
-          "label": "Legal & Tax",
-          "actual": -20561704,
-          "budget": 0
-        },
-        "depreciation": {
-          "label": "Depreciation",
-          "actual": -77656755,
-          "budget": 0
-        },
-        "consultant": {
-          "label": "Consultant",
-          "actual": 0,
-          "budget": 0
-        },
-        "doubtful": {
-          "label": "Allowance for Doubtful",
-          "actual": 0,
-          "budget": 0
-        },
-        "advertising": {
-          "label": "Advertising",
-          "actual": -3386000,
-          "budget": 0
-        },
-        "sales_expense": {
-          "label": "Sales Expense",
-          "actual": -42649466,
-          "budget": 0
-        },
-        "office": {
-          "label": "Office Expense",
-          "actual": -36395064,
-          "budget": 0
-        },
-        "lost": {
-          "label": "Lost / Misc",
-          "actual": 0,
-          "budget": 0
-        }
-      }
-    },
-    {
-      "month": "Jun",
-      "monthName": "Juni",
-      "code": "06",
-      "showroom": {
-        "units": 51,
-        "unitsBudget": 0,
-        "sales": 17596436062,
-        "salesBudget": 0,
-        "revenue": 16770372097,
-        "revenueBudget": 0,
-        "cogs": -15843310665,
-        "gp": 927061432,
-        "gpBudget": 0,
-        "opex": -513971404,
-        "opexBudget": 0,
-        "oi": 94731325,
-        "oe": -1282092,
-        "pbt": 506539261,
-        "pbtBudget": 0,
-        "ratioGp": 5.53,
-        "ratioPbt": 3.02,
-        "ratioOpex": -3.06,
-        "ratioOi": 0.56
-      },
-      "workshop": {
-        "entries": 665,
-        "entriesBudget": 0,
-        "salesSvc": 258431233,
-        "salesPart": 198260979,
-        "salesMat": 43505316,
-        "salesOil": 166492849,
-        "sales": 666690377,
-        "salesBudget": 0,
-        "revenue": 638899252,
-        "revenueBudget": 0,
-        "cogs": -415281130,
-        "gp": 223618122,
-        "gpBudget": 0,
-        "opex": -167413715,
-        "opexBudget": 0,
-        "oi": 11367,
-        "oe": -81566,
-        "pbt": 56134207,
-        "pbtBudget": 0,
-        "ratioGp": 35,
-        "ratioPbt": 8.79,
-        "ratioOpex": -26.2,
-        "ratioOi": 0
-      },
-      "total": {
-        "units": 51,
-        "entries": 665,
-        "sales": 18263126439,
-        "salesBudget": 0,
-        "revenue": 17409271349,
-        "revenueBudget": 0,
-        "cogs": -16258591796,
-        "gp": 1150679553,
-        "gpBudget": 0,
-        "opex": -681385120,
-        "opexBudget": 0,
-        "oi": 94742692,
-        "oe": -1363658,
-        "pbt": 562673468,
-        "pbtBudget": 0,
-        "ratioGp": 6.61,
-        "ratioPbt": 3.23,
-        "ratioOpex": -3.91,
-        "ratioOi": 0.54
-      },
-      "expensesBreakdown": {
-        "salaries": {
-          "label": "Salaries & Allowance",
-          "actual": -367065338,
-          "budget": 0
-        },
-        "maintenance": {
-          "label": "Repair & Maintenance",
-          "actual": -44594589,
-          "budget": 0
-        },
-        "travelling": {
-          "label": "Travelling",
-          "actual": -1383500,
-          "budget": 0
-        },
-        "stationeries": {
-          "label": "Stationeries",
-          "actual": -3042120,
-          "budget": 0
-        },
-        "rent": {
-          "label": "Rent",
-          "actual": -8620000,
-          "budget": 0
-        },
-        "communication": {
-          "label": "Communication",
-          "actual": -3882610,
-          "budget": 0
-        },
-        "electricity": {
-          "label": "Electricity & Water",
-          "actual": -21829734,
-          "budget": 0
-        },
-        "insurance": {
-          "label": "Insurance",
-          "actual": -4364454,
-          "budget": 0
-        },
-        "recruitment": {
-          "label": "Recruitment & Training",
-          "actual": -1243750,
-          "budget": 0
-        },
-        "legal_tax": {
-          "label": "Legal & Tax",
-          "actual": -8089974,
-          "budget": 0
-        },
-        "depreciation": {
-          "label": "Depreciation",
-          "actual": -81025714,
-          "budget": 0
-        },
-        "consultant": {
-          "label": "Consultant",
-          "actual": 0,
-          "budget": 0
-        },
-        "doubtful": {
-          "label": "Allowance for Doubtful",
-          "actual": 0,
-          "budget": 0
-        },
-        "advertising": {
-          "label": "Advertising",
-          "actual": -63735604,
-          "budget": 0
-        },
-        "sales_expense": {
-          "label": "Sales Expense",
-          "actual": -41874110,
-          "budget": 0
-        },
-        "office": {
-          "label": "Office Expense",
-          "actual": -30633622,
-          "budget": 0
-        },
-        "lost": {
-          "label": "Lost / Misc",
-          "actual": 0,
-          "budget": 0
-        }
-      }
-    },
-    {
-      "month": "Juli",
-      "monthName": "Juli",
-      "code": "07",
-      "showroom": {
-        "units": 72,
-        "unitsBudget": 0,
-        "sales": 21723189112,
-        "salesBudget": 0,
-        "revenue": 20279949919,
-        "revenueBudget": 0,
-        "cogs": -19476374147,
-        "gp": 803575772,
-        "gpBudget": 0,
-        "opex": -469647760,
-        "opexBudget": 0,
-        "oi": 142247300,
-        "oe": -1316575,
-        "pbt": 474858737,
-        "pbtBudget": 0,
-        "ratioGp": 3.96,
-        "ratioPbt": 2.34,
-        "ratioOpex": -2.32,
-        "ratioOi": 0.7
-      },
-      "workshop": {
-        "entries": 763,
-        "entriesBudget": 0,
-        "salesSvc": 350083600,
-        "salesPart": 274748504,
-        "salesMat": 41019737,
-        "salesOil": 208746529,
-        "sales": 874598370,
-        "salesBudget": 0,
-        "revenue": 835082226,
-        "revenueBudget": 0,
-        "cogs": -495305165,
-        "gp": 339777061,
-        "gpBudget": 0,
-        "opex": -191007638,
-        "opexBudget": 0,
-        "oi": 18771,
-        "oe": -109518,
-        "pbt": 148678676,
-        "pbtBudget": 0,
-        "ratioGp": 40.69,
-        "ratioPbt": 17.8,
-        "ratioOpex": -22.87,
-        "ratioOi": 0
-      },
-      "total": {
-        "units": 72,
-        "entries": 763,
-        "sales": 22597787482,
-        "salesBudget": 0,
-        "revenue": 21115032145,
-        "revenueBudget": 0,
-        "cogs": -19971679313,
-        "gp": 1143352832,
-        "gpBudget": 0,
-        "opex": -660655398,
-        "opexBudget": 0,
-        "oi": 142266071,
-        "oe": -1426092,
-        "pbt": 623537413,
-        "pbtBudget": 0,
-        "ratioGp": 5.41,
-        "ratioPbt": 2.95,
-        "ratioOpex": -3.13,
-        "ratioOi": 0.67
-      },
-      "expensesBreakdown": {
-        "salaries": {
-          "label": "Salaries & Allowance",
-          "actual": -358221106,
-          "budget": 0
-        },
-        "maintenance": {
-          "label": "Repair & Maintenance",
-          "actual": -76580466,
-          "budget": 0
-        },
-        "travelling": {
-          "label": "Travelling",
-          "actual": -1784000,
-          "budget": 0
-        },
-        "stationeries": {
-          "label": "Stationeries",
-          "actual": -8234197,
-          "budget": 0
-        },
-        "rent": {
-          "label": "Rent",
-          "actual": -8620000,
-          "budget": 0
-        },
-        "communication": {
-          "label": "Communication",
-          "actual": -3291781,
-          "budget": 0
-        },
-        "electricity": {
-          "label": "Electricity & Water",
-          "actual": -18463272,
-          "budget": 0
-        },
-        "insurance": {
-          "label": "Insurance",
-          "actual": -4364454,
-          "budget": 0
-        },
-        "recruitment": {
-          "label": "Recruitment & Training",
-          "actual": -3668750,
-          "budget": 0
-        },
-        "legal_tax": {
-          "label": "Legal & Tax",
-          "actual": -6095974,
-          "budget": 0
-        },
-        "depreciation": {
-          "label": "Depreciation",
-          "actual": -88861185,
-          "budget": 0
-        },
-        "consultant": {
-          "label": "Consultant",
-          "actual": 0,
-          "budget": 0
-        },
-        "doubtful": {
-          "label": "Allowance for Doubtful",
-          "actual": -100380,
-          "budget": 0
-        },
-        "advertising": {
-          "label": "Advertising",
-          "actual": -5389500,
-          "budget": 0
-        },
-        "sales_expense": {
-          "label": "Sales Expense",
-          "actual": -43794229,
-          "budget": 0
-        },
-        "office": {
-          "label": "Office Expense",
-          "actual": -33186104,
-          "budget": 0
-        },
-        "lost": {
-          "label": "Lost / Misc",
-          "actual": 0,
-          "budget": 0
-        }
-      }
-    },
-    {
-      "month": "Ags",
-      "monthName": "Agustus",
-      "code": "08",
-      "showroom": {
-        "units": 78,
-        "unitsBudget": 0,
-        "sales": 24130817898,
-        "salesBudget": 0,
-        "revenue": 22603999427,
-        "revenueBudget": 0,
-        "cogs": -21751424709,
-        "gp": 852574718,
-        "gpBudget": 0,
-        "opex": -832942320,
-        "opexBudget": 0,
-        "oi": 170515309,
-        "oe": -1423094,
-        "pbt": 188724613,
-        "pbtBudget": 0,
-        "ratioGp": 3.77,
-        "ratioPbt": 0.83,
-        "ratioOpex": -3.68,
-        "ratioOi": 0.75
-      },
-      "workshop": {
-        "entries": 701,
-        "entriesBudget": 0,
-        "salesSvc": 330556758,
-        "salesPart": 272887763,
-        "salesMat": 47017356,
-        "salesOil": 197103194,
-        "sales": 847565071,
-        "salesBudget": 0,
-        "revenue": 797476313,
-        "revenueBudget": 0,
-        "cogs": -497687824,
-        "gp": 299788489,
-        "gpBudget": 0,
-        "opex": -201717866,
-        "opexBudget": 0,
-        "oi": 33672,
-        "oe": -36403,
-        "pbt": 98067892,
-        "pbtBudget": 0,
-        "ratioGp": 37.59,
-        "ratioPbt": 12.3,
-        "ratioOpex": -25.29,
-        "ratioOi": 0
-      },
-      "total": {
-        "units": 78,
-        "entries": 701,
-        "sales": 24978382969,
-        "salesBudget": 0,
-        "revenue": 23401475740,
-        "revenueBudget": 0,
-        "cogs": -22249112533,
-        "gp": 1152363207,
-        "gpBudget": 0,
-        "opex": -1034660186,
-        "opexBudget": 0,
-        "oi": 170548981,
-        "oe": -1459496,
-        "pbt": 286792505,
-        "pbtBudget": 0,
-        "ratioGp": 4.92,
-        "ratioPbt": 1.23,
-        "ratioOpex": -4.42,
-        "ratioOi": 0.73
-      },
-      "expensesBreakdown": {
-        "salaries": {
-          "label": "Salaries & Allowance",
-          "actual": -406509394,
-          "budget": 0
-        },
-        "maintenance": {
-          "label": "Repair & Maintenance",
-          "actual": -45353831,
-          "budget": 0
-        },
-        "travelling": {
-          "label": "Travelling",
-          "actual": -2913500,
-          "budget": 0
-        },
-        "stationeries": {
-          "label": "Stationeries",
-          "actual": -16846223,
-          "budget": 0
-        },
-        "rent": {
-          "label": "Rent",
-          "actual": -8620000,
-          "budget": 0
-        },
-        "communication": {
-          "label": "Communication",
-          "actual": -6418200,
-          "budget": 0
-        },
-        "electricity": {
-          "label": "Electricity & Water",
-          "actual": -17082733,
-          "budget": 0
-        },
-        "insurance": {
-          "label": "Insurance",
-          "actual": -4364454,
-          "budget": 0
-        },
-        "recruitment": {
-          "label": "Recruitment & Training",
-          "actual": -750000,
-          "budget": 0
-        },
-        "legal_tax": {
-          "label": "Legal & Tax",
-          "actual": -6460474,
-          "budget": 0
-        },
-        "depreciation": {
-          "label": "Depreciation",
-          "actual": -91214359,
-          "budget": 0
-        },
-        "consultant": {
-          "label": "Consultant",
-          "actual": 0,
-          "budget": 0
-        },
-        "doubtful": {
-          "label": "Allowance for Doubtful",
-          "actual": -337451013,
-          "budget": 0
-        },
-        "advertising": {
-          "label": "Advertising",
-          "actual": -9493776,
-          "budget": 0
-        },
-        "sales_expense": {
-          "label": "Sales Expense",
-          "actual": -49359135,
-          "budget": 0
-        },
-        "office": {
-          "label": "Office Expense",
-          "actual": -31823094,
-          "budget": 0
-        },
-        "lost": {
-          "label": "Lost / Misc",
-          "actual": 0,
-          "budget": 0
-        }
-      }
-    },
-    {
-      "month": "Sep",
-      "monthName": "September",
-      "code": "09",
-      "showroom": {
-        "units": 73,
-        "unitsBudget": 0,
-        "sales": 25605739955,
-        "salesBudget": 0,
-        "revenue": 24065608422,
-        "revenueBudget": 0,
-        "cogs": -22908673769,
-        "gp": 1156934653,
-        "gpBudget": 0,
-        "opex": -539957897,
-        "opexBudget": 0,
-        "oi": 125223400,
-        "oe": -1683228,
-        "pbt": 740516928,
-        "pbtBudget": 0,
-        "ratioGp": 4.81,
-        "ratioPbt": 3.08,
-        "ratioOpex": -2.24,
-        "ratioOi": 0.52
-      },
-      "workshop": {
-        "entries": 730,
-        "entriesBudget": 0,
-        "salesSvc": 296332640,
-        "salesPart": 290013245,
-        "salesMat": 46152102,
-        "salesOil": 181411348,
-        "sales": 813909335,
-        "salesBudget": 0,
-        "revenue": 777452866,
-        "revenueBudget": 0,
-        "cogs": -489324104,
-        "gp": 288128762,
-        "gpBudget": 0,
-        "opex": -189840328,
-        "opexBudget": 0,
-        "oi": 27537,
-        "oe": -190919,
-        "pbt": 98125052,
-        "pbtBudget": 0,
-        "ratioGp": 37.06,
-        "ratioPbt": 12.62,
-        "ratioOpex": -24.42,
-        "ratioOi": 0
-      },
-      "total": {
-        "units": 73,
-        "entries": 730,
-        "sales": 26419649290,
-        "salesBudget": 0,
-        "revenue": 24843061288,
-        "revenueBudget": 0,
-        "cogs": -23397997874,
-        "gp": 1445063414,
-        "gpBudget": 0,
-        "opex": -729798225,
-        "opexBudget": 0,
-        "oi": 125250937,
-        "oe": -1874147,
-        "pbt": 838641980,
-        "pbtBudget": 0,
-        "ratioGp": 5.82,
-        "ratioPbt": 3.38,
-        "ratioOpex": -2.94,
-        "ratioOi": 0.5
-      },
-      "expensesBreakdown": {
-        "salaries": {
-          "label": "Salaries & Allowance",
-          "actual": -404494133,
-          "budget": 0
-        },
-        "maintenance": {
-          "label": "Repair & Maintenance",
-          "actual": -60936070,
-          "budget": 0
-        },
-        "travelling": {
-          "label": "Travelling",
-          "actual": -1544399,
-          "budget": 0
-        },
-        "stationeries": {
-          "label": "Stationeries",
-          "actual": -7295500,
-          "budget": 0
-        },
-        "rent": {
-          "label": "Rent",
-          "actual": -8620000,
-          "budget": 0
-        },
-        "communication": {
-          "label": "Communication",
-          "actual": -9789870,
-          "budget": 0
-        },
-        "electricity": {
-          "label": "Electricity & Water",
-          "actual": -16562379,
-          "budget": 0
-        },
-        "insurance": {
-          "label": "Insurance",
-          "actual": -4364454,
-          "budget": 0
-        },
-        "recruitment": {
-          "label": "Recruitment & Training",
-          "actual": -750000,
-          "budget": 0
-        },
-        "legal_tax": {
-          "label": "Legal & Tax",
-          "actual": -6369474,
-          "budget": 0
-        },
-        "depreciation": {
-          "label": "Depreciation",
-          "actual": -94004359,
-          "budget": 0
-        },
-        "consultant": {
-          "label": "Consultant",
-          "actual": 0,
-          "budget": 0
-        },
-        "doubtful": {
-          "label": "Allowance for Doubtful",
-          "actual": -23134984,
-          "budget": 0
-        },
-        "advertising": {
-          "label": "Advertising",
-          "actual": -6257235,
-          "budget": 0
-        },
-        "sales_expense": {
-          "label": "Sales Expense",
-          "actual": -52882173,
-          "budget": 0
-        },
-        "office": {
-          "label": "Office Expense",
-          "actual": -32793194,
-          "budget": 0
-        },
-        "lost": {
-          "label": "Lost / Misc",
-          "actual": 0,
-          "budget": 0
-        }
-      }
-    },
-    {
-      "month": "Okt",
-      "monthName": "Oktober",
-      "code": "10",
-      "showroom": {
-        "units": 62,
-        "unitsBudget": 0,
-        "sales": 19207100110,
-        "salesBudget": 0,
-        "revenue": 17980481191,
-        "revenueBudget": 0,
-        "cogs": -17101491644,
-        "gp": 878989547,
-        "gpBudget": 0,
-        "opex": -418276247,
-        "opexBudget": 0,
-        "oi": 135843534,
-        "oe": -1714786,
-        "pbt": 594842048,
-        "pbtBudget": 0,
-        "ratioGp": 4.89,
-        "ratioPbt": 3.31,
-        "ratioOpex": -2.33,
-        "ratioOi": 0.76
-      },
-      "workshop": {
-        "entries": 787,
-        "entriesBudget": 0,
-        "salesSvc": 342115154,
-        "salesPart": 541959044,
-        "salesMat": 88616341,
-        "salesOil": 198504533,
-        "sales": 1171195072,
-        "salesBudget": 0,
-        "revenue": 1099507298,
-        "revenueBudget": 0,
-        "cogs": -741276620,
-        "gp": 358230678,
-        "gpBudget": 0,
-        "opex": -208046820,
-        "opexBudget": 0,
-        "oi": 3775,
-        "oe": -251700,
-        "pbt": 149935932,
-        "pbtBudget": 0,
-        "ratioGp": 32.58,
-        "ratioPbt": 13.64,
-        "ratioOpex": -18.92,
-        "ratioOi": 0
-      },
-      "total": {
-        "units": 62,
-        "entries": 787,
-        "sales": 20378295182,
-        "salesBudget": 0,
-        "revenue": 19079988489,
-        "revenueBudget": 0,
-        "cogs": -17842768264,
-        "gp": 1237220225,
-        "gpBudget": 0,
-        "opex": -626323068,
-        "opexBudget": 0,
-        "oi": 135847309,
-        "oe": -1966486,
-        "pbt": 744777981,
-        "pbtBudget": 0,
-        "ratioGp": 6.48,
-        "ratioPbt": 3.9,
-        "ratioOpex": -3.28,
-        "ratioOi": 0.71
-      },
-      "expensesBreakdown": {
-        "salaries": {
-          "label": "Salaries & Allowance",
-          "actual": -400748665,
-          "budget": 0
-        },
-        "maintenance": {
-          "label": "Repair & Maintenance",
-          "actual": -41127414,
-          "budget": 0
-        },
-        "travelling": {
-          "label": "Travelling",
-          "actual": -1762000,
-          "budget": 0
-        },
-        "stationeries": {
-          "label": "Stationeries",
-          "actual": -11462700,
-          "budget": 0
-        },
-        "rent": {
-          "label": "Rent",
-          "actual": -8620000,
-          "budget": 0
-        },
-        "communication": {
-          "label": "Communication",
-          "actual": -4850040,
-          "budget": 0
-        },
-        "electricity": {
-          "label": "Electricity & Water",
-          "actual": -18530902,
-          "budget": 0
-        },
-        "insurance": {
-          "label": "Insurance",
-          "actual": -4364454,
-          "budget": 0
-        },
-        "recruitment": {
-          "label": "Recruitment & Training",
-          "actual": -975000,
-          "budget": 0
-        },
-        "legal_tax": {
-          "label": "Legal & Tax",
-          "actual": -5929474,
-          "budget": 0
-        },
-        "depreciation": {
-          "label": "Depreciation",
-          "actual": -82144984,
-          "budget": 0
-        },
-        "consultant": {
-          "label": "Consultant",
-          "actual": 0,
-          "budget": 0
-        },
-        "doubtful": {
-          "label": "Allowance for Doubtful",
-          "actual": 49071684,
-          "budget": 0
-        },
-        "advertising": {
-          "label": "Advertising",
-          "actual": -7531795,
-          "budget": 0
-        },
-        "sales_expense": {
-          "label": "Sales Expense",
-          "actual": -50109030,
-          "budget": 0
-        },
-        "office": {
-          "label": "Office Expense",
-          "actual": -37238294,
-          "budget": 0
-        },
-        "lost": {
-          "label": "Lost / Misc",
-          "actual": 0,
-          "budget": 0
-        }
-      }
-    },
-    {
-      "month": "Nov",
-      "monthName": "November",
-      "code": "11",
-      "showroom": {
-        "units": 80,
-        "unitsBudget": 0,
-        "sales": 28662200678,
-        "salesBudget": 0,
-        "revenue": 26956339983,
-        "revenueBudget": 0,
-        "cogs": -25876986050,
-        "gp": 1079353933,
-        "gpBudget": 0,
-        "opex": -405277014,
-        "opexBudget": 0,
-        "oi": 143658299,
-        "oe": -1668699,
-        "pbt": 816066519,
-        "pbtBudget": 0,
-        "ratioGp": 4,
-        "ratioPbt": 3.03,
-        "ratioOpex": -1.5,
-        "ratioOi": 0.53
-      },
-      "workshop": {
-        "entries": 739,
-        "entriesBudget": 0,
-        "salesSvc": 367087113,
-        "salesPart": 293674040,
-        "salesMat": 60440448,
-        "salesOil": 215155170,
-        "sales": 936356771,
-        "salesBudget": 0,
-        "revenue": 889644778,
-        "revenueBudget": 0,
-        "cogs": -543335897,
-        "gp": 346308881,
-        "gpBudget": 0,
-        "opex": -182997327,
-        "opexBudget": 0,
-        "oi": 21284,
-        "oe": -134474,
-        "pbt": 163198363,
-        "pbtBudget": 0,
-        "ratioGp": 38.93,
-        "ratioPbt": 18.34,
-        "ratioOpex": -20.57,
-        "ratioOi": 0
-      },
-      "total": {
-        "units": 80,
-        "entries": 739,
-        "sales": 29598557449,
-        "salesBudget": 0,
-        "revenue": 27845984761,
-        "revenueBudget": 0,
-        "cogs": -26420321948,
-        "gp": 1425662813,
-        "gpBudget": 0,
-        "opex": -588274341,
-        "opexBudget": 0,
-        "oi": 143679583,
-        "oe": -1803173,
-        "pbt": 979264883,
-        "pbtBudget": 0,
-        "ratioGp": 5.12,
-        "ratioPbt": 3.52,
-        "ratioOpex": -2.11,
-        "ratioOi": 0.52
-      },
-      "expensesBreakdown": {
-        "salaries": {
-          "label": "Salaries & Allowance",
-          "actual": -421627852,
-          "budget": 0
-        },
-        "maintenance": {
-          "label": "Repair & Maintenance",
-          "actual": -25281115,
-          "budget": 0
-        },
-        "travelling": {
-          "label": "Travelling",
-          "actual": -2031000,
-          "budget": 0
-        },
-        "stationeries": {
-          "label": "Stationeries",
-          "actual": -3274268,
-          "budget": 0
-        },
-        "rent": {
-          "label": "Rent",
-          "actual": -8620000,
-          "budget": 0
-        },
-        "communication": {
-          "label": "Communication",
-          "actual": -2540860,
-          "budget": 0
-        },
-        "electricity": {
-          "label": "Electricity & Water",
-          "actual": -20790251,
-          "budget": 0
-        },
-        "insurance": {
-          "label": "Insurance",
-          "actual": -360862,
-          "budget": 0
-        },
-        "recruitment": {
-          "label": "Recruitment & Training",
-          "actual": -2340000,
-          "budget": 0
-        },
-        "legal_tax": {
-          "label": "Legal & Tax",
-          "actual": -5990474,
-          "budget": 0
-        },
-        "depreciation": {
-          "label": "Depreciation",
-          "actual": -100081338,
-          "budget": 0
-        },
-        "consultant": {
-          "label": "Consultant",
-          "actual": 0,
-          "budget": 0
-        },
-        "doubtful": {
-          "label": "Allowance for Doubtful",
-          "actual": 79261236,
-          "budget": 0
-        },
-        "advertising": {
-          "label": "Advertising",
-          "actual": -7692652,
-          "budget": 0
-        },
-        "sales_expense": {
-          "label": "Sales Expense",
-          "actual": -38374568,
-          "budget": 0
-        },
-        "office": {
-          "label": "Office Expense",
-          "actual": -28530336,
-          "budget": 0
-        },
-        "lost": {
-          "label": "Lost / Misc",
-          "actual": 0,
-          "budget": 0
-        }
-      }
-    },
-    {
-      "month": "Des",
-      "monthName": "Desember",
-      "code": "12",
-      "showroom": {
-        "units": 68,
-        "unitsBudget": 0,
-        "sales": 23371840564,
-        "salesBudget": 0,
-        "revenue": 21676642361,
-        "revenueBudget": 0,
-        "cogs": -20538513355,
-        "gp": 1138129006,
-        "gpBudget": 0,
-        "opex": -545334739,
-        "opexBudget": 0,
-        "oi": 182018178,
-        "oe": -2467771,
-        "pbt": 772344674,
-        "pbtBudget": 0,
-        "ratioGp": 5.25,
-        "ratioPbt": 3.56,
-        "ratioOpex": -2.52,
-        "ratioOi": 0.84
-      },
-      "workshop": {
-        "entries": 804,
-        "entriesBudget": 0,
-        "salesSvc": 412624445,
-        "salesPart": 378041628,
-        "salesMat": 62195785,
-        "salesOil": 230693375,
-        "sales": 1083555233,
-        "salesBudget": 0,
-        "revenue": 1034597052,
-        "revenueBudget": 0,
-        "cogs": -622268307,
-        "gp": 412328745,
-        "gpBudget": 0,
-        "opex": -214965500,
-        "opexBudget": 0,
-        "oi": 6869,
-        "oe": -31726,
-        "pbt": 197338388,
-        "pbtBudget": 0,
-        "ratioGp": 39.85,
-        "ratioPbt": 19.07,
-        "ratioOpex": -20.78,
-        "ratioOi": 0
-      },
-      "total": {
-        "units": 68,
-        "entries": 804,
-        "sales": 24455395797,
-        "salesBudget": 0,
-        "revenue": 22711239413,
-        "revenueBudget": 0,
-        "cogs": -21160781661,
-        "gp": 1550457752,
-        "gpBudget": 0,
-        "opex": -760300239,
-        "opexBudget": 0,
-        "oi": 182025047,
-        "oe": -2499497,
-        "pbt": 969683062,
-        "pbtBudget": 0,
-        "ratioGp": 6.83,
-        "ratioPbt": 4.27,
-        "ratioOpex": -3.35,
-        "ratioOi": 0.8
-      },
-      "expensesBreakdown": {
-        "salaries": {
-          "label": "Salaries & Allowance",
-          "actual": -438536467,
-          "budget": 0
-        },
-        "maintenance": {
-          "label": "Repair & Maintenance",
-          "actual": -55173708,
-          "budget": 0
-        },
-        "travelling": {
-          "label": "Travelling",
-          "actual": -2352278,
-          "budget": 0
-        },
-        "stationeries": {
-          "label": "Stationeries",
-          "actual": -6590400,
-          "budget": 0
-        },
-        "rent": {
-          "label": "Rent",
-          "actual": -8620000,
-          "budget": 0
-        },
-        "communication": {
-          "label": "Communication",
-          "actual": -5513865,
-          "budget": 0
-        },
-        "electricity": {
-          "label": "Electricity & Water",
-          "actual": -18124238,
-          "budget": 0
-        },
-        "insurance": {
-          "label": "Insurance",
-          "actual": -3919611,
-          "budget": 0
-        },
-        "recruitment": {
-          "label": "Recruitment & Training",
-          "actual": -750000,
-          "budget": 0
-        },
-        "legal_tax": {
-          "label": "Legal & Tax",
-          "actual": -11766974,
-          "budget": 0
-        },
-        "depreciation": {
-          "label": "Depreciation",
-          "actual": -94585435,
-          "budget": 0
-        },
-        "consultant": {
-          "label": "Consultant",
-          "actual": 0,
-          "budget": 0
-        },
-        "doubtful": {
-          "label": "Allowance for Doubtful",
-          "actual": 80812289,
-          "budget": 0
-        },
-        "advertising": {
-          "label": "Advertising",
-          "actual": -90031142,
-          "budget": 0
-        },
-        "sales_expense": {
-          "label": "Sales Expense",
-          "actual": -55382382,
-          "budget": 0
-        },
-        "office": {
-          "label": "Office Expense",
-          "actual": -49766028,
-          "budget": 0
-        },
-        "lost": {
-          "label": "Lost / Misc",
-          "actual": 0,
-          "budget": 0
-        }
-      }
-    }
-  ]
+    "meta":  {
+                 "title":  "Finance \u0026 Profit Loss Executive Dashboard",
+                 "branch":  "TR BANDUNG - KIARACONDONG (#146)",
+                 "year":  "2024",
+                 "period":  "Maret - Desember 2024",
+                 "source":  "Google Sheets Profit \u0026 Loss 2024 (Live Epicor KC)",
+                 "updatedAt":  "2026-12-10T07:04:26.876Z"
+             },
+    "ytd":  {
+                "showroom":  {
+                                 "units":  669,
+                                 "unitsBudget":  0,
+                                 "sales":  211924500648,
+                                 "salesBudget":  0,
+                                 "revenue":  198595706580,
+                                 "revenueBudget":  0,
+                                 "cogs":  -190222560505,
+                                 "gp":  8373146075,
+                                 "gpBudget":  0,
+                                 "opex":  -5423492065,
+                                 "opexBudget":  0,
+                                 "oi":  1260925604,
+                                 "oe":  -15518592,
+                                 "pbt":  4195061023,
+                                 "pbtBudget":  0,
+                                 "ratioGp":  4.22,
+                                 "ratioPbt":  2.11,
+                                 "ratioOpex":  -2.73,
+                                 "ratioOi":  0.63,
+                                 "tunasBenchmark":  {
+                                                        "revenue":  10208051594697.221,
+                                                        "gpRatio":  4.17,
+                                                        "opexRatio":  -2.69,
+                                                        "ebtRatio":  2.43
+                                                    }
+                             },
+                "workshop":  {
+                                 "entries":  7133,
+                                 "entriesBudget":  0,
+                                 "salesSvc":  3234515022,
+                                 "salesPart":  3036172641,
+                                 "salesMat":  539998835,
+                                 "salesOil":  1912726263,
+                                 "sales":  8723412761,
+                                 "salesBudget":  0,
+                                 "revenue":  8257930152,
+                                 "revenueBudget":  0,
+                                 "cogs":  -5274371725,
+                                 "gp":  2983558427,
+                                 "gpBudget":  0,
+                                 "opex":  -1942362094,
+                                 "opexBudget":  0,
+                                 "oi":  156723,
+                                 "oe":  -1112607,
+                                 "pbt":  1040240448,
+                                 "pbtBudget":  0,
+                                 "ratioGp":  36.13,
+                                 "ratioPbt":  12.6,
+                                 "ratioOpex":  -23.52,
+                                 "ratioOi":  0,
+                                 "tunasBenchmark":  {
+                                                        "revenue":  448775715188.21,
+                                                        "gpRatio":  39.19,
+                                                        "opexRatio":  -17.12,
+                                                        "ebtRatio":  23.47
+                                                    }
+                             },
+                "total":  {
+                              "units":  669,
+                              "entries":  7133,
+                              "sales":  220647913409,
+                              "salesBudget":  0,
+                              "revenue":  206853636732,
+                              "revenueBudget":  0,
+                              "cogs":  -195496932231,
+                              "gp":  11356704502,
+                              "gpBudget":  0,
+                              "opex":  -7365854159,
+                              "opexBudget":  0,
+                              "oi":  1261082327,
+                              "oe":  -16631199,
+                              "pbt":  5235301471,
+                              "pbtBudget":  0,
+                              "ratioGp":  5.49,
+                              "ratioPbt":  2.53,
+                              "ratioOpex":  -3.56,
+                              "ratioOi":  0.61,
+                              "tunasBenchmark":  {
+                                                     "revenue":  10656827309885.43,
+                                                     "gpRatio":  5.65,
+                                                     "opexRatio":  -3.3,
+                                                     "ebtRatio":  3.32
+                                                 }
+                          },
+                "expenseDetails":  {
+                                       "salaries":  {
+                                                        "label":  "Salaries \u0026 Allowance",
+                                                        "actual":  -3893850075,
+                                                        "budget":  0
+                                                    },
+                                       "maintenance":  {
+                                                           "label":  "Repair \u0026 Maintenance",
+                                                           "actual":  -824334601,
+                                                           "budget":  0
+                                                       },
+                                       "travelling":  {
+                                                          "label":  "Travelling",
+                                                          "actual":  -17415597,
+                                                          "budget":  0
+                                                      },
+                                       "stationeries":  {
+                                                            "label":  "Stationeries",
+                                                            "actual":  -74384968,
+                                                            "budget":  0
+                                                        },
+                                       "rent":  {
+                                                    "label":  "Rent",
+                                                    "actual":  -78901088,
+                                                    "budget":  0
+                                                },
+                                       "communication":  {
+                                                             "label":  "Communication",
+                                                             "actual":  -51027865,
+                                                             "budget":  0
+                                                         },
+                                       "electricity":  {
+                                                           "label":  "Electricity \u0026 Water",
+                                                           "actual":  -189468456,
+                                                           "budget":  0
+                                                       },
+                                       "insurance":  {
+                                                         "label":  "Insurance",
+                                                         "actual":  -46010131,
+                                                         "budget":  0
+                                                     },
+                                       "recruitment":  {
+                                                           "label":  "Recruitment \u0026 Training",
+                                                           "actual":  -10477500,
+                                                           "budget":  0
+                                                       },
+                                       "legal_tax":  {
+                                                         "label":  "Legal \u0026 Tax",
+                                                         "actual":  -74263857,
+                                                         "budget":  0
+                                                     },
+                                       "depreciation":  {
+                                                            "label":  "Depreciation",
+                                                            "actual":  -933208716,
+                                                            "budget":  0
+                                                        },
+                                       "consultant":  {
+                                                          "label":  "Consultant",
+                                                          "actual":  0,
+                                                          "budget":  0
+                                                      },
+                                       "doubtful":  {
+                                                        "label":  "Allowance for Doubtful",
+                                                        "actual":  -151541168,
+                                                        "budget":  0
+                                                    },
+                                       "advertising":  {
+                                                           "label":  "Advertising",
+                                                           "actual":  -212097099,
+                                                           "budget":  0
+                                                       },
+                                       "sales_expense":  {
+                                                             "label":  "Sales Expense",
+                                                             "actual":  -441101085,
+                                                             "budget":  0
+                                                         },
+                                       "office":  {
+                                                      "label":  "Office Expense",
+                                                      "actual":  -367771953,
+                                                      "budget":  0
+                                                  },
+                                       "lost":  {
+                                                    "label":  "Lost / Misc",
+                                                    "actual":  0,
+                                                    "budget":  0
+                                                }
+                                   }
+            },
+    "monthly":  [
+                    {
+                        "month":  "Mar",
+                        "monthName":  "Maret",
+                        "code":  "03",
+                        "showroom":  {
+                                         "units":  51,
+                                         "unitsBudget":  0,
+                                         "sales":  15628086910,
+                                         "salesBudget":  0,
+                                         "revenue":  14563493204,
+                                         "revenueBudget":  0,
+                                         "cogs":  -14341635597,
+                                         "gp":  221857607,
+                                         "gpBudget":  0,
+                                         "opex":  -650492693,
+                                         "opexBudget":  0,
+                                         "oi":  58477605,
+                                         "oe":  -1455506,
+                                         "pbt":  -371612987,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  1.52,
+                                         "ratioPbt":  -2.55,
+                                         "ratioOpex":  -4.47,
+                                         "ratioOi":  0.4,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  781038415593,
+                                                                "gpRatio":  3.47,
+                                                                "opexRatio":  -2.31,
+                                                                "ebtRatio":  1.69
+                                                            }
+                                     },
+                        "workshop":  {
+                                         "entries":  636,
+                                         "entriesBudget":  0,
+                                         "salesSvc":  258386917,
+                                         "salesPart":  197290584,
+                                         "salesMat":  50657295,
+                                         "salesOil":  139519407,
+                                         "sales":  645854203,
+                                         "salesBudget":  0,
+                                         "revenue":  603387698,
+                                         "revenueBudget":  0,
+                                         "cogs":  -440128320,
+                                         "gp":  163259378,
+                                         "gpBudget":  0,
+                                         "opex":  -202685601,
+                                         "opexBudget":  0,
+                                         "oi":  3260,
+                                         "oe":  -102949,
+                                         "pbt":  -39525913,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  27.06,
+                                         "ratioPbt":  -6.55,
+                                         "ratioOpex":  -33.59,
+                                         "ratioOi":  0,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  34145376187.71,
+                                                                "gpRatio":  38.36,
+                                                                "opexRatio":  -15.91,
+                                                                "ebtRatio":  25.2
+                                                            }
+                                     },
+                        "total":  {
+                                      "units":  51,
+                                      "entries":  636,
+                                      "sales":  16273941113,
+                                      "salesBudget":  0,
+                                      "revenue":  15166880902,
+                                      "revenueBudget":  0,
+                                      "cogs":  -14781763918,
+                                      "gp":  385116984,
+                                      "gpBudget":  0,
+                                      "opex":  -853178295,
+                                      "opexBudget":  0,
+                                      "oi":  58480865,
+                                      "oe":  -1558455,
+                                      "pbt":  -411138901,
+                                      "pbtBudget":  0,
+                                      "ratioGp":  2.54,
+                                      "ratioPbt":  -2.71,
+                                      "ratioOpex":  -5.63,
+                                      "ratioOi":  0.39,
+                                      "tunasBenchmark":  {
+                                                             "revenue":  815183791780.71,
+                                                             "gpRatio":  4.93,
+                                                             "opexRatio":  -2.88,
+                                                             "ebtRatio":  2.68
+                                                         }
+                                  },
+                        "expensesBreakdown":  {
+                                                  "salaries":  {
+                                                                   "label":  "Salaries \u0026 Allowance",
+                                                                   "actual":  -340900299,
+                                                                   "budget":  0
+                                                               },
+                                                  "maintenance":  {
+                                                                      "label":  "Repair \u0026 Maintenance",
+                                                                      "actual":  -238454238,
+                                                                      "budget":  0
+                                                                  },
+                                                  "travelling":  {
+                                                                     "label":  "Travelling",
+                                                                     "actual":  -519000,
+                                                                     "budget":  0
+                                                                 },
+                                                  "stationeries":  {
+                                                                       "label":  "Stationeries",
+                                                                       "actual":  -7249910,
+                                                                       "budget":  0
+                                                                   },
+                                                  "rent":  {
+                                                               "label":  "Rent",
+                                                               "actual":  -1028400,
+                                                               "budget":  0
+                                                           },
+                                                  "communication":  {
+                                                                        "label":  "Communication",
+                                                                        "actual":  -5788020,
+                                                                        "budget":  0
+                                                                    },
+                                                  "electricity":  {
+                                                                      "label":  "Electricity \u0026 Water",
+                                                                      "actual":  -17288111,
+                                                                      "budget":  0
+                                                                  },
+                                                  "insurance":  {
+                                                                    "label":  "Insurance",
+                                                                    "actual":  -10998993,
+                                                                    "budget":  0
+                                                                },
+                                                  "recruitment":  {
+                                                                      "label":  "Recruitment \u0026 Training",
+                                                                      "actual":  0,
+                                                                      "budget":  0
+                                                                  },
+                                                  "legal_tax":  {
+                                                                    "label":  "Legal \u0026 Tax",
+                                                                    "actual":  -1706667,
+                                                                    "budget":  0
+                                                                },
+                                                  "depreciation":  {
+                                                                       "label":  "Depreciation",
+                                                                       "actual":  -145236450,
+                                                                       "budget":  0
+                                                                   },
+                                                  "consultant":  {
+                                                                     "label":  "Consultant",
+                                                                     "actual":  0,
+                                                                     "budget":  0
+                                                                 },
+                                                  "doubtful":  {
+                                                                   "label":  "Allowance for Doubtful",
+                                                                   "actual":  0,
+                                                                   "budget":  0
+                                                               },
+                                                  "advertising":  {
+                                                                      "label":  "Advertising",
+                                                                      "actual":  -6211607,
+                                                                      "budget":  0
+                                                                  },
+                                                  "sales_expense":  {
+                                                                        "label":  "Sales Expense",
+                                                                        "actual":  -25416614,
+                                                                        "budget":  0
+                                                                    },
+                                                  "office":  {
+                                                                 "label":  "Office Expense",
+                                                                 "actual":  -52379986,
+                                                                 "budget":  0
+                                                             },
+                                                  "lost":  {
+                                                               "label":  "Lost / Misc",
+                                                               "actual":  0,
+                                                               "budget":  0
+                                                           }
+                                              }
+                    },
+                    {
+                        "month":  "Apr",
+                        "monthName":  "April",
+                        "code":  "04",
+                        "showroom":  {
+                                         "units":  65,
+                                         "unitsBudget":  0,
+                                         "sales":  16852676727,
+                                         "salesBudget":  0,
+                                         "revenue":  15746550596,
+                                         "revenueBudget":  0,
+                                         "cogs":  -15201611372,
+                                         "gp":  544939224,
+                                         "gpBudget":  0,
+                                         "opex":  -484767299,
+                                         "opexBudget":  0,
+                                         "oi":  83322261,
+                                         "oe":  -1227095,
+                                         "pbt":  142267091,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  3.46,
+                                         "ratioPbt":  0.9,
+                                         "ratioOpex":  -3.08,
+                                         "ratioOi":  0.53,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  629526923689,
+                                                                "gpRatio":  4.31,
+                                                                "opexRatio":  -2.43,
+                                                                "ebtRatio":  2.95
+                                                            }
+                                     },
+                        "workshop":  {
+                                         "entries":  601,
+                                         "entriesBudget":  0,
+                                         "salesSvc":  303795566,
+                                         "salesPart":  347772156,
+                                         "salesMat":  47101455,
+                                         "salesOil":  169016933,
+                                         "sales":  867686110,
+                                         "salesBudget":  0,
+                                         "revenue":  791636470,
+                                         "revenueBudget":  0,
+                                         "cogs":  -538345771,
+                                         "gp":  253290699,
+                                         "gpBudget":  0,
+                                         "opex":  -188094733,
+                                         "opexBudget":  0,
+                                         "oi":  16093,
+                                         "oe":  -56859,
+                                         "pbt":  65155202,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  32,
+                                         "ratioPbt":  8.23,
+                                         "ratioOpex":  -23.76,
+                                         "ratioOi":  0,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  28341499088.69,
+                                                                "gpRatio":  38.72,
+                                                                "opexRatio":  -19.12,
+                                                                "ebtRatio":  19.85
+                                                            }
+                                     },
+                        "total":  {
+                                      "units":  65,
+                                      "entries":  601,
+                                      "sales":  17720362837,
+                                      "salesBudget":  0,
+                                      "revenue":  16538187066,
+                                      "revenueBudget":  0,
+                                      "cogs":  -15739957142,
+                                      "gp":  798229924,
+                                      "gpBudget":  0,
+                                      "opex":  -672862032,
+                                      "opexBudget":  0,
+                                      "oi":  83338354,
+                                      "oe":  -1283953,
+                                      "pbt":  207422293,
+                                      "pbtBudget":  0,
+                                      "ratioGp":  4.83,
+                                      "ratioPbt":  1.25,
+                                      "ratioOpex":  -4.07,
+                                      "ratioOi":  0.5,
+                                      "tunasBenchmark":  {
+                                                             "revenue":  657868422777.69,
+                                                             "gpRatio":  5.79,
+                                                             "opexRatio":  -3.15,
+                                                             "ebtRatio":  3.68
+                                                         }
+                                  },
+                        "expensesBreakdown":  {
+                                                  "salaries":  {
+                                                                   "label":  "Salaries \u0026 Allowance",
+                                                                   "actual":  -390279745,
+                                                                   "budget":  0
+                                                               },
+                                                  "maintenance":  {
+                                                                      "label":  "Repair \u0026 Maintenance",
+                                                                      "actual":  -73350775,
+                                                                      "budget":  0
+                                                                  },
+                                                  "travelling":  {
+                                                                     "label":  "Travelling",
+                                                                     "actual":  -1565500,
+                                                                     "budget":  0
+                                                                 },
+                                                  "stationeries":  {
+                                                                       "label":  "Stationeries",
+                                                                       "actual":  -3056900,
+                                                                       "budget":  0
+                                                                   },
+                                                  "rent":  {
+                                                               "label":  "Rent",
+                                                               "actual":  -7439355,
+                                                               "budget":  0
+                                                           },
+                                                  "communication":  {
+                                                                        "label":  "Communication",
+                                                                        "actual":  -3803010,
+                                                                        "budget":  0
+                                                                    },
+                                                  "electricity":  {
+                                                                      "label":  "Electricity \u0026 Water",
+                                                                      "actual":  -20658092,
+                                                                      "budget":  0
+                                                                  },
+                                                  "insurance":  {
+                                                                    "label":  "Insurance",
+                                                                    "actual":  -4364454,
+                                                                    "budget":  0
+                                                                },
+                                                  "recruitment":  {
+                                                                      "label":  "Recruitment \u0026 Training",
+                                                                      "actual":  0,
+                                                                      "budget":  0
+                                                                  },
+                                                  "legal_tax":  {
+                                                                    "label":  "Legal \u0026 Tax",
+                                                                    "actual":  -1292667,
+                                                                    "budget":  0
+                                                                },
+                                                  "depreciation":  {
+                                                                       "label":  "Depreciation",
+                                                                       "actual":  -78398137,
+                                                                       "budget":  0
+                                                                   },
+                                                  "consultant":  {
+                                                                     "label":  "Consultant",
+                                                                     "actual":  0,
+                                                                     "budget":  0
+                                                                 },
+                                                  "doubtful":  {
+                                                                   "label":  "Allowance for Doubtful",
+                                                                   "actual":  0,
+                                                                   "budget":  0
+                                                               },
+                                                  "advertising":  {
+                                                                      "label":  "Advertising",
+                                                                      "actual":  -12367788,
+                                                                      "budget":  0
+                                                                  },
+                                                  "sales_expense":  {
+                                                                        "label":  "Sales Expense",
+                                                                        "actual":  -41259378,
+                                                                        "budget":  0
+                                                                    },
+                                                  "office":  {
+                                                                 "label":  "Office Expense",
+                                                                 "actual":  -35026231,
+                                                                 "budget":  0
+                                                             },
+                                                  "lost":  {
+                                                               "label":  "Lost / Misc",
+                                                               "actual":  0,
+                                                               "budget":  0
+                                                           }
+                                              }
+                    },
+                    {
+                        "month":  "Mei",
+                        "monthName":  "Mei",
+                        "code":  "05",
+                        "showroom":  {
+                                         "units":  69,
+                                         "unitsBudget":  0,
+                                         "sales":  19146412632,
+                                         "salesBudget":  0,
+                                         "revenue":  17952269380,
+                                         "revenueBudget":  0,
+                                         "cogs":  -17182539197,
+                                         "gp":  769730183,
+                                         "gpBudget":  0,
+                                         "opex":  -562824691,
+                                         "opexBudget":  0,
+                                         "oi":  124888393,
+                                         "oe":  -1279747,
+                                         "pbt":  330514138,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  4.29,
+                                         "ratioPbt":  1.84,
+                                         "ratioOpex":  -3.14,
+                                         "ratioOi":  0.7,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  3973472879467.18,
+                                                                "gpRatio":  4.28,
+                                                                "opexRatio":  -2.54,
+                                                                "ebtRatio":  2.58
+                                                            }
+                                     },
+                        "workshop":  {
+                                         "entries":  707,
+                                         "entriesBudget":  0,
+                                         "salesSvc":  315101596,
+                                         "salesPart":  241524698,
+                                         "salesMat":  53293000,
+                                         "salesOil":  206082925,
+                                         "sales":  816002219,
+                                         "salesBudget":  0,
+                                         "revenue":  790246199,
+                                         "revenueBudget":  0,
+                                         "cogs":  -491418586,
+                                         "gp":  298827613,
+                                         "gpBudget":  0,
+                                         "opex":  -195592565,
+                                         "opexBudget":  0,
+                                         "oi":  14094,
+                                         "oe":  -116493,
+                                         "pbt":  103132650,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  37.81,
+                                         "ratioPbt":  13.05,
+                                         "ratioOpex":  -24.75,
+                                         "ratioOi":  0,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  152721575186.36,
+                                                                "gpRatio":  37.46,
+                                                                "opexRatio":  -17.61,
+                                                                "ebtRatio":  21.16
+                                                            }
+                                     },
+                        "total":  {
+                                      "units":  69,
+                                      "entries":  707,
+                                      "sales":  19962414851,
+                                      "salesBudget":  0,
+                                      "revenue":  18742515579,
+                                      "revenueBudget":  0,
+                                      "cogs":  -17673957782,
+                                      "gp":  1068557797,
+                                      "gpBudget":  0,
+                                      "opex":  -758417256,
+                                      "opexBudget":  0,
+                                      "oi":  124902487,
+                                      "oe":  -1396240,
+                                      "pbt":  433646787,
+                                      "pbtBudget":  0,
+                                      "ratioGp":  5.7,
+                                      "ratioPbt":  2.31,
+                                      "ratioOpex":  -4.05,
+                                      "ratioOi":  0.67,
+                                      "tunasBenchmark":  {
+                                                             "revenue":  4126194454653.54,
+                                                             "gpRatio":  5.5,
+                                                             "opexRatio":  -3.1,
+                                                             "ebtRatio":  3.27
+                                                         }
+                                  },
+                        "expensesBreakdown":  {
+                                                  "salaries":  {
+                                                                   "label":  "Salaries \u0026 Allowance",
+                                                                   "actual":  -365467075,
+                                                                   "budget":  0
+                                                               },
+                                                  "maintenance":  {
+                                                                      "label":  "Repair \u0026 Maintenance",
+                                                                      "actual":  -163482395,
+                                                                      "budget":  0
+                                                                  },
+                                                  "travelling":  {
+                                                                     "label":  "Travelling",
+                                                                     "actual":  -1560420,
+                                                                     "budget":  0
+                                                                 },
+                                                  "stationeries":  {
+                                                                       "label":  "Stationeries",
+                                                                       "actual":  -7332750,
+                                                                       "budget":  0
+                                                                   },
+                                                  "rent":  {
+                                                               "label":  "Rent",
+                                                               "actual":  -10093333,
+                                                               "budget":  0
+                                                           },
+                                                  "communication":  {
+                                                                        "label":  "Communication",
+                                                                        "actual":  -5149610,
+                                                                        "budget":  0
+                                                                    },
+                                                  "electricity":  {
+                                                                      "label":  "Electricity \u0026 Water",
+                                                                      "actual":  -20138744,
+                                                                      "budget":  0
+                                                                  },
+                                                  "insurance":  {
+                                                                    "label":  "Insurance",
+                                                                    "actual":  -4543940,
+                                                                    "budget":  0
+                                                                },
+                                                  "recruitment":  {
+                                                                      "label":  "Recruitment \u0026 Training",
+                                                                      "actual":  0,
+                                                                      "budget":  0
+                                                                  },
+                                                  "legal_tax":  {
+                                                                    "label":  "Legal \u0026 Tax",
+                                                                    "actual":  -20561704,
+                                                                    "budget":  0
+                                                                },
+                                                  "depreciation":  {
+                                                                       "label":  "Depreciation",
+                                                                       "actual":  -77656755,
+                                                                       "budget":  0
+                                                                   },
+                                                  "consultant":  {
+                                                                     "label":  "Consultant",
+                                                                     "actual":  0,
+                                                                     "budget":  0
+                                                                 },
+                                                  "doubtful":  {
+                                                                   "label":  "Allowance for Doubtful",
+                                                                   "actual":  0,
+                                                                   "budget":  0
+                                                               },
+                                                  "advertising":  {
+                                                                      "label":  "Advertising",
+                                                                      "actual":  -3386000,
+                                                                      "budget":  0
+                                                                  },
+                                                  "sales_expense":  {
+                                                                        "label":  "Sales Expense",
+                                                                        "actual":  -42649466,
+                                                                        "budget":  0
+                                                                    },
+                                                  "office":  {
+                                                                 "label":  "Office Expense",
+                                                                 "actual":  -36395064,
+                                                                 "budget":  0
+                                                             },
+                                                  "lost":  {
+                                                               "label":  "Lost / Misc",
+                                                               "actual":  0,
+                                                               "budget":  0
+                                                           }
+                                              }
+                    },
+                    {
+                        "month":  "Jun",
+                        "monthName":  "Juni",
+                        "code":  "06",
+                        "showroom":  {
+                                         "units":  51,
+                                         "unitsBudget":  0,
+                                         "sales":  17596436062,
+                                         "salesBudget":  0,
+                                         "revenue":  16770372097,
+                                         "revenueBudget":  0,
+                                         "cogs":  -15843310665,
+                                         "gp":  927061432,
+                                         "gpBudget":  0,
+                                         "opex":  -513971404,
+                                         "opexBudget":  0,
+                                         "oi":  94731325,
+                                         "oe":  -1282092,
+                                         "pbt":  506539261,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  5.53,
+                                         "ratioPbt":  3.02,
+                                         "ratioOpex":  -3.06,
+                                         "ratioOi":  0.56,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  666581152253,
+                                                                "gpRatio":  4.53,
+                                                                "opexRatio":  -2.86,
+                                                                "ebtRatio":  2.71
+                                                            }
+                                     },
+                        "workshop":  {
+                                         "entries":  665,
+                                         "entriesBudget":  0,
+                                         "salesSvc":  258431233,
+                                         "salesPart":  198260979,
+                                         "salesMat":  43505316,
+                                         "salesOil":  166492849,
+                                         "sales":  666690377,
+                                         "salesBudget":  0,
+                                         "revenue":  638899252,
+                                         "revenueBudget":  0,
+                                         "cogs":  -415281130,
+                                         "gp":  223618122,
+                                         "gpBudget":  0,
+                                         "opex":  -167413715,
+                                         "opexBudget":  0,
+                                         "oi":  11367,
+                                         "oe":  -81566,
+                                         "pbt":  56134207,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  35,
+                                         "ratioPbt":  8.79,
+                                         "ratioOpex":  -26.2,
+                                         "ratioOi":  0,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  30818110824.64,
+                                                                "gpRatio":  38.42,
+                                                                "opexRatio":  -17.08,
+                                                                "ebtRatio":  22.55
+                                                            }
+                                     },
+                        "total":  {
+                                      "units":  51,
+                                      "entries":  665,
+                                      "sales":  18263126439,
+                                      "salesBudget":  0,
+                                      "revenue":  17409271349,
+                                      "revenueBudget":  0,
+                                      "cogs":  -16258591796,
+                                      "gp":  1150679553,
+                                      "gpBudget":  0,
+                                      "opex":  -681385120,
+                                      "opexBudget":  0,
+                                      "oi":  94742692,
+                                      "oe":  -1363658,
+                                      "pbt":  562673468,
+                                      "pbtBudget":  0,
+                                      "ratioGp":  6.61,
+                                      "ratioPbt":  3.23,
+                                      "ratioOpex":  -3.91,
+                                      "ratioOi":  0.54,
+                                      "tunasBenchmark":  {
+                                                             "revenue":  697399263077.64,
+                                                             "gpRatio":  6.03,
+                                                             "opexRatio":  -3.49,
+                                                             "ebtRatio":  3.59
+                                                         }
+                                  },
+                        "expensesBreakdown":  {
+                                                  "salaries":  {
+                                                                   "label":  "Salaries \u0026 Allowance",
+                                                                   "actual":  -367065338,
+                                                                   "budget":  0
+                                                               },
+                                                  "maintenance":  {
+                                                                      "label":  "Repair \u0026 Maintenance",
+                                                                      "actual":  -44594589,
+                                                                      "budget":  0
+                                                                  },
+                                                  "travelling":  {
+                                                                     "label":  "Travelling",
+                                                                     "actual":  -1383500,
+                                                                     "budget":  0
+                                                                 },
+                                                  "stationeries":  {
+                                                                       "label":  "Stationeries",
+                                                                       "actual":  -3042120,
+                                                                       "budget":  0
+                                                                   },
+                                                  "rent":  {
+                                                               "label":  "Rent",
+                                                               "actual":  -8620000,
+                                                               "budget":  0
+                                                           },
+                                                  "communication":  {
+                                                                        "label":  "Communication",
+                                                                        "actual":  -3882610,
+                                                                        "budget":  0
+                                                                    },
+                                                  "electricity":  {
+                                                                      "label":  "Electricity \u0026 Water",
+                                                                      "actual":  -21829734,
+                                                                      "budget":  0
+                                                                  },
+                                                  "insurance":  {
+                                                                    "label":  "Insurance",
+                                                                    "actual":  -4364454,
+                                                                    "budget":  0
+                                                                },
+                                                  "recruitment":  {
+                                                                      "label":  "Recruitment \u0026 Training",
+                                                                      "actual":  -1243750,
+                                                                      "budget":  0
+                                                                  },
+                                                  "legal_tax":  {
+                                                                    "label":  "Legal \u0026 Tax",
+                                                                    "actual":  -8089974,
+                                                                    "budget":  0
+                                                                },
+                                                  "depreciation":  {
+                                                                       "label":  "Depreciation",
+                                                                       "actual":  -81025714,
+                                                                       "budget":  0
+                                                                   },
+                                                  "consultant":  {
+                                                                     "label":  "Consultant",
+                                                                     "actual":  0,
+                                                                     "budget":  0
+                                                                 },
+                                                  "doubtful":  {
+                                                                   "label":  "Allowance for Doubtful",
+                                                                   "actual":  0,
+                                                                   "budget":  0
+                                                               },
+                                                  "advertising":  {
+                                                                      "label":  "Advertising",
+                                                                      "actual":  -63735604,
+                                                                      "budget":  0
+                                                                  },
+                                                  "sales_expense":  {
+                                                                        "label":  "Sales Expense",
+                                                                        "actual":  -41874110,
+                                                                        "budget":  0
+                                                                    },
+                                                  "office":  {
+                                                                 "label":  "Office Expense",
+                                                                 "actual":  -30633622,
+                                                                 "budget":  0
+                                                             },
+                                                  "lost":  {
+                                                               "label":  "Lost / Misc",
+                                                               "actual":  0,
+                                                               "budget":  0
+                                                           }
+                                              }
+                    },
+                    {
+                        "month":  "Juli",
+                        "monthName":  "Juli",
+                        "code":  "07",
+                        "showroom":  {
+                                         "units":  72,
+                                         "unitsBudget":  0,
+                                         "sales":  21723189112,
+                                         "salesBudget":  0,
+                                         "revenue":  20279949919,
+                                         "revenueBudget":  0,
+                                         "cogs":  -19476374147,
+                                         "gp":  803575772,
+                                         "gpBudget":  0,
+                                         "opex":  -469647760,
+                                         "opexBudget":  0,
+                                         "oi":  142247300,
+                                         "oe":  -1316575,
+                                         "pbt":  474858737,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  3.96,
+                                         "ratioPbt":  2.34,
+                                         "ratioOpex":  -2.32,
+                                         "ratioOi":  0.7,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  767818685709,
+                                                                "gpRatio":  4.01,
+                                                                "opexRatio":  -2.12,
+                                                                "ebtRatio":  3.16
+                                                            }
+                                     },
+                        "workshop":  {
+                                         "entries":  763,
+                                         "entriesBudget":  0,
+                                         "salesSvc":  350083600,
+                                         "salesPart":  274748504,
+                                         "salesMat":  41019737,
+                                         "salesOil":  208746529,
+                                         "sales":  874598370,
+                                         "salesBudget":  0,
+                                         "revenue":  835082226,
+                                         "revenueBudget":  0,
+                                         "cogs":  -495305165,
+                                         "gp":  339777061,
+                                         "gpBudget":  0,
+                                         "opex":  -191007638,
+                                         "opexBudget":  0,
+                                         "oi":  18771,
+                                         "oe":  -109518,
+                                         "pbt":  148678676,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  40.69,
+                                         "ratioPbt":  17.8,
+                                         "ratioOpex":  -22.87,
+                                         "ratioOi":  0,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  35098605433.69,
+                                                                "gpRatio":  42.21,
+                                                                "opexRatio":  -15.97,
+                                                                "ebtRatio":  28.23
+                                                            }
+                                     },
+                        "total":  {
+                                      "units":  72,
+                                      "entries":  763,
+                                      "sales":  22597787482,
+                                      "salesBudget":  0,
+                                      "revenue":  21115032145,
+                                      "revenueBudget":  0,
+                                      "cogs":  -19971679313,
+                                      "gp":  1143352832,
+                                      "gpBudget":  0,
+                                      "opex":  -660655398,
+                                      "opexBudget":  0,
+                                      "oi":  142266071,
+                                      "oe":  -1426092,
+                                      "pbt":  623537413,
+                                      "pbtBudget":  0,
+                                      "ratioGp":  5.41,
+                                      "ratioPbt":  2.95,
+                                      "ratioOpex":  -3.13,
+                                      "ratioOi":  0.67,
+                                      "tunasBenchmark":  {
+                                                             "revenue":  802917291142.69,
+                                                             "gpRatio":  5.68,
+                                                             "opexRatio":  -2.73,
+                                                             "ebtRatio":  4.25
+                                                         }
+                                  },
+                        "expensesBreakdown":  {
+                                                  "salaries":  {
+                                                                   "label":  "Salaries \u0026 Allowance",
+                                                                   "actual":  -358221106,
+                                                                   "budget":  0
+                                                               },
+                                                  "maintenance":  {
+                                                                      "label":  "Repair \u0026 Maintenance",
+                                                                      "actual":  -76580466,
+                                                                      "budget":  0
+                                                                  },
+                                                  "travelling":  {
+                                                                     "label":  "Travelling",
+                                                                     "actual":  -1784000,
+                                                                     "budget":  0
+                                                                 },
+                                                  "stationeries":  {
+                                                                       "label":  "Stationeries",
+                                                                       "actual":  -8234197,
+                                                                       "budget":  0
+                                                                   },
+                                                  "rent":  {
+                                                               "label":  "Rent",
+                                                               "actual":  -8620000,
+                                                               "budget":  0
+                                                           },
+                                                  "communication":  {
+                                                                        "label":  "Communication",
+                                                                        "actual":  -3291781,
+                                                                        "budget":  0
+                                                                    },
+                                                  "electricity":  {
+                                                                      "label":  "Electricity \u0026 Water",
+                                                                      "actual":  -18463272,
+                                                                      "budget":  0
+                                                                  },
+                                                  "insurance":  {
+                                                                    "label":  "Insurance",
+                                                                    "actual":  -4364454,
+                                                                    "budget":  0
+                                                                },
+                                                  "recruitment":  {
+                                                                      "label":  "Recruitment \u0026 Training",
+                                                                      "actual":  -3668750,
+                                                                      "budget":  0
+                                                                  },
+                                                  "legal_tax":  {
+                                                                    "label":  "Legal \u0026 Tax",
+                                                                    "actual":  -6095974,
+                                                                    "budget":  0
+                                                                },
+                                                  "depreciation":  {
+                                                                       "label":  "Depreciation",
+                                                                       "actual":  -88861185,
+                                                                       "budget":  0
+                                                                   },
+                                                  "consultant":  {
+                                                                     "label":  "Consultant",
+                                                                     "actual":  0,
+                                                                     "budget":  0
+                                                                 },
+                                                  "doubtful":  {
+                                                                   "label":  "Allowance for Doubtful",
+                                                                   "actual":  -100380,
+                                                                   "budget":  0
+                                                               },
+                                                  "advertising":  {
+                                                                      "label":  "Advertising",
+                                                                      "actual":  -5389500,
+                                                                      "budget":  0
+                                                                  },
+                                                  "sales_expense":  {
+                                                                        "label":  "Sales Expense",
+                                                                        "actual":  -43794229,
+                                                                        "budget":  0
+                                                                    },
+                                                  "office":  {
+                                                                 "label":  "Office Expense",
+                                                                 "actual":  -33186104,
+                                                                 "budget":  0
+                                                             },
+                                                  "lost":  {
+                                                               "label":  "Lost / Misc",
+                                                               "actual":  0,
+                                                               "budget":  0
+                                                           }
+                                              }
+                    },
+                    {
+                        "month":  "Ags",
+                        "monthName":  "Agustus",
+                        "code":  "08",
+                        "showroom":  {
+                                         "units":  78,
+                                         "unitsBudget":  0,
+                                         "sales":  24130817898,
+                                         "salesBudget":  0,
+                                         "revenue":  22603999427,
+                                         "revenueBudget":  0,
+                                         "cogs":  -21751424709,
+                                         "gp":  852574718,
+                                         "gpBudget":  0,
+                                         "opex":  -832942320,
+                                         "opexBudget":  0,
+                                         "oi":  170515309,
+                                         "oe":  -1423094,
+                                         "pbt":  188724613,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  3.77,
+                                         "ratioPbt":  0.83,
+                                         "ratioOpex":  -3.68,
+                                         "ratioOi":  0.75,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  758003750744,
+                                                                "gpRatio":  4.24,
+                                                                "opexRatio":  -2.54,
+                                                                "ebtRatio":  3.04
+                                                            }
+                                     },
+                        "workshop":  {
+                                         "entries":  701,
+                                         "entriesBudget":  0,
+                                         "salesSvc":  330556758,
+                                         "salesPart":  272887763,
+                                         "salesMat":  47017356,
+                                         "salesOil":  197103194,
+                                         "sales":  847565071,
+                                         "salesBudget":  0,
+                                         "revenue":  797476313,
+                                         "revenueBudget":  0,
+                                         "cogs":  -497687824,
+                                         "gp":  299788489,
+                                         "gpBudget":  0,
+                                         "opex":  -201717866,
+                                         "opexBudget":  0,
+                                         "oi":  33672,
+                                         "oe":  -36403,
+                                         "pbt":  98067892,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  37.59,
+                                         "ratioPbt":  12.3,
+                                         "ratioOpex":  -25.29,
+                                         "ratioOi":  0,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  33351661535.02,
+                                                                "gpRatio":  41.81,
+                                                                "opexRatio":  -16.66,
+                                                                "ebtRatio":  26.38
+                                                            }
+                                     },
+                        "total":  {
+                                      "units":  78,
+                                      "entries":  701,
+                                      "sales":  24978382969,
+                                      "salesBudget":  0,
+                                      "revenue":  23401475740,
+                                      "revenueBudget":  0,
+                                      "cogs":  -22249112533,
+                                      "gp":  1152363207,
+                                      "gpBudget":  0,
+                                      "opex":  -1034660186,
+                                      "opexBudget":  0,
+                                      "oi":  170548981,
+                                      "oe":  -1459496,
+                                      "pbt":  286792505,
+                                      "pbtBudget":  0,
+                                      "ratioGp":  4.92,
+                                      "ratioPbt":  1.23,
+                                      "ratioOpex":  -4.42,
+                                      "ratioOi":  0.73,
+                                      "tunasBenchmark":  {
+                                                             "revenue":  791355412279.02,
+                                                             "gpRatio":  5.82,
+                                                             "opexRatio":  -3.14,
+                                                             "ebtRatio":  4.02
+                                                         }
+                                  },
+                        "expensesBreakdown":  {
+                                                  "salaries":  {
+                                                                   "label":  "Salaries \u0026 Allowance",
+                                                                   "actual":  -406509394,
+                                                                   "budget":  0
+                                                               },
+                                                  "maintenance":  {
+                                                                      "label":  "Repair \u0026 Maintenance",
+                                                                      "actual":  -45353831,
+                                                                      "budget":  0
+                                                                  },
+                                                  "travelling":  {
+                                                                     "label":  "Travelling",
+                                                                     "actual":  -2913500,
+                                                                     "budget":  0
+                                                                 },
+                                                  "stationeries":  {
+                                                                       "label":  "Stationeries",
+                                                                       "actual":  -16846223,
+                                                                       "budget":  0
+                                                                   },
+                                                  "rent":  {
+                                                               "label":  "Rent",
+                                                               "actual":  -8620000,
+                                                               "budget":  0
+                                                           },
+                                                  "communication":  {
+                                                                        "label":  "Communication",
+                                                                        "actual":  -6418200,
+                                                                        "budget":  0
+                                                                    },
+                                                  "electricity":  {
+                                                                      "label":  "Electricity \u0026 Water",
+                                                                      "actual":  -17082733,
+                                                                      "budget":  0
+                                                                  },
+                                                  "insurance":  {
+                                                                    "label":  "Insurance",
+                                                                    "actual":  -4364454,
+                                                                    "budget":  0
+                                                                },
+                                                  "recruitment":  {
+                                                                      "label":  "Recruitment \u0026 Training",
+                                                                      "actual":  -750000,
+                                                                      "budget":  0
+                                                                  },
+                                                  "legal_tax":  {
+                                                                    "label":  "Legal \u0026 Tax",
+                                                                    "actual":  -6460474,
+                                                                    "budget":  0
+                                                                },
+                                                  "depreciation":  {
+                                                                       "label":  "Depreciation",
+                                                                       "actual":  -91214359,
+                                                                       "budget":  0
+                                                                   },
+                                                  "consultant":  {
+                                                                     "label":  "Consultant",
+                                                                     "actual":  0,
+                                                                     "budget":  0
+                                                                 },
+                                                  "doubtful":  {
+                                                                   "label":  "Allowance for Doubtful",
+                                                                   "actual":  -337451013,
+                                                                   "budget":  0
+                                                               },
+                                                  "advertising":  {
+                                                                      "label":  "Advertising",
+                                                                      "actual":  -9493776,
+                                                                      "budget":  0
+                                                                  },
+                                                  "sales_expense":  {
+                                                                        "label":  "Sales Expense",
+                                                                        "actual":  -49359135,
+                                                                        "budget":  0
+                                                                    },
+                                                  "office":  {
+                                                                 "label":  "Office Expense",
+                                                                 "actual":  -31823094,
+                                                                 "budget":  0
+                                                             },
+                                                  "lost":  {
+                                                               "label":  "Lost / Misc",
+                                                               "actual":  0,
+                                                               "budget":  0
+                                                           }
+                                              }
+                    },
+                    {
+                        "month":  "Sep",
+                        "monthName":  "September",
+                        "code":  "09",
+                        "showroom":  {
+                                         "units":  73,
+                                         "unitsBudget":  0,
+                                         "sales":  25605739955,
+                                         "salesBudget":  0,
+                                         "revenue":  24065608422,
+                                         "revenueBudget":  0,
+                                         "cogs":  -22908673769,
+                                         "gp":  1156934653,
+                                         "gpBudget":  0,
+                                         "opex":  -539957897,
+                                         "opexBudget":  0,
+                                         "oi":  125223400,
+                                         "oe":  -1683228,
+                                         "pbt":  740516928,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  4.81,
+                                         "ratioPbt":  3.08,
+                                         "ratioOpex":  -2.24,
+                                         "ratioOi":  0.52,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  738309355837,
+                                                                "gpRatio":  4.28,
+                                                                "opexRatio":  -2.58,
+                                                                "ebtRatio":  2.44
+                                                            }
+                                     },
+                        "workshop":  {
+                                         "entries":  730,
+                                         "entriesBudget":  0,
+                                         "salesSvc":  296332640,
+                                         "salesPart":  290013245,
+                                         "salesMat":  46152102,
+                                         "salesOil":  181411348,
+                                         "sales":  813909335,
+                                         "salesBudget":  0,
+                                         "revenue":  777452866,
+                                         "revenueBudget":  0,
+                                         "cogs":  -489324104,
+                                         "gp":  288128762,
+                                         "gpBudget":  0,
+                                         "opex":  -189840328,
+                                         "opexBudget":  0,
+                                         "oi":  27537,
+                                         "oe":  -190919,
+                                         "pbt":  98125052,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  37.06,
+                                         "ratioPbt":  12.62,
+                                         "ratioOpex":  -24.42,
+                                         "ratioOi":  0,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  31488554498.47,
+                                                                "gpRatio":  41.2,
+                                                                "opexRatio":  -17.5,
+                                                                "ebtRatio":  25.07
+                                                            }
+                                     },
+                        "total":  {
+                                      "units":  73,
+                                      "entries":  730,
+                                      "sales":  26419649290,
+                                      "salesBudget":  0,
+                                      "revenue":  24843061288,
+                                      "revenueBudget":  0,
+                                      "cogs":  -23397997874,
+                                      "gp":  1445063414,
+                                      "gpBudget":  0,
+                                      "opex":  -729798225,
+                                      "opexBudget":  0,
+                                      "oi":  125250937,
+                                      "oe":  -1874147,
+                                      "pbt":  838641980,
+                                      "pbtBudget":  0,
+                                      "ratioGp":  5.82,
+                                      "ratioPbt":  3.38,
+                                      "ratioOpex":  -2.94,
+                                      "ratioOi":  0.5,
+                                      "tunasBenchmark":  {
+                                                             "revenue":  769797910335.47,
+                                                             "gpRatio":  5.79,
+                                                             "opexRatio":  -3.19,
+                                                             "ebtRatio":  3.37
+                                                         }
+                                  },
+                        "expensesBreakdown":  {
+                                                  "salaries":  {
+                                                                   "label":  "Salaries \u0026 Allowance",
+                                                                   "actual":  -404494133,
+                                                                   "budget":  0
+                                                               },
+                                                  "maintenance":  {
+                                                                      "label":  "Repair \u0026 Maintenance",
+                                                                      "actual":  -60936070,
+                                                                      "budget":  0
+                                                                  },
+                                                  "travelling":  {
+                                                                     "label":  "Travelling",
+                                                                     "actual":  -1544399,
+                                                                     "budget":  0
+                                                                 },
+                                                  "stationeries":  {
+                                                                       "label":  "Stationeries",
+                                                                       "actual":  -7295500,
+                                                                       "budget":  0
+                                                                   },
+                                                  "rent":  {
+                                                               "label":  "Rent",
+                                                               "actual":  -8620000,
+                                                               "budget":  0
+                                                           },
+                                                  "communication":  {
+                                                                        "label":  "Communication",
+                                                                        "actual":  -9789870,
+                                                                        "budget":  0
+                                                                    },
+                                                  "electricity":  {
+                                                                      "label":  "Electricity \u0026 Water",
+                                                                      "actual":  -16562379,
+                                                                      "budget":  0
+                                                                  },
+                                                  "insurance":  {
+                                                                    "label":  "Insurance",
+                                                                    "actual":  -4364454,
+                                                                    "budget":  0
+                                                                },
+                                                  "recruitment":  {
+                                                                      "label":  "Recruitment \u0026 Training",
+                                                                      "actual":  -750000,
+                                                                      "budget":  0
+                                                                  },
+                                                  "legal_tax":  {
+                                                                    "label":  "Legal \u0026 Tax",
+                                                                    "actual":  -6369474,
+                                                                    "budget":  0
+                                                                },
+                                                  "depreciation":  {
+                                                                       "label":  "Depreciation",
+                                                                       "actual":  -94004359,
+                                                                       "budget":  0
+                                                                   },
+                                                  "consultant":  {
+                                                                     "label":  "Consultant",
+                                                                     "actual":  0,
+                                                                     "budget":  0
+                                                                 },
+                                                  "doubtful":  {
+                                                                   "label":  "Allowance for Doubtful",
+                                                                   "actual":  -23134984,
+                                                                   "budget":  0
+                                                               },
+                                                  "advertising":  {
+                                                                      "label":  "Advertising",
+                                                                      "actual":  -6257235,
+                                                                      "budget":  0
+                                                                  },
+                                                  "sales_expense":  {
+                                                                        "label":  "Sales Expense",
+                                                                        "actual":  -52882173,
+                                                                        "budget":  0
+                                                                    },
+                                                  "office":  {
+                                                                 "label":  "Office Expense",
+                                                                 "actual":  -32793194,
+                                                                 "budget":  0
+                                                             },
+                                                  "lost":  {
+                                                               "label":  "Lost / Misc",
+                                                               "actual":  0,
+                                                               "budget":  0
+                                                           }
+                                              }
+                    },
+                    {
+                        "month":  "Okt",
+                        "monthName":  "Oktober",
+                        "code":  "10",
+                        "showroom":  {
+                                         "units":  62,
+                                         "unitsBudget":  0,
+                                         "sales":  19207100110,
+                                         "salesBudget":  0,
+                                         "revenue":  17980481191,
+                                         "revenueBudget":  0,
+                                         "cogs":  -17101491644,
+                                         "gp":  878989547,
+                                         "gpBudget":  0,
+                                         "opex":  -418276247,
+                                         "opexBudget":  0,
+                                         "oi":  135843534,
+                                         "oe":  -1714786,
+                                         "pbt":  594842048,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  4.89,
+                                         "ratioPbt":  3.31,
+                                         "ratioOpex":  -2.33,
+                                         "ratioOi":  0.76,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  721804499545,
+                                                                "gpRatio":  4.55,
+                                                                "opexRatio":  -2.68,
+                                                                "ebtRatio":  2.91
+                                                            }
+                                     },
+                        "workshop":  {
+                                         "entries":  787,
+                                         "entriesBudget":  0,
+                                         "salesSvc":  342115154,
+                                         "salesPart":  541959044,
+                                         "salesMat":  88616341,
+                                         "salesOil":  198504533,
+                                         "sales":  1171195072,
+                                         "salesBudget":  0,
+                                         "revenue":  1099507298,
+                                         "revenueBudget":  0,
+                                         "cogs":  -741276620,
+                                         "gp":  358230678,
+                                         "gpBudget":  0,
+                                         "opex":  -208046820,
+                                         "opexBudget":  0,
+                                         "oi":  3775,
+                                         "oe":  -251700,
+                                         "pbt":  149935932,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  32.58,
+                                         "ratioPbt":  13.64,
+                                         "ratioOpex":  -18.92,
+                                         "ratioOi":  0,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  33726150403.13,
+                                                                "gpRatio":  40.82,
+                                                                "opexRatio":  -17.62,
+                                                                "ebtRatio":  25.75
+                                                            }
+                                     },
+                        "total":  {
+                                      "units":  62,
+                                      "entries":  787,
+                                      "sales":  20378295182,
+                                      "salesBudget":  0,
+                                      "revenue":  19079988489,
+                                      "revenueBudget":  0,
+                                      "cogs":  -17842768264,
+                                      "gp":  1237220225,
+                                      "gpBudget":  0,
+                                      "opex":  -626323068,
+                                      "opexBudget":  0,
+                                      "oi":  135847309,
+                                      "oe":  -1966486,
+                                      "pbt":  744777981,
+                                      "pbtBudget":  0,
+                                      "ratioGp":  6.48,
+                                      "ratioPbt":  3.9,
+                                      "ratioOpex":  -3.28,
+                                      "ratioOi":  0.71,
+                                      "tunasBenchmark":  {
+                                                             "revenue":  755530649948.13,
+                                                             "gpRatio":  6.16,
+                                                             "opexRatio":  -3.34,
+                                                             "ebtRatio":  3.93
+                                                         }
+                                  },
+                        "expensesBreakdown":  {
+                                                  "salaries":  {
+                                                                   "label":  "Salaries \u0026 Allowance",
+                                                                   "actual":  -400748665,
+                                                                   "budget":  0
+                                                               },
+                                                  "maintenance":  {
+                                                                      "label":  "Repair \u0026 Maintenance",
+                                                                      "actual":  -41127414,
+                                                                      "budget":  0
+                                                                  },
+                                                  "travelling":  {
+                                                                     "label":  "Travelling",
+                                                                     "actual":  -1762000,
+                                                                     "budget":  0
+                                                                 },
+                                                  "stationeries":  {
+                                                                       "label":  "Stationeries",
+                                                                       "actual":  -11462700,
+                                                                       "budget":  0
+                                                                   },
+                                                  "rent":  {
+                                                               "label":  "Rent",
+                                                               "actual":  -8620000,
+                                                               "budget":  0
+                                                           },
+                                                  "communication":  {
+                                                                        "label":  "Communication",
+                                                                        "actual":  -4850040,
+                                                                        "budget":  0
+                                                                    },
+                                                  "electricity":  {
+                                                                      "label":  "Electricity \u0026 Water",
+                                                                      "actual":  -18530902,
+                                                                      "budget":  0
+                                                                  },
+                                                  "insurance":  {
+                                                                    "label":  "Insurance",
+                                                                    "actual":  -4364454,
+                                                                    "budget":  0
+                                                                },
+                                                  "recruitment":  {
+                                                                      "label":  "Recruitment \u0026 Training",
+                                                                      "actual":  -975000,
+                                                                      "budget":  0
+                                                                  },
+                                                  "legal_tax":  {
+                                                                    "label":  "Legal \u0026 Tax",
+                                                                    "actual":  -5929474,
+                                                                    "budget":  0
+                                                                },
+                                                  "depreciation":  {
+                                                                       "label":  "Depreciation",
+                                                                       "actual":  -82144984,
+                                                                       "budget":  0
+                                                                   },
+                                                  "consultant":  {
+                                                                     "label":  "Consultant",
+                                                                     "actual":  0,
+                                                                     "budget":  0
+                                                                 },
+                                                  "doubtful":  {
+                                                                   "label":  "Allowance for Doubtful",
+                                                                   "actual":  49071684,
+                                                                   "budget":  0
+                                                               },
+                                                  "advertising":  {
+                                                                      "label":  "Advertising",
+                                                                      "actual":  -7531795,
+                                                                      "budget":  0
+                                                                  },
+                                                  "sales_expense":  {
+                                                                        "label":  "Sales Expense",
+                                                                        "actual":  -50109030,
+                                                                        "budget":  0
+                                                                    },
+                                                  "office":  {
+                                                                 "label":  "Office Expense",
+                                                                 "actual":  -37238294,
+                                                                 "budget":  0
+                                                             },
+                                                  "lost":  {
+                                                               "label":  "Lost / Misc",
+                                                               "actual":  0,
+                                                               "budget":  0
+                                                           }
+                                              }
+                    },
+                    {
+                        "month":  "Nov",
+                        "monthName":  "November",
+                        "code":  "11",
+                        "showroom":  {
+                                         "units":  80,
+                                         "unitsBudget":  0,
+                                         "sales":  28662200678,
+                                         "salesBudget":  0,
+                                         "revenue":  26956339983,
+                                         "revenueBudget":  0,
+                                         "cogs":  -25876986050,
+                                         "gp":  1079353933,
+                                         "gpBudget":  0,
+                                         "opex":  -405277014,
+                                         "opexBudget":  0,
+                                         "oi":  143658299,
+                                         "oe":  -1668699,
+                                         "pbt":  816066519,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  4,
+                                         "ratioPbt":  3.03,
+                                         "ratioOpex":  -1.5,
+                                         "ratioOi":  0.53,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  696016122872,
+                                                                "gpRatio":  4.05,
+                                                                "opexRatio":  -3.14,
+                                                                "ebtRatio":  1.49
+                                                            }
+                                     },
+                        "workshop":  {
+                                         "entries":  739,
+                                         "entriesBudget":  0,
+                                         "salesSvc":  367087113,
+                                         "salesPart":  293674040,
+                                         "salesMat":  60440448,
+                                         "salesOil":  215155170,
+                                         "sales":  936356771,
+                                         "salesBudget":  0,
+                                         "revenue":  889644778,
+                                         "revenueBudget":  0,
+                                         "cogs":  -543335897,
+                                         "gp":  346308881,
+                                         "gpBudget":  0,
+                                         "opex":  -182997327,
+                                         "opexBudget":  0,
+                                         "oi":  21284,
+                                         "oe":  -134474,
+                                         "pbt":  163198363,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  38.93,
+                                         "ratioPbt":  18.34,
+                                         "ratioOpex":  -20.57,
+                                         "ratioOi":  0,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  32906822284.52,
+                                                                "gpRatio":  39.68,
+                                                                "opexRatio":  -16.61,
+                                                                "ebtRatio":  23.18
+                                                            }
+                                     },
+                        "total":  {
+                                      "units":  80,
+                                      "entries":  739,
+                                      "sales":  29598557449,
+                                      "salesBudget":  0,
+                                      "revenue":  27845984761,
+                                      "revenueBudget":  0,
+                                      "cogs":  -26420321948,
+                                      "gp":  1425662813,
+                                      "gpBudget":  0,
+                                      "opex":  -588274341,
+                                      "opexBudget":  0,
+                                      "oi":  143679583,
+                                      "oe":  -1803173,
+                                      "pbt":  979264883,
+                                      "pbtBudget":  0,
+                                      "ratioGp":  5.12,
+                                      "ratioPbt":  3.52,
+                                      "ratioOpex":  -2.11,
+                                      "ratioOi":  0.52,
+                                      "tunasBenchmark":  {
+                                                             "revenue":  728922945156.52,
+                                                             "gpRatio":  5.66,
+                                                             "opexRatio":  -3.75,
+                                                             "ebtRatio":  2.47
+                                                         }
+                                  },
+                        "expensesBreakdown":  {
+                                                  "salaries":  {
+                                                                   "label":  "Salaries \u0026 Allowance",
+                                                                   "actual":  -421627852,
+                                                                   "budget":  0
+                                                               },
+                                                  "maintenance":  {
+                                                                      "label":  "Repair \u0026 Maintenance",
+                                                                      "actual":  -25281115,
+                                                                      "budget":  0
+                                                                  },
+                                                  "travelling":  {
+                                                                     "label":  "Travelling",
+                                                                     "actual":  -2031000,
+                                                                     "budget":  0
+                                                                 },
+                                                  "stationeries":  {
+                                                                       "label":  "Stationeries",
+                                                                       "actual":  -3274268,
+                                                                       "budget":  0
+                                                                   },
+                                                  "rent":  {
+                                                               "label":  "Rent",
+                                                               "actual":  -8620000,
+                                                               "budget":  0
+                                                           },
+                                                  "communication":  {
+                                                                        "label":  "Communication",
+                                                                        "actual":  -2540860,
+                                                                        "budget":  0
+                                                                    },
+                                                  "electricity":  {
+                                                                      "label":  "Electricity \u0026 Water",
+                                                                      "actual":  -20790251,
+                                                                      "budget":  0
+                                                                  },
+                                                  "insurance":  {
+                                                                    "label":  "Insurance",
+                                                                    "actual":  -360862,
+                                                                    "budget":  0
+                                                                },
+                                                  "recruitment":  {
+                                                                      "label":  "Recruitment \u0026 Training",
+                                                                      "actual":  -2340000,
+                                                                      "budget":  0
+                                                                  },
+                                                  "legal_tax":  {
+                                                                    "label":  "Legal \u0026 Tax",
+                                                                    "actual":  -5990474,
+                                                                    "budget":  0
+                                                                },
+                                                  "depreciation":  {
+                                                                       "label":  "Depreciation",
+                                                                       "actual":  -100081338,
+                                                                       "budget":  0
+                                                                   },
+                                                  "consultant":  {
+                                                                     "label":  "Consultant",
+                                                                     "actual":  0,
+                                                                     "budget":  0
+                                                                 },
+                                                  "doubtful":  {
+                                                                   "label":  "Allowance for Doubtful",
+                                                                   "actual":  79261236,
+                                                                   "budget":  0
+                                                               },
+                                                  "advertising":  {
+                                                                      "label":  "Advertising",
+                                                                      "actual":  -7692652,
+                                                                      "budget":  0
+                                                                  },
+                                                  "sales_expense":  {
+                                                                        "label":  "Sales Expense",
+                                                                        "actual":  -38374568,
+                                                                        "budget":  0
+                                                                    },
+                                                  "office":  {
+                                                                 "label":  "Office Expense",
+                                                                 "actual":  -28530336,
+                                                                 "budget":  0
+                                                             },
+                                                  "lost":  {
+                                                               "label":  "Lost / Misc",
+                                                               "actual":  0,
+                                                               "budget":  0
+                                                           }
+                                              }
+                    },
+                    {
+                        "month":  "Des",
+                        "monthName":  "Desember",
+                        "code":  "12",
+                        "showroom":  {
+                                         "units":  68,
+                                         "unitsBudget":  0,
+                                         "sales":  23371840564,
+                                         "salesBudget":  0,
+                                         "revenue":  21676642361,
+                                         "revenueBudget":  0,
+                                         "cogs":  -20538513355,
+                                         "gp":  1138129006,
+                                         "gpBudget":  0,
+                                         "opex":  -545334739,
+                                         "opexBudget":  0,
+                                         "oi":  182018178,
+                                         "oe":  -2467771,
+                                         "pbt":  772344674,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  5.25,
+                                         "ratioPbt":  3.56,
+                                         "ratioOpex":  -2.52,
+                                         "ratioOi":  0.84,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  475479808988.04,
+                                                                "gpRatio":  3.39,
+                                                                "opexRatio":  -5.45,
+                                                                "ebtRatio":  -0.25
+                                                            }
+                                     },
+                        "workshop":  {
+                                         "entries":  804,
+                                         "entriesBudget":  0,
+                                         "salesSvc":  412624445,
+                                         "salesPart":  378041628,
+                                         "salesMat":  62195785,
+                                         "salesOil":  230693375,
+                                         "sales":  1083555233,
+                                         "salesBudget":  0,
+                                         "revenue":  1034597052,
+                                         "revenueBudget":  0,
+                                         "cogs":  -622268307,
+                                         "gp":  412328745,
+                                         "gpBudget":  0,
+                                         "opex":  -214965500,
+                                         "opexBudget":  0,
+                                         "oi":  6869,
+                                         "oe":  -31726,
+                                         "pbt":  197338388,
+                                         "pbtBudget":  0,
+                                         "ratioGp":  39.85,
+                                         "ratioPbt":  19.07,
+                                         "ratioOpex":  -20.78,
+                                         "ratioOi":  0,
+                                         "tunasBenchmark":  {
+                                                                "revenue":  36177359745.98,
+                                                                "gpRatio":  39.25,
+                                                                "opexRatio":  -15.86,
+                                                                "ebtRatio":  24.63
+                                                            }
+                                     },
+                        "total":  {
+                                      "units":  68,
+                                      "entries":  804,
+                                      "sales":  24455395797,
+                                      "salesBudget":  0,
+                                      "revenue":  22711239413,
+                                      "revenueBudget":  0,
+                                      "cogs":  -21160781661,
+                                      "gp":  1550457752,
+                                      "gpBudget":  0,
+                                      "opex":  -760300239,
+                                      "opexBudget":  0,
+                                      "oi":  182025047,
+                                      "oe":  -2499497,
+                                      "pbt":  969683062,
+                                      "pbtBudget":  0,
+                                      "ratioGp":  6.83,
+                                      "ratioPbt":  4.27,
+                                      "ratioOpex":  -3.35,
+                                      "ratioOi":  0.8,
+                                      "tunasBenchmark":  {
+                                                             "revenue":  511657168734.02,
+                                                             "gpRatio":  5.92,
+                                                             "opexRatio":  -6.18,
+                                                             "ebtRatio":  1.51
+                                                         }
+                                  },
+                        "expensesBreakdown":  {
+                                                  "salaries":  {
+                                                                   "label":  "Salaries \u0026 Allowance",
+                                                                   "actual":  -438536467,
+                                                                   "budget":  0
+                                                               },
+                                                  "maintenance":  {
+                                                                      "label":  "Repair \u0026 Maintenance",
+                                                                      "actual":  -55173708,
+                                                                      "budget":  0
+                                                                  },
+                                                  "travelling":  {
+                                                                     "label":  "Travelling",
+                                                                     "actual":  -2352278,
+                                                                     "budget":  0
+                                                                 },
+                                                  "stationeries":  {
+                                                                       "label":  "Stationeries",
+                                                                       "actual":  -6590400,
+                                                                       "budget":  0
+                                                                   },
+                                                  "rent":  {
+                                                               "label":  "Rent",
+                                                               "actual":  -8620000,
+                                                               "budget":  0
+                                                           },
+                                                  "communication":  {
+                                                                        "label":  "Communication",
+                                                                        "actual":  -5513865,
+                                                                        "budget":  0
+                                                                    },
+                                                  "electricity":  {
+                                                                      "label":  "Electricity \u0026 Water",
+                                                                      "actual":  -18124238,
+                                                                      "budget":  0
+                                                                  },
+                                                  "insurance":  {
+                                                                    "label":  "Insurance",
+                                                                    "actual":  -3919611,
+                                                                    "budget":  0
+                                                                },
+                                                  "recruitment":  {
+                                                                      "label":  "Recruitment \u0026 Training",
+                                                                      "actual":  -750000,
+                                                                      "budget":  0
+                                                                  },
+                                                  "legal_tax":  {
+                                                                    "label":  "Legal \u0026 Tax",
+                                                                    "actual":  -11766974,
+                                                                    "budget":  0
+                                                                },
+                                                  "depreciation":  {
+                                                                       "label":  "Depreciation",
+                                                                       "actual":  -94585435,
+                                                                       "budget":  0
+                                                                   },
+                                                  "consultant":  {
+                                                                     "label":  "Consultant",
+                                                                     "actual":  0,
+                                                                     "budget":  0
+                                                                 },
+                                                  "doubtful":  {
+                                                                   "label":  "Allowance for Doubtful",
+                                                                   "actual":  80812289,
+                                                                   "budget":  0
+                                                               },
+                                                  "advertising":  {
+                                                                      "label":  "Advertising",
+                                                                      "actual":  -90031142,
+                                                                      "budget":  0
+                                                                  },
+                                                  "sales_expense":  {
+                                                                        "label":  "Sales Expense",
+                                                                        "actual":  -55382382,
+                                                                        "budget":  0
+                                                                    },
+                                                  "office":  {
+                                                                 "label":  "Office Expense",
+                                                                 "actual":  -49766028,
+                                                                 "budget":  0
+                                                             },
+                                                  "lost":  {
+                                                               "label":  "Lost / Misc",
+                                                               "actual":  0,
+                                                               "budget":  0
+                                                           }
+                                              }
+                    }
+                ]
 }
