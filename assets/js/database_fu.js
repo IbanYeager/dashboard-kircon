@@ -665,12 +665,12 @@
       const dbTx2026 = txList.filter(t => String(t.year) === '2026' && String(t.source_prospek || '').toUpperCase().includes('DATABASE'));
       if (dbTx2026.length > 0) {
         if (activeSpvKey === 'ALL') {
-          syncedDbDo = dbTx2026.reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0);
+          syncedDbDo = dbTx2026.length;
         } else {
           syncedDbDo = dbTx2026.filter(t => {
             const spv = String(t.spv || '').toUpperCase();
             return activeSpvKey === 'FERYANTO' ? (spv.includes('FERYANTO') || spv.includes('RYAN')) : spv.includes(activeSpvKey);
-          }).reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0);
+          }).length;
         }
       } else {
         const fallbackDbDo = { ALL: 143, FERYANTO: 62, ALVIN: 44, RIVA: 37 };
