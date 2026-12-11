@@ -4201,7 +4201,7 @@
             track.querySelectorAll('.spm-month-pill-btn').forEach(b => {
               b.classList.toggle('active', b.getAttribute('data-month') === SPM_ACTIVE_MONTH);
             });
-            renderSPMTable();
+            renderSPMTable(true);
           }
         });
       }
@@ -4224,20 +4224,22 @@
     }
   }
 
-  function renderSPMTable() {
+  function renderSPMTable(preserveSelectedMonth = false) {
     initSPMModule();
 
-    if (STATE && STATE.month && STATE.month !== 'all') {
-      const mapped = MAP_TO_SPM_MONTH[STATE.month.toLowerCase()];
-      if (mapped && SPM_MONTH_LIST.some(m => m.key === mapped)) {
-        SPM_ACTIVE_MONTH = mapped;
+    if (!preserveSelectedMonth) {
+      if (STATE && STATE.month && STATE.month !== 'all') {
+        const mapped = MAP_TO_SPM_MONTH[STATE.month.toLowerCase()];
+        if (mapped && SPM_MONTH_LIST.some(m => m.key === mapped)) {
+          SPM_ACTIVE_MONTH = mapped;
+        }
+      } else if (STATE && STATE.quarter && STATE.quarter !== 'all') {
+        const qSpmMap = { '1': ['mar', 'feb', 'jan'], '2': ['jun', 'mei', 'apr'], '3': ['sep', 'agu', 'jul'], '4': ['des', 'nov', 'okt'] };
+        const qMatch = (qSpmMap[STATE.quarter] || []).find(k => SPM_MONTH_LIST.some(m => m.key === k));
+        SPM_ACTIVE_MONTH = qMatch || getLatestSPMMonth();
+      } else if (!SPM_ACTIVE_MONTH) {
+        SPM_ACTIVE_MONTH = getLatestSPMMonth();
       }
-    } else if (STATE && STATE.quarter && STATE.quarter !== 'all') {
-      const qSpmMap = { '1': ['mar', 'feb', 'jan'], '2': ['jun', 'mei', 'apr'], '3': ['sep', 'agu', 'jul'], '4': ['des', 'nov', 'okt'] };
-      const qMatch = (qSpmMap[STATE.quarter] || []).find(k => SPM_MONTH_LIST.some(m => m.key === k));
-      SPM_ACTIVE_MONTH = qMatch || getLatestSPMMonth();
-    } else {
-      SPM_ACTIVE_MONTH = getLatestSPMMonth();
     }
 
     const track = document.getElementById('spm-month-pills-track');
