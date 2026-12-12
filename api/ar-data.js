@@ -283,7 +283,13 @@ module.exports = async (req, res) => {
 
     const showroomRows = parseCsv(showroomRaw);
     let showroomHeaderIdx = -1;
+    let detectedAsOfDate = '25 November 2026';
     for (let i = 0; i < showroomRows.length; i++) {
+      const rowText = (showroomRows[i] || []).join(' ').trim();
+      const dateMatch = rowText.match(/TGL\s+(\d{1,2}\s+[A-Za-z]+\s+\d{4})/i);
+      if (dateMatch) {
+        detectedAsOfDate = dateMatch[1].replace(/\s+/g, ' ').trim();
+      }
       if (showroomRows[i][0] === 'NO' || (showroomRows[i][1] && showroomRows[i][1].includes('Inv'))) {
         showroomHeaderIdx = i;
         break;
@@ -411,7 +417,7 @@ module.exports = async (req, res) => {
         last_updated: new Date().toISOString(),
         source_showroom: "Google Spreadsheet Master (Sheet: AR  shoowroom, GID: 1304926310)",
         source_bengkel: "Google Spreadsheet Master (Sheet: AR Bengkel , GID: 812990235)",
-        as_of_date: "25 November 2026"
+        as_of_date: detectedAsOfDate
       },
       showroom: {
         summary: showroomBySpv.CABANG,

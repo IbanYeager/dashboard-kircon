@@ -177,7 +177,7 @@
 
     // 2. Try serverless endpoint
     try {
-      const url = '/api/ar-data' + (forceRefresh ? '?t=' + Date.now() : '');
+      const url = '/api/ar-data' + (forceRefresh ? '?refresh=1&t=' + Date.now() : '');
       const res = await fetch(url);
       if (res.ok) {
         rawArData = await res.json();

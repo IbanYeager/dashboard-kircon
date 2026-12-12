@@ -931,6 +931,12 @@
   // Global export
   window.ProspectModule = {
     init: initProspectModule,
+    sync: async function () {
+      await loadProspectData(true);
+      populateDropdowns();
+      applyProspectFilters();
+      return rawProspects;
+    },
     render: function () {
       if (!rawProspects || rawProspects.length === 0) {
         initProspectModule();

@@ -2631,9 +2631,49 @@
       .replace(/'/g, '&#039;');
   }
 
+  async function syncPolregData() {
+    try {
+      const res = await fetch('/api/polreg-data?refresh=1&t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        const json = await res.json();
+        if (Array.isArray(json.districts) && json.districts.length > 0) {
+          allDistricts = json.districts.map(d => ({ ...d }));
+          baseDistricts2026 = allDistricts.map(d => ({ ...d }));
+          window.PolregData = allDistricts;
+        }
+        if (json.carsByDistrict) {
+          allDistrictsCars = json.carsByDistrict;
+          window.PolregCarsData = allDistrictsCars;
+        }
+        if (json.customers) {
+          allCustomersData = json.customers;
+          window.PolregCustomersData = allCustomersData;
+          const elHdrCount = document.getElementById('polregHeaderCustCount');
+          if (elHdrCount && allCustomersData.meta) {
+            elHdrCount.textContent = Number(allCustomersData.meta.totalCustomers).toLocaleString('id-ID');
+          }
+        }
+        renderDistrictTable();
+        renderDistrictCards();
+        updateSummaryKpis();
+        if (polregMap) renderAllDistrictsOnMap();
+        return json;
+      }
+    } catch (err) {
+      console.warn('Gagal sinkronisasi live /api/polreg-data, fallback ke JSON lokal:', err);
+    }
+    await loadPolregData();
+    renderDistrictTable();
+    renderDistrictCards();
+    updateSummaryKpis();
+    if (polregMap) renderAllDistrictsOnMap();
+    return allDistricts;
+  }
+
   // Expose API globally
   window.PolregMap = {
     init: initPolregView,
+    sync: syncPolregData,
     selectDistrict: selectDistrict,
     resetView: resetAllPolygonsView,
     switchLayer: switchMapLayer,
