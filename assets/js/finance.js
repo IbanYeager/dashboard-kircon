@@ -586,6 +586,16 @@
           }
         }
       });
+      if (window.ChartTargetIssues) {
+        window.ChartTargetIssues.render({
+          chartId: `finance_budget_${stream}`,
+          canvasId: 'chart-fin-budget',
+          labels,
+          actuals: revData,
+          targets: revBudData,
+          unit: 'M'
+        });
+      }
     }
 
     // 3. Top OPEX Composition Donut Chart

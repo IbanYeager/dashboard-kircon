@@ -2108,6 +2108,16 @@
         const seriesColor = isSalesDiv ? '#2563eb' : (isGrDiv ? '#16a34a' : '#7c3aed');
         const seriesBg = isSalesDiv ? 'rgba(37, 99, 235, 0.08)' : (isGrDiv ? 'rgba(22, 163, 74, 0.08)' : 'rgba(124, 58, 237, 0.08)');
         const targets = paddedMonthlyNps.map(() => 85);
+        if (window.ChartTargetIssues) {
+          window.ChartTargetIssues.render({
+            chartId: `cr_nps_${CR_STATE.division || 'branch'}`,
+            canvasId: 'chart-nps-monthly',
+            labels,
+            actuals: npsSeries,
+            targets,
+            unit: '%'
+          });
+        }
 
         npsMonthlyChart = new Chart(ctxNps, {
           type: 'line',
@@ -2982,6 +2992,7 @@
     });
   </script>
   <script src="../assets/js/tbp_kontes.js?v=20261210_cr_mtoyota_v4"></script>
+  <script src="../assets/js/chart_target_issues.js?v=20261212_cti_v1"></script>
   <script src="../assets/js/cr_mtoyota.js?v=20261210_nov_v3"></script>
   <script src="../assets/js/cr_google_review.js?v=20261212_gr_v1"></script>
   <script src="../assets/js/cr_real_promotor_issues.js?v=20261210_v2"></script>

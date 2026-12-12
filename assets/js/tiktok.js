@@ -209,6 +209,16 @@
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
         });
+        if (window.ChartTargetIssues) {
+          window.ChartTargetIssues.render({
+            chartId: 'tiktok_do_monthly',
+            canvasId: 'tiktok-chart-funnel',
+            labels: paddedTkMonths.map(m => m.label),
+            actuals: paddedTkMonths.map(m => m.actual.do),
+            targets: paddedTkMonths.map(m => m.target.do),
+            unit: 'Unit'
+          });
+        }
       }
 
       const ctx2 = document.getElementById('tiktok-chart-share');

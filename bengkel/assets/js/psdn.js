@@ -407,6 +407,16 @@
           }
         }
       });
+      if (window.ChartTargetIssues) {
+        window.ChartTargetIssues.render({
+          chartId: 'bengkel_psdn_pct',
+          canvasId: 'chart-psdn-pct',
+          labels: MONTHS_12,
+          actuals: psdnPct,
+          targets: 100,
+          unit: '%'
+        });
+      }
     }
 
     // 2. Service Rate (%) & Fill Rate (%)
@@ -555,6 +565,16 @@
           }
         }
       });
+      if (window.ChartTargetIssues) {
+        window.ChartTargetIssues.render({
+          chartId: 'bengkel_tmo_pct',
+          canvasId: 'chart-psdn-tmo-pct',
+          labels: MONTHS_12,
+          actuals: tmoPct,
+          targets: 100,
+          unit: '%'
+        });
+      }
     }
   }
 

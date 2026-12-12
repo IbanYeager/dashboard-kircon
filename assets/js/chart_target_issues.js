@@ -1,0 +1,260 @@
+/**
+ * UNIVERSAL TARGET-MISS ISSUE MODULE (dashboard-tunas-kiaracondong.vercel.app)
+ * Automatically detects months where Actual < Target on any target chart,
+ * and allows Adding, Editing, and Deleting issues (persisted in localStorage + Neon DB snapshot).
+ */
+(function () {
+  'use strict';
+
+  const LS_KEY = 'kircon_chart_target_issues_v1';
+  const SNAPSHOT_URL = '/api/snapshot?key=chart_target_issues';
+  let memoryStore = null;
+  let dbSynced = false;
+  const activeConfigs = {};
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function loadStore() {
+    if (memoryStore) return memoryStore;
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      memoryStore = raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      memoryStore = {};
+    }
+    if (!memoryStore || typeof memoryStore !== 'object') memoryStore = {};
+    return memoryStore;
+  }
+
+  function saveStore(store) {
+    memoryStore = store;
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(store));
+    } catch (e) {}
+    try {
+      fetch(SNAPSHOT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(store)
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  async function syncFromDbOnce() {
+    if (dbSynced) return;
+    dbSynced = true;
+    try {
+      const res = await fetch(SNAPSHOT_URL + '&v=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const remote = await res.json();
+      if (remote && typeof remote === 'object' && !remote.error) {
+        const local = loadStore();
+        const merged = { ...local };
+        Object.keys(remote).forEach(cid => {
+          merged[cid] = { ...(local[cid] || {}), ...(remote[cid] || {}) };
+        });
+        memoryStore = merged;
+        try { localStorage.setItem(LS_KEY, JSON.stringify(merged)); } catch (e) {}
+        Object.keys(activeConfigs).forEach(cid => {
+          renderBox(activeConfigs[cid]);
+        });
+      }
+    } catch (e) {}
+  }
+
+  function getOrCreateMount(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return null;
+    const mountId = `target-issues-box-${canvasId}`;
+    let box = document.getElementById(mountId);
+    if (!box) {
+      box = document.createElement('div');
+      box.id = mountId;
+      box.style.marginTop = '10px';
+      const parent = canvas.parentElement;
+      if (parent && parent.parentElement) {
+        parent.parentElement.appendChild(box);
+      } else if (parent) {
+        parent.appendChild(box);
+      }
+    }
+    return box;
+  }
+
+  function formatVal(val, unit) {
+    if (val === null || val === undefined || isNaN(val)) return '-';
+    if (unit === '%') return Number(val).toFixed(1).replace('.', ',') + '%';
+    if (unit === 'Jt') return 'Rp ' + Number(val).toFixed(1).replace('.', ',') + ' Jt';
+    if (unit === 'M') return 'Rp ' + Number(val).toFixed(2).replace('.', ',') + ' M';
+    return Number(val).toLocaleString('id-ID') + (unit ? ' ' + unit : '');
+  }
+
+  function renderBox(cfg) {
+    if (!cfg || !cfg.chartId || !cfg.canvasId) return;
+    activeConfigs[cfg.chartId] = cfg;
+
+    const box = getOrCreateMount(cfg.canvasId);
+    if (!box) return;
+
+    const labels = cfg.labels || [];
+    const actuals = cfg.actuals || [];
+    const targets = Array.isArray(cfg.targets)
+      ? cfg.targets
+      : labels.map(() => (typeof cfg.targets === 'number' ? cfg.targets : 0));
+    const unit = cfg.unit || '';
+
+    const missedMonths = [];
+    labels.forEach((lbl, idx) => {
+      const act = actuals[idx];
+      const tgt = targets[idx];
+      if (act !== null && act !== undefined && !isNaN(act) && tgt !== null && tgt !== undefined && tgt > 0 && Number(act) < Number(tgt)) {
+        missedMonths.push({
+          key: String(lbl),
+          actual: Number(act),
+          target: Number(tgt),
+          gap: Number(act) - Number(tgt)
+        });
+      }
+    });
+
+    const store = loadStore();
+    const chartIssues = store[cfg.chartId] || {};
+
+    if (missedMonths.length === 0) {
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 12px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; font-size:11px; color:#15803d; font-weight:700;">
+          <span>✓ Seluruh bulan aktif mencapai target</span>
+        </div>
+      `;
+      return;
+    }
+
+    const cardsHtml = missedMonths.map(m => {
+      const saved = chartIssues[m.key];
+      const hasIssue = saved && (saved.title || saved.desc);
+      return `
+        <div style="background:${hasIssue ? '#fff1f2' : '#f8fafc'}; border:1px solid ${hasIssue ? '#fecdd3' : '#e2e8f0'}; border-left:3px solid ${hasIssue ? '#dc2626' : '#f59e0b'}; border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:4px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:11px; font-weight:800; color:#9f1239; background:#ffe4e6; padding:1px 7px; border-radius:999px;">${escapeHtml(m.key)}</span>
+              <span style="font-size:10.5px; font-weight:700; color:#475569;">Aktual: <strong style="color:#dc2626;">${formatVal(m.actual, unit)}</strong> / Target: <strong>${formatVal(m.target, unit)}</strong></span>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="cti-btn-edit" data-chart="${escapeHtml(cfg.chartId)}" data-month="${escapeHtml(m.key)}" style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:5px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; cursor:pointer;">${hasIssue ? 'Edit' : '+ Issue'}</button>
+              ${hasIssue ? `<button type="button" class="cti-btn-del" data-chart="${escapeHtml(cfg.chartId)}" data-month="${escapeHtml(m.key)}" style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:5px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; cursor:pointer;">Hapus</button>` : ''}
+            </div>
+          </div>
+          ${hasIssue
+            ? `<div style="font-size:11px; color:#0f172a; line-height:1.4;">${saved.title ? `<strong>${escapeHtml(saved.title)}:</strong> ` : ''}${escapeHtml(saved.desc)}</div>`
+            : `<div style="font-size:10.5px; color:#94a3b8; font-style:italic;">Belum ada catatan issue untuk bulan ini.</div>`
+          }
+        </div>
+      `;
+    }).join('');
+
+    box.innerHTML = `
+      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+          <div style="font-size:11px; font-weight:800; color:#b91c1c; display:flex; align-items:center; gap:6px;">
+            <span>⚠ Issue Bulan Belum Capai Target (${missedMonths.length})</span>
+          </div>
+          <button type="button" class="cti-btn-add" data-chart="${escapeHtml(cfg.chartId)}" style="font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #fecaca; background:#fef2f2; color:#b91c1c; cursor:pointer;">+ Tambah / Edit Issue</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px;">
+          ${cardsHtml}
+        </div>
+        <div class="cti-editor" id="cti-editor-${escapeHtml(cfg.chartId)}" style="display:none; margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
+          <div style="display:grid; grid-template-columns:130px 1fr; gap:8px; margin-bottom:8px;">
+            <select class="cti-sel-month" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px; font-weight:700;">
+              ${missedMonths.map(m => `<option value="${escapeHtml(m.key)}">${escapeHtml(m.key)} (${formatVal(m.actual, unit)})</option>`).join('')}
+            </select>
+            <input type="text" class="cti-inp-title" placeholder="Judul issue (mis: Stok / Follow Up / Promo)" style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px;">
+          </div>
+          <textarea class="cti-inp-desc" rows="2" placeholder="Tuliskan penyebab tidak mencapai target &amp; rencana perbaikan..." style="width:100%; box-sizing:border-box; padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px; margin-bottom:8px;"></textarea>
+          <div style="display:flex; justify-content:flex-end; gap:6px;">
+            <button type="button" class="cti-btn-cancel" style="padding:5px 12px; font-size:11px; font-weight:700; border:1px solid #cbd5e1; background:#ffffff; border-radius:6px; cursor:pointer;">Batal</button>
+            <button type="button" class="cti-btn-save" style="padding:5px 12px; font-size:11px; font-weight:700; border:none; background:#dc2626; color:#ffffff; border-radius:6px; cursor:pointer;">Simpan Issue</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const editor = box.querySelector('.cti-editor');
+    const selMonth = box.querySelector('.cti-sel-month');
+    const inpTitle = box.querySelector('.cti-inp-title');
+    const inpDesc = box.querySelector('.cti-inp-desc');
+
+    const openEditor = (mKey) => {
+      if (!editor) return;
+      editor.style.display = 'block';
+      if (mKey && selMonth) selMonth.value = mKey;
+      const cur = (loadStore()[cfg.chartId] || {})[selMonth.value] || {};
+      if (inpTitle) inpTitle.value = cur.title || '';
+      if (inpDesc) inpDesc.value = cur.desc || '';
+      if (inpTitle) inpTitle.focus();
+    };
+
+    if (selMonth) {
+      selMonth.addEventListener('change', () => {
+        const cur = (loadStore()[cfg.chartId] || {})[selMonth.value] || {};
+        if (inpTitle) inpTitle.value = cur.title || '';
+        if (inpDesc) inpDesc.value = cur.desc || '';
+      });
+    }
+
+    const btnAdd = box.querySelector('.cti-btn-add');
+    if (btnAdd) btnAdd.addEventListener('click', () => openEditor(missedMonths[0]?.key));
+
+    box.querySelectorAll('.cti-btn-edit').forEach(b => {
+      b.addEventListener('click', () => openEditor(b.getAttribute('data-month')));
+    });
+
+    box.querySelectorAll('.cti-btn-del').forEach(b => {
+      b.addEventListener('click', () => {
+        const mKey = b.getAttribute('data-month');
+        const st = loadStore();
+        if (st[cfg.chartId]) {
+          delete st[cfg.chartId][mKey];
+          saveStore(st);
+        }
+        renderBox(cfg);
+      });
+    });
+
+    const btnCancel = box.querySelector('.cti-btn-cancel');
+    if (btnCancel) btnCancel.addEventListener('click', () => { editor.style.display = 'none'; });
+
+    const btnSave = box.querySelector('.cti-btn-save');
+    if (btnSave) {
+      btnSave.addEventListener('click', () => {
+        const mKey = selMonth ? selMonth.value : '';
+        const title = (inpTitle ? inpTitle.value : '').trim();
+        const desc = (inpDesc ? inpDesc.value : '').trim();
+        if (!mKey || !desc) {
+          if (inpDesc) inpDesc.focus();
+          return;
+        }
+        const st = loadStore();
+        if (!st[cfg.chartId]) st[cfg.chartId] = {};
+        st[cfg.chartId][mKey] = { title: title || `Issue ${mKey}`, desc };
+        saveStore(st);
+        renderBox(cfg);
+      });
+    }
+  }
+
+  window.ChartTargetIssues = {
+    render: function (cfg) {
+      syncFromDbOnce();
+      renderBox(cfg);
+    }
+  };
+})();

@@ -2405,6 +2405,16 @@
           }
         }
       });
+      if (window.ChartTargetIssues) {
+        window.ChartTargetIssues.render({
+          chartId: 'sales_spk_retail',
+          canvasId: 'chart-spk-retail-trend',
+          labels: monthsLabels,
+          actuals: retailActuals.map(v => (v > 0 ? v : null)),
+          targets: retailTargets,
+          unit: 'Unit'
+        });
+      }
     }
 
     renderAnalyticsCharts();
@@ -4190,6 +4200,27 @@
         }
       }
     });
+    if (window.ChartTargetIssues) {
+      const execActArr = activeIdxs.map(mi =>
+        selectedSrc === 'ALL'
+          ? SOURCES.reduce((s, src) => s + monthlyBySrc[src.key][mi], 0)
+          : (monthlyBySrc[selectedSrc]?.[mi] ?? 0)
+      );
+      const execTgtArr = activeIdxs.map(mi => {
+        const baseT = Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * spvRatio);
+        if (selectedSrc === 'ALL') return baseT;
+        const srcObj = SOURCES.find(s => s.key === selectedSrc);
+        return Math.round(baseT * (srcObj ? srcObj.share : 1));
+      });
+      window.ChartTargetIssues.render({
+        chartId: `exec_sumber_prospek_${selectedSrc}`,
+        canvasId: 'chart-exec-sumber-prospek',
+        labels: activeIdxs.map(i => MONTHS[i]),
+        actuals: execActArr.map(v => (v > 0 ? v : null)),
+        targets: execTgtArr,
+        unit: 'Unit'
+      });
+    }
   }
 
   // -------------------------------------------------------------
@@ -5931,6 +5962,16 @@
           }
         }
       });
+      if (window.ChartTargetIssues) {
+        window.ChartTargetIssues.render({
+          chartId: 'sales_tco_trend',
+          canvasId: 'chart-tco-trend',
+          labels: mLabels,
+          actuals: aktualJuta.map(v => (v > 0 ? v : null)),
+          targets: targetJuta,
+          unit: 'Jt'
+        });
+      }
     }
 
     // 4. Chart: Composition

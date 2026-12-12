@@ -1239,6 +1239,16 @@ function renderCharts() {
         }
       }
     });
+    if (window.ChartTargetIssues) {
+      window.ChartTargetIssues.render({
+        chartId: 'bengkel_cpus_' + yr,
+        canvasId: 'chart-cpus',
+        labels: labels,
+        actuals: actualCPUSData.map(v => (v > 0 ? v : null)),
+        targets: targetCPUSData,
+        unit: 'Unit'
+      });
+    }
   }
 
   // Revenue Trend Chart
@@ -1331,6 +1341,16 @@ function renderCharts() {
         }
       }
     });
+    if (window.ChartTargetIssues) {
+      window.ChartTargetIssues.render({
+        chartId: 'bengkel_revenue_' + yr,
+        canvasId: 'chart-revenue',
+        labels: labels,
+        actuals: actualRevData.map(v => (v > 0 ? v : null)),
+        targets: targetRevData,
+        unit: 'Jt'
+      });
+    }
   }
 }
 
