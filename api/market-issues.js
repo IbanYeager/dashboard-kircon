@@ -136,6 +136,12 @@ module.exports = async (req, res) => {
         res.statusCode = 200;
         return res.end(JSON.stringify({ success: ok, data: store.__action_plan__, persistedDb: hasDatabase() }));
       }
+      if (action === 'insurance_share_save') {
+        store.__insurance_share__ = body.insuranceShare && typeof body.insuranceShare === 'object' ? body.insuranceShare : {};
+        const ok = await persistStore(store);
+        res.statusCode = 200;
+        return res.end(JSON.stringify({ success: ok, data: store.__insurance_share__, persistedDb: hasDatabase() }));
+      }
 
       // action === 'save'
       const kind = body.kind === 'quarterly' ? 'quarterly' : 'monthly';

@@ -1,0 +1,445 @@
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'sales_insurance_share_v1';
+  const TBP_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=227870091';
+
+  const DEFAULT_PARTNERS = [
+    { id: 'ins-1', partner: 'Asuransi Astra (Garda Oto)', category: 'Collaborated', sharePct: 16.5, unitEst: 143, note: 'Bundling paket kredit ACC & TAF' },
+    { id: 'ins-2', partner: 'Asuransi MSIG / Mitsui', category: 'Collaborated', sharePct: 9.2, unitEst: 80, note: 'Program fleet & passenger reguler' },
+    { id: 'ins-3', partner: 'BCA Insurance / Rekanan Leasing', category: 'Collaborated', sharePct: 7.8, unitEst: 68, note: 'Penetrasi kredit BCA Finance & Mandiri Tunas' },
+    { id: 'ins-4', partner: 'Non-Collaborated / Asuransi Mandiri Konsumen', category: 'Non-Collaborated', sharePct: 66.5, unitEst: 577, note: 'Pembelian tunai / asuransi pilihan konsumen' }
+  ];
+
+  let kpiStats = {
+    ytmActual: 33.5,
+    ytmTarget: 20.0,
+    ytmGap: 13.5,
+    prevActual: 39.0,
+    prevTarget: 20.0,
+    periodLabel: 'YTM Sep 2026'
+  };
+
+  let partnerRows = DEFAULT_PARTNERS.map((x) => ({ ...x }));
+  let editingId = null;
+  let barChart = null;
+  let doughnutChart = null;
+  let initialized = false;
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function parsePct(val) {
+    const num = parseFloat(String(val || '0').replace(/[^0-9.-]/g, ''));
+    return Number.isFinite(num) ? num : 0;
+  }
+
+  async function loadOfficialTbpInsurance() {
+    let data = null;
+    try {
+      const r = await fetch('/api/tbp-data');
+      if (r.ok) data = await r.json();
+    } catch (_) {}
+
+    if (!data) {
+      try {
+        const rLocal = await fetch('data/tbp_kontes.json');
+        if (rLocal.ok) data = await rLocal.json();
+      } catch (_) {}
+    }
+
+    if (data && Array.isArray(data.kpiPriority)) {
+      const ytm = data.kpiPriority.find(
+        (k) => String(k.indicator).toLowerCase().includes('collaborated insurance') && String(k.period).includes('2026')
+      );
+      const prev = data.kpiPriority.find(
+        (k) => String(k.indicator).toLowerCase().includes('collaborated insurance') && String(k.period).includes('2025')
+      );
+      if (ytm) {
+        kpiStats.ytmActual = parsePct(ytm.actual);
+        kpiStats.ytmTarget = parsePct(ytm.target);
+        kpiStats.ytmGap = parsePct(ytm.gap);
+        kpiStats.periodLabel = ytm.period || 'YTM Sep 2026';
+      }
+      if (prev) {
+        kpiStats.prevActual = parsePct(prev.actual);
+        kpiStats.prevTarget = parsePct(prev.target);
+      }
+    }
+  }
+
+  function loadLocalPartners() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.partners)) {
+          partnerRows = parsed.partners;
+        }
+      }
+    } catch (_) {}
+  }
+
+  async function fetchServerPartners() {
+    try {
+      const resp = await fetch('/api/market-issues');
+      if (!resp.ok) return;
+      const json = await resp.json();
+      const srv = json && json.data && json.data.__insurance_share__;
+      if (srv && Array.isArray(srv.partners)) {
+        partnerRows = srv.partners;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ partners: partnerRows }));
+        } catch (_) {}
+        renderCharts();
+        renderTable();
+      }
+    } catch (_) {}
+  }
+
+  async function persistPartners() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ partners: partnerRows }));
+    } catch (_) {}
+    try {
+      await fetch('/api/market-issues', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'insurance_share_save',
+          insuranceShare: { partners: partnerRows }
+        })
+      });
+    } catch (_) {}
+  }
+
+  function buildShellHtml() {
+    return `
+      <div class="table-viewport-card" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; padding: 18px 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h3 style="margin-bottom: 0; font-size: 15px; font-weight: 800; color: #0f172a;">Collaborated Insurance Share (Sales)</h3>
+              <span class="tag-badge green" id="ins-status-badge">Capai Target</span>
+            </div>
+            <p style="margin-top: 4px; font-size: 12px; color: #64748b;">Penetrasi asuransi rekanan (Collaborated Insurance) terhadap total penjualan unit cabang (Raw Data TBP &amp; Rekanan)</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <a href="${TBP_SHEET_URL}" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet Data TBP Kontes">
+              Buka Sheet Data TBP
+            </a>
+            <button type="button" id="ins-btn-add"
+              style="padding: 6px 12px; font-size: 11.5px; font-weight: 700; border-radius: 8px; background: #4f46e5; color: #ffffff; border: none; cursor: pointer;">
+              + Tambah Rekanan Asuransi
+            </button>
+          </div>
+        </div>
+
+        <div id="ins-kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px;"></div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 18px;">
+          <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc;">
+            <div style="font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Perbandingan Collaborated Insurance Share vs Target</div>
+            <div style="height: 210px;"><canvas id="chart-insurance-comparison"></canvas></div>
+          </div>
+          <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc;">
+            <div style="font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Komposisi Asuransi Rekanan vs Non-Collaborated</div>
+            <div style="height: 210px;"><canvas id="chart-insurance-partner"></canvas></div>
+          </div>
+        </div>
+
+        <div id="ins-form-wrap" style="display: none; margin-bottom: 14px; padding: 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #cbd5e1;">
+          <div id="ins-form-title" style="font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 10px;">TAMBAH REKANAN ASURANSI</div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Nama Asuransi / Rekanan</label>
+              <input type="text" id="ins-input-partner" placeholder="Misal: Garda Oto" style="width:100%;padding:6px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px;" />
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Kategori</label>
+              <select id="ins-input-category" style="width:100%;padding:6px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;">
+                <option value="Collaborated">Collaborated</option>
+                <option value="Non-Collaborated">Non-Collaborated</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Share (%)</label>
+              <input type="number" step="0.1" id="ins-input-share" placeholder="10.5" style="width:100%;padding:6px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px;" />
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Est. Unit</label>
+              <input type="number" id="ins-input-unit" placeholder="85" style="width:100%;padding:6px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px;" />
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Keterangan</label>
+              <input type="text" id="ins-input-note" placeholder="Catatan program..." style="width:100%;padding:6px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px;" />
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+            <button type="button" id="ins-btn-cancel" style="padding:6px 12px;font-size:11.5px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#475569;cursor:pointer;">Batal</button>
+            <button type="button" id="ins-btn-save" style="padding:6px 14px;font-size:11.5px;font-weight:700;border-radius:6px;border:none;background:#4f46e5;color:#fff;cursor:pointer;">Simpan</button>
+          </div>
+        </div>
+
+        <div class="table-scroller">
+          <table class="corporate-data-table" style="font-size: 12px;">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Asuransi Rekanan</th>
+                <th>Kategori</th>
+                <th class="numeric">Share (%)</th>
+                <th class="numeric">Est. Unit</th>
+                <th>Keterangan</th>
+                <th style="text-align: right;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="ins-partner-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderKpis() {
+    const grid = document.getElementById('ins-kpi-grid');
+    if (!grid) return;
+    const isPass = kpiStats.ytmActual >= kpiStats.ytmTarget;
+    const badge = document.getElementById('ins-status-badge');
+    if (badge) {
+      badge.textContent = isPass ? `Capai Target (+${kpiStats.ytmGap.toFixed(1)}%)` : `Di Bawah Target`;
+      badge.className = isPass ? 'tag-badge green' : 'tag-badge red';
+    }
+
+    grid.innerHTML = `
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;">
+        <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;">Aktual (${escapeHtml(kpiStats.periodLabel)})</div>
+        <div style="font-size:22px;font-weight:800;color:#1e3a8a;margin-top:2px;">${kpiStats.ytmActual.toFixed(1)}%</div>
+        <div style="font-size:11px;color:#3b82f6;margin-top:2px;">Collaborated Insurance Share</div>
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;">
+        <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;">Target Cabang</div>
+        <div style="font-size:22px;font-weight:800;color:#0f172a;margin-top:2px;">${kpiStats.ytmTarget.toFixed(1)}%</div>
+        <div style="font-size:11px;color:#64748b;margin-top:2px;">Standar KPI Priority TBP</div>
+      </div>
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;">
+        <div style="font-size:11px;font-weight:700;color:#15803d;text-transform:uppercase;">Gap vs Target</div>
+        <div style="font-size:22px;font-weight:800;color:#166534;margin-top:2px;">+${kpiStats.ytmGap.toFixed(1)}%</div>
+        <div style="font-size:11px;color:#15803d;margin-top:2px;">Evaluasi: ${isPass ? 'O (Memenuhi)' : 'X (Perlu Perbaikan)'}</div>
+      </div>
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;">
+        <div style="font-size:11px;font-weight:700;color:#b45309;text-transform:uppercase;">2025 Final</div>
+        <div style="font-size:22px;font-weight:800;color:#92400e;margin-top:2px;">${kpiStats.prevActual.toFixed(1)}%</div>
+        <div style="font-size:11px;color:#b45309;margin-top:2px;">Target 2025: ${kpiStats.prevTarget.toFixed(1)}%</div>
+      </div>
+    `;
+  }
+
+  function renderCharts() {
+    if (typeof Chart === 'undefined') return;
+    const c1 = document.getElementById('chart-insurance-comparison');
+    if (c1) {
+      if (barChart) barChart.destroy();
+      barChart = new Chart(c1, {
+        type: 'bar',
+        data: {
+          labels: ['2025 Final', kpiStats.periodLabel, 'Target KPI'],
+          datasets: [{
+            label: 'Share (%)',
+            data: [kpiStats.prevActual, kpiStats.ytmActual, kpiStats.ytmTarget],
+            backgroundColor: ['#f59e0b', '#2563eb', '#94a3b8'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, max: 50, ticks: { callback: (v) => `${v}%` } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    const c2 = document.getElementById('chart-insurance-partner');
+    if (c2) {
+      if (doughnutChart) doughnutChart.destroy();
+      const collabSum = partnerRows
+        .filter((r) => r.category === 'Collaborated')
+        .reduce((a, b) => a + (Number(b.sharePct) || 0), 0);
+      const nonCollabSum = partnerRows
+        .filter((r) => r.category !== 'Collaborated')
+        .reduce((a, b) => a + (Number(b.sharePct) || 0), 0);
+
+      doughnutChart = new Chart(c2, {
+        type: 'doughnut',
+        data: {
+          labels: ['Collaborated Insurance', 'Non-Collaborated / Lainnya'],
+          datasets: [{
+            data: [collabSum || kpiStats.ytmActual, nonCollabSum || Math.max(0, 100 - kpiStats.ytmActual)],
+            backgroundColor: ['#10b981', '#cbd5e1'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    }
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('ins-partner-tbody');
+    if (!tbody) return;
+    if (!partnerRows.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:18px;color:#94a3b8;">Belum ada data rekanan asuransi.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = partnerRows.map((r, idx) => {
+      const badge = r.category === 'Collaborated'
+        ? '<span style="padding:2px 8px;border-radius:10px;background:#dcfce7;color:#15803d;font-weight:700;font-size:11px;">Collaborated</span>'
+        : '<span style="padding:2px 8px;border-radius:10px;background:#f1f5f9;color:#475569;font-weight:700;font-size:11px;">Non-Collaborated</span>';
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td style="font-weight:700;color:#0f172a;">${escapeHtml(r.partner)}</td>
+          <td>${badge}</td>
+          <td class="numeric" style="font-weight:700;color:#1e40af;">${Number(r.sharePct).toFixed(1)}%</td>
+          <td class="numeric">${Number(r.unitEst || 0).toLocaleString('id-ID')}</td>
+          <td style="color:#475569;">${escapeHtml(r.note)}</td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button type="button" data-ins-edit="${escapeHtml(r.id)}" style="color:#4f46e5;font-weight:700;font-size:11.5px;background:none;border:none;cursor:pointer;margin-right:8px;">Edit</button>
+            <button type="button" data-ins-del="${escapeHtml(r.id)}" style="color:#dc2626;font-weight:700;font-size:11.5px;background:none;border:none;cursor:pointer;">Hapus</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    tbody.querySelectorAll('[data-ins-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-ins-edit');
+        const item = partnerRows.find((x) => x.id === id);
+        if (!item) return;
+        editingId = id;
+        document.getElementById('ins-form-title').textContent = 'EDIT REKANAN ASURANSI';
+        document.getElementById('ins-input-partner').value = item.partner || '';
+        document.getElementById('ins-input-category').value = item.category || 'Collaborated';
+        document.getElementById('ins-input-share').value = item.sharePct || 0;
+        document.getElementById('ins-input-unit').value = item.unitEst || 0;
+        document.getElementById('ins-input-note').value = item.note || '';
+        document.getElementById('ins-form-wrap').style.display = 'block';
+      });
+    });
+
+    tbody.querySelectorAll('[data-ins-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-ins-del');
+        partnerRows = partnerRows.filter((x) => x.id !== id);
+        persistPartners();
+        renderCharts();
+        renderTable();
+      });
+    });
+  }
+
+  function bindEvents() {
+    const addBtn = document.getElementById('ins-btn-add');
+    const cancelBtn = document.getElementById('ins-btn-cancel');
+    const saveBtn = document.getElementById('ins-btn-save');
+    const formWrap = document.getElementById('ins-form-wrap');
+
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        editingId = null;
+        document.getElementById('ins-form-title').textContent = 'TAMBAH REKANAN ASURANSI';
+        document.getElementById('ins-input-partner').value = '';
+        document.getElementById('ins-input-category').value = 'Collaborated';
+        document.getElementById('ins-input-share').value = '';
+        document.getElementById('ins-input-unit').value = '';
+        document.getElementById('ins-input-note').value = '';
+        formWrap.style.display = 'block';
+      });
+    }
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', () => {
+        editingId = null;
+        formWrap.style.display = 'none';
+      });
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        const partner = document.getElementById('ins-input-partner').value.trim();
+        const category = document.getElementById('ins-input-category').value;
+        const sharePct = parseFloat(document.getElementById('ins-input-share').value) || 0;
+        const unitEst = parseInt(document.getElementById('ins-input-unit').value, 10) || 0;
+        const note = document.getElementById('ins-input-note').value.trim();
+
+        if (!partner) {
+          window.alert('Nama asuransi / rekanan wajib diisi.');
+          return;
+        }
+
+        if (editingId) {
+          const item = partnerRows.find((x) => x.id === editingId);
+          if (item) {
+            item.partner = partner;
+            item.category = category;
+            item.sharePct = sharePct;
+            item.unitEst = unitEst;
+            item.note = note || '-';
+          }
+        } else {
+          partnerRows.push({
+            id: `ins-${Date.now()}`,
+            partner,
+            category,
+            sharePct,
+            unitEst,
+            note: note || '-'
+          });
+        }
+
+        editingId = null;
+        formWrap.style.display = 'none';
+        persistPartners();
+        renderCharts();
+        renderTable();
+      });
+    }
+  }
+
+  async function initInsuranceShare() {
+    const container = document.getElementById('sales-insurance-share-section');
+    if (!container || initialized) return;
+    initialized = true;
+
+    loadLocalPartners();
+    container.innerHTML = buildShellHtml();
+    bindEvents();
+    await loadOfficialTbpInsurance();
+    renderKpis();
+    renderCharts();
+    renderTable();
+    fetchServerPartners();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initInsuranceShare);
+  } else {
+    initInsuranceShare();
+  }
+})();

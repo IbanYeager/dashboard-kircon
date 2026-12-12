@@ -102,16 +102,47 @@
 
   const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
   const COMMERCIAL_KEYWORDS = ['hilux', 'hiace', 'dyna', 'travo', 'rangga', 'pickup', 'pick up', 'truck', 'bus', 'commercial'];
+  const QUARTER_MAP = {
+    Q1: { label: 'Q1 2027 (Next Quarter)', months: [0, 1, 2], names: ['Jan', 'Feb', 'Mar'] },
+    Q2: { label: 'Q2 2027', months: [3, 4, 5], names: ['Apr', 'Mei', 'Jun'] },
+    Q3: { label: 'Q3 2027', months: [6, 7, 8], names: ['Jul', 'Agt', 'Sep'] },
+    Q4: { label: 'Q4 2027', months: [9, 10, 11], names: ['Okt', 'Nov', 'Des'] }
+  };
+  const DEFAULT_QUARTER_STRATEGIES = {
+    Q1: {
+      product: 'Akselerasi volume LCGC (Calya/Agya), Avanza/Veloz, dan Rush serta penyiapan stok awal tahun untuk segmen komersial Hilux/Hiace.',
+      area: 'Dominasi 8 Kecamatan Fokus FOA Kota Bandung melalui canvassing rutin dan pameran mall/public display di awal kuartal.',
+      promo: 'Paket DP ringan awal tahun bersama leasing rekanan (TAF/ACC) + bundling Collaborated Insurance Share >= 35%.'
+    },
+    Q2: {
+      product: 'Optimalisasi momentum Lebaran & pasca-Lebaran pada segmen MPV (Innova Zenix, Avanza, Veloz) serta unit fleet.',
+      area: 'Follow-up database prospek tertunda Q1 dan aktivasi program Trade-In pelanggan servis bengkel.',
+      promo: 'Program spesial mudik/Lebaran, cashback trade-in OLX, dan percepatan approval kredit H+1.'
+    },
+    Q3: {
+      product: 'Dorong penetrasi Hybrid (Zenix HEV, Yaris Cross HEV) dan segmen Commercial (Hilux Rangga, Hiace Commuter/Premio).',
+      area: 'Ekspansi korporasi/B2B di Kabupaten Bandung & Cimahi untuk pengadaan armada operasional.',
+      promo: 'Skema fleet financing khusus perusahaan & event test drive komunitas/keluarga.'
+    },
+    Q4: {
+      product: 'Maksimalkan closing SPK akhir tahun untuk seluruh lini Passenger & Commercial demi mengamankan target 918 RS.',
+      area: 'Penyisiran hot prospect di seluruh 30 kecamatan PMA dan percepatan DO sebelum tutup buku.',
+      promo: 'Promo tutup tahun (Year-End Sale), paket servis TMO gratis, dan pengamanan alokasi unit fast-moving.'
+    }
+  };
 
   let forecastData = null;
   let actionState = {
     takeover: DEFAULT_TAKEOVER.map((x) => ({ ...x })),
     pillars: DEFAULT_PILLARS.map((x) => ({ ...x })),
-    plans: DEFAULT_ACTION_PLANS.map((x) => ({ ...x }))
+    plans: DEFAULT_ACTION_PLANS.map((x) => ({ ...x })),
+    quarterStrategies: JSON.parse(JSON.stringify(DEFAULT_QUARTER_STRATEGIES))
   };
 
   let monthlyChart = null;
   let segmentChart = null;
+  let quarterTopChart = null;
+  let selectedQuarter = 'Q1';
   let activeCategory = 'ALL';
   let searchQuery = '';
   let editingPlanId = null;
@@ -273,7 +304,10 @@
           actionState = {
             takeover: Array.isArray(parsed.takeover) && parsed.takeover.length ? parsed.takeover : DEFAULT_TAKEOVER.map((x) => ({ ...x })),
             pillars: Array.isArray(parsed.pillars) && parsed.pillars.length ? parsed.pillars : DEFAULT_PILLARS.map((x) => ({ ...x })),
-            plans: parsed.plans
+            plans: parsed.plans,
+            quarterStrategies: parsed.quarterStrategies && typeof parsed.quarterStrategies === 'object'
+              ? parsed.quarterStrategies
+              : JSON.parse(JSON.stringify(DEFAULT_QUARTER_STRATEGIES))
           };
         }
       }
@@ -296,11 +330,15 @@
         if (Array.isArray(serverPlan.plans)) {
           actionState.plans = serverPlan.plans;
         }
+        if (serverPlan.quarterStrategies && typeof serverPlan.quarterStrategies === 'object') {
+          actionState.quarterStrategies = serverPlan.quarterStrategies;
+        }
         try {
           localStorage.setItem(STORAGE_ACTION_KEY, JSON.stringify(actionState));
         } catch (_) {}
         renderTakeoverAndPillars();
         renderActionPlanTable();
+        renderNextQuarterSection();
       }
     } catch (_) {}
   }
@@ -410,6 +448,45 @@
             <div class="h-64">
               <canvas id="chart-forecast-segment"></canvas>
             </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4" id="fa-next-quarter-card">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-blue-50 text-blue-700 border border-blue-200">Business Strategy</span>
+                <h3 class="text-base font-bold text-slate-800">Forecast Market Next Quarter</h3>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Proyeksi volume kuartal berikutnya, top 5 model prioritas, dan strategi bisnis cabang.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="fa-quarter-select" class="px-3 py-1.5 text-xs font-semibold border border-slate-300 rounded-lg bg-white text-slate-700">
+                <option value="Q1" selected>Q1 2027 (Next Quarter)</option>
+                <option value="Q2">Q2 2027 (Apr–Jun)</option>
+                <option value="Q3">Q3 2027 (Jul–Sep)</option>
+                <option value="Q4">Q4 2027 (Okt–Des)</option>
+              </select>
+              <button type="button" id="fa-btn-edit-qstrat"
+                class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+                Edit Strategi
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="fa-quarter-kpis"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Top 5 Model Prioritas Kuartal</h4>
+                <div id="fa-quarter-months-badges" class="flex items-center gap-1.5"></div>
+              </div>
+              <div class="h-52">
+                <canvas id="chart-forecast-quarter-top"></canvas>
+              </div>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3" id="fa-quarter-strategy-box"></div>
           </div>
         </div>
 
@@ -645,7 +722,117 @@
       }
     }
 
+    renderNextQuarterSection();
     renderForecastTable();
+  }
+
+  function renderNextQuarterSection() {
+    if (!forecastData) return;
+    const qInfo = QUARTER_MAP[selectedQuarter] || QUARTER_MAP.Q1;
+    const models = Array.isArray(forecastData.models) ? forecastData.models : [];
+    const totalFullYear = (forecastData.targets && forecastData.targets.rs) || models.reduce((s, m) => s + m.total, 0) || 1;
+
+    const monthSums = qInfo.months.map((mIdx) =>
+      models.reduce((acc, m) => acc + (Number((m.months || [])[mIdx]) || 0), 0)
+    );
+    const qTotal = monthSums.reduce((a, b) => a + b, 0);
+    const qSharePct = ((qTotal / totalFullYear) * 100).toFixed(1);
+    const avgPerMonth = (qTotal / 3).toFixed(1);
+
+    let qPass = 0;
+    let qComm = 0;
+    const modelTotals = models.map((m) => {
+      const sum = qInfo.months.reduce((acc, mIdx) => acc + (Number((m.months || [])[mIdx]) || 0), 0);
+      if (m.category === 'Commercial') qComm += sum;
+      else qPass += sum;
+      return { model: m.model, segment: m.segment, sum };
+    });
+
+    const kpiWrap = document.getElementById('fa-quarter-kpis');
+    if (kpiWrap) {
+      kpiWrap.innerHTML = `
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5">
+          <p class="text-[11px] font-bold text-indigo-700 uppercase">Forecast ${escapeHtml(qInfo.label)}</p>
+          <p class="text-xl font-extrabold text-indigo-900 mt-0.5">${qTotal} Unit</p>
+          <p class="text-[11px] text-indigo-700 mt-0.5">Target RS Kuartalan</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          <p class="text-[11px] font-bold text-slate-600 uppercase">Porsi Full Year 2027</p>
+          <p class="text-xl font-extrabold text-slate-900 mt-0.5">${qSharePct}%</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Dari total ${totalFullYear} unit</p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+          <p class="text-[11px] font-bold text-emerald-700 uppercase">Passenger / Commercial</p>
+          <p class="text-lg font-extrabold text-emerald-900 mt-0.5">${qPass} / ${qComm}</p>
+          <p class="text-[11px] text-emerald-700 mt-0.5">Komposisi unit kuartal</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+          <p class="text-[11px] font-bold text-amber-700 uppercase">Rata-rata / Bulan</p>
+          <p class="text-xl font-extrabold text-amber-900 mt-0.5">${avgPerMonth} Unit</p>
+          <p class="text-[11px] text-amber-700 mt-0.5">Run-rate ${qInfo.names.join('–')}</p>
+        </div>
+      `;
+    }
+
+    const badgesEl = document.getElementById('fa-quarter-months-badges');
+    if (badgesEl) {
+      badgesEl.innerHTML = qInfo.names.map((name, i) => `
+        <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-white border border-slate-200 text-slate-700">${name}: ${monthSums[i]}</span>
+      `).join('');
+    }
+
+    const top5 = modelTotals.sort((a, b) => b.sum - a.sum).slice(0, 5);
+    if (typeof Chart !== 'undefined') {
+      const qCanvas = document.getElementById('chart-forecast-quarter-top');
+      if (qCanvas) {
+        if (quarterTopChart) quarterTopChart.destroy();
+        quarterTopChart = new Chart(qCanvas, {
+          type: 'bar',
+          data: {
+            labels: top5.map((x) => x.model),
+            datasets: [{
+              label: `Target ${selectedQuarter} (Unit)`,
+              data: top5.map((x) => x.sum),
+              backgroundColor: '#2563eb',
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { beginAtZero: true, grid: { color: '#e2e8f0' } },
+              y: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
+
+    if (!actionState.quarterStrategies) {
+      actionState.quarterStrategies = JSON.parse(JSON.stringify(DEFAULT_QUARTER_STRATEGIES));
+    }
+    const strat = actionState.quarterStrategies[selectedQuarter] || DEFAULT_QUARTER_STRATEGIES[selectedQuarter];
+    const stratBox = document.getElementById('fa-quarter-strategy-box');
+    if (stratBox && strat) {
+      stratBox.innerHTML = `
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Business Strategy — ${escapeHtml(qInfo.label)}</h4>
+        <div class="bg-white border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-bold text-indigo-700 mb-0.5">1. Fokus Produk &amp; Segmen</div>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(strat.product)}</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-bold text-emerald-700 mb-0.5">2. Strategi Area (PMA &amp; 8 Kec. FOA)</div>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(strat.area)}</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-bold text-amber-700 mb-0.5">3. Program Pembiayaan, Asuransi &amp; Promo</div>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(strat.promo)}</p>
+        </div>
+      `;
+    }
   }
 
   function renderForecastTable() {
@@ -807,6 +994,37 @@
     const syncBtn = document.getElementById('fa-btn-sync-sheet');
     if (syncBtn) {
       syncBtn.addEventListener('click', () => loadForecastData(true));
+    }
+
+    const qSelect = document.getElementById('fa-quarter-select');
+    if (qSelect) {
+      qSelect.addEventListener('change', (e) => {
+        selectedQuarter = e.target.value || 'Q1';
+        renderNextQuarterSection();
+      });
+    }
+
+    const editQStratBtn = document.getElementById('fa-btn-edit-qstrat');
+    if (editQStratBtn) {
+      editQStratBtn.addEventListener('click', () => {
+        if (!actionState.quarterStrategies) {
+          actionState.quarterStrategies = JSON.parse(JSON.stringify(DEFAULT_QUARTER_STRATEGIES));
+        }
+        const cur = actionState.quarterStrategies[selectedQuarter] || DEFAULT_QUARTER_STRATEGIES[selectedQuarter];
+        const p1 = window.prompt(`Strategi Produk & Segmen (${selectedQuarter}):`, cur.product);
+        if (p1 === null) return;
+        const p2 = window.prompt(`Strategi Area & FOA (${selectedQuarter}):`, cur.area);
+        if (p2 === null) return;
+        const p3 = window.prompt(`Program Pembiayaan & Promo (${selectedQuarter}):`, cur.promo);
+        if (p3 === null) return;
+        actionState.quarterStrategies[selectedQuarter] = {
+          product: p1.trim() || cur.product,
+          area: p2.trim() || cur.area,
+          promo: p3.trim() || cur.promo
+        };
+        persistActionState();
+        renderNextQuarterSection();
+      });
     }
 
     document.querySelectorAll('.fa-cat-btn').forEach((btn) => {
