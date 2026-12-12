@@ -164,7 +164,12 @@
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              formatter: v => v > 0 ? `${v} ulasan` : ''
+            }
+          },
           scales: { x: { beginAtZero: true } }
         }
       });
@@ -350,7 +355,7 @@
     if (btnCopyScript && !btnCopyScript.dataset.bound) {
       btnCopyScript.dataset.bound = '1';
       btnCopyScript.addEventListener('click', async () => {
-        const snippet = `(async()=>{const pane=document.querySelector('div.m6QErb.DxyBCb.kA9KIf.dS8AEf')||document.querySelector('div[role="main"] div[tabindex="-1"]');if(!pane){alert('Buka tab Ulasan di Google Maps dulu!');return;}let prev=0,same=0;console.log('Mulai auto-scroll ulasan...');for(let i=0;i<150;i++){pane.scrollTop=pane.scrollHeight;await new Promise(r=>setTimeout(r,900));const cur=new Set([...document.querySelectorAll('div[data-review-id]')].map(e=>e.getAttribute('data-review-id'))).size;if(cur===prev){same++;if(same>=4)break;}else{same=0;prev=cur;}if(i%5===0)console.log('Loaded:',cur);}document.querySelectorAll('button.w8nwRe').forEach(b=>b.click());await new Promise(r=>setTimeout(r,300));const seen=new Set();const out=[];document.querySelectorAll('div[data-review-id]').forEach(c=>{const id=c.getAttribute('data-review-id');if(!id||seen.has(id))return;seen.add(id);const a=c.querySelector('.d4r55')?.textContent?.trim()||'';if(!a)return;const r=(c.querySelector('span[role="img"]')?.getAttribute('aria-label')||'5').match(/[1-5]/)?.[0]||5;const d=c.querySelector('.rsqaWe')?.textContent?.trim()||'';const t=c.querySelector('.wiI7pd')?.textContent?.trim()||'';const rep=c.querySelector('.CDe7pd .wiI7pd')?.textContent?.trim()||'';out.push({author:a,rating:Number(r),date:d,text:t,reply:rep});});const b=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='google_reviews.json';l.click();console.log('Selesai! Total unik:',out.length);})();`;
+        const snippet = `(async()=>{const getCards=()=>[...document.querySelectorAll('div[data-review-id]')];const findScroller=()=>{let el=getCards()[0];while(el&&el!==document.body){const st=getComputedStyle(el);if((st.overflowY==='auto'||st.overflowY==='scroll')&&el.scrollHeight>el.clientHeight)return el;el=el.parentElement;}return document.querySelector('div.m6QErb.DxyBCb.kA9KIf.dS8AEf')||document.querySelector('div.m6QErb.DxyBCb');};const pane=findScroller();if(!pane){alert('Buka tab Ulasan di Google Maps dulu!');return;}let prev=0,same=0;console.log('Mulai auto-scroll semua ulasan...');for(let i=0;i<300;i++){const cards=getCards();if(cards.length)cards[cards.length-1].scrollIntoView({block:'end'});pane.scrollTop=pane.scrollHeight;await new Promise(r=>setTimeout(r,1200));const cur=new Set(getCards().map(e=>e.getAttribute('data-review-id'))).size;if(cur===prev){same++;if(same>=10)break;}else{same=0;prev=cur;}if(i%5===0)console.log('Loaded:',cur,'reviews...');}document.querySelectorAll('button.w8nwRe').forEach(b=>b.click());await new Promise(r=>setTimeout(r,400));const seen=new Set();const out=[];getCards().forEach(c=>{const id=c.getAttribute('data-review-id');if(!id||seen.has(id))return;seen.add(id);const a=c.querySelector('.d4r55')?.textContent?.trim()||'';if(!a)return;const r=(c.querySelector('span[role="img"]')?.getAttribute('aria-label')||'5').match(/[1-5]/)?.[0]||5;const d=c.querySelector('.rsqaWe')?.textContent?.trim()||'';const t=c.querySelector('.wiI7pd')?.textContent?.trim()||'';const rep=c.querySelector('.CDe7pd .wiI7pd')?.textContent?.trim()||'';out.push({author:a,rating:Number(r),date:d,text:t,reply:rep});});const b=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='google_reviews.json';l.click();console.log('Selesai! Total unik:',out.length);})();`;
         try {
           await navigator.clipboard.writeText(snippet);
           alert('Script Auto-Scroll semua ulasan sudah disalin!\n\nCara pakai:\n1. Di tab Google Maps Ulasan, tekan F12 -> Console -> Paste & Enter.\n2. Tunggu sebentar, script akan otomatis menggulir ke bawah sampai semua ulasan termuat.\n3. File google_reviews.json otomatis terunduh, lalu klik Impor Google Review di sini.');
