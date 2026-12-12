@@ -56,12 +56,21 @@
       const res = await fetch('data/bengkel_analytics.json?v=' + Date.now());
       rawBengkelData = await res.json();
 
-      // Overlay live/synced data from bengkel/ dashboard if available
+      // Overlay live/synced data from Neon DB, localStorage, or bengkel/data/dashboard_data.json
       let bData = null;
       try {
-        const lsRaw = localStorage.getItem('bengkel_custom_dashboard_data');
-        if (lsRaw) bData = JSON.parse(lsRaw);
+        const dbRes = await fetch('/bengkel/api/snapshot?key=bengkel_dashboard&v=' + Date.now(), { cache: 'no-store' });
+        if (dbRes.ok) {
+          const j = await dbRes.json();
+          if (j && j.monthly_kpis) bData = j;
+        }
       } catch (e) {}
+      if (!bData) {
+        try {
+          const lsRaw = localStorage.getItem('bengkel_custom_dashboard_data');
+          if (lsRaw) bData = JSON.parse(lsRaw);
+        } catch (e) {}
+      }
       if (!bData) {
         try {
           const bRes = await fetch('bengkel/data/dashboard_data.json?v=' + Date.now());

@@ -156,7 +156,36 @@ document.addEventListener('DOMContentLoaded', async () => {
   }, 250);
 });
 
-// Load Data (Fetch static JSON directly for instant CDN loading, fallback to API)
+// Neon DB Snapshot Helpers for Bengkel
+async function fetchBengkelDbSnapshot(key, timeoutMs = 2500) {
+  try {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    const res = await fetch('/bengkel/api/snapshot?key=' + encodeURIComponent(key) + '&v=' + Date.now(), {
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (timer) clearTimeout(timer);
+    if (!res.ok) return null;
+    const json = await res.json();
+    return (json && typeof json === 'object' && !json.error) ? json : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveBengkelDbSnapshot(key, payload) {
+  if (!payload || typeof payload !== 'object') return;
+  try {
+    fetch('/bengkel/api/snapshot?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+// Load Data (Fetch Neon DB snapshot & static JSON in parallel for instant up-to-date loading)
 async function loadDashboardData() {
   const loadingEl = document.getElementById('global-loading');
   const currentHash = window.location.hash.replace('#', '');
@@ -174,20 +203,23 @@ async function loadDashboardData() {
   }, 700);
 
   try {
-    // Always fetch latest authoritative server data first with versioned caching (instant HTTP cache)
+    // Always fetch Neon DB snapshot & static JSON in parallel, pick whichever is newer
     let serverData = null;
     try {
       const cacheBuster = '?v=9.3_oct_verified';
-      let response;
-      try {
-        response = await fetch('data/dashboard_data.json' + cacheBuster);
-        if (!response.ok) throw new Error('Static JSON failed');
-      } catch (e) {
-        response = await fetch('api/data.php' + cacheBuster);
-      }
-      if (response && response.ok) {
-        serverData = await response.json();
-      }
+      const [dbSnap, staticData] = await Promise.all([
+        fetchBengkelDbSnapshot('bengkel_dashboard', 2500),
+        (async () => {
+          try {
+            let r = await fetch('data/dashboard_data.json' + cacheBuster);
+            if (!r.ok) r = await fetch('api/data.php' + cacheBuster);
+            return (r && r.ok) ? await r.json() : null;
+          } catch (_) { return null; }
+        })()
+      ]);
+      const dbTime = dbSnap?.meta?.generated_at ? new Date(dbSnap.meta.generated_at).getTime() : 0;
+      const stTime = staticData?.meta?.generated_at ? new Date(staticData.meta.generated_at).getTime() : 0;
+      serverData = (dbSnap && dbSnap.monthly_kpis && dbTime >= stTime) ? dbSnap : (staticData || dbSnap);
     } catch (err) {
       console.warn('Could not fetch server data:', err);
     }
@@ -5435,6 +5467,7 @@ window.selectAreaFilter = function (areaKey) {
 
             totalAttacklistRows = parsed.total_rows;
             localStorage.setItem('bengkel_custom_funnelling_data', JSON.stringify(funnellingData));
+            saveBengkelDbSnapshot('bengkel_funnelling', funnellingData);
             attacklistSynced = true;
           }
         }
@@ -5638,6 +5671,7 @@ window.selectAreaFilter = function (areaKey) {
                 console.warn('localStorage quota fallback:', e2);
               }
             }
+            saveBengkelDbSnapshot('bengkel_dashboard', { ...dashboardData, sample_pkb: (dashboardData.sample_pkb || []).slice(0, 100) });
             pkbSynced = true;
           }
         }
@@ -5661,6 +5695,7 @@ window.selectAreaFilter = function (areaKey) {
               bookingData.meta.updated_at = new Date().toISOString();
               bookingData.meta.note = `Data tersinkronkan live dari Google Sheets (GID: ${BOOKING_GSHEET_CONFIG.gid})`;
               localStorage.setItem('bengkel_custom_booking_data', JSON.stringify(bookingData));
+              saveBengkelDbSnapshot('bengkel_booking', bookingData);
               bookingSheetSynced = true;
             }
           }
@@ -7746,10 +7781,13 @@ window.selectAreaFilter = function (areaKey) {
   async function loadFunnellingData() {
     let serverFn = null;
     try {
-      const res = await fetch('data/funnelling_data.json?v=' + Date.now(), { cache: 'no-store' });
-      if (res.ok) {
-        serverFn = await res.json();
-      }
+      const [dbFn, stFn] = await Promise.all([
+        fetchBengkelDbSnapshot('bengkel_funnelling', 2500),
+        fetch('data/funnelling_data.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+      ]);
+      const dbTime = dbFn?.updated_at ? new Date(dbFn.updated_at).getTime() : 0;
+      const stTime = stFn?.updated_at ? new Date(stFn.updated_at).getTime() : 0;
+      serverFn = (dbFn && dbFn.monthly_summary && dbTime >= stTime) ? dbFn : (stFn || dbFn);
     } catch (err) {
       console.warn('Could not load server funnelling_data.json:', err);
     }
@@ -9846,12 +9884,15 @@ window.selectAreaFilter = function (areaKey) {
   }
 
   async function loadBookingData() {
-    // 1. Load from local custom cache if available
+    // 1. Load from Neon DB snapshot & static JSON in parallel
     try {
-      const localResp = await fetch('data/booking_data.json?v=' + Date.now(), { cache: 'no-store' });
-      if (localResp.ok) {
-        bookingData = await localResp.json();
-      }
+      const [dbBk, stBk] = await Promise.all([
+        fetchBengkelDbSnapshot('bengkel_booking', 2500),
+        fetch('data/booking_data.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+      ]);
+      const dbTime = dbBk?.meta?.updated_at ? new Date(dbBk.meta.updated_at).getTime() : 0;
+      const stTime = stBk?.meta?.updated_at ? new Date(stBk.meta.updated_at).getTime() : 0;
+      bookingData = (dbBk && dbBk.channels && dbTime >= stTime) ? dbBk : (stBk || dbBk);
     } catch (err) {
       console.warn('Could not load server booking_data.json, trying local cache:', err);
     }
