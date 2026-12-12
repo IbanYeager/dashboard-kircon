@@ -8057,54 +8057,70 @@
           });
       };
 
-      // 1. Synchronize all modules & sheets from the master Google Spreadsheet in parallel
-      await Promise.all([
-        safeExec(() => loadDealerSalesData(true), 'Sales'),
-        safeExec(() => loadTargetModelData(true), 'TargetModel'),
-        safeExec(() => loadSPMData(true), 'SPM'),
-        safeExec(() => loadOneAccountData(true), 'OneAccount'),
-        safeExec(() => loadFokusModelData(true), 'FokusModel'),
-        safeExec(() => loadTcoData(true), 'TCO'),
-        safeExec(() => (window.OlxTradeIn && typeof window.OlxTradeIn.sync === 'function' ? window.OlxTradeIn.sync() : null), 'OLX'),
-        safeExec(() => (window.ProspectModule && typeof window.ProspectModule.init === 'function' ? window.ProspectModule.init() : null), 'Prospect'),
-        safeExec(() => (window.DatabaseFU && typeof window.DatabaseFU.sync === 'function' ? window.DatabaseFU.sync() : (window.DatabaseFU && typeof window.DatabaseFU.renderDatabaseTab === 'function' ? window.DatabaseFU.renderDatabaseTab() : null)), 'DatabaseFU'),
-        safeExec(() => (typeof window.initSummaryFOA === 'function' ? window.initSummaryFOA() : null), 'FOA'),
-        safeExec(() => (typeof window.initMarketShare === 'function' ? window.initMarketShare() : null), 'MarketShare'),
-        safeExec(() => (window.PolregMap && typeof window.PolregMap.init === 'function' ? window.PolregMap.init() : null), 'PolregMap'),
-        safeExec(() => (typeof window.initCrDashboard === 'function' ? window.initCrDashboard() : null), 'CR'),
-        safeExec(() => (window.TbpKontes && typeof window.TbpKontes.sync === 'function' ? window.TbpKontes.sync() : null), 'TbpKontes'),
-        safeExec(() => (typeof window.initArFinanceModule === 'function' ? window.initArFinanceModule(true) : null), 'FinanceAR'),
-        safeExec(() => (window.BengkelService && typeof window.BengkelService.sync === 'function' ? window.BengkelService.sync() : null), 'BengkelAftersales'),
-        safeExec(() => (window.DistrictsMonthlyChart && typeof window.DistrictsMonthlyChart.sync === 'function' ? window.DistrictsMonthlyChart.sync() : null), 'DistrictsMonthly'),
-        safeExec(() => (window.TiktokModule && typeof window.TiktokModule.sync === 'function' ? window.TiktokModule.sync() : null), 'LiveTikTok')
-      ]);
+      const prevTxSig = `${allTransactions.length}:${allTransactions.reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0)}`;
 
-      // 2. Re-apply global filters and re-render core dashboard views
-      applyFilters();
-      renderAll();
+      // 1. Synchronize modules: full 18-module live sync on manual button click, lightweight Neon DB check in background
+      if (manualTrigger) {
+        await Promise.all([
+          safeExec(() => loadDealerSalesData(true), 'Sales'),
+          safeExec(() => loadTargetModelData(true), 'TargetModel'),
+          safeExec(() => loadSPMData(true), 'SPM'),
+          safeExec(() => loadOneAccountData(true), 'OneAccount'),
+          safeExec(() => loadFokusModelData(true), 'FokusModel'),
+          safeExec(() => loadTcoData(true), 'TCO'),
+          safeExec(() => (window.OlxTradeIn && typeof window.OlxTradeIn.sync === 'function' ? window.OlxTradeIn.sync() : null), 'OLX'),
+          safeExec(() => (window.ProspectModule && typeof window.ProspectModule.init === 'function' ? window.ProspectModule.init() : null), 'Prospect'),
+          safeExec(() => (window.DatabaseFU && typeof window.DatabaseFU.sync === 'function' ? window.DatabaseFU.sync() : (window.DatabaseFU && typeof window.DatabaseFU.renderDatabaseTab === 'function' ? window.DatabaseFU.renderDatabaseTab() : null)), 'DatabaseFU'),
+          safeExec(() => (typeof window.initSummaryFOA === 'function' ? window.initSummaryFOA() : null), 'FOA'),
+          safeExec(() => (typeof window.initMarketShare === 'function' ? window.initMarketShare() : null), 'MarketShare'),
+          safeExec(() => (window.PolregMap && typeof window.PolregMap.init === 'function' ? window.PolregMap.init() : null), 'PolregMap'),
+          safeExec(() => (typeof window.initCrDashboard === 'function' ? window.initCrDashboard() : null), 'CR'),
+          safeExec(() => (window.TbpKontes && typeof window.TbpKontes.sync === 'function' ? window.TbpKontes.sync() : null), 'TbpKontes'),
+          safeExec(() => (typeof window.initArFinanceModule === 'function' ? window.initArFinanceModule(true) : null), 'FinanceAR'),
+          safeExec(() => (window.BengkelService && typeof window.BengkelService.sync === 'function' ? window.BengkelService.sync() : null), 'BengkelAftersales'),
+          safeExec(() => (window.DistrictsMonthlyChart && typeof window.DistrictsMonthlyChart.sync === 'function' ? window.DistrictsMonthlyChart.sync() : null), 'DistrictsMonthly'),
+          safeExec(() => (window.TiktokModule && typeof window.TiktokModule.sync === 'function' ? window.TiktokModule.sync() : null), 'LiveTikTok')
+        ]);
+      } else {
+        await Promise.all([
+          safeExec(() => loadDealerSalesData(false), 'Sales'),
+          safeExec(() => loadTargetModelData(false), 'TargetModel'),
+          safeExec(() => loadSPMData(false), 'SPM')
+        ]);
+      }
 
-      // 3. Re-render active sub-views based on current pane
-      if (typeof renderSPMTable === 'function') renderSPMTable(true);
-      if (typeof renderTcoTab === 'function') renderTcoTab();
-      if (typeof renderOneAccountTab === 'function') renderOneAccountTab();
-      if (window.OlxTradeIn && typeof window.OlxTradeIn.renderTab === 'function') {
-        const paneOlx = document.getElementById('pane-olx');
-        if (paneOlx && paneOlx.classList.contains('active')) window.OlxTradeIn.renderTab();
+      const nextTxSig = `${allTransactions.length}:${allTransactions.reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0)}`;
+
+      // 2. Re-apply global filters and re-render ONLY if manual sync or data actually changed (prevents idle chart re-animation)
+      if (manualTrigger || nextTxSig !== prevTxSig) {
+        applyFilters();
+        renderAll();
       }
-      if (window.ProspectModule && typeof window.ProspectModule.render === 'function') {
-        const paneProspect = document.getElementById('pane-prospect');
-        if (paneProspect && paneProspect.classList.contains('active')) window.ProspectModule.render();
-      }
-      if (typeof window.initCrDashboard === 'function') {
-        const paneCr = document.getElementById('pane-cr');
-        if (paneCr && paneCr.classList.contains('active')) window.initCrDashboard();
-      }
-      if (window.TbpKontes && typeof window.TbpKontes.render === 'function') {
-        window.TbpKontes.render();
-      }
-      if (typeof window.initArFinanceModule === 'function') {
-        const paneFin = document.getElementById('pane-finance');
-        if (paneFin && paneFin.classList.contains('active')) window.initArFinanceModule(true);
+
+      // 3. Re-render active sub-views only on manual trigger or data change
+      if (manualTrigger || nextTxSig !== prevTxSig) {
+        if (typeof renderSPMTable === 'function') renderSPMTable(true);
+        if (typeof renderTcoTab === 'function') renderTcoTab();
+        if (typeof renderOneAccountTab === 'function') renderOneAccountTab();
+        if (window.OlxTradeIn && typeof window.OlxTradeIn.renderTab === 'function') {
+          const paneOlx = document.getElementById('pane-olx');
+          if (paneOlx && paneOlx.classList.contains('active')) window.OlxTradeIn.renderTab();
+        }
+        if (window.ProspectModule && typeof window.ProspectModule.render === 'function') {
+          const paneProspect = document.getElementById('pane-prospect');
+          if (paneProspect && paneProspect.classList.contains('active')) window.ProspectModule.render();
+        }
+        if (typeof window.initCrDashboard === 'function') {
+          const paneCr = document.getElementById('pane-cr');
+          if (paneCr && paneCr.classList.contains('active')) window.initCrDashboard();
+        }
+        if (window.TbpKontes && typeof window.TbpKontes.render === 'function') {
+          window.TbpKontes.render();
+        }
+        if (typeof window.initArFinanceModule === 'function') {
+          const paneFin = document.getElementById('pane-finance');
+          if (paneFin && paneFin.classList.contains('active')) window.initArFinanceModule(true);
+        }
       }
 
       const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
