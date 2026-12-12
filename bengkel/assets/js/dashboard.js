@@ -148,6 +148,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   loadSbiData().catch(e => console.warn('Preload SBI error:', e));
   loadTcareData().catch(e => console.warn('Preload T-Care error:', e));
   loadAoData().catch(e => console.warn('Preload AO error:', e));
+  // Auto-sync live Google Sheets in background on every page load/refresh so data never reverts to stale static JSON
+  setTimeout(() => {
+    if (typeof window.syncBengkelFromGoogleSheets === 'function') {
+      window.syncBengkelFromGoogleSheets({ silent: true, isManual: false });
+    }
+  }, 250);
 });
 
 // Load Data (Fetch static JSON directly for instant CDN loading, fallback to API)
@@ -234,8 +240,9 @@ async function loadDashboardData() {
         const hasNovBreakdownCached = parsed?.breakdown?.some(b => String(b.year) === '2026' && b.month_name === 'November');
         const isNovMissing = hasNovBreakdownServer && !hasNovBreakdownCached;
 
-        // If corrupted, stale July, stale October, missing modules, missing Oct/Nov, stale tires, or server data is strictly newer and has more records, discard stale cache
-        if (isCorrupt || isJulyStale || isOctStale || isMissingModules || isOctMissing || isNovMissing || isTireStale || (serverData && serverRecords > customRecords && (serverTime > customTime + 60000))) {
+        // If corrupted, or if server data is strictly newer (not superseded by live Google Sheets sync), discard stale cache
+        const isLiveNewer = customTime > serverTime;
+        if (isCorrupt || (!isLiveNewer && (isJulyStale || isOctStale || isMissingModules || isOctMissing || isNovMissing || isTireStale || (serverData && serverRecords > customRecords && (serverTime > customTime + 60000))))) {
           console.log('Using authoritative server data. Clearing outdated localStorage cache.');
           localStorage.removeItem('bengkel_custom_dashboard_data');
         } else if (parsed && parsed.monthly_kpis && typeof parsed.monthly_kpis === 'object' && Object.keys(parsed.monthly_kpis).length > 0) {
@@ -5618,7 +5625,19 @@ window.selectAreaFilter = function (areaKey) {
               dashboardData.meta.generated_at = new Date().toISOString();
             }
 
-            localStorage.setItem('bengkel_custom_dashboard_data', JSON.stringify(dashboardData));
+            try {
+              localStorage.setItem('bengkel_custom_dashboard_data', JSON.stringify(dashboardData));
+            } catch (quotaErr) {
+              // Free space from large secondary caches if 5MB localStorage quota is exceeded, then retry
+              try {
+                localStorage.removeItem('bengkel_custom_sbi_data');
+                localStorage.removeItem('bengkel_custom_tcare_data');
+                const slimCache = { ...dashboardData, sample_pkb: (dashboardData.sample_pkb || []).slice(0, 100) };
+                localStorage.setItem('bengkel_custom_dashboard_data', JSON.stringify(slimCache));
+              } catch (e2) {
+                console.warn('localStorage quota fallback:', e2);
+              }
+            }
             pkbSynced = true;
           }
         }
@@ -5798,6 +5817,7 @@ window.selectAreaFilter = function (areaKey) {
       if (labelModal) labelModal.textContent = 'Sinkronkan Sekarang dari Google Sheets';
     }
   }
+  window.syncBengkelFromGoogleSheets = syncFromGoogleSheets;
 
   function showStatus(el, type, msg) {
     if (!el) return;
