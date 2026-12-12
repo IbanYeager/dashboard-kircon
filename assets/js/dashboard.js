@@ -7455,7 +7455,7 @@
         const net2026Payload = (payload.transactions || [])
           .filter(t => String(t.year) === '2026')
           .reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0);
-        if (payload.transactions && Array.isArray(payload.transactions) && (net2026Payload >= 868 || forceRefresh)) {
+        if (payload.transactions && Array.isArray(payload.transactions) && net2026Payload >= 868) {
           allTransactions = payload.transactions;
           filteredTransactions = [...allTransactions];
           window.dealerSyncMeta = payload.meta;
