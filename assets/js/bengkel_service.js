@@ -48,13 +48,57 @@
   }
 
   /**
-   * Load bengkel data
+   * Load bengkel data (syncs from bengkel/data/dashboard_data.json & localStorage if newer)
    */
   async function loadBengkelData() {
     if (rawBengkelData) return rawBengkelData;
     try {
       const res = await fetch('data/bengkel_analytics.json?v=' + Date.now());
       rawBengkelData = await res.json();
+
+      // Overlay live/synced data from bengkel/ dashboard if available
+      let bData = null;
+      try {
+        const lsRaw = localStorage.getItem('bengkel_custom_dashboard_data');
+        if (lsRaw) bData = JSON.parse(lsRaw);
+      } catch (e) {}
+      if (!bData) {
+        try {
+          const bRes = await fetch('bengkel/data/dashboard_data.json?v=' + Date.now());
+          if (bRes.ok) bData = await bRes.json();
+        } catch (e) {}
+      }
+
+      if (bData && bData.monthly_kpis && bData.monthly_kpis['2026']) {
+        const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+        const mk26 = bData.monthly_kpis['2026'];
+        const rows = bData.ws_matrix_kabeng?.rows || [];
+        const findRow = (no, kpiSub) => rows.find(r => String(r.no) === String(no) || String(r.kpi || '').toLowerCase().includes(kpiSub));
+        const ueRow = findRow('1', 'unit entry');
+        const cpusRow = findRow('2', 'cpus');
+        const sbeRow = findRow('5', 'unit sbe');
+        const tcareRow = findRow('6', 't-care');
+        const revRow = findRow('12', 'revenue total');
+
+        if (rows.length > 0) rawBengkelData.ws_matrix_rows = rows;
+        rawBengkelData.monthly_trend = MONTHS_EN.map((mEn, idx) => {
+          const mData = mk26[mEn] || {};
+          return {
+            month: mEn.slice(0, 3),
+            month_id: MONTHS_ID[idx],
+            ue: Number(mData.ue_total ?? ueRow?.months?.[idx] ?? 0) || 0,
+            cpus: Number(mData.cpus ?? cpusRow?.months?.[idx] ?? 0) || 0,
+            revenue: Number(mData.total_revenue ?? 0) || 0
+          };
+        });
+        if (ueRow?.total) rawBengkelData.kpi.total_ue = ueRow.total;
+        if (cpusRow?.total) rawBengkelData.kpi.total_cpus = cpusRow.total;
+        if (sbeRow?.total) rawBengkelData.kpi.total_sbe = sbeRow.total;
+        if (tcareRow?.total) rawBengkelData.kpi.total_tcare = tcareRow.total;
+        if (revRow?.total) rawBengkelData.kpi.total_revenue = revRow.total < 1e9 ? Math.round(revRow.total * 1000) : Math.round(revRow.total);
+      }
+
       return rawBengkelData;
     } catch (err) {
       console.error('Gagal memuat data/bengkel_analytics.json:', err);
@@ -107,7 +151,15 @@
       }
       trendEl.innerHTML = '';
 
-      const trendData = rawBengkelData.monthly_trend || [];
+      const ALL_B_12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+      const rawTrend = rawBengkelData.monthly_trend || [];
+      const bMap = {};
+      rawTrend.forEach(d => { bMap[String(d.month_id || d.month || '').trim().toLowerCase().slice(0, 3)] = d; });
+      const trendData = ALL_B_12.map(lbl => {
+        const k = lbl.toLowerCase();
+        const alt = k === 'mei' ? 'may' : (k === 'agt' ? 'agu' : (k === 'okt' ? 'oct' : (k === 'des' ? 'dec' : k)));
+        return bMap[k] || bMap[alt] || { month_id: lbl, ue: 0, cpus: 0 };
+      });
       const categories = trendData.map(d => d.month_id || d.month);
       const ueVals = trendData.map(d => d.ue || 0);
       const cpusVals = trendData.map(d => d.cpus || 0);
@@ -210,7 +262,7 @@
                   fontSize: '11px',
                   fontWeight: 600,
                   color: '#64748b',
-                  formatter: () => 'Rp 11,59 M'
+                  formatter: () => 'Rp ' + ((rawBengkelData?.kpi?.total_revenue || 0) / 1e9).toFixed(2).replace('.', ',') + ' M'
                 }
               }
             }
@@ -341,14 +393,8 @@
     }
 
     const allMonthHeaders = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
-    let maxMCount = 10;
-    filtered.forEach(r => {
-      if (Array.isArray(r.months)) {
-        if (r.months[11] !== null && r.months[11] !== undefined) maxMCount = 12;
-        else if (maxMCount < 11 && r.months[10] !== null && r.months[10] !== undefined) maxMCount = 11;
-      }
-    });
-    const monthHeaders = allMonthHeaders.slice(0, maxMCount);
+    const maxMCount = 12;
+    const monthHeaders = allMonthHeaders;
 
     tbody.innerHTML = filtered.map(r => {
       const isPercent = r.satuan === '%';
