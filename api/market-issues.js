@@ -130,6 +130,12 @@ module.exports = async (req, res) => {
         res.statusCode = 200;
         return res.end(JSON.stringify({ success: ok, data: store.__chart_issues__, persistedDb: hasDatabase() }));
       }
+      if (action === 'action_plan_save') {
+        store.__action_plan__ = body.actionPlan && typeof body.actionPlan === 'object' ? body.actionPlan : {};
+        const ok = await persistStore(store);
+        res.statusCode = 200;
+        return res.end(JSON.stringify({ success: ok, data: store.__action_plan__, persistedDb: hasDatabase() }));
+      }
 
       // action === 'save'
       const kind = body.kind === 'quarterly' ? 'quarterly' : 'monthly';

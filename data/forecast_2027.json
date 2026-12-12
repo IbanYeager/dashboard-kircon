@@ -1,0 +1,449 @@
+{
+  "meta": {
+    "title": "GAS POL 2027 — Forecast & Target Cabang Kiara Condong",
+    "sheet_id": "1KmIWrwwD8CNxwlC_R96web3zcdZPvwCsna6lBM7BOqc",
+    "gid": "0",
+    "updated_at": "2026-12-12T07:06:27.323Z"
+  },
+  "targets": {
+    "rs": 918,
+    "pma": 826,
+    "foa": 579
+  },
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "Mei",
+    "Jun",
+    "Jul",
+    "Agt",
+    "Sep",
+    "Okt",
+    "Nov",
+    "Des"
+  ],
+  "models": [
+    {
+      "segment": "MPV Low",
+      "model": "Avanza New",
+      "category": "Passenger",
+      "months": [
+        12,
+        12,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        12,
+        12,
+        14
+      ],
+      "total": 139
+    },
+    {
+      "segment": "MPV Low",
+      "model": "Veloz Hybrid",
+      "category": "Passenger",
+      "months": [
+        8,
+        9,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        9,
+        8
+      ],
+      "total": 97
+    },
+    {
+      "segment": "MPV Medium",
+      "model": "Innova Lao",
+      "category": "Passenger",
+      "months": [
+        8,
+        8,
+        7,
+        7,
+        7,
+        7,
+        7,
+        8,
+        7,
+        8,
+        8,
+        11
+      ],
+      "total": 93
+    },
+    {
+      "segment": "MPV Medium",
+      "model": "Innova Zenix",
+      "category": "Passenger",
+      "months": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "total": 16
+    },
+    {
+      "segment": "MPV Medium",
+      "model": "Innova Zenix Hybrid",
+      "category": "Passenger",
+      "months": [
+        10,
+        11,
+        9,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        11,
+        9
+      ],
+      "total": 120
+    },
+    {
+      "segment": "MPV Entry",
+      "model": "Calya",
+      "category": "Passenger",
+      "months": [
+        14,
+        15,
+        13,
+        13,
+        13,
+        13,
+        13,
+        14,
+        13,
+        14,
+        15,
+        17
+      ],
+      "total": 167
+    },
+    {
+      "segment": "MPV Luxury",
+      "model": "Alphard Gas New",
+      "category": "Passenger",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "segment": "MPV Luxury",
+      "model": "Alphard Hybrid",
+      "category": "Passenger",
+      "months": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 8
+    },
+    {
+      "segment": "Hatchback Entry",
+      "model": "Agya",
+      "category": "Passenger",
+      "months": [
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        6
+      ],
+      "total": 52
+    },
+    {
+      "segment": "SUV Low",
+      "model": "Raize",
+      "category": "Passenger",
+      "months": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        6
+      ],
+      "total": 39
+    },
+    {
+      "segment": "SUV Medium 7 Seater",
+      "model": "Rush",
+      "category": "Passenger",
+      "months": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2
+      ],
+      "total": 46
+    },
+    {
+      "segment": "SUV Medium 5 Seater",
+      "model": "Yaris Cross Gasoline",
+      "category": "Passenger",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 1
+    },
+    {
+      "segment": "SUV Medium 5 Seater",
+      "model": "Yaris Cross Hybrid",
+      "category": "Passenger",
+      "months": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "total": 16
+    },
+    {
+      "segment": "SUV High",
+      "model": "Fortuner 4x2",
+      "category": "Passenger",
+      "months": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "total": 23
+    },
+    {
+      "segment": "Passenger Car",
+      "model": "Others",
+      "category": "Passenger",
+      "months": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        4
+      ],
+      "total": 17
+    },
+    {
+      "segment": "Minibus Medium",
+      "model": "Hiace",
+      "category": "Commercial",
+      "months": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "total": 20
+    },
+    {
+      "segment": "Minibus Medium",
+      "model": "Hiace Premio",
+      "category": "Commercial",
+      "months": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "total": 21
+    },
+    {
+      "segment": "PU 4x4 D-Cab",
+      "model": "Hilux D-Cab",
+      "category": "Commercial",
+      "months": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "total": 18
+    },
+    {
+      "segment": "PU 4x4 S-Cab",
+      "model": "Hilux S-Cab 4x4",
+      "category": "Commercial",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "segment": "PU 4x2 Medium",
+      "model": "Hilux Rangga",
+      "category": "Commercial",
+      "months": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "total": 25
+    },
+    {
+      "segment": "Commercial Car",
+      "model": "Others",
+      "category": "Commercial",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    }
+  ]
+}
