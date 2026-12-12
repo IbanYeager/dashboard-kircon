@@ -531,10 +531,10 @@
       const datasets = [
         { label: 'User mTOYOTA (Unit)', data: cx.map(c => c.mToyotaUsers), backgroundColor: 'rgba(37, 99, 235, 0.8)', borderRadius: 4, yAxisID: 'y' },
         { label: 'Aktivasi T-Intouch (Unit)', data: cx.map(c => c.tIntouchUsers), backgroundColor: 'rgba(139, 92, 246, 0.85)', borderRadius: 4, yAxisID: 'y' },
-        { label: 'Penetrasi mTOYOTA (%)', data: cx.map(c => c.mToyotaPct), type: 'line', borderColor: '#16a34a', backgroundColor: '#16a34a', tension: 0.3, borderWidth: 2.5, yAxisID: 'y1' }
+        { label: 'Penetrasi mTOYOTA (%)', data: cx.map(c => c.mToyotaPct), type: 'line', borderColor: '#16a34a', backgroundColor: '#16a34a', tension: 0.3, spanGaps: true, borderWidth: 2.5, yAxisID: 'y1' }
       ];
       if (!isCrOnly) {
-        datasets.push({ label: 'Target Penetrasi (%)', data: cx.map(c => c.targetPct), type: 'line', borderColor: '#dc2626', borderDash: [5, 4], pointRadius: 0, borderWidth: 1.5, yAxisID: 'y1' });
+        datasets.push({ label: 'Target Penetrasi (%)', data: cx.map(c => c.targetPct), type: 'line', borderColor: '#dc2626', borderDash: [5, 4], pointRadius: 0, spanGaps: true, borderWidth: 1.5, yAxisID: 'y1' });
       }
       charts[canvasId] = new Chart(ctxCx, {
         type: 'bar',

@@ -210,6 +210,7 @@
               backgroundColor: '#f59e0b',
               borderWidth: 2.5,
               tension: 0.25,
+              spanGaps: true,
               pointRadius: 4,
               yAxisID: 'y1'
             }

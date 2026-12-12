@@ -92,7 +92,8 @@
             fill: true,
             pointRadius: 5,
             pointBackgroundColor: '#7c3aed',
-            tension: 0.3
+            tension: 0.3,
+            spanGaps: true
           },
           {
             label: 'Rekomendasi (%)',
@@ -102,7 +103,8 @@
             borderWidth: 2.2,
             borderDash: [5, 4],
             pointRadius: 4,
-            pointBackgroundColor: '#059669'
+            pointBackgroundColor: '#059669',
+            spanGaps: true
           }
         ]
       },
