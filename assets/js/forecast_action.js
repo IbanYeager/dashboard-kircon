@@ -131,12 +131,44 @@
     }
   };
 
+  const DEFAULT_STAR_SUMMARY = {
+    situation: 'Pasca takeover cabang, pencapaian Ratio Sales in FOA 2025 masih 53% (vs target 55%), namun di YTM 2026 meningkat signifikan menjadi 71% (vs target 64%) dengan RS 868 unit YTD.',
+    task: 'Menjaga konsistensi penguasaan 8 kecamatan fokus FOA, mengakselerasi target GAS POL 2027 (918 RS), serta mempertahankan NPS 100% dan T-Care retention.',
+    action: 'Penerapan 4 pilar Sales Force System, kontrol ketat SPM 5-harian, kolaborasi leasing & Collaborated Insurance Share (33.5%), serta PDCA mingguan bersama Kepala Bengkel.',
+    result: 'Mayoritas KPI Priority Sales & Aftersales berstatus Capai Target (O), Collaborated Insurance Share +13.5% di atas target, dan Google Review mencapai 4.9★ (894 ulasan).'
+  };
+
+  const DEFAULT_PDCA_LOGS = [
+    {
+      id: 'pdca-1',
+      date: '2026-12-12',
+      dept: 'Sales',
+      finding: 'Konversi prospek ke SPK Firm pada siklus 6–10 Desember di segmen Commercial masih perlu percepatan.',
+      rootCause: 'Follow-up penawaran fleet & proses approval kredit beberapa konsumen corporate membutuhkan kelengkapan dokumen tambahan.',
+      action: 'Daily morning briefing SPV fokus hot prospect commercial + pendampingan langsung tim leasing ke konsumen corporate.',
+      pic: 'SPV Ryan, Alvin, Riva',
+      status: 'In Progress'
+    },
+    {
+      id: 'pdca-2',
+      date: '2026-12-11',
+      dept: 'After Sales',
+      finding: 'Menjaga rasio PSDN >= 100% dan PM Rate T-Care Non-LCGC tetap di atas target kuartal.',
+      rootCause: 'Sebagian pelanggan servis berkala ke-4/ke-5 belum melakukan booking melalui mToyota.',
+      action: 'Reminder H-7 oleh CRO & Service Advisor + aktivasi mToyota Corner saat pelanggan menunggu di bengkel.',
+      pic: 'Kepala Bengkel & CRO',
+      status: 'On Track'
+    }
+  ];
+
   let forecastData = null;
   let actionState = {
     takeover: DEFAULT_TAKEOVER.map((x) => ({ ...x })),
     pillars: DEFAULT_PILLARS.map((x) => ({ ...x })),
     plans: DEFAULT_ACTION_PLANS.map((x) => ({ ...x })),
-    quarterStrategies: JSON.parse(JSON.stringify(DEFAULT_QUARTER_STRATEGIES))
+    quarterStrategies: JSON.parse(JSON.stringify(DEFAULT_QUARTER_STRATEGIES)),
+    starSummary: { ...DEFAULT_STAR_SUMMARY },
+    pdcaLogs: DEFAULT_PDCA_LOGS.map((x) => ({ ...x }))
   };
 
   let monthlyChart = null;
@@ -146,6 +178,7 @@
   let activeCategory = 'ALL';
   let searchQuery = '';
   let editingPlanId = null;
+  let editingPdcaId = null;
   let initialized = false;
 
   function escapeHtml(str) {
@@ -333,14 +366,150 @@
         if (serverPlan.quarterStrategies && typeof serverPlan.quarterStrategies === 'object') {
           actionState.quarterStrategies = serverPlan.quarterStrategies;
         }
+        if (serverPlan.starSummary && typeof serverPlan.starSummary === 'object') {
+          actionState.starSummary = serverPlan.starSummary;
+        }
+        if (Array.isArray(serverPlan.pdcaLogs)) {
+          actionState.pdcaLogs = serverPlan.pdcaLogs;
+        }
         try {
           localStorage.setItem(STORAGE_ACTION_KEY, JSON.stringify(actionState));
         } catch (_) {}
         renderTakeoverAndPillars();
         renderActionPlanTable();
         renderNextQuarterSection();
+        renderPdcaTable();
       }
     } catch (_) {}
+  }
+
+  async function renderCrossTakeoverKpis() {
+    const grid = document.getElementById('fa-cross-takeover-grid');
+    if (!grid) return;
+
+    let tbp = null;
+    try {
+      const r = await fetch('/api/tbp-data');
+      if (r.ok) tbp = await r.json();
+    } catch (_) {}
+    if (!tbp) {
+      try {
+        const r2 = await fetch('data/tbp_kontes.json');
+        if (r2.ok) tbp = await r2.json();
+      } catch (_) {}
+    }
+
+    const kpis = (tbp && Array.isArray(tbp.kpiPriority)) ? tbp.kpiPriority : [];
+    const findKpi = (kw, periodPref = '2026') =>
+      kpis.find((k) => String(k.indicator).toLowerCase().includes(kw) && String(k.period).includes(periodPref))
+      || kpis.find((k) => String(k.indicator).toLowerCase().includes(kw));
+
+    const foa = findKpi('ratio sales in foa');
+    const rs = findKpi('rs (outlet');
+    const cpus = findKpi('cpus');
+    const tcare = findKpi('pm rate t-care');
+    const npsSales = findKpi('nps sales');
+
+    const cards = [
+      {
+        label: 'M/S & Ratio FOA/PMA',
+        val: foa ? `${foa.actual}` : '71%',
+        sub: foa ? `Target ${foa.target} (${foa.gap})` : 'Target 64% (+7%)',
+        tone: 'blue'
+      },
+      {
+        label: 'RS vs Target (Sales)',
+        val: rs ? `${rs.actual} Unit` : '650 Unit',
+        sub: rs ? `Target ${rs.target} (${rs.gap})` : 'YTD 868 Unit',
+        tone: 'indigo'
+      },
+      {
+        label: 'CPUS vs Target (Bengkel)',
+        val: cpus ? `${cpus.actual}` : 'Sesuai TBP',
+        sub: cpus ? `Target ${cpus.target} (${cpus.gap})` : 'After Sales',
+        tone: 'emerald'
+      },
+      {
+        label: 'T-Care vs Target',
+        val: tcare ? `${tcare.actual}` : 'On Target',
+        sub: tcare ? `Target ${tcare.target} (${tcare.gap})` : 'Retention Program',
+        tone: 'amber'
+      },
+      {
+        label: 'NPS & Google Review',
+        val: npsSales ? `${npsSales.actual} | 4.9★` : '100% | 4.9★',
+        sub: 'NPS Promotor & 894 Ulasan',
+        tone: 'emerald'
+      }
+    ];
+
+    const toneMap = {
+      blue: 'background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;',
+      indigo: 'background:#eef2ff;border-color:#c7d2fe;color:#312e81;',
+      emerald: 'background:#ecfdf5;border-color:#a7f3d0;color:#064e3b;',
+      amber: 'background:#fffbeb;border-color:#fde68a;color:#78350f;'
+    };
+
+    grid.innerHTML = cards.map((c) => `
+      <div style="border:1px solid;border-radius:10px;padding:12px;${toneMap[c.tone] || toneMap.blue}">
+        <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;opacity:0.85;">${escapeHtml(c.label)}</div>
+        <div style="font-size:17px;font-weight:800;margin-top:4px;">${escapeHtml(c.val)}</div>
+        <div style="font-size:11px;margin-top:2px;opacity:0.9;">${escapeHtml(c.sub)}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderPdcaTable() {
+    const tbody = document.getElementById('fa-pdca-tbody');
+    if (!tbody) return;
+    const logs = Array.isArray(actionState.pdcaLogs) ? actionState.pdcaLogs : [];
+    if (!logs.length) {
+      tbody.innerHTML = '<tr><td colspan="8" class="py-6 text-center text-slate-400">Belum ada catatan Daily PDCA.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = logs.map((p) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${escapeHtml(p.date)}</td>
+        <td class="py-2.5 px-3 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(p.dept)}</td>
+        <td class="py-2.5 px-3 text-slate-700">${escapeHtml(p.finding)}</td>
+        <td class="py-2.5 px-3 text-slate-600">${escapeHtml(p.rootCause)}</td>
+        <td class="py-2.5 px-3 text-slate-800 font-medium">${escapeHtml(p.action)}</td>
+        <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${escapeHtml(p.pic)}</td>
+        <td class="py-2.5 px-3"><span class="px-2 py-0.5 text-[11px] font-semibold rounded-full border ${statusBadge(p.status)}">${escapeHtml(p.status)}</span></td>
+        <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-2">
+          <button type="button" data-edit-pdca="${escapeHtml(p.id)}" class="text-xs font-semibold text-indigo-600">Edit</button>
+          <button type="button" data-del-pdca="${escapeHtml(p.id)}" class="text-xs font-semibold text-rose-600">Hapus</button>
+        </td>
+      </tr>
+    `).join('');
+
+    tbody.querySelectorAll('[data-edit-pdca]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-edit-pdca');
+        const item = actionState.pdcaLogs.find((x) => x.id === id);
+        if (!item) return;
+        editingPdcaId = id;
+        document.getElementById('fa-pdca-form-title').textContent = 'Edit Catatan Daily PDCA';
+        document.getElementById('fa-pdca-date').value = item.date || '';
+        document.getElementById('fa-pdca-dept').value = item.dept || 'Sales';
+        document.getElementById('fa-pdca-pic').value = item.pic || '';
+        document.getElementById('fa-pdca-status').value = item.status || 'In Progress';
+        document.getElementById('fa-pdca-finding').value = item.finding || '';
+        document.getElementById('fa-pdca-root').value = item.rootCause || '';
+        document.getElementById('fa-pdca-action').value = item.action || '';
+        document.getElementById('fa-pdca-form-wrap').classList.remove('hidden');
+      });
+    });
+
+    tbody.querySelectorAll('[data-del-pdca]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-del-pdca');
+        actionState.pdcaLogs = actionState.pdcaLogs.filter((x) => x.id !== id);
+        persistActionState();
+        renderPdcaTable();
+      });
+    });
   }
 
   async function persistActionState() {
@@ -523,14 +692,25 @@
         </div>
 
         <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-5">
-          <div>
-            <h3 class="text-base font-bold text-slate-800">Ringkasan Takeover &amp; Progress (2024–2026)</h3>
-            <p class="text-xs text-slate-500">Klik tombol Edit pada kartu untuk memperbarui KPI atau tantangan cabang.</p>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">Ringkasan Takeover, Isu Lintas Departemen &amp; Format S-T-A-R</h3>
+              <p class="text-xs text-slate-500">Konsolidasi KPI Takeover (Sales, Bengkel, CR), Progress 2024–2026, Sales Force System, dan Narasi S-T-A-R.</p>
+            </div>
+            <button type="button" id="fa-btn-edit-star" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+              Edit Narasi S-T-A-R
+            </button>
           </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="fa-cross-takeover-grid"></div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="fa-takeover-grid"></div>
 
           <div class="pt-2 border-t border-slate-200">
-            <h4 class="text-sm font-bold text-slate-800 mb-3">Sales Force System — 4 Pilar Penggerak</h4>
+            <h4 class="text-sm font-bold text-slate-800 mb-3">Narasi Evaluasi Cabang (Format S – T – A – R)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="fa-star-grid"></div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200">
+            <h4 class="text-sm font-bold text-slate-800 mb-3">Sales Force System — 4 Pilar Penggerak (Quick Monitoring, Quick Action)</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="fa-pillars-grid"></div>
           </div>
         </div>
@@ -604,6 +784,84 @@
                 </tr>
               </thead>
               <tbody id="fa-plan-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">Daily PDCA Document &amp; Improvement Point (Sales &amp; After Sales)</h3>
+              <p class="text-xs text-slate-500">Catatan monitoring PDCA harian/mingguan, akar masalah, dan tindakan perbaikan cabang.</p>
+            </div>
+            <button type="button" id="fa-btn-add-pdca"
+              class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
+              + Tambah Daily PDCA
+            </button>
+          </div>
+
+          <div id="fa-pdca-form-wrap" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 id="fa-pdca-form-title" class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Tambah Catatan Daily PDCA</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
+                <input type="date" id="fa-pdca-date" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Departemen</label>
+                <select id="fa-pdca-dept" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+                  <option value="Sales">Sales</option>
+                  <option value="After Sales">After Sales</option>
+                  <option value="CR">Customer Relation (CR)</option>
+                  <option value="Finance">Finance &amp; Admin</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">PIC &amp; Status</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="text" id="fa-pdca-pic" placeholder="PIC" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white" />
+                  <select id="fa-pdca-status" class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+                    <option value="In Progress">In Progress</option>
+                    <option value="On Track">On Track</option>
+                    <option value="Done">Done</option>
+                    <option value="At Risk">At Risk</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Temuan / Issue (Check)</label>
+                <input type="text" id="fa-pdca-finding" placeholder="Kondisi / gap terhadap target..." class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Akar Masalah (Root Cause)</label>
+                <input type="text" id="fa-pdca-root" placeholder="Penyebab utama gap..." class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Tindakan Perbaikan (Act / Improvement)</label>
+                <input type="text" id="fa-pdca-action" placeholder="Langkah perbaikan & countermeasure..." class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white" />
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 mt-3">
+              <button type="button" id="fa-btn-cancel-pdca" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">Batal</button>
+              <button type="button" id="fa-btn-save-pdca" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Simpan PDCA</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="py-2.5 px-3 rounded-tl-lg">Tanggal</th>
+                  <th class="py-2.5 px-3">Dept</th>
+                  <th class="py-2.5 px-3">Temuan (Check)</th>
+                  <th class="py-2.5 px-3">Root Cause</th>
+                  <th class="py-2.5 px-3">Improvement / Countermeasure (Act)</th>
+                  <th class="py-2.5 px-3">PIC</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 px-3 text-right rounded-tr-lg">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="fa-pdca-tbody" class="divide-y divide-slate-200"></tbody>
             </table>
           </div>
         </div>
@@ -929,6 +1187,23 @@
         </div>
       `).join('');
     }
+
+    const starGrid = document.getElementById('fa-star-grid');
+    if (starGrid) {
+      const s = actionState.starSummary || DEFAULT_STAR_SUMMARY;
+      const items = [
+        { key: 'S — Situation', text: s.situation, bg: 'bg-slate-50 border-slate-200 text-slate-800' },
+        { key: 'T — Task', text: s.task, bg: 'bg-blue-50 border-blue-200 text-blue-900' },
+        { key: 'A — Action', text: s.action, bg: 'bg-indigo-50 border-indigo-200 text-indigo-900' },
+        { key: 'R — Result', text: s.result, bg: 'bg-emerald-50 border-emerald-200 text-emerald-900' }
+      ];
+      starGrid.innerHTML = items.map((x) => `
+        <div class="border rounded-xl p-3.5 ${x.bg}">
+          <div class="text-xs font-extrabold uppercase mb-1">${x.key}</div>
+          <p class="text-xs leading-relaxed">${escapeHtml(x.text)}</p>
+        </div>
+      `).join('');
+    }
   }
 
   function statusBadge(status) {
@@ -1115,6 +1390,103 @@
         renderActionPlanTable();
       });
     }
+
+    const editStarBtn = document.getElementById('fa-btn-edit-star');
+    if (editStarBtn) {
+      editStarBtn.addEventListener('click', () => {
+        if (!actionState.starSummary) actionState.starSummary = { ...DEFAULT_STAR_SUMMARY };
+        const s = actionState.starSummary;
+        const vS = window.prompt('S — Situation:', s.situation);
+        if (vS === null) return;
+        const vT = window.prompt('T — Task:', s.task);
+        if (vT === null) return;
+        const vA = window.prompt('A — Action:', s.action);
+        if (vA === null) return;
+        const vR = window.prompt('R — Result:', s.result);
+        if (vR === null) return;
+        actionState.starSummary = {
+          situation: vS.trim() || s.situation,
+          task: vT.trim() || s.task,
+          action: vA.trim() || s.action,
+          result: vR.trim() || s.result
+        };
+        persistActionState();
+        renderTakeoverAndPillars();
+      });
+    }
+
+    const addPdcaBtn = document.getElementById('fa-btn-add-pdca');
+    const cancelPdcaBtn = document.getElementById('fa-btn-cancel-pdca');
+    const savePdcaBtn = document.getElementById('fa-btn-save-pdca');
+    const pdcaFormWrap = document.getElementById('fa-pdca-form-wrap');
+
+    if (addPdcaBtn) {
+      addPdcaBtn.addEventListener('click', () => {
+        editingPdcaId = null;
+        document.getElementById('fa-pdca-form-title').textContent = 'Tambah Catatan Daily PDCA';
+        document.getElementById('fa-pdca-date').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('fa-pdca-dept').value = 'Sales';
+        document.getElementById('fa-pdca-pic').value = '';
+        document.getElementById('fa-pdca-status').value = 'In Progress';
+        document.getElementById('fa-pdca-finding').value = '';
+        document.getElementById('fa-pdca-root').value = '';
+        document.getElementById('fa-pdca-action').value = '';
+        pdcaFormWrap.classList.remove('hidden');
+      });
+    }
+
+    if (cancelPdcaBtn) {
+      cancelPdcaBtn.addEventListener('click', () => {
+        editingPdcaId = null;
+        pdcaFormWrap.classList.add('hidden');
+      });
+    }
+
+    if (savePdcaBtn) {
+      savePdcaBtn.addEventListener('click', () => {
+        const date = document.getElementById('fa-pdca-date').value || new Date().toISOString().slice(0, 10);
+        const dept = document.getElementById('fa-pdca-dept').value;
+        const pic = document.getElementById('fa-pdca-pic').value.trim();
+        const status = document.getElementById('fa-pdca-status').value;
+        const finding = document.getElementById('fa-pdca-finding').value.trim();
+        const rootCause = document.getElementById('fa-pdca-root').value.trim();
+        const action = document.getElementById('fa-pdca-action').value.trim();
+
+        if (!finding || !action) {
+          window.alert('Temuan (Check) dan Tindakan Perbaikan (Act) wajib diisi.');
+          return;
+        }
+        if (!Array.isArray(actionState.pdcaLogs)) actionState.pdcaLogs = [];
+
+        if (editingPdcaId) {
+          const item = actionState.pdcaLogs.find((x) => x.id === editingPdcaId);
+          if (item) {
+            item.date = date;
+            item.dept = dept;
+            item.pic = pic || '-';
+            item.status = status;
+            item.finding = finding;
+            item.rootCause = rootCause || '-';
+            item.action = action;
+          }
+        } else {
+          actionState.pdcaLogs.unshift({
+            id: `pdca-${Date.now()}`,
+            date,
+            dept,
+            pic: pic || '-',
+            status,
+            finding,
+            rootCause: rootCause || '-',
+            action
+          });
+        }
+        editingPdcaId = null;
+        pdcaFormWrap.classList.add('hidden');
+        persistActionState();
+        renderPdcaTable();
+      });
+    }
   }
 
   function injectStyles() {
@@ -1186,6 +1558,7 @@
         #pane-forecast-action .lg\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         #pane-forecast-action .lg\\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         #pane-forecast-action .lg\\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        #pane-forecast-action .lg\\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
         #pane-forecast-action .lg\\:col-span-2 { grid-column: span 2 / span 2; }
       }
       #pane-forecast-action .w-full { width: 100%; }
@@ -1292,8 +1665,10 @@
     loadLocalActionState();
     container.innerHTML = buildShellHtml();
     bindEvents();
+    renderCrossTakeoverKpis();
     renderTakeoverAndPillars();
     renderActionPlanTable();
+    renderPdcaTable();
     loadForecastData(false);
     fetchServerActionState();
   }

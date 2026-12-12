@@ -5883,6 +5883,14 @@
       kpiSurplus.textContent = (curSurplus >= 0 ? '+Rp ' : '-Rp ') + Math.abs(curSurplus / 1e6).toFixed(2) + ' Jt';
     }
 
+    const kpiRevPerUnit = document.getElementById('tco-kpi-rev-per-unit');
+    if (kpiRevPerUnit) {
+      const rsText = (document.getElementById('kpi-total-rs') && document.getElementById('kpi-total-rs').textContent) || '';
+      const rsUnits = parseInt(rsText.replace(/\D/g, ''), 10) || 868;
+      const revPerUnit = rsUnits > 0 ? Math.round(curRev / rsUnits) : 0;
+      kpiRevPerUnit.textContent = 'Rp ' + revPerUnit.toLocaleString('id-ID') + ' / Unit';
+    }
+
     const accSalesEl = document.getElementById('tco-acc-sales');
     if (accSalesEl) accSalesEl.textContent = (curAcc / 1e6).toFixed(2);
 

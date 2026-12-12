@@ -142,6 +142,12 @@ module.exports = async (req, res) => {
         res.statusCode = 200;
         return res.end(JSON.stringify({ success: ok, data: store.__insurance_share__, persistedDb: hasDatabase() }));
       }
+      if (action === 'nps_improvement_save') {
+        store.__nps_improvement__ = body.npsImprovement && typeof body.npsImprovement === 'object' ? body.npsImprovement : {};
+        const ok = await persistStore(store);
+        res.statusCode = 200;
+        return res.end(JSON.stringify({ success: ok, data: store.__nps_improvement__, persistedDb: hasDatabase() }));
+      }
 
       // action === 'save'
       const kind = body.kind === 'quarterly' ? 'quarterly' : 'monthly';
