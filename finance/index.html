@@ -711,27 +711,27 @@
         </div>
       </div>
 
-      <!-- Showroom 4 KPI Cards -->
+      <!-- Showroom 4 KPI Cards (Seragam dengan AR Bengkel) -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL NILAI INVOICE</div>
-          <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-sr-kpi-inv">Rp 0</div>
-          <div style="font-size: 11px; color: #64748b;">Akumulasi nilai invoice penjualan</div>
-        </div>
-        <div style="background: #ffffff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(37,99,235,0.06);">
-          <div style="font-size: 11px; font-weight: 700; color: #1d4ed8; text-transform: uppercase;">SISA PIUTANG LEASING</div>
-          <div style="font-size: 22px; font-weight: 800; color: #1d4ed8; margin: 6px 0 2px;" id="ar-sr-kpi-leasing">Rp 0</div>
-          <div style="font-size: 11px; color: #2563eb; font-weight: 600;">Outstanding tagihan ke leasing</div>
-        </div>
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">SISA PIUTANG KONSUMEN / CASH</div>
-          <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-sr-kpi-bal">Rp 0</div>
-          <div style="font-size: 11px; color: #64748b;">Sisa piutang langsung customer</div>
-        </div>
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
           <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL TRANSAKSI AR</div>
           <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-sr-kpi-count">0 Unit</div>
           <div style="font-size: 11px; color: #64748b;">Jumlah invoice unit outstanding</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #fecaca; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(220,38,38,0.06);">
+          <div style="font-size: 11px; font-weight: 700; color: #dc2626; text-transform: uppercase;">SUDAH JATUH TEMPO (OVERDUE)</div>
+          <div style="font-size: 22px; font-weight: 800; color: #dc2626; margin: 6px 0 2px;" id="ar-sr-kpi-inv">0 Unit</div>
+          <div style="font-size: 11px; color: #ef4444; font-weight: 600;">Invoice melewati tanggal jatuh tempo</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(16,185,129,0.06);">
+          <div style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;">BELUM JATUH TEMPO (CURRENT)</div>
+          <div style="font-size: 22px; font-weight: 800; color: #047857; margin: 6px 0 2px;" id="ar-sr-kpi-bal">0 Unit</div>
+          <div style="font-size: 11px; color: #059669; font-weight: 600;">Invoice masih dalam masa tempo</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(37,99,235,0.06);">
+          <div style="font-size: 11px; font-weight: 700; color: #1d4ed8; text-transform: uppercase;">LEASING VS TUNAI &amp; PROGRES</div>
+          <div style="font-size: 20px; font-weight: 800; color: #1d4ed8; margin: 6px 0 2px;" id="ar-sr-kpi-leasing">-</div>
+          <div style="font-size: 11px; color: #2563eb; font-weight: 600;" id="ar-sr-kpi-leasing-sub">Komposisi pembiayaan &amp; keterangan tagih</div>
         </div>
       </div>
 
@@ -852,27 +852,27 @@
         </div>
       </div>
 
-      <!-- Bengkel 4 KPI Cards -->
+      <!-- Bengkel 4 KPI Cards (Seragam dengan AR Showroom) -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
-        <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(16,185,129,0.06);">
-          <div style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;">TOTAL PIUTANG BENGKEL (BALANCE)</div>
-          <div style="font-size: 22px; font-weight: 800; color: #047857; margin: 6px 0 2px;" id="ar-bk-kpi-bal">Rp 0</div>
-          <div style="font-size: 11px; color: #059669; font-weight: 600;">Sisa saldo belum tertagih</div>
-        </div>
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL NILAI INVOICE</div>
-          <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-bk-kpi-inv">Rp 0</div>
-          <div style="font-size: 11px; color: #64748b;">Total invoice servis terbit</div>
-        </div>
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">JUMLAH FAKTUR PIUTANG</div>
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL FAKTUR AR</div>
           <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-bk-kpi-count">0 Faktur</div>
           <div style="font-size: 11px; color: #64748b;">Total transaksi belum lunas</div>
         </div>
         <div style="background: #ffffff; border: 1px solid #fecaca; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(220,38,38,0.06);">
-          <div style="font-size: 11px; font-weight: 700; color: #dc2626; text-transform: uppercase;">TAGIHAN OVERDUE (JATUH TEMPO)</div>
+          <div style="font-size: 11px; font-weight: 700; color: #dc2626; text-transform: uppercase;">SUDAH JATUH TEMPO (OVERDUE)</div>
           <div style="font-size: 22px; font-weight: 800; color: #dc2626; margin: 6px 0 2px;" id="ar-bk-kpi-overdue-count">0 Faktur</div>
           <div style="font-size: 11px; color: #ef4444; font-weight: 600;">Tagihan melewati tanggal jatuh tempo</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(16,185,129,0.06);">
+          <div style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;">BELUM JATUH TEMPO (CURRENT)</div>
+          <div style="font-size: 22px; font-weight: 800; color: #047857; margin: 6px 0 2px;" id="ar-bk-kpi-bal">0 Faktur</div>
+          <div style="font-size: 11px; color: #059669; font-weight: 600;">Faktur masih dalam masa tempo</div>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(37,99,235,0.06);">
+          <div style="font-size: 11px; font-weight: 700; color: #1d4ed8; text-transform: uppercase;">AGING &gt; 30 HARI &amp; REMARK</div>
+          <div style="font-size: 20px; font-weight: 800; color: #1d4ed8; margin: 6px 0 2px;" id="ar-bk-kpi-inv">0 Faktur</div>
+          <div style="font-size: 11px; color: #2563eb; font-weight: 600;" id="ar-bk-kpi-inv-sub">Prioritas penagihan &amp; progres remark</div>
         </div>
       </div>
 

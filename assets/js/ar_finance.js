@@ -218,34 +218,70 @@
   }
 
   // 1. RENDER SHOWROOM
+  function parseArDueDate(dStr) {
+    const m = String(dStr || '').trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+    if (!m) return null;
+    let yr = parseInt(m[3], 10);
+    if (yr < 100) yr += 2000;
+    return new Date(yr, parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+  }
+
   function renderShowroomKpis() {
     if (!rawArData || !rawArData.showroom) return;
     const s = rawArData.showroom.summary;
     const bySpv = rawArData.showroom.by_spv;
+    const recs = rawArData.showroom.records || [];
+    const total = recs.length || s.count || 0;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let overdue = 0;
+    let current = 0;
+    let tunai = 0;
+    let leasing = 0;
+    let hasKet = 0;
+
+    recs.forEach(r => {
+      const dd = parseArDueDate(r.due_date || r.jatuh_tempo);
+      if (dd && dd < today) overdue++;
+      else current++;
+
+      const l = String(r.leasing || '').toUpperCase();
+      if (!l || l.includes('TUNAI') || l.includes('DIRECT') || l.includes('CASH')) tunai++;
+      else leasing++;
+
+      const ket = String(r.keterangan || '').trim();
+      if (ket && ket !== '-') hasKet++;
+    });
 
     const elTotalInv = document.getElementById('ar-sr-kpi-inv');
     const elTotalLeasing = document.getElementById('ar-sr-kpi-leasing');
+    const elLeasingSub = document.getElementById('ar-sr-kpi-leasing-sub');
     const elTotalBal = document.getElementById('ar-sr-kpi-bal');
     const elTotalCount = document.getElementById('ar-sr-kpi-count');
 
-    if (elTotalInv) elTotalInv.textContent = formatRp(s.inv_amount);
-    if (elTotalLeasing) elTotalLeasing.textContent = formatRp(s.leasing_balance);
-    if (elTotalBal) elTotalBal.textContent = formatRp(s.balance);
-    if (elTotalCount) elTotalCount.textContent = s.count + ' Unit';
+    const overPct = total > 0 ? ((overdue / total) * 100).toFixed(1) : '0.0';
+    const curPct = total > 0 ? ((current / total) * 100).toFixed(1) : '0.0';
 
-    // SPV Mini Cards
+    if (elTotalCount) elTotalCount.textContent = `${total} Unit`;
+    if (elTotalInv) elTotalInv.textContent = `${overdue} Unit (${overPct}%)`;
+    if (elTotalBal) elTotalBal.textContent = `${current} Unit (${curPct}%)`;
+    if (elTotalLeasing) elTotalLeasing.textContent = `${leasing} Leasing / ${tunai} Tunai`;
+    if (elLeasingSub) elLeasingSub.textContent = `${hasKet} dari ${total} unit sudah ada keterangan tagih`;
+
+    // SPV Mini Cards (without Rp 0)
     const elSpvRyan = document.getElementById('ar-sr-spv-ryan');
     const elSpvAlvin = document.getElementById('ar-sr-spv-alvin');
     const elSpvRiva = document.getElementById('ar-sr-spv-riva');
 
     if (elSpvRyan && bySpv.FERYANTO) {
-      elSpvRyan.innerHTML = '<strong>' + bySpv.FERYANTO.count + ' Unit</strong> (' + formatRp(bySpv.FERYANTO.leasing_balance) + ')';
+      elSpvRyan.innerHTML = '<strong>' + bySpv.FERYANTO.count + ' Unit</strong>';
     }
     if (elSpvAlvin && bySpv.ALVIN) {
-      elSpvAlvin.innerHTML = '<strong>' + bySpv.ALVIN.count + ' Unit</strong> (' + formatRp(bySpv.ALVIN.leasing_balance) + ')';
+      elSpvAlvin.innerHTML = '<strong>' + bySpv.ALVIN.count + ' Unit</strong>';
     }
     if (elSpvRiva && bySpv.RIVA) {
-      elSpvRiva.innerHTML = '<strong>' + bySpv.RIVA.count + ' Unit</strong> (' + formatRp(bySpv.RIVA.leasing_balance) + ')';
+      elSpvRiva.innerHTML = '<strong>' + bySpv.RIVA.count + ' Unit</strong>';
     }
   }
 
@@ -341,27 +377,45 @@
   function renderBengkelKpis() {
     if (!rawArData || !rawArData.bengkel) return;
     const b = rawArData.bengkel.summary;
-    const aging = rawArData.bengkel.by_aging;
+    const aging = rawArData.bengkel.by_aging || {};
+    const recs = rawArData.bengkel.records || [];
+    const total = recs.length || b.count || 0;
 
     const elTotalBal = document.getElementById('ar-bk-kpi-bal');
     const elTotalInv = document.getElementById('ar-bk-kpi-inv');
+    const elInvSub = document.getElementById('ar-bk-kpi-inv-sub');
     const elTotalCount = document.getElementById('ar-bk-kpi-count');
     const elOverdueCount = document.getElementById('ar-bk-kpi-overdue-count');
 
-    if (elTotalBal) elTotalBal.textContent = formatRp(b.balance);
-    if (elTotalInv) elTotalInv.textContent = formatRp(b.inv_amount);
-    if (elTotalCount) elTotalCount.textContent = b.count + ' Faktur';
-
-    // Count overdue
     let overdueCount = 0;
-    let overdueBal = 0;
+    let currentCount = aging['Not Overdue']?.count || 0;
+    let gt30Count = 0;
+
     for (const [k, stats] of Object.entries(aging)) {
       if (k !== 'Not Overdue') {
-        overdueCount += stats.count;
-        overdueBal += stats.balance;
+        overdueCount += stats.count || 0;
+        if (['31-45', '46-90', '91-180'].includes(k)) {
+          gt30Count += stats.count || 0;
+        }
       }
     }
-    if (elOverdueCount) elOverdueCount.textContent = `${overdueCount} Faktur (${formatRp(overdueBal)})`;
+    if (!currentCount && total > 0) {
+      currentCount = Math.max(0, total - overdueCount);
+    }
+
+    const hasRemark = recs.filter(r => {
+      const rm = String(r.remark || '').trim();
+      return rm && rm !== '-';
+    }).length;
+
+    const overPct = total > 0 ? ((overdueCount / total) * 100).toFixed(1) : '0.0';
+    const curPct = total > 0 ? ((currentCount / total) * 100).toFixed(1) : '0.0';
+
+    if (elTotalCount) elTotalCount.textContent = `${total.toLocaleString('id-ID')} Faktur`;
+    if (elOverdueCount) elOverdueCount.textContent = `${overdueCount.toLocaleString('id-ID')} Faktur (${overPct}%)`;
+    if (elTotalBal) elTotalBal.textContent = `${currentCount.toLocaleString('id-ID')} Faktur (${curPct}%)`;
+    if (elTotalInv) elTotalInv.textContent = `${gt30Count.toLocaleString('id-ID')} Faktur (>30 Hr)`;
+    if (elInvSub) elInvSub.textContent = `${hasRemark.toLocaleString('id-ID')} dari ${total.toLocaleString('id-ID')} faktur ada remark`;
   }
 
   function applyBengkelFilters() {
