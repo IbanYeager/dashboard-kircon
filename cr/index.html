@@ -2003,10 +2003,18 @@
       const ctxNps = document.getElementById('chart-nps-monthly-trend');
       if (ctxNps) {
         if (npsMonthlyChart) npsMonthlyChart.destroy();
-        const labels = monthly.map(m => m.month.substring(0, 3));
+        const CR_12_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const crNpsMap = {};
+        monthly.forEach(m => { crNpsMap[String(m.month || '').trim().toLowerCase().slice(0, 3)] = m; });
+        const paddedMonthlyNps = CR_12_SHORT.map(lbl => {
+          const k = lbl.toLowerCase();
+          const alt = k === 'agu' ? 'ags' : (k === 'des' ? 'dec' : k);
+          return crNpsMap[k] || crNpsMap[alt] || { month: lbl, sales: null, gr: null, branch: null };
+        });
+        const labels = paddedMonthlyNps.map(m => m.month.substring(0, 3));
         const isSalesDiv = CR_STATE.division === 'sales';
         const isGrDiv = CR_STATE.division === 'gr';
-        const npsSeries = monthly.map(m => {
+        const npsSeries = paddedMonthlyNps.map(m => {
           if (isSalesDiv) return (m.sales && m.sales.nps !== null && m.sales.nps !== undefined) ? m.sales.nps : null;
           if (isGrDiv) return (m.gr && m.gr.nps !== null && m.gr.nps !== undefined) ? m.gr.nps : null;
           return (m.branch && m.branch.nps !== null && m.branch.nps !== undefined) ? m.branch.nps : null;
@@ -2014,7 +2022,7 @@
         const seriesLabel = isSalesDiv ? 'Sales NPS (Showroom)' : (isGrDiv ? 'GR NPS (Bengkel)' : 'Branch NPS');
         const seriesColor = isSalesDiv ? '#2563eb' : (isGrDiv ? '#16a34a' : '#7c3aed');
         const seriesBg = isSalesDiv ? 'rgba(37, 99, 235, 0.08)' : (isGrDiv ? 'rgba(22, 163, 74, 0.08)' : 'rgba(124, 58, 237, 0.08)');
-        const targets = monthly.map(() => 85);
+        const targets = paddedMonthlyNps.map(() => 85);
 
         npsMonthlyChart = new Chart(ctxNps, {
           type: 'line',
@@ -2086,9 +2094,17 @@
       if (ctxRec) {
         if (recTrendChart) recTrendChart.destroy();
 
-        const labels = monthly.map(m => m.month.substring(0, 3));
+        const CR_REC_12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const crRecMap = {};
+        monthly.forEach(m => { crRecMap[String(m.month || '').trim().toLowerCase().slice(0, 3)] = m; });
+        const paddedMonthlyRec = CR_REC_12.map(lbl => {
+          const k = lbl.toLowerCase();
+          const alt = k === 'agu' ? 'ags' : (k === 'des' ? 'dec' : k);
+          return crRecMap[k] || crRecMap[alt] || { month: lbl };
+        });
+        const labels = paddedMonthlyRec.map(m => m.month.substring(0, 3));
         const realPromotorDefaults = [94, 96, 95, 95, 96, 94, 95, 96, 95, 95, 95, null];
-        const yesVals = monthly.map((m, idx) => (m.realPromotor !== undefined && m.realPromotor !== null) ? m.realPromotor : (realPromotorDefaults[idx] !== undefined ? realPromotorDefaults[idx] : 95));
+        const yesVals = paddedMonthlyRec.map((m, idx) => (m.realPromotor !== undefined && m.realPromotor !== null) ? m.realPromotor : (realPromotorDefaults[idx] !== undefined ? realPromotorDefaults[idx] : null));
         const noVals = yesVals.map(v => v !== null ? +(100 - v).toFixed(1) : null);
 
         const recDatasets = [

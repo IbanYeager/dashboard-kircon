@@ -69,7 +69,11 @@
     if (!ctx) return;
     if (crCharts.trend) crCharts.trend.destroy();
 
-    const allMonths = monthly.filter(m => m.month && m.month !== 'Month');
+    const rawMonths = monthly.filter(m => m.month && m.month !== 'Month');
+    const CR_FULL_12 = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const crMap = {};
+    rawMonths.forEach(m => { crMap[String(m.month).trim().toLowerCase().slice(0, 3)] = m; });
+    const allMonths = CR_FULL_12.map(lbl => crMap[lbl.toLowerCase().slice(0, 3)] || { month: lbl, branch: null, recommendation: null });
     const labels = allMonths.map(m => m.month);
     const branchNps = allMonths.map(m => m.branch ? (m.branch.nps ?? 100) : null);
     const recYes = allMonths.map(m => m.recommendation ? (m.recommendation.yes ?? 100) : null);

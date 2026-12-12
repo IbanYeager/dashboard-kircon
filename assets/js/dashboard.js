@@ -2286,13 +2286,7 @@
 
       const allMKeys = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const allMLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
-      let maxSpkRetIdx = 9; // Minimal Jan - Okt
-      allMKeys.forEach((k, idx) => {
-        if (idx > maxSpkRetIdx && yearTxs.some(t => t.month === k && isSpvInFilter(t.spv, t.sales_person, t.year) && isPaymentInFilter(t.mop))) {
-          maxSpkRetIdx = idx;
-        }
-      });
-      let mKeys = allMKeys.slice(0, maxSpkRetIdx + 1);
+      let mKeys = [...allMKeys];
       if (STATE.month && STATE.month !== 'all') {
         mKeys = [STATE.month];
       } else if (STATE.quarter && STATE.quarter !== 'all' && qMonthsMapChart[STATE.quarter]) {
@@ -3632,14 +3626,15 @@
       return MONTHS.indexOf(mStr);
     };
 
-    // Determine active months present in txs (sorted Jan..Dec)
-    const monthSet = new Set();
-    txs.forEach(t => {
-      const mi = getTxMonthIdx(t);
-      if (mi >= 0) monthSet.add(mi);
-    });
-    const activeMonthIdxs = Array.from(monthSet).sort((a, b) => a - b);
-    if (activeMonthIdxs.length === 0) activeMonthIdxs.push(0);
+    // Determine active months (full 12 months Jan..Des unless filtered by month/quarter)
+    const qMonthsMapSpv = { '1': [0, 1, 2], '2': [3, 4, 5], '3': [6, 7, 8], '4': [9, 10, 11] };
+    let activeMonthIdxs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    if (STATE.month && STATE.month !== 'all') {
+      const mIdx = MONTHS.indexOf(STATE.month);
+      if (mIdx >= 0) activeMonthIdxs = [mIdx];
+    } else if (STATE.quarter && STATE.quarter !== 'all' && qMonthsMapSpv[STATE.quarter]) {
+      activeMonthIdxs = qMonthsMapSpv[STATE.quarter];
+    }
     const barMonthLabels = activeMonthIdxs.map(i => MONTHS_SHORT_ID[i] || MONTHS[i]);
 
     const localSpvSel = document.getElementById('spv-chart-spv-filter');
@@ -4087,9 +4082,14 @@
       monthlyBySrc[sk][mi] += (t.qty !== undefined ? Number(t.qty) : 1);
     });
 
-    const activeCount = getActiveMonths2026Count();
-    const activeIdxs = [];
-    for (let i = 0; i < Math.min(12, Math.max(11, activeCount)); i++) activeIdxs.push(i);
+    const qMonthsMapExecSp = { '1': [0, 1, 2], '2': [3, 4, 5], '3': [6, 7, 8], '4': [9, 10, 11] };
+    let activeIdxs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    if (STATE.month && STATE.month !== 'all') {
+      const mi = MONTHS.indexOf(STATE.month);
+      if (mi >= 0) activeIdxs = [mi];
+    } else if (STATE.quarter && STATE.quarter !== 'all' && qMonthsMapExecSp[STATE.quarter]) {
+      activeIdxs = qMonthsMapExecSp[STATE.quarter];
+    }
     const labels = activeIdxs.map(i => MONTH_NAMES_FULL[MONTHS[i]] || MONTHS[i]);
 
     const spvRatio = (STATE.spv && STATE.spv !== 'all')
@@ -5859,11 +5859,23 @@
     if (ctxTrend) {
       if (charts.tcoTrend) charts.tcoTrend.destroy();
 
-      const mLabels = activeMonthlyTco.map(m => m.month);
-      const aktualJuta = activeMonthlyTco.map(m => +(m.actual_revenue / 1e6).toFixed(2));
-      const targetJuta = activeMonthlyTco.map(m => +(m.target_nominal / 1e6).toFixed(2));
-      const rasioPercent = activeMonthlyTco.map(m => m.unit_ratio_percent);
-      const barColors = activeMonthlyTco.map(m => m.is_meet_target ? '#2563eb' : '#ef4444');
+      const ALL_TCO_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const normTcoKey = (v) => String(v || '').trim().toLowerCase().slice(0, 3);
+      const tcoByMonth = {};
+      activeMonthlyTco.forEach(m => { tcoByMonth[normTcoKey(m.key || m.month)] = m; });
+      const paddedTco = (STATE.month === 'all' && STATE.quarter === 'all')
+        ? ALL_TCO_MONTHS.map(lbl => {
+            const k = normTcoKey(lbl);
+            const alt = k === 'mei' ? 'may' : (k === 'agu' ? 'aug' : (k === 'okt' ? 'oct' : (k === 'des' ? 'dec' : k)));
+            return tcoByMonth[k] || tcoByMonth[alt] || { month: lbl, actual_revenue: 0, target_nominal: 0, unit_ratio_percent: 0, is_meet_target: false };
+          })
+        : activeMonthlyTco;
+
+      const mLabels = paddedTco.map(m => m.month);
+      const aktualJuta = paddedTco.map(m => +(m.actual_revenue / 1e6).toFixed(2));
+      const targetJuta = paddedTco.map(m => +(m.target_nominal / 1e6).toFixed(2));
+      const rasioPercent = paddedTco.map(m => m.unit_ratio_percent);
+      const barColors = paddedTco.map(m => m.is_meet_target ? '#2563eb' : '#ef4444');
 
       charts.tcoTrend = new Chart(ctxTrend, {
         type: 'bar',
@@ -6871,18 +6883,15 @@
     if (ctxMonthly) {
       if (charts.npsMonthly) charts.npsMonthly.destroy();
 
-      const monthlyData = (data && data.monthly) ? data.monthly : [
-        { month: 'Jan', month_full: 'Januari 2026', score: 100, target: 90 },
-        { month: 'Feb', month_full: 'Februari 2026', score: 100, target: 90 },
-        { month: 'Mar', month_full: 'Maret 2026', score: 100, target: 90 },
-        { month: 'Apr', month_full: 'April 2026', score: 100, target: 90 },
-        { month: 'Mei', month_full: 'Mei 2026', score: 100, target: 90 },
-        { month: 'Jun', month_full: 'Juni 2026', score: 100, target: 90 },
-        { month: 'Jul', month_full: 'Juli 2026', score: 100, target: 90 },
-        { month: 'Ags', month_full: 'Agustus 2026', score: 100, target: 90 },
-        { month: 'Sep', month_full: 'September 2026', score: 100, target: 90 },
-        { month: 'Okt', month_full: 'Oktober 2026', score: 100, target: 90 }
-      ];
+      const rawMonthlyNps = (data && data.monthly) ? data.monthly : [];
+      const ALL_NPS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+      const npsMap = {};
+      rawMonthlyNps.forEach(m => { npsMap[String(m.month || '').trim().toLowerCase().slice(0, 3)] = m; });
+      const monthlyData = ALL_NPS_SHORT.map(lbl => {
+        const k = lbl.toLowerCase();
+        const alt = k === 'ags' ? 'agu' : (k === 'des' ? 'dec' : k);
+        return npsMap[k] || npsMap[alt] || { month: lbl, score: null, target: 90 };
+      });
 
       const labels = monthlyData.map(m => m.month);
       const scores = monthlyData.map(m => m.score);

@@ -185,18 +185,26 @@
       const ctx1 = document.getElementById('tiktok-chart-funnel');
       if (ctx1) {
         if (chartMonthly) chartMonthly.destroy();
+        const TK_12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const tkMap = {};
+        months.forEach(m => { tkMap[String(m.label || m.month || '').trim().toLowerCase().slice(0, 3)] = m; });
+        const paddedTkMonths = TK_12.map(lbl => {
+          const k = lbl.toLowerCase();
+          const alt = k === 'agu' ? 'ags' : (k === 'des' ? 'dec' : k);
+          return tkMap[k] || tkMap[alt] || { label: lbl, actual: { do: 0 }, target: { do: 15 } };
+        });
         chartMonthly = new Chart(ctx1, {
           type: 'bar',
           data: {
-            labels: months.map(m => m.label),
+            labels: paddedTkMonths.map(m => m.label),
             datasets: [
               {
                 label: 'DO Aktual TikTok (Biru: Capai, Merah: Belum)',
-                data: months.map(m => m.actual.do),
-                backgroundColor: months.map(m => (m.actual.do >= m.target.do ? '#1d4ed8' : '#dc2626')),
+                data: paddedTkMonths.map(m => m.actual.do),
+                backgroundColor: paddedTkMonths.map(m => (m.actual.do >= m.target.do ? '#1d4ed8' : '#dc2626')),
                 borderRadius: 4
               },
-              { label: 'Target DO (15/bln)', type: 'line', data: months.map(m => m.target.do), borderColor: '#dc2626', borderDash: [5, 4], borderWidth: 2, pointRadius: 2.5, fill: false }
+              { label: 'Target DO (15/bln)', type: 'line', data: paddedTkMonths.map(m => m.target.do), borderColor: '#dc2626', borderDash: [5, 4], borderWidth: 2, pointRadius: 2.5, fill: false }
             ]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
