@@ -124,13 +124,21 @@ module.exports = async (req, res) => {
         return res.end(JSON.stringify({ success: true, data: store }));
       }
 
+      if (action === 'chart_issues_save') {
+        store.__chart_issues__ = body.chartIssues && typeof body.chartIssues === 'object' ? body.chartIssues : {};
+        const ok = await persistStore(store);
+        res.statusCode = 200;
+        return res.end(JSON.stringify({ success: ok, data: store.__chart_issues__, persistedDb: hasDatabase() }));
+      }
+
       // action === 'save'
       const kind = body.kind === 'quarterly' ? 'quarterly' : 'monthly';
       const key = String(body.key || '').trim();
       const title = String(body.title || '').trim();
       const desc = String(body.desc || '').trim();
+      const isDeleted = !!body.deleted;
 
-      if (!year || !key || !desc) {
+      if (!year || !key || (!desc && !isDeleted)) {
         res.statusCode = 400;
         return res.end(JSON.stringify({ success: false, message: 'Parameter year, key, dan desc wajib diisi.' }));
       }
@@ -142,9 +150,9 @@ module.exports = async (req, res) => {
       if (!store[year].monthly) store[year].monthly = {};
 
       if (kind === 'quarterly') {
-        store[year].quarterly[key] = desc;
+        store[year].quarterly[key] = isDeleted ? '' : desc;
       } else {
-        store[year].monthly[key] = { title: title || `Catatan ${key}`, desc };
+        store[year].monthly[key] = isDeleted ? { _deleted: true } : { title: title || `Catatan ${key}`, desc };
       }
 
       const ok = await persistStore(store);

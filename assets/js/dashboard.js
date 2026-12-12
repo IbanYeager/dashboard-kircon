@@ -1659,6 +1659,10 @@
       if (customYearData.monthly) {
         Object.keys(customYearData.monthly).forEach(mKey => {
           const cm = customYearData.monthly[mKey];
+          if (cm && cm._deleted) {
+            delete activeIssuesByYear[mKey];
+            return;
+          }
           if (cm && (cm.title || cm.desc)) {
             const mIdx = MONTHS.indexOf(mKey);
             const mFull = mIdx >= 0 ? FULL_MONTHS_ID[mIdx] : mKey;
@@ -1943,10 +1947,10 @@
                       style="border:1px solid ${borderCol}; background:#ffffff; color:${titleCol}; border-radius:5px; padding:1px 5px; font-size:9.5px; cursor:pointer;">
                       <i class="fa-solid fa-pen"></i>
                     </button>
-                    ${isCustomAdded ? `<button type="button" class="btn-delete-custom-issue" data-kind="monthly" data-key="${item.m}" title="Hapus issue ${escHtml(info.label)}"
+                    <button type="button" class="btn-delete-custom-issue" data-kind="monthly" data-key="${item.m}" title="Hapus issue ${escHtml(info.label)}"
                       style="border:1px solid #fecaca; background:#ffffff; color:#dc2626; border-radius:5px; padding:1px 5px; font-size:9.5px; cursor:pointer;">
                       <i class="fa-solid fa-trash"></i>
-                    </button>` : ''}
+                    </button>
                   </div>
                 </div>
                 <p style="margin: 0; font-size: 10.5px; color: ${descCol}; line-height: 1.45;">
@@ -2064,16 +2068,25 @@
             const dk = btn.getAttribute('data-kind') || 'monthly';
             const dpKey = btn.getAttribute('data-key') || '';
             if (!dpKey) return;
+            const isDefault = dk === 'monthly' && !!(baseMonthly && baseMonthly[dpKey]);
             const store = loadCustomIssuesStore();
-            if (store[curYr] && store[curYr][dk]) {
+            if (!store[curYr]) store[curYr] = { quarterly: {}, monthly: {} };
+            if (!store[curYr][dk]) store[curYr][dk] = {};
+            if (isDefault) {
+              store[curYr][dk][dpKey] = { _deleted: true };
+            } else {
               delete store[curYr][dk][dpKey];
-              saveCustomIssuesStore(store);
             }
+            saveCustomIssuesStore(store);
             try {
               await fetch('/api/market-issues', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: 'delete', year: curYr, kind: dk, key: dpKey })
+                body: JSON.stringify(
+                  isDefault
+                    ? { action: 'save', year: curYr, kind: dk, key: dpKey, deleted: true }
+                    : { action: 'delete', year: curYr, kind: dk, key: dpKey }
+                )
               });
             } catch (e) {}
             renderCharts();

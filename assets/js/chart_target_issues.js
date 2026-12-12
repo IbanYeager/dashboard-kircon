@@ -1,13 +1,13 @@
 /**
  * UNIVERSAL TARGET-MISS ISSUE MODULE (dashboard-tunas-kiaracondong.vercel.app)
- * Automatically detects months where Actual < Target on any target chart,
- * and allows Adding, Editing, and Deleting issues (persisted in localStorage + Neon DB snapshot).
+ * Full CRUD (Create, Read, Update, Delete) for months where Actual < Target
+ * Persisted in localStorage + /api/market-issues (Neon DB + JSON fallback).
  */
 (function () {
   'use strict';
 
   const LS_KEY = 'kircon_chart_target_issues_v1';
-  const SNAPSHOT_URL = '/api/snapshot?key=chart_target_issues';
+  const API_URL = '/api/market-issues';
   let memoryStore = null;
   let dbSynced = false;
   const activeConfigs = {};
@@ -20,6 +20,13 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function normalizeMonthList(val) {
+    if (!val) return [];
+    if (Array.isArray(val)) return val.filter(x => x && (x.title || x.desc));
+    if (typeof val === 'object' && (val.title || val.desc)) return [{ id: 'legacy_0', title: val.title || '', desc: val.desc || '' }];
+    return [];
   }
 
   function loadStore() {
@@ -40,10 +47,10 @@
       localStorage.setItem(LS_KEY, JSON.stringify(store));
     } catch (e) {}
     try {
-      fetch(SNAPSHOT_URL, {
+      fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(store)
+        body: JSON.stringify({ action: 'chart_issues_save', chartIssues: store })
       }).catch(() => {});
     } catch (e) {}
   }
@@ -52,10 +59,11 @@
     if (dbSynced) return;
     dbSynced = true;
     try {
-      const res = await fetch(SNAPSHOT_URL + '&v=' + Date.now(), { cache: 'no-store' });
+      const res = await fetch(API_URL + '?v=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return;
-      const remote = await res.json();
-      if (remote && typeof remote === 'object' && !remote.error) {
+      const json = await res.json();
+      const remote = json?.data?.__chart_issues__;
+      if (remote && typeof remote === 'object') {
         const local = loadStore();
         const merged = { ...local };
         Object.keys(remote).forEach(cid => {
@@ -119,8 +127,7 @@
         missedMonths.push({
           key: String(lbl),
           actual: Number(act),
-          target: Number(tgt),
-          gap: Number(act) - Number(tgt)
+          target: Number(tgt)
         });
       }
     });
@@ -138,24 +145,31 @@
     }
 
     const cardsHtml = missedMonths.map(m => {
-      const saved = chartIssues[m.key];
-      const hasIssue = saved && (saved.title || saved.desc);
+      const list = normalizeMonthList(chartIssues[m.key]);
+      const itemsHtml = list.length > 0
+        ? list.map((item, idx) => `
+            <div style="background:#ffffff; border:1px solid #fecdd3; border-radius:6px; padding:6px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+              <div style="font-size:11px; color:#0f172a; line-height:1.4;">
+                ${item.title ? `<strong style="color:#9f1239;">${escapeHtml(item.title)}:</strong> ` : ''}${escapeHtml(item.desc)}
+              </div>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button type="button" class="cti-btn-edit" data-month="${escapeHtml(m.key)}" data-idx="${idx}" style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:5px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; cursor:pointer;">Edit</button>
+                <button type="button" class="cti-btn-del" data-month="${escapeHtml(m.key)}" data-idx="${idx}" style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:5px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; cursor:pointer;">Hapus</button>
+              </div>
+            </div>
+          `).join('')
+        : `<div style="font-size:10.5px; color:#94a3b8; font-style:italic;">Belum ada catatan issue untuk bulan ini.</div>`;
+
       return `
-        <div style="background:${hasIssue ? '#fff1f2' : '#f8fafc'}; border:1px solid ${hasIssue ? '#fecdd3' : '#e2e8f0'}; border-left:3px solid ${hasIssue ? '#dc2626' : '#f59e0b'}; border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:4px;">
+        <div style="background:${list.length > 0 ? '#fff1f2' : '#f8fafc'}; border:1px solid ${list.length > 0 ? '#fecdd3' : '#e2e8f0'}; border-left:3px solid ${list.length > 0 ? '#dc2626' : '#f59e0b'}; border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:6px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
               <span style="font-size:11px; font-weight:800; color:#9f1239; background:#ffe4e6; padding:1px 7px; border-radius:999px;">${escapeHtml(m.key)}</span>
               <span style="font-size:10.5px; font-weight:700; color:#475569;">Aktual: <strong style="color:#dc2626;">${formatVal(m.actual, unit)}</strong> / Target: <strong>${formatVal(m.target, unit)}</strong></span>
             </div>
-            <div style="display:flex; gap:5px;">
-              <button type="button" class="cti-btn-edit" data-chart="${escapeHtml(cfg.chartId)}" data-month="${escapeHtml(m.key)}" style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:5px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; cursor:pointer;">${hasIssue ? 'Edit' : '+ Issue'}</button>
-              ${hasIssue ? `<button type="button" class="cti-btn-del" data-chart="${escapeHtml(cfg.chartId)}" data-month="${escapeHtml(m.key)}" style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:5px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; cursor:pointer;">Hapus</button>` : ''}
-            </div>
+            <button type="button" class="cti-btn-add-month" data-month="${escapeHtml(m.key)}" style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:5px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; cursor:pointer;">+ Tambah</button>
           </div>
-          ${hasIssue
-            ? `<div style="font-size:11px; color:#0f172a; line-height:1.4;">${saved.title ? `<strong>${escapeHtml(saved.title)}:</strong> ` : ''}${escapeHtml(saved.desc)}</div>`
-            : `<div style="font-size:10.5px; color:#94a3b8; font-style:italic;">Belum ada catatan issue untuk bulan ini.</div>`
-          }
+          ${itemsHtml}
         </div>
       `;
     }).join('');
@@ -163,15 +177,15 @@
     box.innerHTML = `
       <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-          <div style="font-size:11px; font-weight:800; color:#b91c1c; display:flex; align-items:center; gap:6px;">
-            <span>⚠ Issue Bulan Belum Capai Target (${missedMonths.length})</span>
+          <div style="font-size:11px; font-weight:800; color:#b91c1c;">
+            ⚠ Issue Bulan Belum Capai Target (${missedMonths.length})
           </div>
-          <button type="button" class="cti-btn-add" data-chart="${escapeHtml(cfg.chartId)}" style="font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #fecaca; background:#fef2f2; color:#b91c1c; cursor:pointer;">+ Tambah / Edit Issue</button>
+          <button type="button" class="cti-btn-add" style="font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #fecaca; background:#fef2f2; color:#b91c1c; cursor:pointer;">+ Tambah Issue</button>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:8px;">
           ${cardsHtml}
         </div>
-        <div class="cti-editor" id="cti-editor-${escapeHtml(cfg.chartId)}" style="display:none; margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
+        <div class="cti-editor" style="display:none; margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
           <div style="display:grid; grid-template-columns:130px 1fr; gap:8px; margin-bottom:8px;">
             <select class="cti-sel-month" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px; font-weight:700;">
               ${missedMonths.map(m => `<option value="${escapeHtml(m.key)}">${escapeHtml(m.key)} (${formatVal(m.actual, unit)})</option>`).join('')}
@@ -191,38 +205,43 @@
     const selMonth = box.querySelector('.cti-sel-month');
     const inpTitle = box.querySelector('.cti-inp-title');
     const inpDesc = box.querySelector('.cti-inp-desc');
+    let editingIdx = -1;
 
-    const openEditor = (mKey) => {
+    const openEditor = (mKey, idx = -1) => {
       if (!editor) return;
+      editingIdx = idx;
       editor.style.display = 'block';
       if (mKey && selMonth) selMonth.value = mKey;
-      const cur = (loadStore()[cfg.chartId] || {})[selMonth.value] || {};
+      if (selMonth) selMonth.disabled = idx >= 0;
+      const list = normalizeMonthList((loadStore()[cfg.chartId] || {})[selMonth.value]);
+      const cur = (idx >= 0 && list[idx]) ? list[idx] : {};
       if (inpTitle) inpTitle.value = cur.title || '';
       if (inpDesc) inpDesc.value = cur.desc || '';
       if (inpTitle) inpTitle.focus();
     };
 
-    if (selMonth) {
-      selMonth.addEventListener('change', () => {
-        const cur = (loadStore()[cfg.chartId] || {})[selMonth.value] || {};
-        if (inpTitle) inpTitle.value = cur.title || '';
-        if (inpDesc) inpDesc.value = cur.desc || '';
-      });
-    }
-
     const btnAdd = box.querySelector('.cti-btn-add');
-    if (btnAdd) btnAdd.addEventListener('click', () => openEditor(missedMonths[0]?.key));
+    if (btnAdd) btnAdd.addEventListener('click', () => openEditor(missedMonths[0]?.key, -1));
+
+    box.querySelectorAll('.cti-btn-add-month').forEach(b => {
+      b.addEventListener('click', () => openEditor(b.getAttribute('data-month'), -1));
+    });
 
     box.querySelectorAll('.cti-btn-edit').forEach(b => {
-      b.addEventListener('click', () => openEditor(b.getAttribute('data-month')));
+      b.addEventListener('click', () => openEditor(b.getAttribute('data-month'), Number(b.getAttribute('data-idx'))));
     });
 
     box.querySelectorAll('.cti-btn-del').forEach(b => {
       b.addEventListener('click', () => {
         const mKey = b.getAttribute('data-month');
+        const idx = Number(b.getAttribute('data-idx'));
         const st = loadStore();
-        if (st[cfg.chartId]) {
-          delete st[cfg.chartId][mKey];
+        if (!st[cfg.chartId]) st[cfg.chartId] = {};
+        const list = normalizeMonthList(st[cfg.chartId][mKey]);
+        if (idx >= 0 && idx < list.length) {
+          list.splice(idx, 1);
+          if (list.length > 0) st[cfg.chartId][mKey] = list;
+          else delete st[cfg.chartId][mKey];
           saveStore(st);
         }
         renderBox(cfg);
@@ -244,7 +263,14 @@
         }
         const st = loadStore();
         if (!st[cfg.chartId]) st[cfg.chartId] = {};
-        st[cfg.chartId][mKey] = { title: title || `Issue ${mKey}`, desc };
+        const list = normalizeMonthList(st[cfg.chartId][mKey]);
+        const entry = { id: Date.now().toString(36), title: title || `Issue ${mKey}`, desc };
+        if (editingIdx >= 0 && editingIdx < list.length) {
+          list[editingIdx] = { ...list[editingIdx], ...entry };
+        } else {
+          list.push(entry);
+        }
+        st[cfg.chartId][mKey] = list;
         saveStore(st);
         renderBox(cfg);
       });
