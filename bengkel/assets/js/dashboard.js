@@ -199,10 +199,7 @@ async function loadDashboardData() {
     loadingEl.style.display = 'flex';
   }
 
-  // Safety hard timeout: allow enough time for Neon DB or initial live Google Sheets sync before dismissing overlay
-  const timeoutId = setTimeout(() => {
-    if (loadingEl) loadingEl.style.display = 'none';
-  }, 6000);
+  const timeoutId = setTimeout(() => { if (loadingEl) loadingEl.style.display = 'none'; }, 700);
 
   try {
     // Always fetch Neon DB snapshot & static JSON in parallel, pick whichever is newer
@@ -317,14 +314,6 @@ async function loadDashboardData() {
 
     if (serverData) {
       dashboardData = serverData;
-      // If neither Neon DB nor localStorage had live data yet, wait for live Google Sheets BEFORE first render so stale static JSON never flashes
-      if (!hasDbSnapshot && typeof window.syncBengkelFromGoogleSheets === 'function') {
-        try {
-          window.__bengkelInitialSynced = true;
-          await window.syncBengkelFromGoogleSheets({ silent: true, isManual: false });
-          return;
-        } catch (e) {}
-      }
       const statusLabel = document.getElementById('source-status-label');
       if (statusLabel) {
         statusLabel.textContent = 'DASH KIARACONDONG 24-26.xlsx';

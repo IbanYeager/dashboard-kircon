@@ -2,16 +2,16 @@
   "meta": {
     "source": "Tunas Toyota Kiaracondong — Aftersales Intelligence Dashboard (Cabang #146)",
     "source_url": "https://dashboard-bengkel-kiaracondong.vercel.app/",
-    "updated_at": "2026-12-12T03:01:38.263Z",
+    "updated_at": "2026-12-12T03:18:39.573Z",
     "year": 2026,
     "period": "Januari - Oktober 2026 (YTD)",
     "synced_from": "bengkel/data/dashboard_data.json"
   },
   "kpi": {
-    "total_ue": 8840,
-    "total_cpus": 7671,
+    "total_ue": 9192,
+    "total_cpus": 7990,
     "cpus_composition_pct": 92.8,
-    "total_revenue": 13575886460,
+    "total_revenue": 14139292108,
     "revenue_jasa": 3632806271,
     "revenue_part": 2735606737,
     "revenue_oli": 2089727275,
@@ -23,7 +23,7 @@
     "pbt_ratio_pct": 20.7,
     "total_opex": 1828025918,
     "opex_ratio_pct": 19.7,
-    "total_sbe": 4420,
+    "total_sbe": 4612,
     "sbe_cpus_pct": 54.3,
     "total_tcare": 0.543138866064092,
     "tcare_sbe_pct": 77.1,
@@ -168,16 +168,16 @@
     {
       "month": "Nov",
       "month_id": "Nov",
-      "ue": 639,
-      "cpus": 566,
-      "revenue": 1011794442
+      "ue": 794,
+      "cpus": 707,
+      "revenue": 1249029858
     },
     {
       "month": "Dec",
       "month_id": "Des",
-      "ue": 0,
-      "cpus": 0,
-      "revenue": 0
+      "ue": 197,
+      "cpus": 178,
+      "revenue": 326170232
     }
   ],
   "sa_leaderboard": [
@@ -380,10 +380,10 @@
         808,
         836,
         807,
-        639,
-        0
+        794,
+        197
       ],
-      "total": 8840,
+      "total": 9192,
       "nas_tunas": null,
       "target": null
     },
@@ -404,10 +404,10 @@
         696,
         722,
         691,
-        566,
-        0
+        707,
+        178
       ],
-      "total": 7671,
+      "total": 7990,
       "nas_tunas": null,
       "target": null
     },
@@ -428,8 +428,8 @@
         0.8614,
         0.8636,
         0.8563,
-        0.8858,
-        null
+        0.8904,
+        0.9036
       ],
       "total": 0.927874351936566,
       "nas_tunas": 0.937223050876983,
@@ -476,10 +476,10 @@
         409,
         397,
         407,
-        326,
-        0
+        406,
+        112
       ],
-      "total": 4420,
+      "total": 4612,
       "nas_tunas": null,
       "target": null
     },
@@ -500,8 +500,8 @@
         0.5876,
         0.5499,
         0.589,
-        0.576,
-        null
+        0.5743,
+        0.6292
       ],
       "total": 0.543138866064092,
       "nas_tunas": 0.600426332725393,
@@ -524,10 +524,10 @@
         334,
         295,
         306,
-        242,
-        0
+        296,
+        73
       ],
-      "total": 3408,
+      "total": 3535,
       "nas_tunas": null,
       "target": null
     },
@@ -548,8 +548,8 @@
         0.8166,
         0.7431,
         0.7518,
-        0.7423,
-        null
+        0.7291,
+        0.6518
       ],
       "total": 0.77125567322239,
       "nas_tunas": 0.682180066361622,
@@ -572,8 +572,8 @@
         0.1834,
         0.2569,
         0.2482,
-        0.2577,
-        null
+        0.2709,
+        0.3482
       ],
       "total": 0.22874432677761,
       "nas_tunas": 0.317819933638378,
@@ -596,10 +596,10 @@
         220,
         255,
         221,
-        177,
-        0
+        224,
+        53
       ],
-      "total": 2540,
+      "total": 2640,
       "nas_tunas": null,
       "target": null
     },
@@ -620,10 +620,10 @@
         68,
         70,
         63,
-        64,
-        0
+        78,
+        12
       ],
-      "total": 741,
+      "total": 767,
       "nas_tunas": null,
       "target": null
     },
@@ -644,10 +644,10 @@
         1334847.856,
         1346365.468,
         1303284.782,
-        1011794.442,
-        0
+        1249029.858,
+        326170.232
       ],
-      "total": 13575886.459999999,
+      "total": 14139292.108,
       "nas_tunas": null,
       "target": null
     },
