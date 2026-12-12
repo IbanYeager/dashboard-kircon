@@ -148,12 +148,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   loadSbiData().catch(e => console.warn('Preload SBI error:', e));
   loadTcareData().catch(e => console.warn('Preload T-Care error:', e));
   loadAoData().catch(e => console.warn('Preload AO error:', e));
-  // Auto-sync live Google Sheets in background on every page load/refresh so data never reverts to stale static JSON
-  setTimeout(() => {
-    if (typeof window.syncBengkelFromGoogleSheets === 'function') {
-      window.syncBengkelFromGoogleSheets({ silent: true, isManual: false });
-    }
-  }, 250);
+  // Background refresh from Google Sheets so data stays fresh without blocking first paint when DB/cache is already populated
+  if (!window.__bengkelInitialSynced) {
+    setTimeout(() => {
+      if (typeof window.syncBengkelFromGoogleSheets === 'function') {
+        window.syncBengkelFromGoogleSheets({ silent: true, isManual: false });
+      }
+    }, 300);
+  }
 });
 
 // Neon DB Snapshot Helpers for Bengkel
@@ -197,18 +199,19 @@ async function loadDashboardData() {
     loadingEl.style.display = 'flex';
   }
 
-  // Safety hard timeout: Never let loading overlay block the user for more than 700ms under any circumstance
+  // Safety hard timeout: allow enough time for Neon DB or initial live Google Sheets sync before dismissing overlay
   const timeoutId = setTimeout(() => {
     if (loadingEl) loadingEl.style.display = 'none';
-  }, 700);
+  }, 6000);
 
   try {
     // Always fetch Neon DB snapshot & static JSON in parallel, pick whichever is newer
     let serverData = null;
+    let hasDbSnapshot = false;
     try {
       const cacheBuster = '?v=9.3_oct_verified';
       const [dbSnap, staticData] = await Promise.all([
-        fetchBengkelDbSnapshot('bengkel_dashboard', 2500),
+        fetchBengkelDbSnapshot('bengkel_dashboard', 4000),
         (async () => {
           try {
             let r = await fetch('data/dashboard_data.json' + cacheBuster);
@@ -219,7 +222,12 @@ async function loadDashboardData() {
       ]);
       const dbTime = dbSnap?.meta?.generated_at ? new Date(dbSnap.meta.generated_at).getTime() : 0;
       const stTime = staticData?.meta?.generated_at ? new Date(staticData.meta.generated_at).getTime() : 0;
-      serverData = (dbSnap && dbSnap.monthly_kpis && dbTime >= stTime) ? dbSnap : (staticData || dbSnap);
+      if (dbSnap && dbSnap.monthly_kpis && dbTime >= stTime) {
+        serverData = dbSnap;
+        hasDbSnapshot = true;
+      } else {
+        serverData = staticData || dbSnap;
+      }
     } catch (err) {
       console.warn('Could not fetch server data:', err);
     }
@@ -309,6 +317,14 @@ async function loadDashboardData() {
 
     if (serverData) {
       dashboardData = serverData;
+      // If neither Neon DB nor localStorage had live data yet, wait for live Google Sheets BEFORE first render so stale static JSON never flashes
+      if (!hasDbSnapshot && typeof window.syncBengkelFromGoogleSheets === 'function') {
+        try {
+          window.__bengkelInitialSynced = true;
+          await window.syncBengkelFromGoogleSheets({ silent: true, isManual: false });
+          return;
+        } catch (e) {}
+      }
       const statusLabel = document.getElementById('source-status-label');
       if (statusLabel) {
         statusLabel.textContent = 'DASH KIARACONDONG 24-26.xlsx';
@@ -5671,7 +5687,7 @@ window.selectAreaFilter = function (areaKey) {
                 console.warn('localStorage quota fallback:', e2);
               }
             }
-            saveBengkelDbSnapshot('bengkel_dashboard', { ...dashboardData, sample_pkb: (dashboardData.sample_pkb || []).slice(0, 100) });
+            saveBengkelDbSnapshot('bengkel_dashboard', { ...dashboardData, sample_pkb: (dashboardData.sample_pkb || []).slice(0, 50) });
             pkbSynced = true;
           }
         }
