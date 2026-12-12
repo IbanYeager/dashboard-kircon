@@ -64,6 +64,23 @@
     for (let i = 0; i < 12; i++) {
       if (lower.includes(names[i]) || lower.includes(alt[i])) return i;
     }
+    // Parse relative Indonesian/English Google Maps dates ("2 minggu lalu", "sebulan lalu", "2 bulan lalu", "3 days ago")
+    const base = reviewStore?.meta?.updated_at ? new Date(reviewStore.meta.updated_at) : new Date();
+    if (lower.includes('tahun') || lower.includes('year')) return -1; // > 1 year ago
+    if (lower.includes('bulan') || lower.includes('month')) {
+      const mNum = lower.includes('sebulan') || lower.startsWith('a ') ? 1 : (parseInt(lower.match(/\d+/)?.[0] || '1', 10));
+      const d = new Date(base);
+      d.setMonth(d.getMonth() - mNum);
+      return d.getFullYear() === base.getFullYear() ? d.getMonth() : -1;
+    }
+    if (lower.includes('minggu') || lower.includes('week')) {
+      const wNum = lower.includes('seminggu') || lower.startsWith('a ') ? 1 : (parseInt(lower.match(/\d+/)?.[0] || '1', 10));
+      const d = new Date(base.getTime() - wNum * 7 * 86400000);
+      return d.getFullYear() === base.getFullYear() ? d.getMonth() : -1;
+    }
+    if (lower.includes('hari') || lower.includes('day') || lower.includes('jam') || lower.includes('hour') || lower.includes('menit') || lower.includes('minute') || lower.includes('baru')) {
+      return base.getMonth();
+    }
     return -1;
   }
 
@@ -284,6 +301,15 @@
       throw new Error('Tidak ditemukan baris ulasan yang valid di file tersebut.');
     }
 
+    // Deduplicate identical reviews
+    const seen = new Set();
+    parsedRows = parsedRows.filter(r => {
+      const key = `${r.author}|${r.date}|${r.text.slice(0, 40)}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
     reviewStore = {
       meta: {
         place_name: 'Tunas Toyota Kiara Condong',
@@ -324,10 +350,10 @@
     if (btnCopyScript && !btnCopyScript.dataset.bound) {
       btnCopyScript.dataset.bound = '1';
       btnCopyScript.addEventListener('click', async () => {
-        const snippet = `(()=>{const cards=[...document.querySelectorAll('div[data-review-id]')];const out=cards.map(c=>{const a=c.querySelector('.d4r55')?.textContent?.trim()||'';const r=(c.querySelector('span[role="img"]')?.getAttribute('aria-label')||'5').match(/\\d/)?.[0]||5;const d=c.querySelector('.rsqaWe')?.textContent?.trim()||'';const t=c.querySelector('.wiI7pd')?.textContent?.trim()||'';return{author:a,rating:Number(r),date:d,text:t};}).filter(x=>x.author);const b=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='google_reviews.json';l.click();console.log('Downloaded',out.length,'reviews');})();`;
+        const snippet = `(async()=>{const pane=document.querySelector('div.m6QErb.DxyBCb.kA9KIf.dS8AEf')||document.querySelector('div[role="main"] div[tabindex="-1"]');if(!pane){alert('Buka tab Ulasan di Google Maps dulu!');return;}let prev=0,same=0;console.log('Mulai auto-scroll ulasan...');for(let i=0;i<150;i++){pane.scrollTop=pane.scrollHeight;await new Promise(r=>setTimeout(r,900));const cur=new Set([...document.querySelectorAll('div[data-review-id]')].map(e=>e.getAttribute('data-review-id'))).size;if(cur===prev){same++;if(same>=4)break;}else{same=0;prev=cur;}if(i%5===0)console.log('Loaded:',cur);}document.querySelectorAll('button.w8nwRe').forEach(b=>b.click());await new Promise(r=>setTimeout(r,300));const seen=new Set();const out=[];document.querySelectorAll('div[data-review-id]').forEach(c=>{const id=c.getAttribute('data-review-id');if(!id||seen.has(id))return;seen.add(id);const a=c.querySelector('.d4r55')?.textContent?.trim()||'';if(!a)return;const r=(c.querySelector('span[role="img"]')?.getAttribute('aria-label')||'5').match(/[1-5]/)?.[0]||5;const d=c.querySelector('.rsqaWe')?.textContent?.trim()||'';const t=c.querySelector('.wiI7pd')?.textContent?.trim()||'';const rep=c.querySelector('.CDe7pd .wiI7pd')?.textContent?.trim()||'';out.push({author:a,rating:Number(r),date:d,text:t,reply:rep});});const b=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='google_reviews.json';l.click();console.log('Selesai! Total unik:',out.length);})();`;
         try {
           await navigator.clipboard.writeText(snippet);
-          alert('Script pengambil ulasan sudah disalin!\n\nCara pakai:\n1. Buka halaman ulasan Google Maps Tunas Toyota Kiara Condong & scroll ulasannya.\n2. Tekan F12 -> tab Console -> Paste & Enter.\n3. File google_reviews.json otomatis terunduh, lalu klik Impor File di sini.');
+          alert('Script Auto-Scroll semua ulasan sudah disalin!\n\nCara pakai:\n1. Di tab Google Maps Ulasan, tekan F12 -> Console -> Paste & Enter.\n2. Tunggu sebentar, script akan otomatis menggulir ke bawah sampai semua ulasan termuat.\n3. File google_reviews.json otomatis terunduh, lalu klik Impor Google Review di sini.');
         } catch (e) {
           prompt('Salin script ini ke Console Chrome (F12):', snippet);
         }
