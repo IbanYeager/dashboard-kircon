@@ -3634,13 +3634,7 @@ window.selectAreaFilter = function (areaKey) {
     const ringTrend = funnellingData.monthly_ring_area_trend || {};
     const fleetTrend = funnellingData.monthly_fleet_retail_trend || {};
     const all12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
-    const activeMonthsList = all12.filter(m => {
-      const r = ringTrend[m];
-      const f = fleetTrend[m];
-      return (r && (r['Ring 1']?.cust_fu > 0 || r['Ring 2']?.cust_fu > 0 || r['Ring 3']?.cust_fu > 0 || r['Out of Area']?.cust_fu > 0)) ||
-        (f && (f['Retail']?.cust_fu > 0 || f['Fleet']?.cust_fu > 0));
-    });
-    const months = activeMonthsList.length > 0 ? activeMonthsList : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+    const months = all12;
 
     // 1. Chart Ring Area in Mapping Pane
     const ringCanvas = document.getElementById('chart-map-ring-area');
@@ -7908,13 +7902,7 @@ window.selectAreaFilter = function (areaKey) {
     const ringTrend = funnellingData.monthly_ring_area_trend || {};
     const fleetTrend = funnellingData.monthly_fleet_retail_trend || {};
     const all12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
-    const activeMonthsList = all12.filter(m => {
-      const r = ringTrend[m];
-      const f = fleetTrend[m];
-      return (r && (r['Ring 1']?.cust_fu > 0 || r['Ring 2']?.cust_fu > 0 || r['Ring 3']?.cust_fu > 0 || r['Out of Area']?.cust_fu > 0)) ||
-        (f && (f['Retail']?.cust_fu > 0 || f['Fleet']?.cust_fu > 0));
-    });
-    const months = activeMonthsList.length > 0 ? activeMonthsList : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+    const months = all12;
 
     // 1. Chart Ring Area (Connected Call vs Cust FU per Ring Area)
     const ringCanvas = document.getElementById('chart-funnel-ring-area');
@@ -8133,10 +8121,18 @@ window.selectAreaFilter = function (areaKey) {
     const canvas = document.getElementById('chart-funnel-monthly');
     if (!canvas) return;
 
-    const labels = summary.map(s => s.month);
-    const custFuData = summary.map(s => s.cust_fu);
-    const contactedData = summary.map(s => s.contacted);
-    const caiData = summary.map(s => s.cai);
+    const FM_12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+    const fmMap = {};
+    (summary || []).forEach(s => { fmMap[String(s.month || '').trim().toLowerCase().slice(0, 3)] = s; });
+    const paddedSummary = FM_12.map(lbl => {
+      const k = lbl.toLowerCase();
+      const alt = k === 'agt' ? 'agu' : (k === 'des' ? 'dec' : k);
+      return fmMap[k] || fmMap[alt] || { month: lbl, cust_fu: 0, contacted: 0, cai: 0, target_cai: 0 };
+    });
+    const labels = paddedSummary.map(s => s.month);
+    const custFuData = paddedSummary.map(s => s.cust_fu);
+    const contactedData = paddedSummary.map(s => s.contacted);
+    const caiData = paddedSummary.map(s => s.cai);
 
     if (funnelMonthlyChartInstance) {
       funnelMonthlyChartInstance.destroy();
@@ -10160,15 +10156,24 @@ window.selectAreaFilter = function (areaKey) {
       if (tiktokChartInstance) tiktokChartInstance.destroy();
       const ctx = trendCanvas.getContext('2d');
 
+      const B_TK_12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+      const bTkMap = {};
+      (trendRows || []).forEach(r => { bTkMap[String(r.month || '').trim().toLowerCase().slice(0, 3)] = r; });
+      const paddedTrendRows = B_TK_12.map(lbl => {
+        const k = lbl.toLowerCase();
+        const alt = k === 'agt' ? 'agu' : (k === 'des' ? 'dec' : k);
+        return bTkMap[k] || bTkMap[alt] || { month: lbl, booking: 0, likes: 0, comments: 0, viewer: 0 };
+      });
+
       tiktokChartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: trendRows.map(r => r.month),
+          labels: paddedTrendRows.map(r => r.month),
           datasets: [
             {
               type: 'bar',
               label: 'Booking Acquired (Unit)',
-              data: trendRows.map(r => r.booking),
+              data: paddedTrendRows.map(r => r.booking),
               backgroundColor: 'rgba(37, 99, 235, 0.85)',
               borderColor: '#1d4ed8',
               borderWidth: 1,
@@ -10179,7 +10184,7 @@ window.selectAreaFilter = function (areaKey) {
             {
               type: 'line',
               label: 'Likes / Hari',
-              data: trendRows.map(r => r.likes),
+              data: paddedTrendRows.map(r => r.likes),
               borderColor: '#ef4444',
               backgroundColor: '#ef4444',
               borderWidth: 2,
@@ -10191,7 +10196,7 @@ window.selectAreaFilter = function (areaKey) {
             {
               type: 'line',
               label: 'Viewer / Hari',
-              data: trendRows.map(r => r.viewer),
+              data: paddedTrendRows.map(r => r.viewer),
               borderColor: '#8b5cf6',
               backgroundColor: '#8b5cf6',
               borderWidth: 2,
@@ -10203,7 +10208,7 @@ window.selectAreaFilter = function (areaKey) {
             {
               type: 'line',
               label: 'Komentar / Hari',
-              data: trendRows.map(r => r.comments),
+              data: paddedTrendRows.map(r => r.comments),
               borderColor: '#10b981',
               backgroundColor: '#10b981',
               borderWidth: 2,
