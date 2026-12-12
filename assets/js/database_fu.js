@@ -72,13 +72,14 @@
   async function loadDatabaseData(forceRefresh = false) {
     if (rawDatabase && rawDatabase.length > 0 && !forceRefresh) return rawDatabase;
 
-    const FU_LS_KEY = 'tunas_cabang_sync_v1_fu_db';
+    const FU_LS_KEY = 'tunas_cabang_sync_v2_fu_db';
     if (!forceRefresh) {
       try {
+        localStorage.removeItem('tunas_cabang_sync_v1_fu_db');
         const cachedRaw = localStorage.getItem(FU_LS_KEY);
         if (cachedRaw) {
           const cached = JSON.parse(cachedRaw);
-          if (cached && Array.isArray(cached.records) && cached.records.length > 0) {
+          if (cached && Array.isArray(cached.records) && cached.records.length >= 14000 && cached.records.some(r => r.reasonFU)) {
             rawDatabase = cached.records;
             liveSummary = cached.summary || null;
             if (cached.last_updated) lastSyncTimeStr = cached.last_updated;
@@ -923,7 +924,7 @@
     };
 
     filteredData.forEach(r => {
-      const rea = (r.reasonFU || '').toLowerCase();
+      const rea = (r.reasonFU || r.reason_follow_up || r.reason || r.remarks || '').toLowerCase().trim();
       if (!rea) return;
 
       if (rea.includes('menunggu respon')) categoryCounts['Menunggu Respon WA']++;
@@ -937,6 +938,12 @@
     const labels = Object.keys(categoryCounts);
     const dataVals = labels.map(k => categoryCounts[k]);
     const colors = ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b'];
+    const totalReasons = dataVals.reduce((a, b) => a + b, 0);
+    if (totalReasons === 0 && filteredData.length > 0) {
+      labels.push('Belum Ada Keterangan');
+      dataVals.push(filteredData.length);
+      colors.push('#cbd5e1');
+    }
 
     const ctx = canvas.getContext('2d');
     charts.reasons = new Chart(ctx, {
