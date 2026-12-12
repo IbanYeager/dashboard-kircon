@@ -169,6 +169,28 @@ async function fetchLivePolregData() {
 
   if (districts.length === 0) throw new Error('No valid district rows found in live CSV');
 
+  // Preserve polygon & center geometry from existing data/polreg_districts.json
+  const districtsPath = path.join(rootDir, 'data', 'polreg_districts.json');
+  try {
+    if (fs.existsSync(districtsPath)) {
+      const existing = JSON.parse(fs.readFileSync(districtsPath, 'utf8'));
+      const geoMap = {};
+      (existing.districts || []).forEach(g => {
+        if (g.id) geoMap[g.id] = g;
+        if (g.name) geoMap[g.name.toLowerCase()] = g;
+      });
+      districts.forEach(d => {
+        const g = geoMap[d.id] || geoMap[(d.name || '').toLowerCase()];
+        if (g) {
+          if (g.polygon && !d.polygon) d.polygon = g.polygon;
+          if (g.center && !d.center) d.center = g.center;
+          if (g.regency && !d.regency) d.regency = g.regency;
+          if (g.regencyId && !d.regencyId) d.regencyId = g.regencyId;
+        }
+      });
+    }
+  } catch (eGeo) {}
+
   const payload = {
     status: 'success',
     source: 'Google Spreadsheet (Live Sync)',
@@ -179,7 +201,7 @@ async function fetchLivePolregData() {
       totalDistricts: districts.length,
       totalMarket: totalMarket,
       totalToyota: totalToyota,
-      marketShare: totalMarket > 0 ? parseFloat((totalToyota / totalMarket * 100).toFixed(2)) : 0
+      marketShare: totalMarket > 0 ? parseFloat((totalMarket / totalMarket * 100).toFixed(2)) : 0
     },
     districts: districts,
     carsByDistrict: cars,
@@ -188,7 +210,6 @@ async function fetchLivePolregData() {
 
   // Optionally cache to local file
   try {
-    const districtsPath = path.join(rootDir, 'data', 'polreg_districts.json');
     fs.writeFileSync(districtsPath, JSON.stringify({ districts }, null, 2), 'utf8');
   } catch (eFs) {}
 

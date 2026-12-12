@@ -2637,7 +2637,19 @@
       if (res.ok) {
         const json = await res.json();
         if (Array.isArray(json.districts) && json.districts.length > 0) {
-          allDistricts = json.districts.map(d => ({ ...d }));
+          const prevGeo = {};
+          (allDistricts || []).forEach(g => {
+            if (g.id) prevGeo[g.id] = g;
+            if (g.name) prevGeo[g.name.toLowerCase()] = g;
+          });
+          allDistricts = json.districts.map(d => {
+            const g = prevGeo[d.id] || prevGeo[(d.name || '').toLowerCase()];
+            return {
+              ...d,
+              polygon: d.polygon || (g && g.polygon),
+              center: d.center || (g && g.center)
+            };
+          });
           baseDistricts2026 = allDistricts.map(d => ({ ...d }));
           window.PolregData = allDistricts;
         }
