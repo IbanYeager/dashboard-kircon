@@ -21,6 +21,8 @@
   };
 
   let partnerRows = DEFAULT_PARTNERS.map((x) => ({ ...x }));
+  let asuransiByYear = null;
+  let selectedInsYear = 'all';
   let editingId = null;
   let barChart = null;
   let doughnutChart = null;
@@ -42,16 +44,12 @@
 
   async function loadOfficialTbpInsurance() {
     try {
-      const rAs = await fetch('/api/market-issues?__asuransi=1&year=2026');
+      const rAs = await fetch('/api/market-issues?__asuransi=1&year=all');
       if (rAs.ok) {
         const asJson = await rAs.json();
-        if (asJson && asJson.ok && Array.isArray(asJson.breakdown)) {
-          partnerRows = asJson.breakdown;
-          kpiStats.ytmActual = asJson.collaboratedPct;
-          kpiStats.ytmTarget = 20.0;
-          kpiStats.ytmGap = Number((asJson.collaboratedPct - 20.0).toFixed(1));
-          kpiStats.prevActual = asJson.prevCollaboratedPct || kpiStats.prevActual;
-          kpiStats.periodLabel = `Sheet Asuransi 2026 (${asJson.total} Unit)`;
+        if (asJson && asJson.ok && asJson.byYear) {
+          asuransiByYear = asJson.byYear;
+          applyAsuransiYear(selectedInsYear);
           return;
         }
       }
@@ -88,6 +86,20 @@
         kpiStats.prevTarget = parsePct(prev.target);
       }
     }
+  }
+
+  function applyAsuransiYear(yr) {
+    selectedInsYear = yr || 'all';
+    if (!asuransiByYear) return;
+    const entry = asuransiByYear[selectedInsYear] || asuransiByYear['2026'] || asuransiByYear['all'];
+    if (!entry) return;
+    partnerRows = (entry.breakdown || []).map(x => ({ ...x }));
+    kpiStats.ytmActual = entry.collaboratedPct;
+    kpiStats.ytmTarget = 20.0;
+    kpiStats.ytmGap = Number((entry.collaboratedPct - 20.0).toFixed(1));
+    kpiStats.prevActual = asuransiByYear['2025'] ? asuransiByYear['2025'].collaboratedPct : kpiStats.prevActual;
+    const yrLbl = selectedInsYear === 'all' ? '2024–2026' : selectedInsYear;
+    kpiStats.periodLabel = `Sheet Asuransi ${yrLbl} (${entry.total} Unit)`;
   }
 
   function loadLocalPartners() {
@@ -147,6 +159,12 @@
             <p style="margin-top: 4px; font-size: 12px; color: #64748b;">Distribusi asuransi penjualan unit cabang dari Sheet <strong>Asuransi</strong> (Total Bersama, AAB, Tidak Asuransi, &amp; Other)</p>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <select id="ins-year-filter" style="padding: 5px 10px; font-size: 11.5px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #0f172a; cursor: pointer;">
+              <option value="all" selected>Semua Tahun (2024–2026)</option>
+              <option value="2026">Tahun 2026</option>
+              <option value="2025">Tahun 2025</option>
+              <option value="2024">Tahun 2024</option>
+            </select>
             <a href="${TBP_SHEET_URL}" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet Asuransi di Spreadsheet Master Sales">
               Buka Sheet Asuransi
             </a>
@@ -161,7 +179,7 @@
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 18px;">
           <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc;">
-            <div style="font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Volume Unit per Perusahaan Asuransi (Sheet Asuransi)</div>
+            <div style="font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Perbandingan Unit Asuransi (2024 vs 2025 vs 2026)</div>
             <div style="height: 210px;"><canvas id="chart-insurance-comparison"></canvas></div>
           </div>
           <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc;">
@@ -269,29 +287,56 @@
     const c1 = document.getElementById('chart-insurance-comparison');
     if (c1) {
       if (barChart) barChart.destroy();
-      barChart = new Chart(c1, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [{
+      const hasMultiYear = !!(asuransiByYear && asuransiByYear['2024'] && asuransiByYear['2025'] && asuransiByYear['2026']);
+      const datasets = hasMultiYear
+        ? [
+            {
+              label: '2024',
+              data: labels.map(lbl => {
+                const f = (asuransiByYear['2024'].breakdown || []).find(x => x.partner === lbl);
+                return f ? f.unitEst : 0;
+              }),
+              backgroundColor: '#94a3b8',
+              borderRadius: 4
+            },
+            {
+              label: '2025',
+              data: labels.map(lbl => {
+                const f = (asuransiByYear['2025'].breakdown || []).find(x => x.partner === lbl);
+                return f ? f.unitEst : 0;
+              }),
+              backgroundColor: '#f59e0b',
+              borderRadius: 4
+            },
+            {
+              label: '2026',
+              data: labels.map(lbl => {
+                const f = (asuransiByYear['2026'].breakdown || []).find(x => x.partner === lbl);
+                return f ? f.unitEst : 0;
+              }),
+              backgroundColor: '#2563eb',
+              borderRadius: 4
+            }
+          ]
+        : [{
             label: 'Unit',
             data: units,
             backgroundColor: colors,
             borderRadius: 6,
             maxBarThickness: 48
-          }]
-        },
+          }];
+
+      barChart = new Chart(c1, {
+        type: 'bar',
+        data: { labels, datasets },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { display: false },
+            legend: { display: hasMultiYear, position: 'top', labels: { boxWidth: 11, font: { size: 11, weight: 700 } } },
             tooltip: {
               callbacks: {
-                label: (ctx) => {
-                  const idx = ctx.dataIndex;
-                  return ` ${labels[idx]}: ${units[idx]} Unit (${shares[idx]}%)`;
-                }
+                label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw} Unit`
               }
             }
           },
@@ -392,6 +437,15 @@
   }
 
   function bindEvents() {
+    const yearSel = document.getElementById('ins-year-filter');
+    if (yearSel) {
+      yearSel.addEventListener('change', () => {
+        applyAsuransiYear(yearSel.value);
+        renderKpis();
+        renderCharts();
+        renderTable();
+      });
+    }
     const addBtn = document.getElementById('ins-btn-add');
     const cancelBtn = document.getElementById('ins-btn-cancel');
     const saveBtn = document.getElementById('ins-btn-save');
