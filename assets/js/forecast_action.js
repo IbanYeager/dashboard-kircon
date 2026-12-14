@@ -4,7 +4,7 @@
   const SHEET_ID = '1KmIWrwwD8CNxwlC_R96web3zcdZPvwCsna6lBM7BOqc';
   const SHEET_GID = '0';
   const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
-  const LOCAL_JSON_URL = 'data/forecast_2027.json';
+  const LOCAL_JSON_URL = '/data/forecast_2027.json';
   const STORAGE_FORECAST_KEY = 'forecast_2027_cache_v1';
   const STORAGE_ACTION_KEY = 'forecast_action_plan_v1';
 
@@ -394,7 +394,7 @@
     } catch (_) {}
     if (!tbp) {
       try {
-        const r2 = await fetch('data/tbp_kontes.json');
+        const r2 = await fetch('/data/tbp_kontes.json');
         if (r2.ok) tbp = await r2.json();
       } catch (_) {}
     }
