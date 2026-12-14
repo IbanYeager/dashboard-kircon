@@ -659,69 +659,6 @@
   }
 
   function renderOpexMonthly(months, stream) {
-    const opexActuals = months.map(m => (m[stream] && m[stream].opex !== undefined ? Math.abs(m[stream].opex) / 1e6 : null));
-    const opexBudgets = months.map(m => (m[stream] && m[stream].opexBudget !== undefined ? Math.abs(m[stream].opexBudget) / 1e6 : null));
-    const labels = months.map(m => m.monthName);
-
-    const ctxMonthly = document.getElementById('chart-fin-opex-monthly');
-    if (ctxMonthly) {
-      if (chartOpexMonthly) chartOpexMonthly.destroy();
-      chartOpexMonthly = new Chart(ctxMonthly, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            {
-              type: 'bar',
-              label: 'Aktual OPEX (Juta Rp)',
-              data: opexActuals,
-              backgroundColor: 'rgba(220, 38, 38, 0.78)',
-              borderColor: '#dc2626',
-              borderWidth: 1.5,
-              borderRadius: 4,
-              order: 2
-            },
-            {
-              type: 'line',
-              label: 'Target Budget OPEX (Juta Rp)',
-              data: opexBudgets,
-              borderColor: '#2563eb',
-              backgroundColor: '#2563eb',
-              borderWidth: 2,
-              borderDash: [5, 4],
-              pointRadius: 3.5,
-              fill: false,
-              order: 1
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { position: 'top', labels: { boxWidth: 12, font: { weight: 600 } } },
-            tooltip: {
-              callbacks: {
-                label: (ctx) => (ctx.parsed && ctx.parsed.y !== null && ctx.parsed.y !== undefined)
-                  ? `${ctx.dataset.label}: Rp ${Number(ctx.parsed.y).toLocaleString('id-ID', { maximumFractionDigits: 1 })} Jt`
-                  : `${ctx.dataset.label}: Belum ada data`
-              }
-            }
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              grace: '15%',
-              grid: { color: '#f1f5f9' },
-              ticks: { callback: (v) => 'Rp ' + v + ' Jt' }
-            },
-            x: { grid: { display: false } }
-          }
-        }
-      });
-    }
-
     const tbody = document.getElementById('fin-opex-monthly-tbody');
     if (!tbody) return;
     let html = '';
