@@ -265,7 +265,7 @@
         <div style="font-size:11px;color:#2563eb;font-weight:700;margin-top:2px;">Share: ${Number(tb.sharePct || 0).toFixed(1)}%</div>
       </div>
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;">
-        <div style="font-size:11px;font-weight:700;color:#15803d;text-transform:uppercase;">AAB (Garda Oto)</div>
+        <div style="font-size:11px;font-weight:700;color:#15803d;text-transform:uppercase;">AAB</div>
         <div style="font-size:22px;font-weight:800;color:#166534;margin-top:2px;">${Number(aab.unitEst || 0).toLocaleString('id-ID')} Unit</div>
         <div style="font-size:11px;color:#16a34a;font-weight:700;margin-top:2px;">Share: ${Number(aab.sharePct || 0).toFixed(1)}%</div>
       </div>
