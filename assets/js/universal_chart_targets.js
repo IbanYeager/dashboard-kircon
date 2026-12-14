@@ -949,6 +949,7 @@
           maybeRenderTargetIssues(chart);
         }
         syncFromDbOnce();
+        if (typeof scheduleQuickFilters === 'function') scheduleQuickFilters();
 
         return chart;
       }
@@ -984,10 +985,113 @@
     });
   }
 
+  // Inline Quick Filter Bar (Tahun, Kuartal, Bulan, SPV, Pembayaran) on every chart panel
+  const QUICK_FILTER_DEFS = [
+    { id: 'filter-year', label: 'Tahun' },
+    { id: 'filter-quarter', label: 'Kuartal' },
+    { id: 'filter-month', label: 'Bulan' },
+    { id: 'filter-spv', label: 'SPV' },
+    { id: 'filter-payment', label: 'Bayar' }
+  ];
+  let qfTimer = null;
+  let qfMainBound = false;
+
+  function getActivePageFilters() {
+    return QUICK_FILTER_DEFS.map(def => {
+      const el = document.getElementById(def.id);
+      if (!el || el.disabled || !el.options || el.options.length === 0) return null;
+      return { ...def, el };
+    }).filter(Boolean);
+  }
+
+  function syncAllQuickFilterBars() {
+    const active = getActivePageFilters();
+    if (!active.length) return;
+    document.querySelectorAll('.uct-quick-filter-bar').forEach(bar => {
+      active.forEach(f => {
+        const sel = bar.querySelector(`select[data-uct-filter="${f.id}"]`);
+        if (sel) {
+          if (sel.options.length !== f.el.options.length) {
+            sel.innerHTML = f.el.innerHTML;
+          }
+          if (sel.value !== f.el.value) {
+            sel.value = f.el.value;
+          }
+        }
+      });
+    });
+  }
+
+  function attachQuickFilters() {
+    const active = getActivePageFilters();
+    if (!active.length) return;
+
+    if (!qfMainBound) {
+      qfMainBound = true;
+      active.forEach(f => {
+        f.el.addEventListener('change', syncAllQuickFilterBars);
+      });
+    }
+
+    const candidates = new Set();
+    document.querySelectorAll('canvas').forEach(canvas => {
+      if (canvas.closest('#exec-sumber-prospek-grid')) return;
+      const panel = canvas.closest('.executive-panel, .chart-card, .chart-panel, .kpi-chart-card');
+      if (panel) candidates.add(panel);
+    });
+
+    candidates.forEach(panel => {
+      if (panel.querySelector('.uct-quick-filter-bar')) return;
+      if (panel.querySelector('#filter-year, #filter-month')) return;
+
+      const bar = document.createElement('div');
+      bar.className = 'uct-quick-filter-bar';
+      bar.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 8px 0;padding:5px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:11px;';
+
+      const tag = document.createElement('span');
+      tag.style.cssText = 'font-weight:800;color:#64748b;font-size:10px;text-transform:uppercase;letter-spacing:0.3px;margin-right:2px;';
+      tag.textContent = 'Filter:';
+      bar.appendChild(tag);
+
+      active.forEach(f => {
+        const sel = document.createElement('select');
+        sel.setAttribute('data-uct-filter', f.id);
+        sel.title = `Filter ${f.label}`;
+        sel.style.cssText = 'padding:2px 6px;font-size:11px;font-weight:600;color:#1e293b;background:#ffffff;border:1px solid #cbd5e1;border-radius:5px;cursor:pointer;max-width:130px;';
+        sel.innerHTML = f.el.innerHTML;
+        sel.value = f.el.value;
+        sel.addEventListener('change', () => {
+          f.el.value = sel.value;
+          f.el.dispatchEvent(new Event('change', { bubbles: true }));
+          syncAllQuickFilterBars();
+        });
+        bar.appendChild(sel);
+      });
+
+      const titleBlock = panel.querySelector('.panel-title-block, .chart-header');
+      if (titleBlock && titleBlock.parentNode === panel) {
+        titleBlock.insertAdjacentElement('afterend', bar);
+      } else {
+        panel.insertBefore(bar, panel.firstChild);
+      }
+    });
+
+    syncAllQuickFilterBars();
+  }
+
+  function scheduleQuickFilters() {
+    if (qfTimer) clearTimeout(qfTimer);
+    qfTimer = setTimeout(attachQuickFilters, 180);
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', enhanceDataElements);
+    document.addEventListener('DOMContentLoaded', () => {
+      enhanceDataElements();
+      scheduleQuickFilters();
+    });
   } else {
     enhanceDataElements();
+    scheduleQuickFilters();
   }
 
   window.UniversalChartTargets = {
