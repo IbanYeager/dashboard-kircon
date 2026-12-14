@@ -297,7 +297,16 @@ module.exports = async (req, res) => {
     }
 
     const srHdrs = (showroomRows[showroomHeaderIdx] || []).map(h => String(h || '').toLowerCase().trim());
-    const hasExplicitAmountCols = srHdrs.some(h => h.includes('nilai') || h.includes('invoice amount') || h.includes('sisa piutang'));
+    const findCol = (exact, partial) => {
+      const i = srHdrs.findIndex(h => h === exact);
+      return i >= 0 ? i : srHdrs.findIndex(h => h.includes(partial));
+    };
+    const iFin = findCol('financing company', 'financing company');
+    const iInvAmt = findCol('invoice amount', 'invoice amount');
+    const iFinBal = findCol('financing company balance', 'financing company balance');
+    const iBal = findCol('balance', 'balance');
+    const iKet = findCol('keterangan', 'keterangan');
+    const iMon = findCol('monitoring kacab', 'monitoring');
 
     const showroomData = [];
     for (let i = showroomHeaderIdx + 1; i < showroomRows.length; i++) {
@@ -314,9 +323,9 @@ module.exports = async (req, res) => {
       }
       if (!spv) spv = 'CABANG';
 
-      const financing = hasExplicitAmountCols ? (r[8] || 'TUNAI / DIRECT') : (r[7] || 'TUNAI / DIRECT');
-      const ket = hasExplicitAmountCols ? (r[15] || '-') : (r[8] || '-');
-      const monKacab = hasExplicitAmountCols ? '-' : (r[9] || '-');
+      const financing = (iFin >= 0 ? r[iFin] : r[7]) || 'TUNAI / DIRECT';
+      const ket = (iKet >= 0 ? r[iKet] : r[14]) || '-';
+      const monKacab = (iMon >= 0 ? r[iMon] : '') || '-';
 
       showroomData.push({
         no: parseInt(r[0], 10) || (showroomData.length + 1),
@@ -331,12 +340,9 @@ module.exports = async (req, res) => {
         spv: spv,
         spv_display: spv === 'FERYANTO' ? 'Tim Feryanto' : spv === 'ALVIN' ? 'Tim Alvin' : spv === 'RIVA' ? 'Tim Riva' : 'Cabang',
         leasing: financing || 'TUNAI / DIRECT',
-        inv_amount: hasExplicitAmountCols ? cleanNum(r[9]) : 0,
-        leasing_balance: hasExplicitAmountCols ? cleanNum(r[10]) : 0,
-        total_receipt: hasExplicitAmountCols ? cleanNum(r[11]) : 0,
-        balance: hasExplicitAmountCols ? cleanNum(r[12]) : 0,
-        leasing_inv_amount: hasExplicitAmountCols ? cleanNum(r[13]) : 0,
-        leasing_receipt: hasExplicitAmountCols ? cleanNum(r[14]) : 0,
+        inv_amount: iInvAmt >= 0 ? cleanNum(r[iInvAmt]) : 0,
+        leasing_balance: iFinBal >= 0 ? cleanNum(r[iFinBal]) : 0,
+        balance: iBal >= 0 ? cleanNum(r[iBal]) : 0,
         keterangan: ket || '-',
         monitoring_kacab: monKacab || '-'
       });

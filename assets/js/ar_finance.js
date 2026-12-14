@@ -83,6 +83,14 @@
       };
       let srStart = rowsSr.findIndex(r => r[0] === 'NO' || (r[1] && r[1].includes('Inv')));
       if (srStart < 0) srStart = 1;
+      const srHdrs = (rowsSr[srStart] || []).map(h => String(h || '').toLowerCase().trim());
+      const findSrCol = (exact, partial) => {
+        const idx = srHdrs.findIndex(h => h === exact);
+        return idx >= 0 ? idx : srHdrs.findIndex(h => h.includes(partial));
+      };
+      const iFin = findSrCol('financing company', 'financing company');
+      const iKet = findSrCol('keterangan', 'keterangan');
+      const iMon = findSrCol('monitoring kacab', 'monitoring');
       const showroom = [];
       for (let i = srStart + 1; i < rowsSr.length; i++) {
         const r = rowsSr[i];
@@ -98,12 +106,12 @@
           sales_person: spName,
           sales_name: spName,
           spv: spv,
-          leasing: r[7] || 'TUNAI / DIRECT',
+          leasing: (iFin >= 0 ? r[iFin] : r[7]) || 'TUNAI / DIRECT',
           inv_amount: 0,
           leasing_balance: 0,
           balance: 0,
-          keterangan: r[8] || '-',
-          monitoring_kacab: r[9] || '-'
+          keterangan: (iKet >= 0 ? r[iKet] : r[14]) || '-',
+          monitoring_kacab: (iMon >= 0 ? r[iMon] : '') || '-'
         });
       }
 
