@@ -4450,10 +4450,9 @@
 
     const spmDirectBtn = document.getElementById('spm-sheet-direct-btn');
     if (spmDirectBtn) {
-      const gid = monthObj?.gid || '88616998';
-      spmDirectBtn.href = `https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=${gid}`;
+      spmDirectBtn.href = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=1018079446';
       const lbl = document.getElementById('spm-sheet-btn-label');
-      if (lbl) lbl.textContent = `Buka Sheet SPM (${monthObj.label})`;
+      if (lbl) lbl.textContent = 'Buka Sheet SPM 2026';
     }
 
     if (!SPM_DATA_CACHE) {
