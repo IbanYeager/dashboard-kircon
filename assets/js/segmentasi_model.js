@@ -503,6 +503,67 @@
       });
     }
 
+    // Chart 5: Fokus Model Kendaraan vs Target
+    const ctxFokus = document.getElementById('chart-segmen-fokus-model');
+    if (ctxFokus) {
+      destroyChart('segFokus');
+      const fokusDefs = [
+        { label: 'Innova Zenix Hybrid', modelKey: 'INNOVA ZENIX HYBRID' },
+        { label: 'Veloz Hybrid (HV)', modelKey: 'VELOZ' },
+        { label: 'Innova Reborn', modelKey: 'INNOVA REBORN' },
+        { label: 'Fortuner', modelKey: 'FORTUNER' },
+        { label: 'Hilux Rangga', modelKey: 'HILUX RANGGA' },
+        { label: 'Yaris Cross Gas', modelKey: 'YARIS CROSS GAS' }
+      ];
+      const fLabels = fokusDefs.map(f => f.label);
+      const fActuals = fokusDefs.map(f => (modelMap[f.modelKey] && modelMap[f.modelKey].actual) || 0);
+      const fTargets = fokusDefs.map(f => {
+        if (yearStr === '2026') {
+          const st = lookupSheetTarget2026(f.modelKey);
+          return st !== null ? st : Number(masterTargets[f.modelKey] || 0);
+        }
+        return Math.max(1, Math.round(Number(masterTargets[f.modelKey] || 20) * periodScale));
+      });
+      const sumFAct = fActuals.reduce((a, b) => a + b, 0);
+      const sumFTgt = fTargets.reduce((a, b) => a + b, 0);
+      const fPct = sumFTgt > 0 ? ((sumFAct / sumFTgt) * 100).toFixed(1) : '0.0';
+      const fBadge = document.getElementById('seg-fokus-badge');
+      if (fBadge) {
+        fBadge.textContent = `${fmt(sumFAct)} / ${fmt(sumFTgt)} Unit (${fPct}%)`;
+        fBadge.className = sumFAct >= sumFTgt ? 'chart-badge-total green' : 'chart-badge-total';
+      }
+      charts.segFokus = new Chart(ctxFokus, {
+        type: 'bar',
+        data: {
+          labels: fLabels,
+          datasets: [
+            { label: 'Aktual Unit', data: fActuals, backgroundColor: '#2563eb', borderRadius: 4, barPercentage: 0.7 },
+            { label: 'Target 2026', data: fTargets, backgroundColor: '#f59e0b', borderRadius: 4, barPercentage: 0.7 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: '700' } } },
+            datalabels: {
+              display: true,
+              anchor: 'end',
+              align: 'right',
+              font: { size: 10, weight: '700' },
+              color: '#334155',
+              formatter: v => v > 0 ? `${v} Unit` : '0'
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, grace: '18%', ticks: { precision: 0 } },
+            y: { grid: { display: false }, ticks: { font: { size: 11, weight: '700' }, autoSkip: false } }
+          }
+        }
+      });
+    }
+
     // Table Full Matrix
     const tbody = document.getElementById('seg-model-full-tbody');
     const tfoot = document.getElementById('seg-model-full-tfoot');
