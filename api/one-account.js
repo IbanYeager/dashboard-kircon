@@ -3,8 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const db = require('../lib/db');
 
-const SHEET_ID = '1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4';
-const GID_ONE_ACCOUNT = '1065438983';
+const SHEET_ID = '1uoGHpuueRZPJ5UJdzHa-w5pe0mYPdroYYZSaXt5rMZw';
+const GID_ONE_ACCOUNT = '729429796';
 
 function fetchUrl(url, maxRedirects = 5, timeoutMs = 10000) {
   return new Promise((resolve, reject) => {
