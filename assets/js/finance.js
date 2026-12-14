@@ -24,6 +24,7 @@
   let chartTrend = null;
   let chartBudget = null;
   let chartOpex = null;
+  let chartOpexMonthly = null;
 
   function formatRp(num, isShort = false) {
     if (num === null || num === undefined || isNaN(num)) return 'Rp 0';
@@ -633,6 +634,127 @@
         }
       });
     }
+
+    // 4. OPEX Per Bulan & Perbandingan Bulan ke Bulan (MoM)
+    renderOpexMonthly(months, stream);
+  }
+
+  function renderOpexMonthly(months, stream) {
+    const opexActuals = months.map(m => (m[stream] && m[stream].opex !== undefined ? Math.abs(m[stream].opex) / 1e6 : null));
+    const opexBudgets = months.map(m => (m[stream] && m[stream].opexBudget !== undefined ? Math.abs(m[stream].opexBudget) / 1e6 : null));
+    const labels = months.map(m => m.monthName);
+
+    const ctxMonthly = document.getElementById('chart-fin-opex-monthly');
+    if (ctxMonthly) {
+      if (chartOpexMonthly) chartOpexMonthly.destroy();
+      chartOpexMonthly = new Chart(ctxMonthly, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Aktual OPEX (Juta Rp)',
+              data: opexActuals,
+              backgroundColor: 'rgba(220, 38, 38, 0.78)',
+              borderColor: '#dc2626',
+              borderWidth: 1.5,
+              borderRadius: 4,
+              order: 2
+            },
+            {
+              type: 'line',
+              label: 'Target Budget OPEX (Juta Rp)',
+              data: opexBudgets,
+              borderColor: '#2563eb',
+              backgroundColor: '#2563eb',
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 3.5,
+              fill: false,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { weight: 600 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: Rp ${(ctx.parsed.y || 0).toLocaleString('id-ID', { maximumFractionDigits: 1 })} Jt`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: { callback: (v) => 'Rp ' + v + ' Jt' }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    const tbody = document.getElementById('fin-opex-monthly-tbody');
+    if (!tbody) return;
+    let html = '';
+    let prevAct = null;
+    let totalAct = 0;
+    let totalBud = 0;
+    let activeCount = 0;
+
+    months.forEach((m) => {
+      const s = m[stream];
+      if (!s || s.opex === undefined) return;
+      const act = Math.abs(s.opex);
+      const bud = Math.abs(s.opexBudget || 0);
+      totalAct += act;
+      totalBud += bud;
+      activeCount++;
+
+      let momHtml = '<span style="color:#94a3b8;">-</span>';
+      let momPctHtml = '<span style="color:#94a3b8;">-</span>';
+      if (prevAct !== null && prevAct > 0) {
+        const diff = act - prevAct;
+        const pct = (diff / prevAct) * 100;
+        const isUp = diff > 0;
+        const color = isUp ? '#dc2626' : '#16a34a';
+        const bg = isUp ? '#fee2e2' : '#dcfce7';
+        const arrow = isUp ? '▲' : '▼';
+        momHtml = `<span style="font-weight:700; color:${color};">${diff >= 0 ? '+' : ''}${formatRp(diff, true)}</span>`;
+        momPctHtml = `<span style="display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; background:${bg}; color:${color};">${arrow} ${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</span>`;
+      }
+      prevAct = act;
+
+      const overBud = bud > 0 && act > bud;
+      html += `<tr>
+        <td style="padding:8px 10px; font-weight:700; color:#0f172a;">${m.monthName}</td>
+        <td style="padding:8px 10px; text-align:right; font-weight:700; color:${overBud ? '#dc2626' : '#0f172a'};">${formatRp(act, true)}</td>
+        <td style="padding:8px 10px; text-align:right; color:#64748b;">${bud > 0 ? formatRp(bud, true) : '-'}</td>
+        <td style="padding:8px 10px; text-align:right;">${momHtml}</td>
+        <td style="padding:8px 10px; text-align:center;">${momPctHtml}</td>
+      </tr>`;
+    });
+
+    if (activeCount > 0) {
+      const avgAct = totalAct / activeCount;
+      const avgBud = totalBud / activeCount;
+      html += `<tr style="background:#f8fafc; font-weight:800; border-top:2px solid #cbd5e1;">
+        <td style="padding:9px 10px; color:#0f172a;">TOTAL / RATA-RATA</td>
+        <td style="padding:9px 10px; text-align:right; color:#dc2626;">${formatRp(totalAct, true)} <div style="font-size:10px;color:#64748b;font-weight:600;">Avg: ${formatRp(avgAct, true)}/bln</div></td>
+        <td style="padding:9px 10px; text-align:right; color:#64748b;">${totalBud > 0 ? formatRp(totalBud, true) : '-'} <div style="font-size:10px;color:#64748b;font-weight:600;">Avg: ${formatRp(avgBud, true)}/bln</div></td>
+        <td colspan="2" style="padding:9px 10px; text-align:center; font-size:11px; color:#475569;">${activeCount} Bulan Aktif</td>
+      </tr>`;
+    } else {
+      html = '<tr><td colspan="5" style="padding:16px;text-align:center;color:#94a3b8;">Belum ada data OPEX bulanan.</td></tr>';
+    }
+
+    tbody.innerHTML = html;
   }
 
   function renderAll() {

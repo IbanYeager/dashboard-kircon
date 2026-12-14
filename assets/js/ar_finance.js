@@ -277,6 +277,43 @@
     if (elSpvRyan && bySpv.FERYANTO) {
       elSpvRyan.innerHTML = '<strong>' + bySpv.FERYANTO.count + ' Unit</strong>';
     }
+
+    // Ringkasan Keterangan AR Showroom (klik untuk filter)
+    const ketContainer = document.getElementById('ar-sr-keterangan-summary');
+    if (ketContainer) {
+      const ketCounts = {};
+      recs.forEach(r => {
+        const raw = String(r.keterangan || '').trim();
+        const label = (!raw || raw === '-') ? 'Belum Ada Keterangan' : raw;
+        ketCounts[label] = (ketCounts[label] || 0) + 1;
+      });
+      const sortedKet = Object.entries(ketCounts).sort((a, b) => b[1] - a[1]);
+      if (sortedKet.length === 0) {
+        ketContainer.innerHTML = '<span style="font-size:11px;color:#94a3b8;">Belum ada data keterangan.</span>';
+      } else {
+        ketContainer.innerHTML = sortedKet.map(([label, cnt]) => {
+          const isEmpty = label === 'Belum Ada Keterangan';
+          const bg = isEmpty ? '#fef3c7' : '#eff6ff';
+          const border = isEmpty ? '#fde68a' : '#bfdbfe';
+          const color = isEmpty ? '#92400e' : '#1e40af';
+          const safeVal = isEmpty ? '' : label.replace(/"/g, '&quot;');
+          return `<button type="button" class="ar-sr-ket-pill" data-ket="${safeVal}" style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid ${border};background:${bg};color:${color};font-size:11px;font-weight:700;cursor:pointer;">
+            <span>${label}</span>
+            <span style="background:rgba(255,255,255,0.8);padding:1px 6px;border-radius:999px;font-size:10px;">${cnt}</span>
+          </button>`;
+        }).join('');
+        ketContainer.querySelectorAll('.ar-sr-ket-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-ket') || '';
+            const inp = document.getElementById('ar-sr-filter-search');
+            if (inp) {
+              inp.value = val;
+              inp.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          });
+        });
+      }
+    }
     if (elSpvAlvin && bySpv.ALVIN) {
       elSpvAlvin.innerHTML = '<strong>' + bySpv.ALVIN.count + ' Unit</strong>';
     }
