@@ -768,6 +768,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-sumber-prospek">
             Sumber Prospek
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-segmentasi-model">
+            Segmentasi Model
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-area-mapping">
             Market Share
           </button>
@@ -1334,6 +1337,152 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- TAB: SEGMENTASI MODEL & KOMPOSISI PRODUK KENDARAAN -->
+    <div id="pane-segmentasi-model" class="tab-pane-container">
+      <div class="executive-panel" style="margin-bottom: 18px; padding: 18px 22px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;">
+              <i class="fa-solid fa-car-side"></i>
+            </div>
+            <div>
+              <h2 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0;">SEGMENTASI MODEL &amp; KOMPOSISI PRODUK KENDARAAN</h2>
+              <p style="margin: 2px 0 0 0; font-size: 12px; color: #64748b;">Analisis lengkap per model mobil, tipe/varian, segmen kendaraan (MPV, SUV, Hatchback, Commercial, HEV), tren bulanan, komposisi Cash/Kredit &amp; SPV</p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="chart-badge-total" id="seg-badge-total">0 Unit</span>
+            <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=162597759"
+              target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Sheet Target Model
+            </a>
+            <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=433452469"
+              target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Sheet Fokus Model
+            </a>
+            <button type="button" id="btn-seg-export-csv" class="btn-sheet-link-sm" style="cursor: pointer; background: #0f172a; color: #ffffff; border-color: #0f172a;">
+              <i class="fa-solid fa-download"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="seg-filter-pill active" data-seg="ALL" style="padding: 5px 12px; font-size: 11.5px; font-weight: 700; border-radius: 7px; border: 1px solid #0f172a; background: #0f172a; color: #ffffff; cursor: pointer;">Semua Segmen</button>
+            <button type="button" class="seg-filter-pill" data-seg="MPV" style="padding: 5px 12px; font-size: 11.5px; font-weight: 700; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;">MPV</button>
+            <button type="button" class="seg-filter-pill" data-seg="SUV" style="padding: 5px 12px; font-size: 11.5px; font-weight: 700; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;">SUV</button>
+            <button type="button" class="seg-filter-pill" data-seg="Hatchback" style="padding: 5px 12px; font-size: 11.5px; font-weight: 700; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;">Hatchback</button>
+            <button type="button" class="seg-filter-pill" data-seg="Commercial" style="padding: 5px 12px; font-size: 11.5px; font-weight: 700; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;">Commercial</button>
+            <button type="button" class="seg-filter-pill" data-seg="HEV" style="padding: 5px 12px; font-size: 11.5px; font-weight: 700; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;">Hybrid (HEV)</button>
+          </div>
+          <div class="table-search-box" style="min-width: 220px;">
+            <input type="text" id="seg-model-search" placeholder="Cari model / tipe / varian..." class="table-search-input" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 14px 16px;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Penjualan Model</div>
+          <div id="seg-kpi-total" style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 4px 0;">-</div>
+          <div id="seg-kpi-total-sub" style="font-size: 11.5px; color: #475569;">Target: -</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Model Terlaris (#1)</div>
+          <div id="seg-kpi-top-model" style="font-size: 20px; font-weight: 800; color: #2563eb; margin: 4px 0;">-</div>
+          <div id="seg-kpi-top-model-sub" style="font-size: 11.5px; color: #475569;">-</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Penetrasi Hybrid (HEV)</div>
+          <div id="seg-kpi-hev" style="font-size: 22px; font-weight: 800; color: #059669; margin: 4px 0;">-</div>
+          <div id="seg-kpi-hev-sub" style="font-size: 11.5px; color: #475569;">Target Bauran HEV: 12.0%</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Segmen Dominan</div>
+          <div id="seg-kpi-top-seg" style="font-size: 20px; font-weight: 800; color: #7c3aed; margin: 4px 0;">-</div>
+          <div id="seg-kpi-top-seg-sub" style="font-size: 11.5px; color: #475569;">-</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="chart-panels-duo" style="margin-bottom: 18px;">
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
+          <div class="panel-title-block">
+            <h3>DISTRIBUSI SEGMEN KENDARAAN VS TARGET</h3>
+            <p>Perbandingan realisasi unit per segmen (MPV, SUV, Hatchback, Commercial) terhadap target segmen</p>
+          </div>
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 290px;">
+            <canvas id="chart-segmen-dist"></canvas>
+          </div>
+        </div>
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
+          <div class="panel-title-block">
+            <h3>TREN PENJUALAN BULANAN PER SEGMEN</h3>
+            <p>Komposisi penjualan bulanan Jan–Des berdasarkan segmen kendaraan vs target cabang</p>
+          </div>
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 290px;">
+            <canvas id="chart-segmen-monthly"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="chart-panels-duo" style="margin-bottom: 18px;">
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
+          <div class="panel-title-block">
+            <h3>TOP 15 MODEL TERLARIS VS TARGET</h3>
+            <p>Peringkat 15 model dengan volume pengiriman tertinggi beserta target per model</p>
+          </div>
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 410px;">
+            <canvas id="chart-segmen-top-models"></canvas>
+          </div>
+        </div>
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
+          <div class="panel-title-block">
+            <h3>KOMPOSISI HYBRID (HEV) VS KONVENSIONAL (ICE)</h3>
+            <p>Bauran kendaraan ramah lingkungan (Hybrid EV) dibandingkan unit konvensional</p>
+          </div>
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 360px;">
+            <canvas id="chart-segmen-hev-mix"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Matrix Table -->
+      <div class="table-viewport-card">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <h3 style="font-size: 14px; font-weight: 700; color: #1e293b; margin: 0;">Rincian Lengkap Penjualan &amp; Target Per Model, Segmen, Varian, Pembayaran &amp; SPV</h3>
+            <span style="font-size: 11px; color: #64748b;">Data sinkron otomatis dengan filter Tahun, Kuartal, Bulan, dan SPV aktif</span>
+          </div>
+        </div>
+        <div class="table-scroller" style="max-height: 520px; overflow: auto;">
+          <table class="corporate-data-table" id="table-segmen-model-full">
+            <thead>
+              <tr>
+                <th style="width: 40px; text-align: center;">No</th>
+                <th>Model Kendaraan</th>
+                <th>Segmen</th>
+                <th>Varian Terlaris</th>
+                <th class="numeric">Target</th>
+                <th class="numeric" style="color: #1d4ed8;">Aktual</th>
+                <th style="text-align: center;">% Achv</th>
+                <th class="numeric">Share %</th>
+                <th class="numeric">Cash</th>
+                <th class="numeric">Kredit</th>
+                <th class="numeric" style="color: #15803d;">Alvin</th>
+                <th class="numeric" style="color: #b45309;">Riva</th>
+                <th class="numeric" style="color: #6d28d9;">Feryanto</th>
+              </tr>
+            </thead>
+            <tbody id="seg-model-full-tbody"></tbody>
+            <tfoot id="seg-model-full-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
     </div>
 
     <!-- TAB: SUMMARY PERFORMANCE CABANG & FOA (2025–2026) -->
@@ -6968,6 +7117,7 @@
   <script src="assets/js/prospect.js?v=20261202_dyn_sync_v1"></script>
   <script src="assets/js/summary_foa.js?v=20261211_clean_labels"></script>
   <script src="assets/js/sumber_prospek.js?v=20261210_v1"></script>
+  <script src="assets/js/segmentasi_model.js?v=20261214_v1"></script>
   <script src="assets/js/target_monitoring.js?v=20261211_v15_roster"></script>
   <script src="assets/js/districts_monthly_chart.js?v=20261210_target_v2"></script>
   <script src="assets/js/spk_outstanding.js?v=20261124_spk_v1"></script>

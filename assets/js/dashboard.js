@@ -876,6 +876,10 @@
       renderLeasingTab();
       renderModelTargetsTable();
       Object.values(charts).forEach(c => c && c.resize && c.resize());
+    } else if (targetId === 'pane-segmentasi-model') {
+      if (typeof window.renderSegmentasiModelPane === 'function') {
+        setTimeout(() => window.renderSegmentasiModelPane(), 30);
+      }
     } else if (targetId === 'pane-summary-foa') {
       if (typeof window.initSummaryFOA === 'function') window.initSummaryFOA();
       if (window.DistrictsMonthlyChart && typeof window.DistrictsMonthlyChart.render === 'function') {
@@ -1553,6 +1557,9 @@
   // 5. EXECUTIVE DUO CHARTS (MONTHLY BAR + TARGET LINE & CUMULATIVE)
   // -------------------------------------------------------------
   function renderCharts() {
+    if (typeof window.renderSegmentasiModelPane === 'function' && document.getElementById('pane-segmentasi-model')?.classList.contains('active')) {
+      window.renderSegmentasiModelPane();
+    }
     const yearTxs = getYearTransactions();
     const qMonthsMapChart = { '1': ['Jan', 'Feb', 'Mar'], '2': ['Apr', 'May', 'Jun'], '3': ['Jul', 'Aug', 'Sep'], '4': ['Oct', 'Nov', 'Dec'] };
     const periodMonths = (STATE.month && STATE.month !== 'all')
@@ -8365,6 +8372,19 @@
       }
     }
   }
+
+  window.getSegmentasiModelContext = () => ({
+    txs: filteredTransactions,
+    allTxs: allTransactions,
+    state: STATE,
+    targets: typeof MASTER_TOP_MODEL_TARGETS !== 'undefined' ? MASTER_TOP_MODEL_TARGETS : {},
+    opTargets: typeof OPERATIONAL_TARGETS_2026 !== 'undefined' ? OPERATIONAL_TARGETS_2026 : {},
+    monthlyCabangTargets: typeof MONTHLY_CABANG_TARGETS !== 'undefined' ? MONTHLY_CABANG_TARGETS : [],
+    normalizeModel: typeof normalizeChartModel === 'function' ? normalizeChartModel : (m => m),
+    normalizeTableModel: typeof normalizeModelName === 'function' ? normalizeModelName : (m => m),
+    getSegment: typeof getVehicleSegment === 'function' ? getVehicleSegment : null,
+    getEffectiveSpv: typeof getEffectiveSpv === 'function' ? getEffectiveSpv : (t => t.spv)
+  });
 
   // Start on DOM ready
   if (document.readyState === 'loading') {
