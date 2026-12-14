@@ -24,7 +24,81 @@
   let hiddenInput = null;
   let submitBtn = null;
 
+  function injectFallbackOverlay() {
+    if (document.getElementById('dashboardPinOverlay')) return;
+    if (!document.getElementById('kc-pin-fallback-styles')) {
+      const st = document.createElement('style');
+      st.id = 'kc-pin-fallback-styles';
+      st.textContent = `
+        html.kc-pin-locked body > *:not(#dashboardPinOverlay) { filter: blur(8px); pointer-events: none; user-select: none; }
+        #dashboardPinOverlay {
+          position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center;
+          background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(10px); padding: 16px;
+        }
+        #dashboardPinOverlay.hidden-unlocked { display: none !important; }
+        .pin-auth-card {
+          width: 100%; max-width: 360px; background: #ffffff; border-radius: 18px; padding: 26px 22px;
+          box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: center; font-family: 'Inter', sans-serif;
+        }
+        .pin-shield-wrap {
+          width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 14px; background: #fef2f2;
+          color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 22px;
+        }
+        .pin-auth-card h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; color: #0f172a; }
+        .pin-auth-card p { margin: 0 0 16px; font-size: 12px; color: #64748b; }
+        .pin-dots { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+        .pin-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #cbd5e1; background: #f8fafc; transition: all .15s; }
+        .pin-dot.filled { background: #dc2626; border-color: #dc2626; transform: scale(1.1); }
+        .pin-status-msg { min-height: 18px; font-size: 11.5px; font-weight: 700; margin-bottom: 12px; color: #dc2626; }
+        .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .pin-key-btn {
+          height: 46px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a;
+          font-size: 16px; font-weight: 700; cursor: pointer; transition: background .12s;
+        }
+        .pin-key-btn:hover { background: #e2e8f0; }
+        .pin-submit-btn {
+          width: 100%; height: 42px; border: none; border-radius: 10px; background: #dc2626; color: #ffffff;
+          font-size: 13px; font-weight: 800; cursor: pointer;
+        }
+        .pin-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+      `;
+      document.head.appendChild(st);
+    }
+    const wrap = document.createElement('div');
+    wrap.id = 'dashboardPinOverlay';
+    wrap.innerHTML = `
+      <div class="pin-auth-card" id="pinAuthCard">
+        <div class="pin-shield-wrap" id="pinShieldWrap"><i class="fa-solid fa-lock"></i></div>
+        <h2>Akses Terbatas Cabang</h2>
+        <p>Masukkan PIN Keamanan untuk membuka dashboard</p>
+        <div class="pin-dots" id="pinDotsContainer">
+          <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+          <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+        </div>
+        <div class="pin-status-msg" id="pinStatusMsg"></div>
+        <input type="password" id="pinHiddenInput" maxlength="6" autocomplete="off" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;" />
+        <div class="pin-keypad">
+          <button type="button" class="pin-key-btn" data-val="1">1</button>
+          <button type="button" class="pin-key-btn" data-val="2">2</button>
+          <button type="button" class="pin-key-btn" data-val="3">3</button>
+          <button type="button" class="pin-key-btn" data-val="4">4</button>
+          <button type="button" class="pin-key-btn" data-val="5">5</button>
+          <button type="button" class="pin-key-btn" data-val="6">6</button>
+          <button type="button" class="pin-key-btn" data-val="7">7</button>
+          <button type="button" class="pin-key-btn" data-val="8">8</button>
+          <button type="button" class="pin-key-btn" data-val="9">9</button>
+          <button type="button" class="pin-key-btn" id="btnPinClear" style="font-size:12px;">C</button>
+          <button type="button" class="pin-key-btn" data-val="0">0</button>
+          <button type="button" class="pin-key-btn" id="btnPinBack" style="font-size:13px;">&#9003;</button>
+        </div>
+        <button type="button" class="pin-submit-btn" id="pinSubmitBtn">Buka Dashboard</button>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+  }
+
   function initPinAuth() {
+    injectFallbackOverlay();
     overlayEl = document.getElementById('dashboardPinOverlay');
     if (!overlayEl) return;
 
