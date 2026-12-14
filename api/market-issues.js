@@ -133,8 +133,51 @@ module.exports = async (req, res) => {
         res.statusCode = 200;
         return res.end(JSON.stringify({ success: ok, data: store.__chart_issues__, persistedDb: hasDatabase() }));
       }
+      if (action === 'chart_issue_update') {
+        const chartId = String(body.chartId || '').trim();
+        const monthKey = String(body.monthKey || '').trim();
+        if (!chartId || !monthKey) {
+          res.statusCode = 400;
+          return res.end(JSON.stringify({ success: false, message: 'chartId dan monthKey wajib diisi.' }));
+        }
+        if (!store.__chart_issues__ || typeof store.__chart_issues__ !== 'object') {
+          store.__chart_issues__ = {};
+        }
+        if (!store.__chart_issues__[chartId] || typeof store.__chart_issues__[chartId] !== 'object') {
+          store.__chart_issues__[chartId] = {};
+        }
+        if (body.value === null || body.value === undefined) {
+          delete store.__chart_issues__[chartId][monthKey];
+          if (Object.keys(store.__chart_issues__[chartId]).length === 0) {
+            delete store.__chart_issues__[chartId];
+          }
+        } else {
+          store.__chart_issues__[chartId][monthKey] = body.value;
+        }
+        const ok = await persistStore(store);
+        res.statusCode = 200;
+        return res.end(JSON.stringify({ success: ok, data: store.__chart_issues__, persistedDb: hasDatabase() }));
+      }
       if (action === 'chart_targets_save') {
         store.__chart_targets__ = body.chartTargets && typeof body.chartTargets === 'object' ? body.chartTargets : {};
+        const ok = await persistStore(store);
+        res.statusCode = 200;
+        return res.end(JSON.stringify({ success: ok, data: store.__chart_targets__, persistedDb: hasDatabase() }));
+      }
+      if (action === 'chart_target_update') {
+        const key = String(body.key || '').trim();
+        if (!key) {
+          res.statusCode = 400;
+          return res.end(JSON.stringify({ success: false, message: 'Parameter key wajib diisi.' }));
+        }
+        if (!store.__chart_targets__ || typeof store.__chart_targets__ !== 'object') {
+          store.__chart_targets__ = {};
+        }
+        if (body.value === null || body.value === undefined) {
+          delete store.__chart_targets__[key];
+        } else {
+          store.__chart_targets__[key] = body.value;
+        }
         const ok = await persistStore(store);
         res.statusCode = 200;
         return res.end(JSON.stringify({ success: ok, data: store.__chart_targets__, persistedDb: hasDatabase() }));

@@ -54,16 +54,19 @@
     return memoryTargets;
   }
 
-  function saveStore(store) {
+  function saveStore(store, changedKey) {
     memoryTargets = store;
     try {
       localStorage.setItem(LS_KEY, JSON.stringify(store));
     } catch (e) {}
     try {
+      const payload = changedKey
+        ? { action: 'chart_target_update', key: changedKey, value: Object.prototype.hasOwnProperty.call(store, changedKey) ? store[changedKey] : null }
+        : { action: 'chart_targets_save', chartTargets: store };
       fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'chart_targets_save', chartTargets: store })
+        body: JSON.stringify(payload)
       }).catch(() => {});
     } catch (e) {}
   }
@@ -75,12 +78,12 @@
       const res = await fetch(API_URL + '?v=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return;
       const json = await res.json();
-      const remote = json && json.data && json.data.__chart_targets__;
-      if (remote && typeof remote === 'object') {
-        const local = loadStore();
-        const merged = { ...local, ...remote };
-        memoryTargets = merged;
-        try { localStorage.setItem(LS_KEY, JSON.stringify(merged)); } catch (e) {}
+      if (json && json.success && json.data && typeof json.data === 'object') {
+        const remote = (json.data.__chart_targets__ && typeof json.data.__chart_targets__ === 'object')
+          ? json.data.__chart_targets__
+          : {};
+        memoryTargets = { ...remote };
+        try { localStorage.setItem(LS_KEY, JSON.stringify(memoryTargets)); } catch (e) {}
         activeCharts.forEach((chart) => {
           if (chart && chart._uctMeta) {
             applyStoredTargetToChart(chart);
@@ -552,7 +555,7 @@
     if (!meta) return;
     const s = loadStore();
     s[meta.storageKey] = { mode: 'disabled' };
-    saveStore(s);
+    saveStore(s, meta.storageKey);
     meta.disabled = true;
 
     if (chart.data && Array.isArray(chart.data.datasets)) {
@@ -570,7 +573,7 @@
     if (!meta) return;
     const s = loadStore();
     delete s[meta.storageKey];
-    saveStore(s);
+    saveStore(s, meta.storageKey);
     meta.disabled = false;
     meta.targets = meta.defaultTargets.slice();
 
@@ -723,7 +726,7 @@
         liveMeta.targets = [u];
       }
       liveMeta.disabled = false;
-      saveStore(s);
+      saveStore(s, liveMeta.storageKey);
 
       const chartType = liveChart && liveChart.config ? liveChart.config.type : 'bar';
       const isPieLike = chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea';
@@ -760,7 +763,25 @@
     if (!meta) return;
     const store = loadStore();
     const saved = store[meta.storageKey];
-    if (!saved) return;
+    if (!saved) {
+      meta.disabled = false;
+      meta.targets = meta.defaultTargets.slice();
+      const chartType = chart.config ? chart.config.type : 'bar';
+      const isPieLike = chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea';
+      const isHorizontal = chartType === 'bar' && chart.config && chart.config.options && chart.config.options.indexAxis === 'y';
+      if (!isPieLike && chart.data && Array.isArray(chart.data.datasets)) {
+        const hasTgt = chart.data.datasets.some(d => isTargetDataset(d));
+        if (!hasTgt) {
+          chart.data.datasets.push(buildTargetDataset(chartType, isHorizontal, meta.targets));
+        } else {
+          applyTargetArrayToChartDatasets(chart, meta.targets);
+        }
+      }
+      chart.update('none');
+      renderControlBar(chart);
+      maybeRenderTargetIssues(chart);
+      return;
+    }
     if (saved.mode === 'disabled') {
       meta.disabled = true;
       if (chart.data && Array.isArray(chart.data.datasets)) {

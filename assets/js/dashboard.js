@@ -1647,12 +1647,11 @@
       }
       if (!window.__kirconIssuesSynced) {
         window.__kirconIssuesSynced = true;
-        fetch('/api/market-issues')
+        fetch('/api/market-issues?v=' + Date.now(), { cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .then(res => {
-            if (res && res.success && res.data && typeof res.data === 'object' && Object.keys(res.data).length > 0) {
-              const merged = { ...loadCustomIssuesStore(), ...res.data };
-              saveCustomIssuesStore(merged);
+            if (res && res.success && res.data && typeof res.data === 'object') {
+              saveCustomIssuesStore(res.data);
               if (typeof renderCharts === 'function') renderCharts();
             }
           })

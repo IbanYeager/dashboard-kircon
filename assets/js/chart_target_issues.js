@@ -45,16 +45,26 @@
     return memoryStore;
   }
 
-  function saveStore(store) {
+  function saveStore(store, changedChartId, changedMonthKey) {
     memoryStore = store;
     try {
       localStorage.setItem(LS_KEY, JSON.stringify(store));
     } catch (e) {}
     try {
+      const payload = (changedChartId && changedMonthKey)
+        ? {
+            action: 'chart_issue_update',
+            chartId: changedChartId,
+            monthKey: changedMonthKey,
+            value: (store[changedChartId] && Object.prototype.hasOwnProperty.call(store[changedChartId], changedMonthKey))
+              ? store[changedChartId][changedMonthKey]
+              : null
+          }
+        : { action: 'chart_issues_save', chartIssues: store };
       fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'chart_issues_save', chartIssues: store })
+        body: JSON.stringify(payload)
       }).catch(() => {});
     } catch (e) {}
   }
@@ -66,15 +76,12 @@
       const res = await fetch(API_URL + '?v=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return;
       const json = await res.json();
-      const remote = json?.data?.__chart_issues__;
-      if (remote && typeof remote === 'object') {
-        const local = loadStore();
-        const merged = { ...local };
-        Object.keys(remote).forEach(cid => {
-          merged[cid] = { ...(local[cid] || {}), ...(remote[cid] || {}) };
-        });
-        memoryStore = merged;
-        try { localStorage.setItem(LS_KEY, JSON.stringify(merged)); } catch (e) {}
+      if (json && json.success && json.data && typeof json.data === 'object') {
+        const remote = (json.data.__chart_issues__ && typeof json.data.__chart_issues__ === 'object')
+          ? json.data.__chart_issues__
+          : {};
+        memoryStore = JSON.parse(JSON.stringify(remote));
+        try { localStorage.setItem(LS_KEY, JSON.stringify(memoryStore)); } catch (e) {}
         Object.keys(activeConfigs).forEach(cid => {
           renderBox(activeConfigs[cid]);
         });
@@ -295,7 +302,7 @@
         const st = loadStore();
         if (!st[cfg.chartId]) st[cfg.chartId] = {};
         st[cfg.chartId][mKey] = { _dismissed: true };
-        saveStore(st);
+        saveStore(st, cfg.chartId, mKey);
         renderBox(cfg);
       });
     });
@@ -319,7 +326,7 @@
           list.splice(idx, 1);
           if (list.length > 0) st[cfg.chartId][mKey] = list;
           else delete st[cfg.chartId][mKey];
-          saveStore(st);
+          saveStore(st, cfg.chartId, mKey);
         }
         renderBox(cfg);
       });
@@ -348,7 +355,7 @@
           list.push(entry);
         }
         st[cfg.chartId][mKey] = list;
-        saveStore(st);
+        saveStore(st, cfg.chartId, mKey);
         renderBox(cfg);
       });
     }
