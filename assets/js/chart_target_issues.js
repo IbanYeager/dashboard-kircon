@@ -24,9 +24,13 @@
 
   function normalizeMonthList(val) {
     if (!val) return [];
-    if (Array.isArray(val)) return val.filter(x => x && (x.title || x.desc));
-    if (typeof val === 'object' && (val.title || val.desc)) return [{ id: 'legacy_0', title: val.title || '', desc: val.desc || '' }];
+    if (Array.isArray(val)) return val.filter(x => x && !x._dismissed && (x.title || x.desc));
+    if (typeof val === 'object' && !val._dismissed && (val.title || val.desc)) return [{ id: 'legacy_0', title: val.title || '', desc: val.desc || '' }];
     return [];
+  }
+
+  function isMonthDismissed(val) {
+    return val && typeof val === 'object' && !Array.isArray(val) && val._dismissed === true;
   }
 
   function loadStore() {
@@ -135,16 +139,28 @@
     const store = loadStore();
     const chartIssues = store[cfg.chartId] || {};
 
-    if (missedMonths.length === 0) {
-      box.innerHTML = `
-        <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 12px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; font-size:11px; color:#15803d; font-weight:700;">
-          <span>✓ Seluruh bulan aktif mencapai target</span>
-        </div>
-      `;
-      return;
-    }
+    const visibleMissed = missedMonths.filter(m => !isMonthDismissed(chartIssues[m.key]));
+    // Sertakan juga bulan yang punya catatan manual walaupun sudah capai target
+    const extraNoteMonths = [];
+    labels.forEach((lbl, idx) => {
+      const key = String(lbl);
+      const alreadyInMissed = visibleMissed.some(m => m.key === key);
+      if (!alreadyInMissed && !isMonthDismissed(chartIssues[key]) && normalizeMonthList(chartIssues[key]).length > 0) {
+        extraNoteMonths.push({
+          key,
+          actual: Number(actuals[idx] ?? 0),
+          target: Number(targets[idx] ?? 0),
+          isManual: true
+        });
+      }
+    });
+    const displayCards = [...visibleMissed, ...extraNoteMonths];
+    const allMonthOptions = labels.map((lbl, idx) => ({
+      key: String(lbl),
+      actual: Number(actuals[idx] ?? 0)
+    }));
 
-    const cardsHtml = missedMonths.map(m => {
+    const cardsHtml = displayCards.map(m => {
       const list = normalizeMonthList(chartIssues[m.key]);
       const itemsHtml = list.length > 0
         ? list.map((item, idx) => `
@@ -161,34 +177,44 @@
         : `<div style="font-size:10.5px; color:#94a3b8; font-style:italic;">Belum ada catatan issue untuk bulan ini.</div>`;
 
       return `
-        <div style="background:${list.length > 0 ? '#fff1f2' : '#f8fafc'}; border:1px solid ${list.length > 0 ? '#fecdd3' : '#e2e8f0'}; border-left:3px solid ${list.length > 0 ? '#dc2626' : '#f59e0b'}; border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:6px;">
+        <div style="background:${list.length > 0 ? '#fff1f2' : '#f8fafc'}; border:1px solid ${list.length > 0 ? '#fecdd3' : '#e2e8f0'}; border-left:3px solid ${list.length > 0 ? '#dc2626' : (m.isManual ? '#2563eb' : '#f59e0b')}; border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:6px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <span style="font-size:11px; font-weight:800; color:#9f1239; background:#ffe4e6; padding:1px 7px; border-radius:999px;">${escapeHtml(m.key)}</span>
-              <span style="font-size:10.5px; font-weight:700; color:#475569;">Aktual: <strong style="color:#dc2626;">${formatVal(m.actual, unit)}</strong> / Target: <strong>${formatVal(m.target, unit)}</strong></span>
+              <span style="font-size:11px; font-weight:800; color:${m.isManual ? '#1d4ed8' : '#9f1239'}; background:${m.isManual ? '#dbeafe' : '#ffe4e6'}; padding:1px 7px; border-radius:999px;">${escapeHtml(m.key)}</span>
+              <span style="font-size:10.5px; font-weight:700; color:#475569;">Aktual: <strong style="color:${m.isManual ? '#0f172a' : '#dc2626'};">${formatVal(m.actual, unit)}</strong> / Target: <strong>${formatVal(m.target, unit)}</strong></span>
             </div>
-            <button type="button" class="cti-btn-add-month" data-month="${escapeHtml(m.key)}" style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:5px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; cursor:pointer;">+ Tambah</button>
+            <div style="display:flex; gap:4px; align-items:center;">
+              <button type="button" class="cti-btn-add-month" data-month="${escapeHtml(m.key)}" style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:5px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; cursor:pointer;">+ Tambah</button>
+              <button type="button" class="cti-btn-dismiss-month" data-month="${escapeHtml(m.key)}" title="Hapus kartu issue bulan ini" style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:5px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; cursor:pointer;">✕ Hapus</button>
+            </div>
           </div>
           ${itemsHtml}
         </div>
       `;
     }).join('');
 
+    const headerStatusHtml = displayCards.length > 0
+      ? `<div style="font-size:11px; font-weight:800; color:#b91c1c;">⚠ Issue &amp; Catatan Target (${displayCards.length})</div>`
+      : `<div style="font-size:11px; font-weight:700; color:#15803d;">✓ Seluruh bulan aktif mencapai target</div>`;
+
     box.innerHTML = `
-      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-          <div style="font-size:11px; font-weight:800; color:#b91c1c;">
-            ⚠ Issue Bulan Belum Capai Target (${missedMonths.length})
+      <div style="background:${displayCards.length > 0 ? '#ffffff' : '#f0fdf4'}; border:1px solid ${displayCards.length > 0 ? '#e2e8f0' : '#bbf7d0'}; border-radius:10px; padding:8px 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; ${displayCards.length > 0 ? 'margin-bottom:8px;' : ''} flex-wrap:wrap; gap:6px;">
+          ${headerStatusHtml}
+          <div style="display:flex; gap:6px; align-items:center;">
+            ${displayCards.length > 0 ? `<button type="button" class="cti-btn-clear-all" style="font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; cursor:pointer;">Hapus Semua</button>` : ''}
+            <button type="button" class="cti-btn-add" style="font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #fecaca; background:#fef2f2; color:#b91c1c; cursor:pointer;">+ Tambah Issue</button>
           </div>
-          <button type="button" class="cti-btn-add" style="font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #fecaca; background:#fef2f2; color:#b91c1c; cursor:pointer;">+ Tambah Issue</button>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:8px;">
-          ${cardsHtml}
-        </div>
+        ${displayCards.length > 0 ? `
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:8px;">
+            ${cardsHtml}
+          </div>
+        ` : ''}
         <div class="cti-editor" style="display:none; margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
           <div style="display:grid; grid-template-columns:130px 1fr; gap:8px; margin-bottom:8px;">
             <select class="cti-sel-month" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px; font-weight:700;">
-              ${missedMonths.map(m => `<option value="${escapeHtml(m.key)}">${escapeHtml(m.key)} (${formatVal(m.actual, unit)})</option>`).join('')}
+              ${allMonthOptions.map(m => `<option value="${escapeHtml(m.key)}">${escapeHtml(m.key)} (${formatVal(m.actual, unit)})</option>`).join('')}
             </select>
             <input type="text" class="cti-inp-title" placeholder="Judul issue (mis: Stok / Follow Up / Promo)" style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px;">
           </div>
@@ -221,7 +247,31 @@
     };
 
     const btnAdd = box.querySelector('.cti-btn-add');
-    if (btnAdd) btnAdd.addEventListener('click', () => openEditor(missedMonths[0]?.key, -1));
+    if (btnAdd) btnAdd.addEventListener('click', () => openEditor((displayCards[0] || allMonthOptions[0])?.key, -1));
+
+    const btnClearAll = box.querySelector('.cti-btn-clear-all');
+    if (btnClearAll) {
+      btnClearAll.addEventListener('click', () => {
+        const st = loadStore();
+        if (!st[cfg.chartId]) st[cfg.chartId] = {};
+        displayCards.forEach(m => {
+          st[cfg.chartId][m.key] = { _dismissed: true };
+        });
+        saveStore(st);
+        renderBox(cfg);
+      });
+    }
+
+    box.querySelectorAll('.cti-btn-dismiss-month').forEach(b => {
+      b.addEventListener('click', () => {
+        const mKey = b.getAttribute('data-month');
+        const st = loadStore();
+        if (!st[cfg.chartId]) st[cfg.chartId] = {};
+        st[cfg.chartId][mKey] = { _dismissed: true };
+        saveStore(st);
+        renderBox(cfg);
+      });
+    });
 
     box.querySelectorAll('.cti-btn-add-month').forEach(b => {
       b.addEventListener('click', () => openEditor(b.getAttribute('data-month'), -1));
