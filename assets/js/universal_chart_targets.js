@@ -664,18 +664,31 @@
         : chart;
       const liveMeta = (liveChart && liveChart._uctMeta) ? liveChart._uctMeta : meta;
       const s = loadStore();
-      delete s[liveMeta.storageKey];
-      saveStore(s);
-      liveMeta.disabled = false;
-      liveMeta.targets = liveMeta.defaultTargets.slice();
-      applyTargetArrayToChartDatasets(liveChart, liveMeta.targets);
-      try {
-        try { liveChart.update(); } catch (err) { console.warn('[UCT]', err); }
-        try { renderControlBar(liveChart); } catch (err) {}
-        try { maybeRenderTargetIssues(liveChart); } catch (err) {}
-      } finally {
-        close();
+      const lastSaved = s[liveMeta.storageKey];
+      const len = Math.max((liveMeta.labels || []).length, 1);
+
+      let restoredTargets;
+      let restoredUniform;
+      if (lastSaved && lastSaved.mode !== 'disabled') {
+        restoredTargets = resolveTargetArray(lastSaved, len, liveMeta.defaultTargets);
+        restoredUniform = lastSaved.uniform !== undefined ? lastSaved.uniform : (restoredTargets[0] ?? 0);
+      } else {
+        restoredTargets = liveMeta.defaultTargets.slice();
+        restoredUniform = restoredTargets[0] ?? 0;
       }
+
+      const uniformInp = modal.querySelector('#uct-uniform-input');
+      if (uniformInp) uniformInp.value = restoredUniform;
+      modal.querySelectorAll('input[data-uct-idx]').forEach((inp, idx) => {
+        inp.value = restoredTargets[idx] ?? restoredUniform ?? 0;
+      });
+
+      liveMeta.disabled = false;
+      liveMeta.targets = restoredTargets;
+      applyTargetArrayToChartDatasets(liveChart, liveMeta.targets);
+      try { liveChart.update(); } catch (err) { console.warn('[UCT]', err); }
+      try { renderControlBar(liveChart); } catch (err) {}
+      try { maybeRenderTargetIssues(liveChart); } catch (err) {}
     };
 
     modal.querySelector('#uct-save-btn').onclick = () => {
