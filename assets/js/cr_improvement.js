@@ -163,6 +163,13 @@
                 <option value="At Risk">At Risk</option>
               </select>
             </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Approve Kacab</label>
+              <select id="cr-imp-kacab" style="width:100%;padding:6px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;box-sizing:border-box;">
+                <option value="false">Belum Approve</option>
+                <option value="true">Approved (Selesai)</option>
+              </select>
+            </div>
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
             <button type="button" id="cr-imp-btn-cancel" style="padding:6px 12px;font-size:11.5px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#475569;cursor:pointer;">Batal</button>
@@ -182,6 +189,7 @@
                 <th style="padding:9px 10px;text-align:left;">Improvement Plan</th>
                 <th style="padding:9px 10px;text-align:left;">PIC</th>
                 <th style="padding:9px 10px;text-align:left;">Status</th>
+                <th style="padding:9px 10px;text-align:center;">Approve Kacab</th>
                 <th style="padding:9px 10px;text-align:right;">Aksi</th>
               </tr>
             </thead>
@@ -196,12 +204,17 @@
     const tbody = document.getElementById('cr-imp-tbody');
     if (!tbody) return;
     if (!plans.length) {
-      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:18px;color:#94a3b8;">Belum ada NPS Improvement Plan.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:18px;color:#94a3b8;">Belum ada NPS Improvement Plan.</td></tr>';
       return;
     }
 
-    tbody.innerHTML = plans.map((p) => `
-      <tr style="border-bottom:1px solid #e2e8f0;">
+    tbody.innerHTML = plans.map((p) => {
+      const isApproved = !!p.kacabApproved;
+      const kacabBtnHtml = isApproved
+        ? `<button type="button" data-cr-imp-kacab="${escapeHtml(p.id)}" title="Klik untuk membatalkan approve" style="padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800;background:#dcfce7;color:#15803d;border:1px solid #86efac;cursor:pointer;white-space:nowrap;">✓ Approved Kacab${p.kacabApprovedAt ? ' (' + escapeHtml(p.kacabApprovedAt) + ')' : ''}</button>`
+        : `<button type="button" data-cr-imp-kacab="${escapeHtml(p.id)}" title="Klik untuk menandai masalah selesai &amp; di-approve Kacab" style="padding:4px 9px;border-radius:8px;font-size:11px;font-weight:700;background:#fff7ed;color:#c2410c;border:1px solid #fdba74;cursor:pointer;white-space:nowrap;">Approve Kacab</button>`;
+      return `
+      <tr style="border-bottom:1px solid #e2e8f0;${isApproved ? 'background:#f0fdf4;' : ''}">
         <td style="padding:8px 10px;white-space:nowrap;color:#475569;">${escapeHtml(p.date)}</td>
         <td style="padding:8px 10px;font-weight:700;color:#1e40af;white-space:nowrap;">${escapeHtml(p.source)}</td>
         <td style="padding:8px 10px;font-weight:700;color:#0f172a;">
@@ -213,12 +226,32 @@
         <td style="padding:8px 10px;color:#0f172a;font-weight:600;">${escapeHtml(p.plan)}</td>
         <td style="padding:8px 10px;color:#475569;white-space:nowrap;">${escapeHtml(p.pic)}</td>
         <td style="padding:8px 10px;"><span style="padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;${statusBadge(p.status)}">${escapeHtml(p.status)}</span></td>
+        <td style="padding:8px 10px;text-align:center;">${kacabBtnHtml}</td>
         <td style="padding:8px 10px;text-align:right;white-space:nowrap;">
           <button type="button" data-cr-imp-edit="${escapeHtml(p.id)}" style="color:#4f46e5;font-weight:700;font-size:11.5px;background:none;border:none;cursor:pointer;margin-right:8px;">Edit</button>
           <button type="button" data-cr-imp-del="${escapeHtml(p.id)}" style="color:#dc2626;font-weight:700;font-size:11.5px;background:none;border:none;cursor:pointer;">Hapus</button>
         </td>
       </tr>
-    `).join('');
+    `;
+    }).join('');
+
+    tbody.querySelectorAll('[data-cr-imp-kacab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-cr-imp-kacab');
+        const item = plans.find((x) => x.id === id);
+        if (!item) return;
+        item.kacabApproved = !item.kacabApproved;
+        if (item.kacabApproved) {
+          item.kacabApprovedAt = new Date().toISOString().slice(0, 10);
+          item.status = 'Done';
+        } else {
+          item.kacabApprovedAt = '';
+          if (item.status === 'Done') item.status = 'In Progress';
+        }
+        persist();
+        renderTable();
+      });
+    });
 
     tbody.querySelectorAll('[data-cr-imp-edit]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -235,6 +268,8 @@
         document.getElementById('cr-imp-plan').value = item.plan || '';
         document.getElementById('cr-imp-pic').value = item.pic || '';
         document.getElementById('cr-imp-status').value = item.status || 'Planned';
+        const kacabEl = document.getElementById('cr-imp-kacab');
+        if (kacabEl) kacabEl.value = item.kacabApproved ? 'true' : 'false';
         document.getElementById('cr-imp-form-wrap').style.display = 'block';
       });
     });
@@ -489,6 +524,8 @@
         document.getElementById('cr-imp-plan').value = '';
         document.getElementById('cr-imp-pic').value = '';
         document.getElementById('cr-imp-status').value = 'Planned';
+        const kacabEl = document.getElementById('cr-imp-kacab');
+        if (kacabEl) kacabEl.value = 'false';
         formWrap.style.display = 'block';
       });
     }
@@ -510,6 +547,8 @@
         const plan = document.getElementById('cr-imp-plan').value.trim();
         const pic = document.getElementById('cr-imp-pic').value.trim();
         const status = document.getElementById('cr-imp-status').value;
+        const kacabEl = document.getElementById('cr-imp-kacab');
+        const kacabApproved = kacabEl ? kacabEl.value === 'true' : false;
 
         if (!issue || !plan) {
           window.alert('Keluhan/Isu dan Rencana Perbaikan wajib diisi.');
@@ -526,7 +565,9 @@
             item.rootCause = rootCause || '-';
             item.plan = plan;
             item.pic = pic || '-';
-            item.status = status;
+            item.status = kacabApproved ? 'Done' : status;
+            item.kacabApproved = kacabApproved;
+            item.kacabApprovedAt = kacabApproved ? (item.kacabApprovedAt || new Date().toISOString().slice(0, 10)) : '';
           }
         } else {
           plans.unshift({
@@ -538,7 +579,9 @@
             rootCause: rootCause || '-',
             plan,
             pic: pic || '-',
-            status
+            status: kacabApproved ? 'Done' : status,
+            kacabApproved,
+            kacabApprovedAt: kacabApproved ? new Date().toISOString().slice(0, 10) : ''
           });
         }
 
