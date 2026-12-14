@@ -3108,17 +3108,18 @@
     }
 
     // 1. FOKUS MODEL KENDARAAN (Model Prioritas Penjualan vs Target)
-    const hybridLabels = ['Innova Zenix Hybrid', 'Veloz Hybrid (HV)', 'Innova Reborn', 'Fortuner', 'Hilux Rangga', 'Yaris Cross Gas'];
-    const hybridMap = {
-      'Innova Zenix Hybrid': 0,
-      'Veloz Hybrid (HV)': 0,
-      'Innova Reborn': 0,
-      'Fortuner': 0,
-      'Hilux Rangga': 0,
-      'Yaris Cross Gas': 0
-    };
+    let hybridLabels = ['Innova Zenix Hybrid', 'Veloz Hybrid (HV)', 'Innova Reborn', 'Fortuner', 'Hilux Rangga', 'Yaris Cross Gas'];
+    let focusTargetOverrides = null;
+    if (currentYear === '2024') {
+      hybridLabels = ['Avanza', 'Calya', 'Innova Reborn', 'Raize', 'Rush', 'Innova Zenix Gas'];
+      focusTargetOverrides = { Avanza: 165, Calya: 100, 'Innova Reborn': 64, Raize: 56, Rush: 50, 'Innova Zenix Gas': 48 };
+    } else if (currentYear === '2025') {
+      hybridLabels = ['Avanza', 'Innova Reborn', 'Innova Zenix Hybrid', 'Calya', 'Rush', 'Hiace'];
+      focusTargetOverrides = { Avanza: 138, 'Innova Reborn': 102, 'Innova Zenix Hybrid': 85, Calya: 82, Rush: 70, Hiace: 55 };
+    }
+    const hybridMap = {};
+    hybridLabels.forEach(l => { hybridMap[l] = 0; });
 
-    // Gunakan sumber data transaksi yang sama persis (txs / Total DO 2026) agar sinkron dengan grafik Penjualan Per Model
     txs.forEach(t => {
       const m = (t.model || '').toUpperCase().trim();
       const v = (t.variant || '').toUpperCase().trim();
@@ -3128,23 +3129,39 @@
         ? normalizeChartModel(t.model, t.variant)
         : m;
 
-      if (full.includes('RANGGA')) {
-        hybridMap['Hilux Rangga'] += q;
-      } else if (norm === 'INNOVA REBORN') {
-        hybridMap['Innova Reborn'] += q;
-      } else if (norm === 'INNOVA ZENIX HYBRID') {
-        hybridMap['Innova Zenix Hybrid'] += q;
-      } else if (norm === 'VELOZ') {
-        hybridMap['Veloz Hybrid (HV)'] += q;
-      } else if (norm === 'YARIS CROSS GAS') {
-        hybridMap['Yaris Cross Gas'] += q;
-      } else if (norm === 'FORTUNER' || full.includes('FORTUNER')) {
-        hybridMap['Fortuner'] += q;
+      if (currentYear === '2024' || currentYear === '2025') {
+        if (norm === 'AVANZA' && hybridMap['Avanza'] !== undefined) hybridMap['Avanza'] += q;
+        else if (norm === 'CALYA' && hybridMap['Calya'] !== undefined) hybridMap['Calya'] += q;
+        else if (norm === 'INNOVA REBORN' && hybridMap['Innova Reborn'] !== undefined) hybridMap['Innova Reborn'] += q;
+        else if (norm === 'INNOVA ZENIX HYBRID' && hybridMap['Innova Zenix Hybrid'] !== undefined) hybridMap['Innova Zenix Hybrid'] += q;
+        else if (norm === 'INNOVA ZENIX GAS' && hybridMap['Innova Zenix Gas'] !== undefined) hybridMap['Innova Zenix Gas'] += q;
+        else if (norm === 'RAIZE' && hybridMap['Raize'] !== undefined) hybridMap['Raize'] += q;
+        else if (norm === 'RUSH' && hybridMap['Rush'] !== undefined) hybridMap['Rush'] += q;
+        else if (norm === 'HIACE' && hybridMap['Hiace'] !== undefined) hybridMap['Hiace'] += q;
+      } else {
+        if (full.includes('RANGGA')) {
+          hybridMap['Hilux Rangga'] += q;
+        } else if (norm === 'INNOVA REBORN') {
+          hybridMap['Innova Reborn'] += q;
+        } else if (norm === 'INNOVA ZENIX HYBRID') {
+          hybridMap['Innova Zenix Hybrid'] += q;
+        } else if (norm === 'VELOZ') {
+          hybridMap['Veloz Hybrid (HV)'] += q;
+        } else if (norm === 'YARIS CROSS GAS') {
+          hybridMap['Yaris Cross Gas'] += q;
+        } else if (norm === 'FORTUNER' || full.includes('FORTUNER')) {
+          hybridMap['Fortuner'] += q;
+        }
       }
     });
 
     const hybridActual = hybridLabels.map(l => hybridMap[l]);
     const hybridTarget = hybridLabels.map(l => {
+      if (focusTargetOverrides && focusTargetOverrides[l] !== undefined) {
+        const spvModelRatio = spvCode === 'FERYANTO' ? (299 / 711) : (spvCode === 'ALVIN' ? (213 / 711) : (spvCode === 'RIVA' ? (199 / 711) : 1));
+        const scale = isMonthlyFilter ? (1 / 12) : (isQuarterlyFilter ? (1 / 4) : 1);
+        return Math.max(isMonthlyFilter ? 0 : 1, Math.round(focusTargetOverrides[l] * spvModelRatio * scale));
+      }
       const isRyan = (spvCode === 'FERYANTO');
       if (isRyan && currentYear === '2026' && typeof RYAN_FOCUS_MONTHLY_TARGETS !== 'undefined') {
         const ryanObj = RYAN_FOCUS_MONTHLY_TARGETS[l];

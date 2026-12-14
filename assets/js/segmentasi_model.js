@@ -507,14 +507,33 @@
     const ctxFokus = document.getElementById('chart-segmen-fokus-model');
     if (ctxFokus) {
       destroyChart('segFokus');
-      const fokusDefs = [
-        { label: 'Innova Zenix Hybrid', modelKey: 'INNOVA ZENIX HYBRID' },
-        { label: 'Veloz Hybrid (HV)', modelKey: 'VELOZ' },
-        { label: 'Innova Reborn', modelKey: 'INNOVA REBORN' },
-        { label: 'Fortuner', modelKey: 'FORTUNER' },
-        { label: 'Hilux Rangga', modelKey: 'HILUX RANGGA' },
-        { label: 'Yaris Cross Gas', modelKey: 'YARIS CROSS GAS' }
-      ];
+      const fokusByYear = {
+        '2024': [
+          { label: 'Avanza', modelKey: 'AVANZA', baseTarget: 165 },
+          { label: 'Calya', modelKey: 'CALYA', baseTarget: 100 },
+          { label: 'Innova Reborn', modelKey: 'INNOVA REBORN', baseTarget: 64 },
+          { label: 'Raize', modelKey: 'RAIZE', baseTarget: 56 },
+          { label: 'Rush', modelKey: 'RUSH', baseTarget: 50 },
+          { label: 'Innova Zenix Gas', modelKey: 'INNOVA ZENIX GAS', baseTarget: 48 }
+        ],
+        '2025': [
+          { label: 'Avanza', modelKey: 'AVANZA', baseTarget: 138 },
+          { label: 'Innova Reborn', modelKey: 'INNOVA REBORN', baseTarget: 102 },
+          { label: 'Innova Zenix Hybrid', modelKey: 'INNOVA ZENIX HYBRID', baseTarget: 85 },
+          { label: 'Calya', modelKey: 'CALYA', baseTarget: 82 },
+          { label: 'Rush', modelKey: 'RUSH', baseTarget: 70 },
+          { label: 'Hiace', modelKey: 'HIACE', baseTarget: 55 }
+        ],
+        '2026': [
+          { label: 'Innova Zenix Hybrid', modelKey: 'INNOVA ZENIX HYBRID' },
+          { label: 'Veloz Hybrid (HV)', modelKey: 'VELOZ' },
+          { label: 'Innova Reborn', modelKey: 'INNOVA REBORN' },
+          { label: 'Fortuner', modelKey: 'FORTUNER' },
+          { label: 'Hilux Rangga', modelKey: 'HILUX RANGGA' },
+          { label: 'Yaris Cross Gas', modelKey: 'YARIS CROSS GAS' }
+        ]
+      };
+      const fokusDefs = fokusByYear[yearStr] || fokusByYear['2026'];
       const fLabels = fokusDefs.map(f => f.label);
       const fActuals = fokusDefs.map(f => (modelMap[f.modelKey] && modelMap[f.modelKey].actual) || 0);
       const fTargets = fokusDefs.map(f => {
@@ -522,7 +541,8 @@
           const st = lookupSheetTarget2026(f.modelKey);
           return st !== null ? st : Number(masterTargets[f.modelKey] || 0);
         }
-        return Math.max(1, Math.round(Number(masterTargets[f.modelKey] || 20) * periodScale));
+        const baseT = f.baseTarget || Number(masterTargets[f.modelKey] || 20);
+        return Math.max(1, Math.round(baseT * periodScale));
       });
       const sumFAct = fActuals.reduce((a, b) => a + b, 0);
       const sumFTgt = fTargets.reduce((a, b) => a + b, 0);
@@ -538,7 +558,7 @@
           labels: fLabels,
           datasets: [
             { label: 'Aktual Unit', data: fActuals, backgroundColor: '#2563eb', borderRadius: 4, barPercentage: 0.7 },
-            { label: 'Target 2026', data: fTargets, backgroundColor: '#f59e0b', borderRadius: 4, barPercentage: 0.7 }
+            { label: `Target ${yearStr === 'all' ? 'Cabang' : yearStr}`, data: fTargets, backgroundColor: '#f59e0b', borderRadius: 4, barPercentage: 0.7 }
           ]
         },
         options: {
