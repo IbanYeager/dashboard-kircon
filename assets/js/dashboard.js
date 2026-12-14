@@ -76,11 +76,16 @@
   function setStackedTargetBadge(el, title, actual, target, pct, unit = 'Unit') {
     if (!el) return;
     const u = unit ? ` ${unit}` : '';
-    el.innerHTML = `<span style="display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.25;font-size:10.5px;text-align:left;">` +
-      (title ? `<span style="font-size:9.5px;font-weight:800;opacity:0.85;">${title}</span>` : '') +
-      `<span>Aktual : <strong>${formatNum(actual)}${u}</strong></span>` +
-      `<span>Target : <strong>${formatNum(target)}${u}</strong></span>` +
-      `<span style="font-weight:900;">${pct}%</span>` +
+    const numPct = parseFloat(pct);
+    const isHit = !isNaN(numPct) && numPct >= 100;
+    const pctBg = isHit ? '#dcfce7' : '#fee2e2';
+    const pctColor = isHit ? '#15803d' : '#b91c1c';
+    el.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.2;font-size:11px;">` +
+      (title ? `<span style="font-weight:800;color:#0f172a;text-transform:uppercase;font-size:10px;letter-spacing:0.3px;">${title}</span><span style="opacity:0.35;">|</span>` : '') +
+      `<span style="color:#475569;font-weight:600;">Aktual <strong style="color:#0f172a;font-weight:800;">${formatNum(actual)}</strong></span>` +
+      `<span style="opacity:0.35;">/</span>` +
+      `<span style="color:#475569;font-weight:600;">Target <strong style="color:#0f172a;font-weight:800;">${formatNum(target)}${u}</strong></span>` +
+      `<span style="background:${pctBg};color:${pctColor};padding:1px 6px;border-radius:4px;font-weight:800;font-size:10.5px;">${pct}%</span>` +
       `</span>`;
   }
 
