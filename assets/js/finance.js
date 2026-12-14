@@ -535,7 +535,9 @@
             legend: { position: 'top', labels: { boxWidth: 12, font: { weight: 600 } } },
             tooltip: {
               callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: Rp ${ctx.parsed.y.toFixed(2)} Miliar`
+                label: (ctx) => (ctx.parsed && ctx.parsed.y !== null && ctx.parsed.y !== undefined)
+                  ? `${ctx.dataset.label}: Rp ${Number(ctx.parsed.y).toFixed(2)} Miliar`
+                  : `${ctx.dataset.label}: Belum ada data`
               }
             }
           },
@@ -590,7 +592,9 @@
             legend: { position: 'top', labels: { boxWidth: 12, font: { weight: 600 } } },
             tooltip: {
               callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: Rp ${ctx.parsed.y.toFixed(2)} Miliar`
+                label: (ctx) => (ctx.parsed && ctx.parsed.y !== null && ctx.parsed.y !== undefined)
+                  ? `${ctx.dataset.label}: Rp ${Number(ctx.parsed.y).toFixed(2)} Miliar`
+                  : `${ctx.dataset.label}: Belum ada data`
               }
             }
           },
@@ -699,7 +703,9 @@
             legend: { position: 'top', labels: { boxWidth: 12, font: { weight: 600 } } },
             tooltip: {
               callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: Rp ${(ctx.parsed.y || 0).toLocaleString('id-ID', { maximumFractionDigits: 1 })} Jt`
+                label: (ctx) => (ctx.parsed && ctx.parsed.y !== null && ctx.parsed.y !== undefined)
+                  ? `${ctx.dataset.label}: Rp ${Number(ctx.parsed.y).toLocaleString('id-ID', { maximumFractionDigits: 1 })} Jt`
+                  : `${ctx.dataset.label}: Belum ada data`
               }
             }
           },
