@@ -102,13 +102,20 @@
               <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">NPS Improvement Planning Form (Detractor &amp; Customer Voice)</h3>
               <span style="padding:2px 8px;border-radius:10px;background:#fef2f2;color:#b91c1c;font-size:11px;font-weight:700;border:1px solid #fecaca;">PDCA Customer Relation</span>
             </div>
-            <p style="margin:4px 0 0 0;font-size:12px;color:#64748b;">Dokumentasi rencana perbaikan atas Detractor NPS, keluhan ISS, dan ulasan Google Review ★1–3.</p>
+            <p style="margin:4px 0 0 0;font-size:12px;color:#64748b;">Dokumentasi rencana perbaikan atas Detractor/Passive NPS (&lt; 8), keluhan ISS, dan ulasan Google Review ★1–3.</p>
           </div>
-          <button type="button" id="cr-imp-btn-add"
-            style="padding:7px 14px;font-size:12px;font-weight:700;border-radius:8px;background:#4f46e5;color:#ffffff;border:none;cursor:pointer;">
-            + Tambah Improvement Plan
-          </button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="cr-imp-btn-ai"
+              style="padding:7px 13px;font-size:12px;font-weight:700;border-radius:8px;background:linear-gradient(135deg,#0f766e,#0d9488);color:#ffffff;border:none;cursor:pointer;box-shadow:0 2px 6px rgba(13,148,136,0.22);">
+              ✨ Rangkum Otomatis AI
+            </button>
+            <button type="button" id="cr-imp-btn-add"
+              style="padding:7px 14px;font-size:12px;font-weight:700;border-radius:8px;background:#4f46e5;color:#ffffff;border:none;cursor:pointer;">
+              + Tambah Improvement Plan
+            </button>
+          </div>
         </div>
+        <div id="cr-imp-ai-status" style="display:none;margin-bottom:12px;padding:8px 12px;border-radius:8px;background:#f0fdfa;border:1px solid #99f6e4;font-size:11.5px;color:#0f766e;font-weight:600;"></div>
 
         <div id="cr-imp-form-wrap" style="display:none;margin-bottom:14px;padding:14px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;">
           <div id="cr-imp-form-title" style="font-size:12px;font-weight:800;color:#334155;margin-bottom:10px;">TAMBAH NPS IMPROVEMENT PLAN</div>
@@ -197,7 +204,10 @@
       <tr style="border-bottom:1px solid #e2e8f0;">
         <td style="padding:8px 10px;white-space:nowrap;color:#475569;">${escapeHtml(p.date)}</td>
         <td style="padding:8px 10px;font-weight:700;color:#1e40af;white-space:nowrap;">${escapeHtml(p.source)}</td>
-        <td style="padding:8px 10px;font-weight:700;color:#0f172a;">${escapeHtml(p.customer)}</td>
+        <td style="padding:8px 10px;font-weight:700;color:#0f172a;">
+          ${p.aiGenerated ? '<span style="display:inline-block;padding:1px 6px;margin-right:4px;border-radius:6px;background:#ccfbf1;color:#0f766e;font-size:10px;font-weight:800;">✨ AI</span>' : ''}
+          ${escapeHtml(p.customer)}
+        </td>
         <td style="padding:8px 10px;color:#334155;">${escapeHtml(p.issue)}</td>
         <td style="padding:8px 10px;color:#475569;">${escapeHtml(p.rootCause)}</td>
         <td style="padding:8px 10px;color:#0f172a;font-weight:600;">${escapeHtml(p.plan)}</td>
@@ -239,7 +249,229 @@
     });
   }
 
+  const AI_THEMES = [
+    {
+      key: 'waktu_tunggu',
+      label: 'Waktu Tunggu & Antrean Servis',
+      keywords: ['lama', 'lambat', 'tunggu', 'antre', 'antri', 'estimasi', 'jam', 'telat', 'terlambat'],
+      rootCause: 'Lonjakan unit masuk / ketidaksesuaian estimasi waktu pengerjaan dengan kapasitas stall & teknisi.',
+      plan: 'Terapkan slot booking ketat, update progres pekerjaan via WhatsApp tiap 60 menit, dan sediakan Express Maintenance.',
+      pic: 'Service Manager & SA'
+    },
+    {
+      key: 'sparepart',
+      label: 'Ketersediaan Sparepart & Indent',
+      keywords: ['part', 'sparepart', 'spare part', 'stok', 'kosong', 'indent', 'inden', 'order'],
+      rootCause: 'Part fast/slow moving tertentu belum tersedia di gudang saat PKB dibuka.',
+      plan: 'Pre-order part H-2 untuk unit booking servis berkala & berikan estimasi kedatangan part secara transparan.',
+      pic: 'Partsman & Service Advisor'
+    },
+    {
+      key: 'administrasi',
+      label: 'Administrasi STNK, BPKB & Refund',
+      keywords: ['stnk', 'bpkb', 'refund', 'booking fee', 'faktur', 'berkas', 'admin', 'kasir', 'bayar', 'harga', 'mahal'],
+      rootCause: 'Jeda koordinasi administrasi biro jasa/finance serta kurangnya update status berkas ke konsumen.',
+      plan: 'Tetapkan SLA follow-up refund maksimal H+3, kirim resi proses STNK/BPKB berkala, dan jelaskan rincian biaya di awal.',
+      pic: 'Sales Admin & Finance/ADH'
+    },
+    {
+      key: 'komunikasi',
+      label: 'Komunikasi, Sikap & Follow-Up',
+      keywords: ['ramah', 'sopan', 'respon', 'balas', 'chat', 'wa', 'whatsapp', 'telepon', 'hubungi', 'jelas', 'info', 'sales', 'karyawan', 'pelayanan'],
+      rootCause: 'Respon follow-up tim Sales/SA/CRO kurang konsisten atau penjelasan fitur/hasil kerja belum tuntas.',
+      plan: 'Wajibkan SLA balas chat < 15 menit, coaching komunikasi empatik saat briefing pagi, dan follow-up H+1 pasca layanan.',
+      pic: 'CR Coordinator & SPV'
+    },
+    {
+      key: 'fasilitas',
+      label: 'Fasilitas Ruang Tunggu & Parkir',
+      keywords: ['parkir', 'ruang', 'tunggu', 'ac', 'panas', 'kotor', 'toilet', 'mushola', 'kursi', 'wifi', 'snack', 'minum'],
+      rootCause: 'Kenyamanan area tunggu dan manajemen parkir belum optimal saat jam sibuk akhir pekan.',
+      plan: 'Tambah petugas valet/parkir saat peak hour & lakukan checklist kebersihan/suhu ruang tunggu setiap 2 jam.',
+      pic: 'GA & Kepala Bengkel'
+    },
+    {
+      key: 'kualitas',
+      label: 'Kualitas Hasil Servis & Delivery Unit',
+      keywords: ['bersih', 'cuci', 'rusak', 'bunyi', 'bensin', 'kilometer', 'km', 'lecet', 'cacat', 'hasil', 'servis', 'service', 'pdi'],
+      rootCause: 'Final inspection (QC) dan checklist serah terima bersama pelanggan belum sepenuhnya dijalankan.',
+      plan: 'Wajibkan foto kondisi & odometer saat penerimaan/penyerahan serta double-check QC sebelum unit diserahkan.',
+      pic: 'Foreman / QC & Sales'
+    }
+  ];
+
+  function classifyVoice(text) {
+    const low = String(text || '').toLowerCase();
+    for (const t of AI_THEMES) {
+      if (t.keywords.some(k => low.includes(k))) return t;
+    }
+    return {
+      key: 'umum',
+      label: 'Peningkatan Pengalaman Pelanggan',
+      rootCause: 'Terdapat celah ekspektasi layanan pada interaksi showroom/bengkel berdasarkan suara pelanggan.',
+      plan: 'Lakukan panggilan klarifikasi H+1 oleh CR Coordinator dan evaluasi bersama PIC terkait di briefing mingguan.',
+      pic: 'CR Coordinator & Kacab'
+    };
+  }
+
+  async function fetchJsonSafe(url) {
+    try {
+      const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function runAiAutoSummarize(manualTrigger) {
+    const statusEl = document.getElementById('cr-imp-ai-status');
+    const btnAi = document.getElementById('cr-imp-btn-ai');
+    if (btnAi) {
+      btnAi.disabled = true;
+      btnAi.textContent = '⏳ Merangkum Data...';
+    }
+    if (statusEl && manualTrigger) {
+      statusEl.style.display = 'block';
+      statusEl.textContent = '✨ AI sedang memindai data NPS (< 8), Google Review (★1–3), dan tren bulanan...';
+    }
+
+    const [icareJson, grevSnap, grevStatic, npsJson] = await Promise.all([
+      fetchJsonSafe('../data/cr_icare_data.json'),
+      fetchJsonSafe('/api/market-issues?__snapshot=1&key=cr_google_review'),
+      fetchJsonSafe('../data/cr_google_review.json'),
+      fetchJsonSafe('../data/cr_nps_data.json')
+    ]);
+
+    const existingKeys = new Set(plans.map(p => p.aiKey).filter(Boolean));
+    const candidates = [];
+    let scannedCount = 0;
+
+    // 1. Scan ICare / NPS reviews where score < 8
+    const icareReviews = (icareJson && Array.isArray(icareJson.reviews)) ? icareJson.reviews : [];
+    scannedCount += icareReviews.length;
+    const lowNpsGroups = {};
+    icareReviews.forEach(r => {
+      const sc = Number(r.score);
+      if (!isNaN(sc) && sc < 8) {
+        const isSales = String(r.serviceType || '').toLowerCase().includes('sales');
+        const src = isSales ? 'NPS Showroom' : 'NPS Bengkel';
+        const voice = [r.reason, r.suggestion].filter(x => x && x !== '-' && x !== '.').join(' — ');
+        const theme = classifyVoice(voice);
+        const gKey = `ai-nps-${isSales ? 'sr' : 'gr'}-${theme.key}`;
+        if (!lowNpsGroups[gKey]) {
+          lowNpsGroups[gKey] = { src, theme, scores: [], customers: [], voices: [], date: r.date || new Date().toISOString().slice(0, 10) };
+        }
+        lowNpsGroups[gKey].scores.push(sc);
+        if (r.customerName) lowNpsGroups[gKey].customers.push(`${r.customerName} (Skor ${sc})`);
+        if (voice) lowNpsGroups[gKey].voices.push(voice);
+      }
+    });
+
+    Object.entries(lowNpsGroups).forEach(([gKey, g]) => {
+      if (existingKeys.has(gKey)) return;
+      const sampleVoices = g.voices.slice(0, 2).join(' | ');
+      const sampleCust = g.customers.slice(0, 3).join(', ') + (g.customers.length > 3 ? ` (+${g.customers.length - 3} lainnya)` : '');
+      candidates.push({
+        id: `nps-ai-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        aiKey: gKey,
+        aiGenerated: true,
+        date: String(g.date).slice(0, 10) || new Date().toISOString().slice(0, 10),
+        source: g.src,
+        customer: `${g.theme.label} (${g.scores.length} NPS < 8)`,
+        issue: `Rangkuman AI dari ${sampleCust}: ${sampleVoices || 'Skor NPS di bawah 8.'}`,
+        rootCause: g.theme.rootCause,
+        plan: g.theme.plan,
+        pic: g.theme.pic,
+        status: 'Planned'
+      });
+    });
+
+    // 2. Scan Google Reviews (rating <= 3)
+    const grevData = (grevSnap && grevSnap.data && Array.isArray(grevSnap.data.reviews)) ? grevSnap.data : grevStatic;
+    const grevList = (grevData && Array.isArray(grevData.reviews)) ? grevData.reviews : [];
+    scannedCount += grevList.length;
+    const lowGrevGroups = {};
+    grevList.forEach(r => {
+      const rt = Number(r.rating ?? r.Rating ?? 5);
+      const txt = String(r.text || r.comment || r.ulasan || '').trim();
+      if (!isNaN(rt) && rt <= 3 && txt) {
+        const theme = classifyVoice(txt);
+        const gKey = `ai-grev-${theme.key}`;
+        if (!lowGrevGroups[gKey]) {
+          lowGrevGroups[gKey] = { theme, authors: [], texts: [], ratings: [] };
+        }
+        lowGrevGroups[gKey].ratings.push(rt);
+        if (r.author) lowGrevGroups[gKey].authors.push(`${r.author} (★${rt})`);
+        lowGrevGroups[gKey].texts.push(txt.slice(0, 110));
+      }
+    });
+
+    Object.entries(lowGrevGroups).forEach(([gKey, g]) => {
+      if (existingKeys.has(gKey)) return;
+      const sampleAuth = g.authors.slice(0, 3).join(', ') + (g.authors.length > 3 ? ` (+${g.authors.length - 3} lainnya)` : '');
+      const sampleTxt = g.texts.slice(0, 2).join(' | ');
+      candidates.push({
+        id: `nps-ai-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        aiKey: gKey,
+        aiGenerated: true,
+        date: new Date().toISOString().slice(0, 10),
+        source: 'Google Review ★1–3',
+        customer: `${g.theme.label} (${g.ratings.length} Ulasan ★1–3)`,
+        issue: `Rangkuman AI Google Review (${sampleAuth}): "${sampleTxt}"`,
+        rootCause: g.theme.rootCause,
+        plan: g.theme.plan,
+        pic: g.theme.pic,
+        status: 'Planned'
+      });
+    });
+
+    // 3. Scan Monthly NPS < 85
+    const monthlyNps = (npsJson && Array.isArray(npsJson.monthlyNps)) ? npsJson.monthlyNps : [];
+    monthlyNps.forEach(m => {
+      const bNps = m.branch && m.branch.nps;
+      if (bNps !== null && bNps !== undefined && Number(bNps) < 85) {
+        const gKey = `ai-monthly-${m.month}`;
+        if (existingKeys.has(gKey)) return;
+        candidates.push({
+          id: `nps-ai-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          aiKey: gKey,
+          aiGenerated: true,
+          date: new Date().toISOString().slice(0, 10),
+          source: 'NPS Showroom & Bengkel',
+          customer: `Branch NPS ${m.month} (${bNps} < Target 85)`,
+          issue: `Rangkuman AI: Skor Branch NPS bulan ${m.month} tercatat ${bNps} (di bawah target 85).`,
+          rootCause: 'Adanya responden Passive/Detractor pada periode berjalan yang menurunkan indeks promotor.',
+          plan: 'Audit daftar responden bulan terkait & lakukan recovery call oleh CR Coordinator dalam 2x24 jam.',
+          pic: 'CR Coordinator & Kacab',
+          status: 'Planned'
+        });
+      }
+    });
+
+    if (candidates.length > 0) {
+      plans = [...candidates, ...plans];
+      await persist();
+      renderTable();
+    }
+
+    if (btnAi) {
+      btnAi.disabled = false;
+      btnAi.textContent = '✨ Rangkum Otomatis AI';
+    }
+    if (statusEl && (manualTrigger || candidates.length > 0)) {
+      statusEl.style.display = 'block';
+      statusEl.textContent = candidates.length > 0
+        ? `✨ AI merangkum ${candidates.length} tema perbaikan baru dari ${scannedCount} data NPS (< 8) & Google Review (★1–3).`
+        : `✓ AI telah memeriksa ${scannedCount} data NPS (< 8) & Google Review (★1–3): seluruh temuan sudah terangkum di tabel.`;
+    }
+  }
+
   function bindEvents() {
+    const aiBtn = document.getElementById('cr-imp-btn-ai');
+    if (aiBtn) {
+      aiBtn.addEventListener('click', () => runAiAutoSummarize(true));
+    }
     const addBtn = document.getElementById('cr-imp-btn-add');
     const cancelBtn = document.getElementById('cr-imp-btn-cancel');
     const saveBtn = document.getElementById('cr-imp-btn-save');
@@ -327,7 +559,7 @@
     container.innerHTML = buildShell();
     bindEvents();
     renderTable();
-    fetchServer();
+    fetchServer().then(() => runAiAutoSummarize(false));
   }
 
   if (document.readyState === 'loading') {
