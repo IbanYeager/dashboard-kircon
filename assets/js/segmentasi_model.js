@@ -32,9 +32,13 @@
   function normalizeModelKey(raw, variant) {
     const m = String(raw || 'LAINNYA').toUpperCase().trim();
     const v = String(variant || '').toUpperCase();
+    if (m.includes('RANGGA') || v.includes('RANGGA')) return 'HILUX RANGGA';
     if (m === 'INV ZENIX HYBRID') return 'INNOVA ZENIX HYBRID';
     if (m === 'INV REBORN' || m === 'INNOVA') return 'INNOVA REBORN';
-    if (m === 'INV ZENIX GAS' || m === 'INNOVA ZENIX') return 'INNOVA ZENIX GAS';
+    if (m === 'INV ZENIX GAS' || m === 'INNOVA ZENIX') {
+      if (v.includes('HYBRID') || v.includes('HEV') || /\bHV\b/.test(v)) return 'INNOVA ZENIX HYBRID';
+      return 'INNOVA ZENIX GAS';
+    }
     if (m === 'VELOZ HYBRID' || m === 'VELOZ HYBRID (HV)') return 'VELOZ';
     if (m === 'NEW AGYA') return 'AGYA';
     if (m === 'ALPHARD') return 'ALPHARD HYBRID';
@@ -42,7 +46,7 @@
     if (m === 'HILUX NEW') return 'HILUX';
     if (m === 'LANDCRUISER') return 'LANDCRUISER 300';
     if (m === 'YARIS' && v.includes('CROSS')) {
-      return (v.includes('HYBRID') || v.includes('HEV') || v.includes('HV')) ? 'YARIS CROSS HYBRID' : 'YARIS CROSS GAS';
+      return (v.includes('HYBRID') || v.includes('HEV') || /\bHV\b/.test(v)) ? 'YARIS CROSS HYBRID' : 'YARIS CROSS GAS';
     }
     return m;
   }
