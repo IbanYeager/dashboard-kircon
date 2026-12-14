@@ -659,37 +659,61 @@
     };
 
     modal.querySelector('#uct-reset-btn').onclick = () => {
+      const liveChart = (window.Chart && typeof window.Chart.getChart === 'function' && meta.canvas)
+        ? (window.Chart.getChart(meta.canvas) || chart)
+        : chart;
+      const liveMeta = (liveChart && liveChart._uctMeta) ? liveChart._uctMeta : meta;
       const s = loadStore();
-      delete s[meta.storageKey];
+      delete s[liveMeta.storageKey];
       saveStore(s);
-      meta.targets = meta.defaultTargets.slice();
-      applyTargetArrayToChartDatasets(chart, meta.targets);
-      chart.update();
-      renderControlBar(chart);
-      maybeRenderTargetIssues(chart);
+      liveMeta.disabled = false;
+      liveMeta.targets = liveMeta.defaultTargets.slice();
+      applyTargetArrayToChartDatasets(liveChart, liveMeta.targets);
+      try { liveChart.update(); } catch (err) { console.warn('[UCT]', err); }
+      try { renderControlBar(liveChart); } catch (err) {}
+      try { maybeRenderTargetIssues(liveChart); } catch (err) {}
       close();
     };
 
     modal.querySelector('#uct-save-btn').onclick = () => {
+      const liveChart = (window.Chart && typeof window.Chart.getChart === 'function' && meta.canvas)
+        ? (window.Chart.getChart(meta.canvas) || chart)
+        : chart;
+      const liveMeta = (liveChart && liveChart._uctMeta) ? liveChart._uctMeta : meta;
       const inputs = Array.from(modal.querySelectorAll('input[data-uct-idx]'));
+      const uniformInput = modal.querySelector('#uct-uniform-input');
+      const uniformRaw = uniformInput ? parseFloat(uniformInput.value) : NaN;
       const s = loadStore();
       if (inputs.length > 0) {
         const vals = inputs.map(inp => {
           const n = parseFloat(inp.value);
           return isNaN(n) ? 0 : n;
         });
-        s[meta.storageKey] = { mode: 'per_label', values: vals, uniform: parseFloat(modal.querySelector('#uct-uniform-input').value) || vals[0] || 0 };
-        meta.targets = vals;
+        s[liveMeta.storageKey] = { mode: 'per_label', values: vals, uniform: isNaN(uniformRaw) ? (vals[0] || 0) : uniformRaw };
+        liveMeta.targets = vals;
       } else {
-        const u = parseFloat(modal.querySelector('#uct-uniform-input').value) || 0;
-        s[meta.storageKey] = { mode: 'uniform', uniform: u };
-        meta.targets = [u];
+        const u = isNaN(uniformRaw) ? 0 : uniformRaw;
+        s[liveMeta.storageKey] = { mode: 'uniform', uniform: u };
+        liveMeta.targets = [u];
       }
+      liveMeta.disabled = false;
       saveStore(s);
-      applyTargetArrayToChartDatasets(chart, meta.targets);
-      chart.update();
-      renderControlBar(chart);
-      maybeRenderTargetIssues(chart);
+
+      const chartType = liveChart && liveChart.config ? liveChart.config.type : 'bar';
+      const isPieLike = chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea';
+      const isHorizontal = chartType === 'bar' && liveChart && liveChart.config && liveChart.config.options && liveChart.config.options.indexAxis === 'y';
+      if (!isPieLike && liveChart && liveChart.data && Array.isArray(liveChart.data.datasets)) {
+        const hasTgt = liveChart.data.datasets.some(d => isTargetDataset(d));
+        if (!hasTgt) {
+          liveChart.data.datasets.push(buildTargetDataset(chartType, isHorizontal, liveMeta.targets));
+        } else {
+          applyTargetArrayToChartDatasets(liveChart, liveMeta.targets);
+        }
+      }
+
+      try { liveChart.update(); } catch (err) { console.warn('[UCT]', err); }
+      try { renderControlBar(liveChart); } catch (err) {}
+      try { maybeRenderTargetIssues(liveChart); } catch (err) {}
       close();
     };
   }
