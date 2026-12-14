@@ -431,6 +431,28 @@
     const bar = getOrCreateControlBar(meta.canvas);
     if (!bar) return;
 
+    if (meta.disabled) {
+      bar.style.background = 'transparent';
+      bar.style.border = 'none';
+      bar.style.padding = '2px 0';
+      bar.style.justifyContent = 'flex-end';
+      bar.innerHTML = `
+        <button type="button" class="uct-restore-btn" style="background:#f8fafc;border:1px dashed #cbd5e1;color:#64748b;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:700;cursor:pointer;">
+          + Pasang Target
+        </button>
+      `;
+      const restoreBtn = bar.querySelector('.uct-restore-btn');
+      if (restoreBtn) {
+        restoreBtn.onclick = () => restoreTargetOnChart(chart);
+      }
+      return;
+    }
+
+    bar.style.background = '#f8fafc';
+    bar.style.border = '1px solid #e2e8f0';
+    bar.style.padding = '6px 10px';
+    bar.style.justifyContent = 'space-between';
+
     const chartType = chart.config.type;
     const isPieLike = chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea';
     const primary = pickPrimaryActualDataset(chart.data.datasets);
@@ -495,15 +517,68 @@
         </span>
         <span style="font-weight:700;color:${gap >= 0 ? '#15803d' : '#b91c1c'};">GAP: ${totalTarget > 0 ? gapStr : '-'}</span>
       </div>
-      <button type="button" class="uct-edit-btn" style="background:#ffffff;border:1px solid #cbd5e1;color:#1e293b;border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
-        ✏️ Atur Target
-      </button>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="uct-edit-btn" style="background:#ffffff;border:1px solid #cbd5e1;color:#1e293b;border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+          ✏️ Atur Target
+        </button>
+        <button type="button" class="uct-del-btn" title="Hapus target dari grafik ini" style="background:#fef2f2;border:1px solid #fecaca;color:#dc2626;border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+          🗑️ Hapus Target
+        </button>
+      </div>
     `;
 
     const btn = bar.querySelector('.uct-edit-btn');
     if (btn) {
       btn.onclick = () => openTargetModal(chart);
     }
+    const delBtn = bar.querySelector('.uct-del-btn');
+    if (delBtn) {
+      delBtn.onclick = () => disableTargetOnChart(chart);
+    }
+  }
+
+  function disableTargetOnChart(chart) {
+    const meta = chart._uctMeta;
+    if (!meta) return;
+    const s = loadStore();
+    s[meta.storageKey] = { mode: 'disabled' };
+    saveStore(s);
+    meta.disabled = true;
+
+    if (chart.data && Array.isArray(chart.data.datasets)) {
+      chart.data.datasets = chart.data.datasets.filter(d => !isTargetDataset(d));
+    }
+    chart.update();
+    renderControlBar(chart);
+
+    const issueBox = document.getElementById(`target-issues-box-${meta.canvasId}`);
+    if (issueBox) issueBox.style.display = 'none';
+  }
+
+  function restoreTargetOnChart(chart) {
+    const meta = chart._uctMeta;
+    if (!meta) return;
+    const s = loadStore();
+    delete s[meta.storageKey];
+    saveStore(s);
+    meta.disabled = false;
+    meta.targets = meta.defaultTargets.slice();
+
+    const chartType = chart.config.type;
+    const isPieLike = chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea';
+    const isHorizontal = chartType === 'bar' && chart.config.options && chart.config.options.indexAxis === 'y';
+    if (!isPieLike && chart.data && Array.isArray(chart.data.datasets)) {
+      const hasTgt = chart.data.datasets.some(d => isTargetDataset(d));
+      if (!hasTgt) {
+        chart.data.datasets.push(buildTargetDataset(chartType, isHorizontal, meta.targets));
+      }
+    }
+    chart.update();
+    renderControlBar(chart);
+
+    const issueBox = document.getElementById(`target-issues-box-${meta.canvasId}`);
+    if (issueBox) issueBox.style.display = '';
+    maybeRenderTargetIssues(chart);
   }
 
   function openTargetModal(chart) {
@@ -552,8 +627,11 @@
             <div style="max-height:220px;overflow-y:auto;padding-right:4px;">${rowsHtml}</div>
           ` : ''}
         </div>
-        <div style="padding:12px 18px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:8px;">
-          <button type="button" id="uct-reset-btn" style="padding:7px 12px;background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Reset Default</button>
+        <div style="padding:12px 18px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="uct-delete-btn" style="padding:7px 11px;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">🗑️ Hapus Target</button>
+            <button type="button" id="uct-reset-btn" style="padding:7px 11px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Reset</button>
+          </div>
           <div style="display:flex;gap:8px;">
             <button type="button" id="uct-cancel-btn" style="padding:7px 14px;background:#ffffff;color:#475569;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Batal</button>
             <button type="button" id="uct-save-btn" style="padding:7px 16px;background:#16a34a;color:#ffffff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Simpan Target</button>
@@ -573,6 +651,11 @@
       const val = parseFloat(modal.querySelector('#uct-uniform-input').value);
       if (isNaN(val)) return;
       modal.querySelectorAll('input[data-uct-idx]').forEach(inp => { inp.value = val; });
+    };
+
+    modal.querySelector('#uct-delete-btn').onclick = () => {
+      disableTargetOnChart(chart);
+      close();
     };
 
     modal.querySelector('#uct-reset-btn').onclick = () => {
@@ -625,6 +708,18 @@
     const store = loadStore();
     const saved = store[meta.storageKey];
     if (!saved) return;
+    if (saved.mode === 'disabled') {
+      meta.disabled = true;
+      if (chart.data && Array.isArray(chart.data.datasets)) {
+        chart.data.datasets = chart.data.datasets.filter(d => !isTargetDataset(d));
+      }
+      chart.update('none');
+      renderControlBar(chart);
+      const issueBox = document.getElementById(`target-issues-box-${meta.canvasId}`);
+      if (issueBox) issueBox.style.display = 'none';
+      return;
+    }
+    meta.disabled = false;
     const len = Math.max((meta.labels || []).length, 1);
     meta.targets = resolveTargetArray(saved, len, meta.defaultTargets);
     applyTargetArrayToChartDatasets(chart, meta.targets);
@@ -722,9 +817,12 @@
 
         const store = loadStore();
         const saved = store[storageKey];
+        const isDisabled = !!(saved && saved.mode === 'disabled');
         const finalTargets = resolveTargetArray(saved, Math.max(labels.length, defaultTargets.length, 1), defaultTargets);
 
-        if (!isPieLike) {
+        if (isDisabled) {
+          data.datasets = datasets.filter(d => !isTargetDataset(d));
+        } else if (!isPieLike) {
           if (existingTargetDs) {
             if (saved) existingTargetDs.data = finalTargets.slice();
           } else {
@@ -741,7 +839,8 @@
           labels,
           defaultTargets,
           targets: finalTargets,
-          hasNativeTarget
+          hasNativeTarget,
+          disabled: isDisabled
         };
 
         activeCharts.set(storageKey, chart);
@@ -755,7 +854,9 @@
         };
 
         renderControlBar(chart);
-        maybeRenderTargetIssues(chart);
+        if (!isDisabled) {
+          maybeRenderTargetIssues(chart);
+        }
         syncFromDbOnce();
 
         return chart;
