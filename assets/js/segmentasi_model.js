@@ -163,7 +163,7 @@
 
     filtered.forEach(t => {
       const qty = t.qty !== undefined ? Number(t.qty) : 1;
-      const mKey = normalizeTableModel(t.model);
+      const mKey = normalizeModel(t.model, t.variant);
       const seg = classifySegment(mKey, getSegFn);
       const isHev = isHybridTx(t);
       const isKredit = isCreditPayment(t);
@@ -237,7 +237,7 @@
         if (f && f.monthly) {
           if (state.month && state.month !== 'all') return f.monthly[M_KEY_ID[state.month]] || 0;
           if (state.quarter && state.quarter !== 'all') return (Q_MAP[state.quarter] || []).reduce((s, mn) => s + (f.monthly[M_KEY_ID[mn]] || 0), 0);
-          return MONTHS_SHORT.slice(0, 11).reduce((s, mn) => s + (f.monthly[M_KEY_ID[mn]] || 0), 0);
+          return MONTHS_SHORT.reduce((s, mn) => s + (f.monthly[M_KEY_ID[mn]] || 0), 0);
         }
       }
       return 0;

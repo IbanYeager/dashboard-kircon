@@ -3485,7 +3485,7 @@
         if (found && found.monthly) {
           if (isMonthlyFilter) return found.monthly[mKeyMap[STATE.month]] || 0;
           if (isQuarterlyFilter) return (qMonthsMap[STATE.quarter] || []).reduce((s, m) => s + (found.monthly[mKeyMap[m]] || 0), 0);
-          return MONTHS.slice(0, activeMonths2026).reduce((s, m) => s + (found.monthly[mKeyMap[m]] || 0), 0);
+          return MONTHS.reduce((s, m) => s + (found.monthly[mKeyMap[m]] || 0), 0);
         }
         return 0;
       }
@@ -7881,7 +7881,7 @@
         if (f && f.monthly) {
           if (STATE.month !== 'all') return f.monthly[tblMKey[STATE.month]] || 0;
           if (STATE.quarter !== 'all') return (tblQMap[STATE.quarter] || []).reduce((s, mn) => s + (f.monthly[tblMKey[mn]] || 0), 0);
-          return MONTHS.slice(0, activeM26Count).reduce((s, mn) => s + (f.monthly[tblMKey[mn]] || 0), 0);
+          return MONTHS.reduce((s, mn) => s + (f.monthly[tblMKey[mn]] || 0), 0);
         }
       }
       return null;
