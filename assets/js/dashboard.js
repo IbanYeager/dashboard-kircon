@@ -4082,8 +4082,8 @@
   }
 
   function renderExecSumberProspekChart() {
-    const ctx = document.getElementById('chart-exec-sumber-prospek');
-    if (!ctx) return;
+    const gridEl = document.getElementById('exec-sumber-prospek-grid');
+    if (!gridEl) return;
 
     const filterEl = document.getElementById('exec-sp-source-filter');
     if (filterEl && !filterEl._bound) {
@@ -4132,69 +4132,31 @@
     } else if (STATE.quarter && STATE.quarter !== 'all' && qMonthsMapExecSp[STATE.quarter]) {
       activeIdxs = qMonthsMapExecSp[STATE.quarter];
     }
-    const labels = activeIdxs.map(i => MONTH_NAMES_FULL[MONTHS[i]] || MONTHS[i]);
+    const labels = activeIdxs.map(i => MONTHS[i]);
 
     const spvRatio = (STATE.spv && STATE.spv !== 'all')
       ? ((SPV_TARGETS_YTD[normalizeSpvCode(STATE.spv)] || 299) / 711)
       : 1;
 
-    let datasets = [];
+    const sourcesToRender = selectedSrc === 'ALL'
+      ? SOURCES
+      : SOURCES.filter(s => s.key === selectedSrc);
+
     let totAct = 0;
     let totTgt = 0;
-
-    if (selectedSrc === 'ALL') {
-      datasets = SOURCES.map(src => ({
-        label: src.label,
-        data: activeIdxs.map(mi => monthlyBySrc[src.key][mi]),
-        backgroundColor: src.color,
-        borderRadius: 3,
-        maxBarThickness: 28,
-        stack: 'sp'
-      }));
-      const targetLine = activeIdxs.map(mi => Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * spvRatio));
-      datasets.push({
-        type: 'line',
-        label: 'Target Total / Bulan',
-        data: targetLine,
-        borderColor: '#dc2626',
-        borderWidth: 2.2,
-        borderDash: [5, 4],
-        pointRadius: 3,
-        fill: false
-      });
-      totAct = SOURCES.reduce((sum, src) => sum + activeIdxs.reduce((a, mi) => a + monthlyBySrc[src.key][mi], 0), 0);
-      totTgt = targetLine.reduce((a, b) => a + b, 0);
-    } else {
-      const srcObj = SOURCES.find(s => s.key === selectedSrc) || SOURCES[0];
-      const actArr = activeIdxs.map(mi => monthlyBySrc[srcObj.key][mi]);
-      const tgtArr = activeIdxs.map(mi => Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * srcObj.share * spvRatio));
-      datasets = [
-        {
-          label: `Aktual ${srcObj.label} (Biru: Capai, Merah: Belum)`,
-          data: actArr,
-          backgroundColor: actArr.map((v, idx) => v >= tgtArr[idx] ? '#2563eb' : '#dc2626'),
-          borderRadius: 4,
-          maxBarThickness: 32
-        },
-        {
-          type: 'line',
-          label: `Target ${srcObj.label} / Bulan`,
-          data: tgtArr,
-          borderColor: '#dc2626',
-          borderWidth: 2.2,
-          borderDash: [5, 4],
-          pointRadius: 3,
-          fill: false
-        }
-      ];
-      totAct = actArr.reduce((a, b) => a + b, 0);
-      totTgt = tgtArr.reduce((a, b) => a + b, 0);
-    }
+    sourcesToRender.forEach(src => {
+      totAct += activeIdxs.reduce((a, mi) => a + monthlyBySrc[src.key][mi], 0);
+      totTgt += activeIdxs.reduce((a, mi) => a + Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * src.share * spvRatio), 0);
+    });
 
     const badgeEl = document.getElementById('total-exec-sp-badge');
     if (badgeEl) {
       const ach = totTgt > 0 ? ((totAct / totTgt) * 100).toFixed(1) : '0.0';
-      badgeEl.textContent = `${formatNum(totAct)} / ${formatNum(totTgt)} Unit (${ach}%)`;
+      if (typeof setStackedTargetBadge === 'function') {
+        setStackedTargetBadge(badgeEl, 'Sumber Prospek', totAct, totTgt, ach, 'Unit');
+      } else {
+        badgeEl.textContent = `${formatNum(totAct)} / ${formatNum(totTgt)} Unit (${ach}%)`;
+      }
     }
 
     const legendEl = document.getElementById('legend-exec-sumber-prospek');
@@ -4214,45 +4176,95 @@
       }).join('');
     }
 
-    if (charts.execSumberProspek) charts.execSumberProspek.destroy();
-    charts.execSumberProspek = new Chart(ctx, {
-      type: 'bar',
-      data: { labels, datasets },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: {
-          legend: { position: 'bottom' },
-          datalabels: { display: false }
-        },
-        scales: {
-          x: { stacked: selectedSrc === 'ALL', grid: { display: false } },
-          y: { stacked: selectedSrc === 'ALL', beginAtZero: true }
-        }
-      }
-    });
-    if (window.ChartTargetIssues) {
-      const execActArr = activeIdxs.map(mi =>
-        selectedSrc === 'ALL'
-          ? SOURCES.reduce((s, src) => s + monthlyBySrc[src.key][mi], 0)
-          : (monthlyBySrc[selectedSrc]?.[mi] ?? 0)
-      );
-      const execTgtArr = activeIdxs.map(mi => {
-        const baseT = Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * spvRatio);
-        if (selectedSrc === 'ALL') return baseT;
-        const srcObj = SOURCES.find(s => s.key === selectedSrc);
-        return Math.round(baseT * (srcObj ? srcObj.share : 1));
-      });
-      window.ChartTargetIssues.render({
-        chartId: `exec_sumber_prospek_${selectedSrc}`,
-        canvasId: 'chart-exec-sumber-prospek',
-        labels: activeIdxs.map(i => MONTHS[i]),
-        actuals: execActArr.map(v => (v > 0 ? v : null)),
-        targets: execTgtArr,
-        unit: 'Unit'
-      });
+    if (charts.execSumberProspek) {
+      charts.execSumberProspek.destroy();
+      charts.execSumberProspek = null;
     }
+    if (Array.isArray(charts.execSumberProspekList)) {
+      charts.execSumberProspekList.forEach(c => { try { c.destroy(); } catch (e) {} });
+    }
+    charts.execSumberProspekList = [];
+
+    gridEl.innerHTML = sourcesToRender.map(src => {
+      const safeId = src.key.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const sAct = activeIdxs.reduce((a, mi) => a + monthlyBySrc[src.key][mi], 0);
+      const sTgt = activeIdxs.reduce((a, mi) => a + Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * src.share * spvRatio), 0);
+      const pct = sTgt > 0 ? ((sAct / sTgt) * 100).toFixed(1) : '0.0';
+      const isHit = Number(pct) >= 100;
+      return `
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 7px;">
+              <span style="width: 10px; height: 10px; border-radius: 3px; background: ${src.color}; display: inline-block; flex-shrink: 0;"></span>
+              <span style="font-size: 13px; font-weight: 800; color: #0f172a;">${src.label}</span>
+            </div>
+            <div style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: ${isHit ? '#ecfdf5' : '#fef2f2'}; color: ${isHit ? '#15803d' : '#b91c1c'}; border: 1px solid ${isHit ? '#bbf7d0' : '#fecaca'};">
+              Aktual ${formatNum(sAct)} / Target ${formatNum(sTgt)} (${pct}%)
+            </div>
+          </div>
+          <div style="height: 170px; position: relative;">
+            <canvas id="chart-exec-sp-${safeId}"></canvas>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    sourcesToRender.forEach(src => {
+      const safeId = src.key.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const canvas = document.getElementById(`chart-exec-sp-${safeId}`);
+      if (!canvas) return;
+      const actArr = activeIdxs.map(mi => monthlyBySrc[src.key][mi]);
+      const tgtArr = activeIdxs.map(mi => Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * src.share * spvRatio));
+
+      const chartInst = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Aktual',
+              data: actArr,
+              backgroundColor: actArr.map((v, idx) => (v > 0 && v < tgtArr[idx]) ? '#fca5a5' : src.color),
+              borderRadius: 4,
+              maxBarThickness: 22
+            },
+            {
+              type: 'line',
+              label: 'Target',
+              data: tgtArr,
+              borderColor: '#dc2626',
+              borderWidth: 1.8,
+              borderDash: [4, 3],
+              pointRadius: 2.5,
+              pointBackgroundColor: '#dc2626',
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              display: (ctx) => ctx.datasetIndex === 0 && ctx.dataset.data[ctx.dataIndex] > 0,
+              anchor: 'end',
+              align: 'top',
+              offset: 1,
+              color: '#334155',
+              font: { size: 9.5, weight: '700' },
+              formatter: (v) => v
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+            y: { beginAtZero: true, suggestedMax: Math.max(...actArr, ...tgtArr, 5) + 4, ticks: { precision: 0, font: { size: 10 } } }
+          }
+        }
+      });
+      charts.execSumberProspekList.push(chartInst);
+    });
   }
 
   // -------------------------------------------------------------
