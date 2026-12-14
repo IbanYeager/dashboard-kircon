@@ -71,8 +71,11 @@
     } catch (e) {}
   }
 
-  async function syncFromDbOnce() {
-    if (dbSynced) return;
+  let syncInFlight = false;
+  async function syncFromDb(force = false) {
+    if (dbSynced && !force) return;
+    if (syncInFlight) return;
+    syncInFlight = true;
     dbSynced = true;
     try {
       const res = await fetch(API_URL + '?v=' + Date.now(), { cache: 'no-store' });
@@ -82,15 +85,29 @@
         const remote = (json.data.__chart_targets__ && typeof json.data.__chart_targets__ === 'object')
           ? json.data.__chart_targets__
           : {};
-        memoryTargets = { ...remote };
-        try { localStorage.setItem(LS_KEY, JSON.stringify(memoryTargets)); } catch (e) {}
-        activeCharts.forEach((chart) => {
-          if (chart && chart._uctMeta) {
-            applyStoredTargetToChart(chart);
-          }
-        });
+        const nextStr = JSON.stringify(remote);
+        const curStr = JSON.stringify(loadStore());
+        if (nextStr !== curStr) {
+          memoryTargets = { ...remote };
+          try { localStorage.setItem(LS_KEY, nextStr); } catch (e) {}
+          activeCharts.forEach((chart) => {
+            if (chart && chart._uctMeta) {
+              applyStoredTargetToChart(chart);
+            }
+          });
+        }
       }
-    } catch (e) {}
+    } catch (e) {} finally {
+      syncInFlight = false;
+    }
+  }
+  function syncFromDbOnce() {
+    return syncFromDb(false);
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') syncFromDb(true);
+    });
   }
 
   function inferUnit(canvasId, config) {

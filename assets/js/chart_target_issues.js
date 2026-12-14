@@ -69,8 +69,11 @@
     } catch (e) {}
   }
 
-  async function syncFromDbOnce() {
-    if (dbSynced) return;
+  let syncInFlight = false;
+  async function syncFromDb(force = false) {
+    if (dbSynced && !force) return;
+    if (syncInFlight) return;
+    syncInFlight = true;
     dbSynced = true;
     try {
       const res = await fetch(API_URL + '?v=' + Date.now(), { cache: 'no-store' });
@@ -80,13 +83,27 @@
         const remote = (json.data.__chart_issues__ && typeof json.data.__chart_issues__ === 'object')
           ? json.data.__chart_issues__
           : {};
-        memoryStore = JSON.parse(JSON.stringify(remote));
-        try { localStorage.setItem(LS_KEY, JSON.stringify(memoryStore)); } catch (e) {}
-        Object.keys(activeConfigs).forEach(cid => {
-          renderBox(activeConfigs[cid]);
-        });
+        const nextStr = JSON.stringify(remote);
+        const curStr = JSON.stringify(loadStore());
+        if (nextStr !== curStr) {
+          memoryStore = JSON.parse(nextStr);
+          try { localStorage.setItem(LS_KEY, nextStr); } catch (e) {}
+          Object.keys(activeConfigs).forEach(cid => {
+            renderBox(activeConfigs[cid]);
+          });
+        }
       }
-    } catch (e) {}
+    } catch (e) {} finally {
+      syncInFlight = false;
+    }
+  }
+  function syncFromDbOnce() {
+    return syncFromDb(false);
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') syncFromDb(true);
+    });
   }
 
   function getOrCreateMount(canvasId) {
