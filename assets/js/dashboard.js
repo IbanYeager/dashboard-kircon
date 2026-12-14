@@ -3514,7 +3514,7 @@
       if (m === 'NEW AGYA') return 'AGYA';
       if (m === 'ALPHARD') return 'ALPHARD HYBRID';
       if (m === 'VELLFIRE') return 'VELLFIRE HYBRID';
-      if (m === 'HILUX NEW' || m === 'HILUX RANGGA') return 'HILUX';
+      if (m === 'HILUX NEW') return 'HILUX';
       if (m === 'LANDCRUISER') return 'LANDCRUISER 300';
       if (m === 'YARIS' && v.includes('CROSS')) {
         return (v.includes('HYBRID') || v.includes('HEV') || v.includes('HV')) ? 'YARIS CROSS HYBRID' : 'YARIS CROSS GAS';
@@ -3531,7 +3531,7 @@
     const currentYearStr = String(STATE.year || '2026');
     if (currentYearStr === '2026' && TOP_MODELS_VIEW_MODE === 'all') {
       Object.keys(MODEL_SHEET_KEYS).forEach(cand => {
-        if (cand === 'VELOZ HYBRID' || cand === 'INNOVA' || cand === 'ALPHARD' || cand === 'VELLFIRE' || cand === 'HILUX RANGGA') return;
+        if (cand === 'VELOZ HYBRID' || cand === 'INNOVA' || cand === 'ALPHARD' || cand === 'VELLFIRE') return;
         if (modelMap[cand] === undefined) {
           const officialT = getOfficialModelPeriodTarget(cand, spvCode);
           if (officialT && officialT > 0) modelMap[cand] = 0;

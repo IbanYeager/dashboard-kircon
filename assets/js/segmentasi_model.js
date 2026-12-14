@@ -243,6 +243,32 @@
       return 0;
     };
 
+    if (yearStr === '2026' && tmModels && (!state.spv || state.spv === 'all')) {
+      Object.keys(SHEET_KEY_MAP).forEach(cand => {
+        if (cand === 'VELOZ HYBRID' || cand === 'INNOVA' || cand === 'ALPHARD' || cand === 'VELLFIRE') return;
+        if (modelMap[cand]) return;
+        const candTgt = lookupSheetTarget2026(cand);
+        if (!candTgt || candTgt <= 0) return;
+        const seg = classifySegment(cand, getSegFn);
+        const isHev = cand.includes('HYBRID') || cand.includes('HEV');
+        if (activeSegFilter === 'HEV' && !isHev) return;
+        if (activeSegFilter !== 'ALL' && activeSegFilter !== 'HEV' && seg !== activeSegFilter) return;
+        if (searchQuery && !`${cand} ${seg}`.toLowerCase().includes(searchQuery)) return;
+        modelMap[cand] = {
+          model: cand,
+          segment: seg,
+          actual: 0,
+          hev: 0,
+          cash: 0,
+          credit: 0,
+          alvin: 0,
+          riva: 0,
+          feryanto: 0,
+          variants: {}
+        };
+      });
+    }
+
     const rows = Object.values(modelMap).map(rec => {
       let tgt = 0;
       if (yearStr === '2026') {

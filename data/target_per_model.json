@@ -1,11 +1,10 @@
 {
   "meta": {
-    "source": "Google Spreadsheet: Sheet Target Per Model",
+    "source": "Google Spreadsheet: OAP TARGET & BY MODEL (Live)",
     "spreadsheet_id": "1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4",
-    "gid": "162597759",
-    "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=162597759",
-    "last_updated": "2026-12-06T06:19:21.228Z",
-    "full_year_total": null
+    "gid": "2025071468",
+    "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=2025071468",
+    "last_updated": "2026-12-14T12:03:38.271Z"
   },
   "monthlyTotals": {
     "jan": 75,
@@ -38,9 +37,24 @@
         "nov": 2,
         "des": 3
       },
+      "monthlyActual": {
+        "jan": 2,
+        "feb": 4,
+        "mar": 2,
+        "apr": 5,
+        "mei": 2,
+        "jun": 5,
+        "jul": 0,
+        "agu": 3,
+        "sep": 5,
+        "okt": 7,
+        "nov": 3,
+        "des": 0
+      },
       "ytd10": 20,
       "ytd11": 22,
-      "fullYear": 25
+      "fullYear": 25,
+      "actualYtd": 38
     },
     "AGYA GR-S": {
       "name": "AGYA GR-S",
@@ -58,9 +72,59 @@
         "nov": 1,
         "des": 1
       },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 1,
+        "des": 0
+      },
       "ytd10": 10,
       "ytd11": 11,
-      "fullYear": 12
+      "fullYear": 12,
+      "actualYtd": 1
+    },
+    "ALPHARD": {
+      "name": "ALPHARD",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
     },
     "Alphard Hybrid": {
       "name": "Alphard Hybrid",
@@ -78,9 +142,24 @@
         "nov": 2,
         "des": 2
       },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 1,
+        "mei": 0,
+        "jun": 1,
+        "jul": 1,
+        "agu": 0,
+        "sep": 3,
+        "okt": 1,
+        "nov": 1,
+        "des": 0
+      },
       "ytd10": 20,
       "ytd11": 22,
-      "fullYear": 24
+      "fullYear": 24,
+      "actualYtd": 8
     },
     "AVANZA NEW": {
       "name": "AVANZA NEW",
@@ -98,9 +177,59 @@
         "nov": 8,
         "des": 13
       },
+      "monthlyActual": {
+        "jan": 18,
+        "feb": 27,
+        "mar": 13,
+        "apr": 10,
+        "mei": 15,
+        "jun": 17,
+        "jul": 8,
+        "agu": 11,
+        "sep": 19,
+        "okt": 16,
+        "nov": 15,
+        "des": 0
+      },
       "ytd10": 91,
       "ytd11": 99,
-      "fullYear": 112
+      "fullYear": 112,
+      "actualYtd": 169
+    },
+    "BZ4X": {
+      "name": "BZ4X",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
     },
     "CALYA": {
       "name": "CALYA",
@@ -118,9 +247,234 @@
         "nov": 8,
         "des": 12
       },
+      "monthlyActual": {
+        "jan": 9,
+        "feb": 14,
+        "mar": 7,
+        "apr": 11,
+        "mei": 13,
+        "jun": 24,
+        "jul": 16,
+        "agu": 12,
+        "sep": 10,
+        "okt": 14,
+        "nov": 22,
+        "des": 0
+      },
       "ytd10": 87,
       "ytd11": 95,
-      "fullYear": 107
+      "fullYear": 107,
+      "actualYtd": 152
+    },
+    "CAMRY": {
+      "name": "CAMRY",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
+    },
+    "CAMRY HYBRID": {
+      "name": "CAMRY HYBRID",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
+    },
+    "COROLLA": {
+      "name": "COROLLA",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
+    },
+    "COROLLA CROSS": {
+      "name": "COROLLA CROSS",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
+    },
+    "COROLLA CROSS HYBRID": {
+      "name": "COROLLA CROSS HYBRID",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 1,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 1
+    },
+    "COROLLA HYBRID": {
+      "name": "COROLLA HYBRID",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
     },
     "FORTUNER 4X2": {
       "name": "FORTUNER 4X2",
@@ -138,9 +492,164 @@
         "nov": 2,
         "des": 3
       },
+      "monthlyActual": {
+        "jan": 1,
+        "feb": 4,
+        "mar": 0,
+        "apr": 3,
+        "mei": 2,
+        "jun": 2,
+        "jul": 4,
+        "agu": 0,
+        "sep": 1,
+        "okt": 1,
+        "nov": 1,
+        "des": 0
+      },
       "ytd10": 20,
       "ytd11": 22,
-      "fullYear": 25
+      "fullYear": 25,
+      "actualYtd": 19
+    },
+    "FORTUNER 4X4": {
+      "name": "FORTUNER 4X4",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 1,
+        "feb": 1,
+        "mar": 1,
+        "apr": 0,
+        "mei": 1,
+        "jun": 0,
+        "jul": 1,
+        "agu": 0,
+        "sep": 1,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 6
+    },
+    "GR COROLLA": {
+      "name": "GR COROLLA",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
+    },
+    "GR Yaris": {
+      "name": "GR Yaris",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
+    },
+    "GR86": {
+      "name": "GR86",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
     },
     "HIACE": {
       "name": "HIACE",
@@ -158,9 +667,24 @@
         "nov": 2,
         "des": 2
       },
+      "monthlyActual": {
+        "jan": 4,
+        "feb": 4,
+        "mar": 2,
+        "apr": 1,
+        "mei": 2,
+        "jun": 5,
+        "jul": 1,
+        "agu": 6,
+        "sep": 2,
+        "okt": 4,
+        "nov": 1,
+        "des": 0
+      },
       "ytd10": 20,
       "ytd11": 22,
-      "fullYear": 24
+      "fullYear": 24,
+      "actualYtd": 32
     },
     "HIACE PREMIO": {
       "name": "HIACE PREMIO",
@@ -178,9 +702,24 @@
         "nov": 2,
         "des": 2
       },
+      "monthlyActual": {
+        "jan": 4,
+        "feb": 2,
+        "mar": 1,
+        "apr": 3,
+        "mei": 0,
+        "jun": 3,
+        "jul": 5,
+        "agu": 3,
+        "sep": 5,
+        "okt": 4,
+        "nov": 4,
+        "des": 0
+      },
       "ytd10": 20,
       "ytd11": 22,
-      "fullYear": 24
+      "fullYear": 24,
+      "actualYtd": 34
     },
     "HILUX D-CAB": {
       "name": "HILUX D-CAB",
@@ -198,9 +737,24 @@
         "nov": 2,
         "des": 2
       },
+      "monthlyActual": {
+        "jan": 3,
+        "feb": 1,
+        "mar": 3,
+        "apr": 2,
+        "mei": 1,
+        "jun": 1,
+        "jul": 2,
+        "agu": 5,
+        "sep": 2,
+        "okt": 2,
+        "nov": 5,
+        "des": 0
+      },
       "ytd10": 20,
       "ytd11": 22,
-      "fullYear": 24
+      "fullYear": 24,
+      "actualYtd": 27
     },
     "HILUX RANGGA": {
       "name": "HILUX RANGGA",
@@ -218,9 +772,94 @@
         "nov": 2,
         "des": 2
       },
+      "monthlyActual": {
+        "jan": 3,
+        "feb": 0,
+        "mar": 1,
+        "apr": 1,
+        "mei": 0,
+        "jun": 2,
+        "jul": 4,
+        "agu": 2,
+        "sep": 0,
+        "okt": 2,
+        "nov": 1,
+        "des": 0
+      },
       "ytd10": 20,
       "ytd11": 22,
-      "fullYear": 24
+      "fullYear": 24,
+      "actualYtd": 16
+    },
+    "HILUX S-CAB": {
+      "name": "HILUX S-CAB",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
+    },
+    "HILUX S-CAB 4X4": {
+      "name": "HILUX S-CAB 4X4",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
     },
     "INNOVA": {
       "name": "INNOVA",
@@ -238,9 +877,24 @@
         "nov": 5,
         "des": 5
       },
+      "monthlyActual": {
+        "jan": 10,
+        "feb": 5,
+        "mar": 3,
+        "apr": 15,
+        "mei": 4,
+        "jun": 6,
+        "jul": 8,
+        "agu": 12,
+        "sep": 5,
+        "okt": 5,
+        "nov": 7,
+        "des": 0
+      },
       "ytd10": 49,
       "ytd11": 54,
-      "fullYear": 59
+      "fullYear": 59,
+      "actualYtd": 80
     },
     "Innova Zenix": {
       "name": "Innova Zenix",
@@ -258,9 +912,24 @@
         "nov": 2,
         "des": 2
       },
+      "monthlyActual": {
+        "jan": 1,
+        "feb": 4,
+        "mar": 0,
+        "apr": 1,
+        "mei": 0,
+        "jun": 1,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
       "ytd10": 20,
       "ytd11": 22,
-      "fullYear": 24
+      "fullYear": 24,
+      "actualYtd": 7
     },
     "Innova Zenix Hybrid": {
       "name": "Innova Zenix Hybrid",
@@ -278,9 +947,24 @@
         "nov": 7,
         "des": 8
       },
+      "monthlyActual": {
+        "jan": 12,
+        "feb": 6,
+        "mar": 8,
+        "apr": 8,
+        "mei": 7,
+        "jun": 8,
+        "jul": 4,
+        "agu": 10,
+        "sep": 15,
+        "okt": 7,
+        "nov": 2,
+        "des": 0
+      },
       "ytd10": 69,
       "ytd11": 76,
-      "fullYear": 84
+      "fullYear": 84,
+      "actualYtd": 87
     },
     "LANDCRUISER 300": {
       "name": "LANDCRUISER 300",
@@ -298,9 +982,24 @@
         "nov": 1,
         "des": 1
       },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 1,
+        "mei": 0,
+        "jun": 1,
+        "jul": 0,
+        "agu": 0,
+        "sep": 1,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
       "ytd10": 10,
       "ytd11": 11,
-      "fullYear": 12
+      "fullYear": 12,
+      "actualYtd": 3
     },
     "RAIZE": {
       "name": "RAIZE",
@@ -318,9 +1017,24 @@
         "nov": 2,
         "des": 2
       },
+      "monthlyActual": {
+        "jan": 2,
+        "feb": 4,
+        "mar": 3,
+        "apr": 1,
+        "mei": 3,
+        "jun": 0,
+        "jul": 6,
+        "agu": 2,
+        "sep": 2,
+        "okt": 2,
+        "nov": 4,
+        "des": 0
+      },
       "ytd10": 20,
       "ytd11": 22,
-      "fullYear": 24
+      "fullYear": 24,
+      "actualYtd": 29
     },
     "RUSH": {
       "name": "RUSH",
@@ -338,9 +1052,59 @@
         "nov": 5,
         "des": 6
       },
+      "monthlyActual": {
+        "jan": 1,
+        "feb": 2,
+        "mar": 0,
+        "apr": 3,
+        "mei": 6,
+        "jun": 10,
+        "jul": 8,
+        "agu": 1,
+        "sep": 6,
+        "okt": 6,
+        "nov": 7,
+        "des": 0
+      },
       "ytd10": 50,
       "ytd11": 55,
-      "fullYear": 61
+      "fullYear": 61,
+      "actualYtd": 50
+    },
+    "VELLFIRE": {
+      "name": "VELLFIRE",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
     },
     "Vellfire Hybrid": {
       "name": "Vellfire Hybrid",
@@ -358,9 +1122,24 @@
         "nov": 1,
         "des": 1
       },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
       "ytd10": 9,
       "ytd11": 10,
-      "fullYear": 11
+      "fullYear": 11,
+      "actualYtd": 0
     },
     "VELOZ HV": {
       "name": "VELOZ HV",
@@ -378,43 +1157,199 @@
         "nov": 13,
         "des": 15
       },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 7,
+        "apr": 5,
+        "mei": 8,
+        "jun": 8,
+        "jul": 7,
+        "agu": 21,
+        "sep": 13,
+        "okt": 18,
+        "nov": 11,
+        "des": 0
+      },
       "ytd10": 135,
       "ytd11": 148,
-      "fullYear": 163
+      "fullYear": 163,
+      "actualYtd": 98
     },
-    "HIACE_COMBINED": {
-      "name": "HIACE",
+    "VIOS": {
+      "name": "VIOS",
       "monthly": {
-        "jan": 4,
-        "feb": 4,
-        "mar": 4,
-        "apr": 4,
-        "mei": 4,
-        "jun": 4,
-        "jul": 4,
-        "agu": 4,
-        "sep": 4,
-        "okt": 4,
-        "nov": 4,
-        "des": 4
-      }
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
     },
-    "HILUX_COMBINED": {
-      "name": "HILUX",
+    "VOXY": {
+      "name": "VOXY",
       "monthly": {
-        "jan": 4,
-        "feb": 4,
-        "mar": 4,
-        "apr": 4,
-        "mei": 4,
-        "jun": 4,
-        "jul": 4,
-        "agu": 4,
-        "sep": 4,
-        "okt": 4,
-        "nov": 4,
-        "des": 4
-      }
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
+    },
+    "YARIS": {
+      "name": "YARIS",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 0
+    },
+    "YARIS CROSS GAS": {
+      "name": "YARIS CROSS GAS",
+      "monthly": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "monthlyActual": {
+        "jan": 2,
+        "feb": 1,
+        "mar": 1,
+        "apr": 1,
+        "mei": 1,
+        "jun": 1,
+        "jul": 1,
+        "agu": 2,
+        "sep": 1,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 0,
+      "ytd11": 0,
+      "fullYear": 0,
+      "actualYtd": 11
+    },
+    "YARIS CROSS HYBRID": {
+      "name": "YARIS CROSS HYBRID",
+      "monthly": {
+        "jan": 2,
+        "feb": 2,
+        "mar": 2,
+        "apr": 2,
+        "mei": 2,
+        "jun": 2,
+        "jul": 2,
+        "agu": 2,
+        "sep": 2,
+        "okt": 2,
+        "nov": 2,
+        "des": 2
+      },
+      "monthlyActual": {
+        "jan": 0,
+        "feb": 0,
+        "mar": 0,
+        "apr": 0,
+        "mei": 0,
+        "jun": 0,
+        "jul": 0,
+        "agu": 0,
+        "sep": 0,
+        "okt": 0,
+        "nov": 0,
+        "des": 0
+      },
+      "ytd10": 20,
+      "ytd11": 22,
+      "fullYear": 24,
+      "actualYtd": 0
     },
     "AGYA_COMBINED": {
       "name": "AGYA",
@@ -431,27 +1366,63 @@
         "okt": 3,
         "nov": 3,
         "des": 4
-      }
-    },
-    "FORTUNER_COMBINED": {
-      "name": "FORTUNER",
-      "monthly": {
+      },
+      "monthlyActual": {
         "jan": 2,
-        "feb": 2,
+        "feb": 4,
         "mar": 2,
-        "apr": 2,
+        "apr": 5,
         "mei": 2,
-        "jun": 2,
-        "jul": 2,
-        "agu": 2,
-        "sep": 2,
-        "okt": 2,
-        "nov": 2,
-        "des": 3
-      }
+        "jun": 5,
+        "jul": 0,
+        "agu": 3,
+        "sep": 5,
+        "okt": 7,
+        "nov": 4,
+        "des": 0
+      },
+      "ytd10": 30,
+      "ytd11": 33,
+      "fullYear": 37,
+      "actualYtd": 39
     },
-    "YARIS CROSS GAS": {
-      "name": "YARIS CROSS GAS",
+    "HIACE_COMBINED": {
+      "name": "HIACE",
+      "monthly": {
+        "jan": 4,
+        "feb": 4,
+        "mar": 4,
+        "apr": 4,
+        "mei": 4,
+        "jun": 4,
+        "jul": 4,
+        "agu": 4,
+        "sep": 4,
+        "okt": 4,
+        "nov": 4,
+        "des": 4
+      },
+      "monthlyActual": {
+        "jan": 8,
+        "feb": 6,
+        "mar": 3,
+        "apr": 4,
+        "mei": 2,
+        "jun": 8,
+        "jul": 6,
+        "agu": 9,
+        "sep": 7,
+        "okt": 8,
+        "nov": 5,
+        "des": 0
+      },
+      "ytd10": 40,
+      "ytd11": 44,
+      "fullYear": 48,
+      "actualYtd": 66
+    },
+    "HILUX_COMBINED": {
+      "name": "HILUX D-CAB",
       "monthly": {
         "jan": 2,
         "feb": 2,
@@ -466,132 +1437,144 @@
         "nov": 2,
         "des": 2
       },
+      "monthlyActual": {
+        "jan": 3,
+        "feb": 1,
+        "mar": 3,
+        "apr": 2,
+        "mei": 1,
+        "jun": 1,
+        "jul": 2,
+        "agu": 5,
+        "sep": 2,
+        "okt": 2,
+        "nov": 5,
+        "des": 0
+      },
       "ytd10": 20,
       "ytd11": 22,
-      "fullYear": 24
+      "fullYear": 24,
+      "actualYtd": 27
+    },
+    "FORTUNER_COMBINED": {
+      "name": "FORTUNER 4X2",
+      "monthly": {
+        "jan": 2,
+        "feb": 2,
+        "mar": 2,
+        "apr": 2,
+        "mei": 2,
+        "jun": 2,
+        "jul": 2,
+        "agu": 2,
+        "sep": 2,
+        "okt": 2,
+        "nov": 2,
+        "des": 3
+      },
+      "monthlyActual": {
+        "jan": 2,
+        "feb": 5,
+        "mar": 1,
+        "apr": 3,
+        "mei": 3,
+        "jun": 2,
+        "jul": 5,
+        "agu": 0,
+        "sep": 2,
+        "okt": 1,
+        "nov": 1,
+        "des": 0
+      },
+      "ytd10": 20,
+      "ytd11": 22,
+      "fullYear": 25,
+      "actualYtd": 25
     }
   },
   "topModelTargets": {
-    "AGYA": 37,
-    "AGYA GR-S": 12,
-    "ALPHARD HYBRID": 24,
-    "ALPHARD": 24,
-    "AVANZA NEW": 112,
     "AVANZA": 112,
     "CALYA": 107,
-    "FORTUNER 4X2": 25,
-    "FORTUNER": 25,
-    "HIACE": 48,
-    "HIACE PREMIO": 24,
-    "HILUX D-CAB": 24,
-    "HILUX RANGGA": 24,
-    "INNOVA": 59,
-    "INNOVA REBORN": 59,
-    "INNOVA ZENIX": 24,
-    "INNOVA ZENIX GAS": 24,
-    "INNOVA ZENIX HYBRID": 84,
-    "INV ZENIX HYBRID": 84,
-    "LANDCRUISER 300": 12,
-    "RAIZE": 24,
-    "RUSH": 61,
-    "VELLFIRE HYBRID": 11,
-    "VELLFIRE": 11,
-    "VELOZ HV": 163,
     "VELOZ": 163,
-    "VELOZ HYBRID": 163,
-    "VELOZ HYBRID (HV)": 163,
+    "INNOVA ZENIX HYBRID": 84,
+    "INNOVA REBORN": 59,
+    "INNOVA": 59,
+    "HIACE": 48,
+    "RUSH": 61,
+    "HILUX": 24,
+    "AGYA": 37,
+    "RAIZE": 24,
+    "FORTUNER": 25,
+    "ALPHARD HYBRID": 24,
+    "YARIS CROSS GAS": 0,
     "YARIS CROSS HYBRID": 24,
-    "HILUX": 48
+    "INNOVA ZENIX GAS": 24,
+    "LANDCRUISER 300": 12,
+    "VELLFIRE HYBRID": 11,
+    "HILUX RANGGA": 24
   },
   "topModelTargetsFullYear": {
-    "AGYA": 37,
-    "AGYA GR-S": 12,
-    "ALPHARD HYBRID": 24,
-    "ALPHARD": 24,
-    "AVANZA NEW": 112,
     "AVANZA": 112,
     "CALYA": 107,
-    "FORTUNER 4X2": 25,
-    "FORTUNER": 25,
-    "HIACE": 48,
-    "HIACE PREMIO": 24,
-    "HILUX D-CAB": 24,
-    "HILUX RANGGA": 24,
-    "INNOVA": 59,
-    "INNOVA REBORN": 59,
-    "INNOVA ZENIX": 24,
-    "INNOVA ZENIX GAS": 24,
-    "INNOVA ZENIX HYBRID": 84,
-    "INV ZENIX HYBRID": 84,
-    "LANDCRUISER 300": 12,
-    "RAIZE": 24,
-    "RUSH": 61,
-    "VELLFIRE HYBRID": 11,
-    "VELLFIRE": 11,
-    "VELOZ HV": 163,
     "VELOZ": 163,
-    "VELOZ HYBRID": 163,
-    "VELOZ HYBRID (HV)": 163,
+    "INNOVA ZENIX HYBRID": 84,
+    "INNOVA REBORN": 59,
+    "INNOVA": 59,
+    "HIACE": 48,
+    "RUSH": 61,
+    "HILUX": 24,
+    "AGYA": 37,
+    "RAIZE": 24,
+    "FORTUNER": 25,
+    "ALPHARD HYBRID": 24,
+    "YARIS CROSS GAS": 0,
     "YARIS CROSS HYBRID": 24,
-    "HILUX": 48
+    "INNOVA ZENIX GAS": 24,
+    "LANDCRUISER 300": 12,
+    "VELLFIRE HYBRID": 11,
+    "HILUX RANGGA": 24
   },
   "topModelTargetsYtd10": {
-    "AGYA": 20,
-    "AGYA GR-S": 10,
-    "ALPHARD HYBRID": 20,
-    "ALPHARD": 20,
-    "AVANZA NEW": 91,
     "AVANZA": 91,
     "CALYA": 87,
-    "FORTUNER 4X2": 20,
-    "FORTUNER": 20,
-    "HIACE": 20,
-    "HIACE PREMIO": 20,
-    "HILUX D-CAB": 20,
-    "HILUX RANGGA": 20,
-    "INNOVA": 49,
-    "INNOVA REBORN": 49,
-    "INNOVA ZENIX": 20,
-    "INNOVA ZENIX GAS": 20,
-    "INNOVA ZENIX HYBRID": 69,
-    "INV ZENIX HYBRID": 69,
-    "LANDCRUISER 300": 10,
-    "RAIZE": 20,
-    "RUSH": 50,
-    "VELLFIRE HYBRID": 9,
-    "VELLFIRE": 9,
-    "VELOZ HV": 135,
     "VELOZ": 135,
-    "YARIS CROSS HYBRID": 20
+    "INNOVA ZENIX HYBRID": 69,
+    "INNOVA REBORN": 49,
+    "INNOVA": 49,
+    "HIACE": 40,
+    "RUSH": 50,
+    "HILUX": 20,
+    "AGYA": 30,
+    "RAIZE": 20,
+    "FORTUNER": 20,
+    "ALPHARD HYBRID": 20,
+    "YARIS CROSS GAS": 0,
+    "YARIS CROSS HYBRID": 20,
+    "INNOVA ZENIX GAS": 20,
+    "LANDCRUISER 300": 10,
+    "VELLFIRE HYBRID": 9,
+    "HILUX RANGGA": 20
   },
   "topModelTargetsYtd11": {
-    "AGYA": 22,
-    "AGYA GR-S": 11,
-    "ALPHARD HYBRID": 22,
-    "ALPHARD": 22,
-    "AVANZA NEW": 99,
     "AVANZA": 99,
     "CALYA": 95,
-    "FORTUNER 4X2": 22,
-    "FORTUNER": 22,
-    "HIACE": 22,
-    "HIACE PREMIO": 22,
-    "HILUX D-CAB": 22,
-    "HILUX RANGGA": 22,
-    "INNOVA": 54,
-    "INNOVA REBORN": 54,
-    "INNOVA ZENIX": 22,
-    "INNOVA ZENIX GAS": 22,
-    "INNOVA ZENIX HYBRID": 76,
-    "INV ZENIX HYBRID": 76,
-    "LANDCRUISER 300": 11,
-    "RAIZE": 22,
-    "RUSH": 55,
-    "VELLFIRE HYBRID": 10,
-    "VELLFIRE": 10,
-    "VELOZ HV": 148,
     "VELOZ": 148,
-    "YARIS CROSS HYBRID": 22
+    "INNOVA ZENIX HYBRID": 76,
+    "INNOVA REBORN": 54,
+    "INNOVA": 54,
+    "HIACE": 44,
+    "RUSH": 55,
+    "HILUX": 22,
+    "AGYA": 33,
+    "RAIZE": 22,
+    "FORTUNER": 22,
+    "ALPHARD HYBRID": 22,
+    "YARIS CROSS GAS": 0,
+    "YARIS CROSS HYBRID": 22,
+    "INNOVA ZENIX GAS": 22,
+    "LANDCRUISER 300": 11,
+    "VELLFIRE HYBRID": 10,
+    "HILUX RANGGA": 22
   },
   "segmentTargets": {
     "MPV": 584,
@@ -606,12 +1589,12 @@
     "HATCHBACK": 37
   },
   "hybridTargets": {
-    "Innova Zenix Hybrid": 84,
-    "Veloz Hybrid (HV)": 163,
-    "Yaris Cross Hybrid": 24,
-    "Fortuner": 25,
-    "Innova Reborn": 59,
-    "Hilux Rangga": 24
+    "Innova Zenix Hybrid": 76,
+    "Veloz Hybrid (HV)": 148,
+    "Innova Reborn": 54,
+    "Fortuner": 22,
+    "Hilux Rangga": 22,
+    "Yaris Cross Gas": 0
   },
   "hybridTargetsFullYear": {
     "Innova Zenix Hybrid": 84,
@@ -5645,5 +6628,21 @@
         "YARIS CROSS HYBRID": 17
       }
     }
-  }
+  },
+  "monthlyActualTotals": {
+    "jan": 73,
+    "feb": 79,
+    "mar": 52,
+    "apr": 72,
+    "mei": 65,
+    "jun": 95,
+    "jul": 76,
+    "agu": 91,
+    "sep": 91,
+    "okt": 89,
+    "nov": 85,
+    "des": 0
+  },
+  "syncedAt": "2026-12-14T12:03:38.271Z",
+  "sourceLive": true
 }
