@@ -168,10 +168,6 @@
             <a href="${TBP_SHEET_URL}" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet Asuransi di Spreadsheet Master Sales">
               Buka Sheet Asuransi
             </a>
-            <button type="button" id="ins-btn-add"
-              style="padding: 6px 12px; font-size: 11.5px; font-weight: 700; border-radius: 8px; background: #4f46e5; color: #ffffff; border: none; cursor: pointer;">
-              + Tambah Rekanan Asuransi
-            </button>
           </div>
         </div>
 
@@ -229,9 +225,8 @@
                 <th>Asuransi Rekanan</th>
                 <th>Kategori</th>
                 <th class="numeric">Share (%)</th>
-                <th class="numeric">Est. Unit</th>
+                <th class="numeric">Total Unit</th>
                 <th>Keterangan</th>
-                <th style="text-align: right;">Aksi</th>
               </tr>
             </thead>
             <tbody id="ins-partner-tbody"></tbody>
@@ -244,33 +239,40 @@
   function renderKpis() {
     const grid = document.getElementById('ins-kpi-grid');
     if (!grid) return;
-    const isPass = kpiStats.ytmActual >= kpiStats.ytmTarget;
+    const findRow = (name) => (partnerRows || []).find(r => String(r.partner || '').toLowerCase() === name.toLowerCase()) || { unitEst: 0, sharePct: 0 };
+    const tb = findRow('Total Bersama');
+    const aab = findRow('AAB');
+    const none = findRow('Tidak Asuransi');
+    const other = findRow('Other');
+    const totalUnits = (partnerRows || []).reduce((s, r) => s + (Number(r.unitEst) || 0), 0);
+    const yrLbl = selectedInsYear === 'all' ? '2024–2026' : selectedInsYear;
+
     const badge = document.getElementById('ins-status-badge');
     if (badge) {
-      badge.textContent = isPass ? `Capai Target (+${kpiStats.ytmGap.toFixed(1)}%)` : `Di Bawah Target`;
-      badge.className = isPass ? 'tag-badge green' : 'tag-badge red';
+      badge.textContent = `Total Bersama + AAB: ${kpiStats.ytmActual.toFixed(1)}%`;
+      badge.className = 'tag-badge green';
     }
 
     grid.innerHTML = `
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;">
-        <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;">Aktual (${escapeHtml(kpiStats.periodLabel)})</div>
-        <div style="font-size:22px;font-weight:800;color:#1e3a8a;margin-top:2px;">${kpiStats.ytmActual.toFixed(1)}%</div>
-        <div style="font-size:11px;color:#3b82f6;margin-top:2px;">Collaborated Insurance Share</div>
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;">
+        <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;">Total Unit (${yrLbl})</div>
+        <div style="font-size:22px;font-weight:800;color:#0f172a;margin-top:2px;">${totalUnits.toLocaleString('id-ID')} Unit</div>
+        <div style="font-size:11px;color:#64748b;margin-top:2px;">Data Sheet Asuransi Sales</div>
       </div>
-      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;">
-        <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;">Target Cabang</div>
-        <div style="font-size:22px;font-weight:800;color:#0f172a;margin-top:2px;">${kpiStats.ytmTarget.toFixed(1)}%</div>
-        <div style="font-size:11px;color:#64748b;margin-top:2px;">Standar KPI Priority TBP</div>
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;">
+        <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;">Total Bersama</div>
+        <div style="font-size:22px;font-weight:800;color:#1e3a8a;margin-top:2px;">${Number(tb.unitEst || 0).toLocaleString('id-ID')} Unit</div>
+        <div style="font-size:11px;color:#2563eb;font-weight:700;margin-top:2px;">Share: ${Number(tb.sharePct || 0).toFixed(1)}%</div>
       </div>
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;">
-        <div style="font-size:11px;font-weight:700;color:#15803d;text-transform:uppercase;">Gap vs Target</div>
-        <div style="font-size:22px;font-weight:800;color:#166534;margin-top:2px;">+${kpiStats.ytmGap.toFixed(1)}%</div>
-        <div style="font-size:11px;color:#15803d;margin-top:2px;">Evaluasi: ${isPass ? 'O (Memenuhi)' : 'X (Perlu Perbaikan)'}</div>
+        <div style="font-size:11px;font-weight:700;color:#15803d;text-transform:uppercase;">AAB (Garda Oto)</div>
+        <div style="font-size:22px;font-weight:800;color:#166534;margin-top:2px;">${Number(aab.unitEst || 0).toLocaleString('id-ID')} Unit</div>
+        <div style="font-size:11px;color:#16a34a;font-weight:700;margin-top:2px;">Share: ${Number(aab.sharePct || 0).toFixed(1)}%</div>
       </div>
       <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;">
-        <div style="font-size:11px;font-weight:700;color:#b45309;text-transform:uppercase;">2025 Final</div>
-        <div style="font-size:22px;font-weight:800;color:#92400e;margin-top:2px;">${kpiStats.prevActual.toFixed(1)}%</div>
-        <div style="font-size:11px;color:#b45309;margin-top:2px;">Target 2025: ${kpiStats.prevTarget.toFixed(1)}%</div>
+        <div style="font-size:11px;font-weight:700;color:#b45309;text-transform:uppercase;">Tidak Asuransi &amp; Other</div>
+        <div style="font-size:15px;font-weight:800;color:#92400e;margin-top:4px;">Tidak Asuransi: ${Number(none.unitEst || 0).toLocaleString('id-ID')} (${Number(none.sharePct || 0).toFixed(1)}%)</div>
+        <div style="font-size:12px;color:#475569;font-weight:700;margin-top:3px;">Other: ${Number(other.unitEst || 0).toLocaleString('id-ID')} Unit (${Number(other.sharePct || 0).toFixed(1)}%)</div>
       </div>
     `;
   }
@@ -385,7 +387,7 @@
     const tbody = document.getElementById('ins-partner-tbody');
     if (!tbody) return;
     if (!partnerRows.length) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:18px;color:#94a3b8;">Belum ada data rekanan asuransi.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:18px;color:#94a3b8;">Belum ada data rekanan asuransi.</td></tr>';
       return;
     }
 
@@ -401,39 +403,9 @@
           <td class="numeric" style="font-weight:700;color:#1e40af;">${Number(r.sharePct).toFixed(1)}%</td>
           <td class="numeric">${Number(r.unitEst || 0).toLocaleString('id-ID')}</td>
           <td style="color:#475569;">${escapeHtml(r.note)}</td>
-          <td style="text-align:right;white-space:nowrap;">
-            <button type="button" data-ins-edit="${escapeHtml(r.id)}" style="color:#4f46e5;font-weight:700;font-size:11.5px;background:none;border:none;cursor:pointer;margin-right:8px;">Edit</button>
-            <button type="button" data-ins-del="${escapeHtml(r.id)}" style="color:#dc2626;font-weight:700;font-size:11.5px;background:none;border:none;cursor:pointer;">Hapus</button>
-          </td>
         </tr>
       `;
     }).join('');
-
-    tbody.querySelectorAll('[data-ins-edit]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-ins-edit');
-        const item = partnerRows.find((x) => x.id === id);
-        if (!item) return;
-        editingId = id;
-        document.getElementById('ins-form-title').textContent = 'EDIT REKANAN ASURANSI';
-        document.getElementById('ins-input-partner').value = item.partner || '';
-        document.getElementById('ins-input-category').value = item.category || 'Collaborated';
-        document.getElementById('ins-input-share').value = item.sharePct || 0;
-        document.getElementById('ins-input-unit').value = item.unitEst || 0;
-        document.getElementById('ins-input-note').value = item.note || '';
-        document.getElementById('ins-form-wrap').style.display = 'block';
-      });
-    });
-
-    tbody.querySelectorAll('[data-ins-del]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-ins-del');
-        partnerRows = partnerRows.filter((x) => x.id !== id);
-        persistPartners();
-        renderCharts();
-        renderTable();
-      });
-    });
   }
 
   function bindEvents() {
