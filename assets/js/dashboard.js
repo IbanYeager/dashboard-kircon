@@ -1662,7 +1662,7 @@
         fetch('/api/market-issues?v=' + Date.now(), { cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .then(res => {
-            if (res && res.success && res.data && typeof res.data === 'object') {
+            if (res && res.success && res.persistedDb && res.data && typeof res.data === 'object') {
               saveCustomIssuesStore(res.data);
               if (typeof renderCharts === 'function') renderCharts();
             }

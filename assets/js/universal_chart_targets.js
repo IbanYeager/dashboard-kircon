@@ -78,7 +78,7 @@
       const res = await fetch(API_URL + '?v=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return;
       const json = await res.json();
-      if (json && json.success && json.data && typeof json.data === 'object') {
+      if (json && json.success && json.persistedDb && json.data && typeof json.data === 'object') {
         const remote = (json.data.__chart_targets__ && typeof json.data.__chart_targets__ === 'object')
           ? json.data.__chart_targets__
           : {};
