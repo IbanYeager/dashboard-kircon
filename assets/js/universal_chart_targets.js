@@ -669,10 +669,13 @@
       liveMeta.disabled = false;
       liveMeta.targets = liveMeta.defaultTargets.slice();
       applyTargetArrayToChartDatasets(liveChart, liveMeta.targets);
-      try { liveChart.update(); } catch (err) { console.warn('[UCT]', err); }
-      try { renderControlBar(liveChart); } catch (err) {}
-      try { maybeRenderTargetIssues(liveChart); } catch (err) {}
-      close();
+      try {
+        try { liveChart.update(); } catch (err) { console.warn('[UCT]', err); }
+        try { renderControlBar(liveChart); } catch (err) {}
+        try { maybeRenderTargetIssues(liveChart); } catch (err) {}
+      } finally {
+        close();
+      }
     };
 
     modal.querySelector('#uct-save-btn').onclick = () => {
@@ -711,10 +714,13 @@
         }
       }
 
-      try { liveChart.update(); } catch (err) { console.warn('[UCT]', err); }
-      try { renderControlBar(liveChart); } catch (err) {}
-      try { maybeRenderTargetIssues(liveChart); } catch (err) {}
-      close();
+      try {
+        try { liveChart.update(); } catch (err) { console.warn('[UCT]', err); }
+        try { renderControlBar(liveChart); } catch (err) {}
+        try { maybeRenderTargetIssues(liveChart); } catch (err) {}
+      } finally {
+        close();
+      }
     };
   }
 
