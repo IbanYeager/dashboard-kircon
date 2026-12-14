@@ -1,0 +1,636 @@
+/**
+ * Tunas Toyota Kiaracondong — Universal Chart & Data Target Engine
+ * Menjamin SETIAP grafik Chart.js (bar, line, radar, doughnut, pie) dan elemen data
+ * memiliki Target masing-masing, lengkap dengan:
+ * 1. Garis/Dataset Target otomatis pada grafik yang belum punya target
+ * 2. Target Control Bar: Target, Aktual, % Pencapaian (Ach), dan GAP
+ * 3. Tombol "Atur Target" (Uniform atau per-label/bulan) tersimpan di localStorage + /api/market-issues
+ * 4. Integrasi otomatis ke ChartTargetIssues (catatan kendala jika Aktual < Target)
+ */
+(function () {
+  'use strict';
+
+  const LS_KEY = 'kircon_universal_targets_v1';
+  const API_URL = '/api/market-issues';
+  let memoryTargets = null;
+  let dbSynced = false;
+  const activeCharts = new Map(); // storageKey -> chart
+
+  const CURATED_DEFAULTS = {
+    'cr-google-review-monthly': { value: 4.8, unit: '★' },
+    'cr-google-review-dist': { value: 50, unit: '' },
+    'cr-mtoyota-monthly': { value: 90, unit: '%' },
+    'cr-mtoyota-status': { value: 90, unit: '%' },
+    'cr-trend-chart': { value: 90, unit: '%' },
+    'cr-comp-chart': { value: 90, unit: '%' },
+    'chart-oa-monthly': { value: 90, unit: '%' },
+    'chart-oa-status': { value: 90, unit: '%' },
+    'chart-nps-gauge': { value: 85, unit: 'pts' },
+    'chart-nps-sentiment': { value: 85, unit: '%' },
+    'recTrendChart': { value: 90, unit: '%' },
+    'chartYearly': { value: 100, unit: 'Unit' },
+    'sftSpvProgress': { value: 90, unit: '%' },
+    'fuSalesPerformance': { value: 90, unit: '%' }
+  };
+
+  function getPageKey() {
+    const p = (window.location.pathname || '/').replace(/\/index\.html$/i, '/');
+    return p || '/';
+  }
+
+  function getStorageKey(canvasId) {
+    return `${getPageKey()}::${canvasId}`;
+  }
+
+  function loadStore() {
+    if (memoryTargets) return memoryTargets;
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      memoryTargets = raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      memoryTargets = {};
+    }
+    if (!memoryTargets || typeof memoryTargets !== 'object') memoryTargets = {};
+    return memoryTargets;
+  }
+
+  function saveStore(store) {
+    memoryTargets = store;
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(store));
+    } catch (e) {}
+    try {
+      fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'chart_targets_save', chartTargets: store })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  async function syncFromDbOnce() {
+    if (dbSynced) return;
+    dbSynced = true;
+    try {
+      const res = await fetch(API_URL + '?v=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const json = await res.json();
+      const remote = json && json.data && json.data.__chart_targets__;
+      if (remote && typeof remote === 'object') {
+        const local = loadStore();
+        const merged = { ...local, ...remote };
+        memoryTargets = merged;
+        try { localStorage.setItem(LS_KEY, JSON.stringify(merged)); } catch (e) {}
+        activeCharts.forEach((chart) => {
+          if (chart && chart._uctMeta) {
+            applyStoredTargetToChart(chart);
+          }
+        });
+      }
+    } catch (e) {}
+  }
+
+  function inferUnit(canvasId, config) {
+    const idLow = String(canvasId || '').toLowerCase();
+    const dsLabels = (config.data && config.data.datasets ? config.data.datasets : [])
+      .map(d => String(d.label || '')).join(' ').toLowerCase();
+
+    if (idLow.includes('review') && idLow.includes('monthly')) return '★';
+    if (dsLabels.includes('%') || dsLabels.includes('rate') || dsLabels.includes('ach') ||
+        dsLabels.includes('share') || idLow.includes('pct') || idLow.includes('rate') ||
+        idLow.includes('mtoyota') || idLow.includes('nps')) {
+      return '%';
+    }
+    if (dsLabels.includes('rp') || dsLabels.includes('jt') || dsLabels.includes('revenue') || idLow.includes('finance') || idLow.includes('opex')) {
+      return 'Jt';
+    }
+    if (dsLabels.includes('unit') || idLow.includes('sales') || idLow.includes('spk') || idLow.includes('model')) {
+      return 'Unit';
+    }
+    return '';
+  }
+
+  function formatVal(val, unit) {
+    if (val === null || val === undefined || isNaN(val)) return '-';
+    const num = Number(val);
+    if (unit === '%') return num.toFixed(1).replace(/\.0$/, '').replace('.', ',') + '%';
+    if (unit === '★') return num.toFixed(1).replace('.', ',') + ' ★';
+    if (unit === 'Jt') return 'Rp ' + num.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' Jt';
+    if (unit === 'M') return 'Rp ' + num.toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' M';
+    const formatted = Math.abs(num) >= 100 || Number.isInteger(num)
+      ? Math.round(num).toLocaleString('id-ID')
+      : num.toFixed(1).replace('.', ',');
+    return unit ? `${formatted} ${unit}` : formatted;
+  }
+
+  function isTargetDataset(ds) {
+    if (!ds) return false;
+    if (ds._isUniversalTarget) return true;
+    const lbl = String(ds.label || '');
+    return /\b(target|tgt|kpi|threshold)\b/i.test(lbl);
+  }
+
+  function pickPrimaryActualDataset(datasets) {
+    if (!Array.isArray(datasets) || datasets.length === 0) return null;
+    const nonTarget = datasets.filter(d => !isTargetDataset(d));
+    if (nonTarget.length === 0) return datasets[0];
+    const preferred = nonTarget.find(d => /aktual|actual|realisasi|total|unit|leads|spk|revenue|score|rating/i.test(String(d.label || '')));
+    return preferred || nonTarget[0];
+  }
+
+  function extractNumericArray(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.map(v => {
+      if (v === null || v === undefined) return 0;
+      if (typeof v === 'object' && v.y !== undefined) return Number(v.y) || 0;
+      return Number(v) || 0;
+    });
+  }
+
+  function niceRound(n) {
+    if (n <= 0) return 10;
+    if (n <= 5) return Number(n.toFixed(1));
+    if (n <= 20) return Math.ceil(n);
+    if (n <= 100) return Math.ceil(n / 5) * 5;
+    if (n <= 1000) return Math.ceil(n / 10) * 10;
+    return Math.ceil(n / 50) * 50;
+  }
+
+  function computeDefaultTargets(canvasId, config, unit) {
+    const labels = (config.data && config.data.labels) ? config.data.labels : [];
+    const len = Math.max(labels.length, 1);
+    const curated = CURATED_DEFAULTS[canvasId];
+    if (curated) {
+      return labels.map(() => curated.value);
+    }
+
+    const primary = pickPrimaryActualDataset(config.data ? config.data.datasets : []);
+    const nums = primary ? extractNumericArray(primary.data) : [];
+    const nonZero = nums.filter(v => v > 0);
+    const avg = nonZero.length > 0 ? (nonZero.reduce((a, b) => a + b, 0) / nonZero.length) : 0;
+    const maxVal = nonZero.length > 0 ? Math.max(...nonZero) : 0;
+
+    let defaultVal = 10;
+    if (unit === '%' || (maxVal > 0 && maxVal <= 100 && String(canvasId).toLowerCase().includes('pct'))) {
+      defaultVal = avg >= 90 ? 100 : (avg >= 75 ? 90 : Math.min(100, Math.max(80, niceRound(avg * 1.1))));
+    } else if (unit === '★' || (maxVal > 0 && maxVal <= 5)) {
+      defaultVal = 4.8;
+    } else if (avg > 0) {
+      defaultVal = niceRound(avg * 1.1);
+    }
+
+    return Array.from({ length: len }, () => defaultVal);
+  }
+
+  function resolveTargetArray(storedEntry, len, fallbackArr) {
+    if (!storedEntry) return fallbackArr.slice();
+    if (storedEntry.mode === 'per_label' && Array.isArray(storedEntry.values)) {
+      return Array.from({ length: len }, (_, i) => {
+        const v = storedEntry.values[i];
+        return (v !== undefined && v !== null && !isNaN(v)) ? Number(v) : (fallbackArr[i] ?? fallbackArr[0] ?? 0);
+      });
+    }
+    if (storedEntry.uniform !== undefined && !isNaN(storedEntry.uniform)) {
+      const u = Number(storedEntry.uniform);
+      return Array.from({ length: len }, () => u);
+    }
+    return fallbackArr.slice();
+  }
+
+  function buildTargetDataset(chartType, isHorizontal, targetArr) {
+    if (chartType === 'radar') {
+      return {
+        label: 'Target',
+        data: targetArr,
+        borderColor: '#dc2626',
+        backgroundColor: 'rgba(220, 38, 38, 0.08)',
+        borderWidth: 2,
+        borderDash: [5, 4],
+        pointRadius: 3,
+        pointBackgroundColor: '#dc2626',
+        _isUniversalTarget: true
+      };
+    }
+    if (isHorizontal) {
+      return {
+        label: 'Target',
+        data: targetArr,
+        backgroundColor: 'rgba(220, 38, 38, 0.25)',
+        borderColor: '#dc2626',
+        borderWidth: 1.5,
+        borderRadius: 4,
+        barPercentage: 0.45,
+        datalabels: { display: false },
+        _isUniversalTarget: true
+      };
+    }
+    return {
+      type: 'line',
+      label: 'Target',
+      data: targetArr,
+      borderColor: '#dc2626',
+      backgroundColor: '#dc2626',
+      borderWidth: 2.2,
+      borderDash: [6, 4],
+      pointRadius: 3.5,
+      pointHoverRadius: 6,
+      pointBackgroundColor: '#ffffff',
+      pointBorderColor: '#dc2626',
+      pointBorderWidth: 2,
+      fill: false,
+      tension: 0.15,
+      order: 0,
+      datalabels: { display: false },
+      _isUniversalTarget: true
+    };
+  }
+
+  function getOrCreateControlBar(canvas) {
+    const barId = `uct-bar-${canvas.id}`;
+    let bar = document.getElementById(barId);
+    if (bar) return bar;
+
+    bar = document.createElement('div');
+    bar.id = barId;
+    bar.className = 'uct-target-bar';
+    bar.style.cssText = [
+      'display:flex',
+      'flex-wrap:wrap',
+      'align-items:center',
+      'justify-content:space-between',
+      'gap:6px',
+      'padding:6px 10px',
+      'margin:6px 0 4px 0',
+      'background:#f8fafc',
+      'border:1px solid #e2e8f0',
+      'border-radius:8px',
+      'font-size:11px',
+      'font-family:"Plus Jakarta Sans",system-ui,sans-serif',
+      'color:#334155'
+    ].join(';');
+
+    const parent = canvas.parentElement;
+    if (parent && parent.parentElement) {
+      parent.parentElement.insertBefore(bar, parent.nextSibling);
+    } else if (parent) {
+      parent.appendChild(bar);
+    }
+    return bar;
+  }
+
+  function renderControlBar(chart) {
+    const meta = chart._uctMeta;
+    if (!meta || !meta.canvas) return;
+    const bar = getOrCreateControlBar(meta.canvas);
+    if (!bar) return;
+
+    const chartType = chart.config.type;
+    const isPieLike = chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea';
+    const primary = pickPrimaryActualDataset(chart.data.datasets);
+    const actualNums = primary ? extractNumericArray(primary.data) : [];
+    const targetNums = meta.targets || [];
+    const unit = meta.unit || '';
+
+    let totalActual = 0;
+    let totalTarget = 0;
+    let avgMode = unit === '%' || unit === '★' || chartType === 'radar';
+
+    if (isPieLike) {
+      totalActual = actualNums.reduce((a, b) => a + b, 0);
+      totalTarget = targetNums.length > 0 ? Number(targetNums[0]) : 0;
+      if (unit === '%' && totalActual > 0 && actualNums.length > 1) {
+        // For distribution doughnuts, show total items vs target benchmark
+        totalTarget = targetNums[0] || 100;
+      }
+    } else if (avgMode) {
+      const validIdx = actualNums.map((v, i) => (v > 0 ? i : -1)).filter(i => i >= 0);
+      if (validIdx.length > 0) {
+        totalActual = validIdx.reduce((s, i) => s + actualNums[i], 0) / validIdx.length;
+        totalTarget = validIdx.reduce((s, i) => s + (targetNums[i] ?? targetNums[0] ?? 0), 0) / validIdx.length;
+      } else {
+        totalTarget = targetNums[0] ?? 0;
+      }
+    } else {
+      actualNums.forEach((v, i) => {
+        if (v > 0 || (targetNums[i] && targetNums[i] > 0)) {
+          totalActual += v;
+          totalTarget += (targetNums[i] ?? targetNums[0] ?? 0);
+        }
+      });
+    }
+
+    const ach = totalTarget > 0 ? (totalActual / totalTarget) * 100 : 0;
+    const gap = totalActual - totalTarget;
+
+    let badgeBg = '#dcfce7';
+    let badgeColor = '#15803d';
+    let badgeBorder = '#bbf7d0';
+    if (totalTarget > 0 && ach < 85) {
+      badgeBg = '#fee2e2';
+      badgeColor = '#b91c1c';
+      badgeBorder = '#fecaca';
+    } else if (totalTarget > 0 && ach < 100) {
+      badgeBg = '#fef3c7';
+      badgeColor = '#b45309';
+      badgeBorder = '#fde68a';
+    }
+
+    const gapStr = (gap >= 0 ? '+' : '') + formatVal(gap, unit);
+    const labelPrefix = avgMode ? 'Rata-rata ' : 'Total ';
+
+    bar.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span style="font-weight:700;color:#0f172a;">🎯 ${labelPrefix}Target: <span style="color:#dc2626;">${formatVal(totalTarget, unit)}</span></span>
+        <span style="color:#cbd5e1;">|</span>
+        <span style="font-weight:600;">Aktual: <span style="color:#0f172a;font-weight:700;">${formatVal(totalActual, unit)}</span></span>
+        <span style="padding:2px 7px;border-radius:999px;font-weight:800;font-size:10.5px;background:${badgeBg};color:${badgeColor};border:1px solid ${badgeBorder};">
+          Ach: ${totalTarget > 0 ? ach.toFixed(1).replace('.', ',') + '%' : '-'}
+        </span>
+        <span style="font-weight:700;color:${gap >= 0 ? '#15803d' : '#b91c1c'};">GAP: ${totalTarget > 0 ? gapStr : '-'}</span>
+      </div>
+      <button type="button" class="uct-edit-btn" style="background:#ffffff;border:1px solid #cbd5e1;color:#1e293b;border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+        ✏️ Atur Target
+      </button>
+    `;
+
+    const btn = bar.querySelector('.uct-edit-btn');
+    if (btn) {
+      btn.onclick = () => openTargetModal(chart);
+    }
+  }
+
+  function openTargetModal(chart) {
+    const meta = chart._uctMeta;
+    if (!meta) return;
+
+    const existing = document.getElementById('uct-target-modal');
+    if (existing) existing.remove();
+
+    const store = loadStore();
+    const saved = store[meta.storageKey];
+    const labels = meta.labels || [];
+    const currentTargets = meta.targets || [];
+    const uniformVal = saved && saved.uniform !== undefined ? saved.uniform : (currentTargets[0] ?? 0);
+
+    const modal = document.createElement('div');
+    modal.id = 'uct-target-modal';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;';
+
+    const rowsHtml = labels.map((lbl, idx) => `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #f1f5f9;">
+        <span style="font-size:12px;font-weight:600;color:#334155;">${String(lbl)}</span>
+        <input type="number" step="any" data-uct-idx="${idx}" value="${currentTargets[idx] ?? 0}" style="width:110px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;text-align:right;font-weight:700;">
+      </div>
+    `).join('');
+
+    modal.innerHTML = `
+      <div style="background:#ffffff;border-radius:14px;max-width:440px;width:100%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,0.25);overflow:hidden;">
+        <div style="padding:14px 18px;background:#0f172a;color:#ffffff;display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:14px;font-weight:800;">🎯 Atur Target Grafik</div>
+            <div style="font-size:11px;color:#94a3b8;">${meta.canvasId} ${meta.unit ? '(' + meta.unit + ')' : ''}</div>
+          </div>
+          <button type="button" id="uct-modal-close" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+        <div style="padding:16px 18px;overflow-y:auto;flex:1;">
+          <div style="margin-bottom:12px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+            <label style="display:block;font-size:11.5px;font-weight:700;color:#1e293b;margin-bottom:6px;">Set Target Seragam (Semua Periode/Kategori):</label>
+            <div style="display:flex;gap:8px;">
+              <input type="number" step="any" id="uct-uniform-input" value="${uniformVal}" style="flex:1;padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;font-weight:700;">
+              <button type="button" id="uct-apply-uniform" style="padding:6px 12px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">Terapkan</button>
+            </div>
+          </div>
+          ${labels.length > 0 ? `
+            <div style="font-size:11.5px;font-weight:700;color:#475569;margin-bottom:6px;">Atau Atur Target Per Item/Bulan:</div>
+            <div style="max-height:220px;overflow-y:auto;padding-right:4px;">${rowsHtml}</div>
+          ` : ''}
+        </div>
+        <div style="padding:12px 18px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:8px;">
+          <button type="button" id="uct-reset-btn" style="padding:7px 12px;background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Reset Default</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="uct-cancel-btn" style="padding:7px 14px;background:#ffffff;color:#475569;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Batal</button>
+            <button type="button" id="uct-save-btn" style="padding:7px 16px;background:#16a34a;color:#ffffff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Simpan Target</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const close = () => modal.remove();
+    modal.querySelector('#uct-modal-close').onclick = close;
+    modal.querySelector('#uct-cancel-btn').onclick = close;
+    modal.onclick = (e) => { if (e.target === modal) close(); };
+
+    modal.querySelector('#uct-apply-uniform').onclick = () => {
+      const val = parseFloat(modal.querySelector('#uct-uniform-input').value);
+      if (isNaN(val)) return;
+      modal.querySelectorAll('input[data-uct-idx]').forEach(inp => { inp.value = val; });
+    };
+
+    modal.querySelector('#uct-reset-btn').onclick = () => {
+      const s = loadStore();
+      delete s[meta.storageKey];
+      saveStore(s);
+      meta.targets = meta.defaultTargets.slice();
+      applyTargetArrayToChartDatasets(chart, meta.targets);
+      chart.update();
+      renderControlBar(chart);
+      maybeRenderTargetIssues(chart);
+      close();
+    };
+
+    modal.querySelector('#uct-save-btn').onclick = () => {
+      const inputs = Array.from(modal.querySelectorAll('input[data-uct-idx]'));
+      const s = loadStore();
+      if (inputs.length > 0) {
+        const vals = inputs.map(inp => {
+          const n = parseFloat(inp.value);
+          return isNaN(n) ? 0 : n;
+        });
+        s[meta.storageKey] = { mode: 'per_label', values: vals, uniform: parseFloat(modal.querySelector('#uct-uniform-input').value) || vals[0] || 0 };
+        meta.targets = vals;
+      } else {
+        const u = parseFloat(modal.querySelector('#uct-uniform-input').value) || 0;
+        s[meta.storageKey] = { mode: 'uniform', uniform: u };
+        meta.targets = [u];
+      }
+      saveStore(s);
+      applyTargetArrayToChartDatasets(chart, meta.targets);
+      chart.update();
+      renderControlBar(chart);
+      maybeRenderTargetIssues(chart);
+      close();
+    };
+  }
+
+  function applyTargetArrayToChartDatasets(chart, targetArr) {
+    const datasets = chart.data && chart.data.datasets ? chart.data.datasets : [];
+    const tgtDs = datasets.find(d => isTargetDataset(d));
+    if (tgtDs) {
+      tgtDs.data = targetArr.slice();
+    }
+  }
+
+  function applyStoredTargetToChart(chart) {
+    const meta = chart._uctMeta;
+    if (!meta) return;
+    const store = loadStore();
+    const saved = store[meta.storageKey];
+    if (!saved) return;
+    const len = Math.max((meta.labels || []).length, 1);
+    meta.targets = resolveTargetArray(saved, len, meta.defaultTargets);
+    applyTargetArrayToChartDatasets(chart, meta.targets);
+    chart.update('none');
+    renderControlBar(chart);
+    maybeRenderTargetIssues(chart);
+  }
+
+  function maybeRenderTargetIssues(chart) {
+    if (!window.ChartTargetIssues || typeof window.ChartTargetIssues.render !== 'function') return;
+    const meta = chart._uctMeta;
+    if (!meta || !meta.canvasId) return;
+    const chartType = chart.config.type;
+    if (chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea' || chartType === 'radar') return;
+
+    // Defer slightly so native ChartTargetIssues.render() calls right after `new Chart()` run first
+    setTimeout(() => {
+      if (meta.hasNativeTarget && document.getElementById(`target-issues-box-${meta.canvasId}`)) {
+        return;
+      }
+      const primary = pickPrimaryActualDataset(chart.data.datasets);
+      const actuals = primary ? extractNumericArray(primary.data).map(v => (v > 0 ? v : null)) : [];
+      window.ChartTargetIssues.render({
+        chartId: 'uct_' + meta.storageKey.replace(/[^a-zA-Z0-9_]/g, '_'),
+        canvasId: meta.canvasId,
+        labels: meta.labels || [],
+        actuals: actuals,
+        targets: meta.targets || [],
+        unit: meta.unit || ''
+      });
+    }, 80);
+  }
+
+  function hookChartJs() {
+    if (typeof window.Chart !== 'function' || window.Chart.__uctWrapped) return;
+    const OrigChart = window.Chart;
+    let autoIdCounter = 1;
+
+    const WrappedChart = new Proxy(OrigChart, {
+      construct(target, args, newTarget) {
+        const ctx = args[0];
+        const config = args[1] || {};
+        let canvas = null;
+        if (ctx && ctx.canvas) canvas = ctx.canvas;
+        else if (typeof ctx === 'string') canvas = document.getElementById(ctx);
+        else if (ctx && ctx.tagName === 'CANVAS') canvas = ctx;
+
+        if (canvas && !canvas.id) {
+          canvas.id = `uct-auto-canvas-${autoIdCounter++}`;
+        }
+
+        const canvasId = canvas ? canvas.id : `uct-anon-${autoIdCounter++}`;
+        const storageKey = getStorageKey(canvasId);
+        const chartType = config.type || 'bar';
+        const isPieLike = chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea';
+        const isHorizontal = chartType === 'bar' && config.options && config.options.indexAxis === 'y';
+
+        const data = config.data || (config.data = {});
+        const labels = Array.isArray(data.labels) ? data.labels : [];
+        const datasets = Array.isArray(data.datasets) ? data.datasets : (data.datasets = []);
+
+        const unit = inferUnit(canvasId, config);
+        const existingTargetDs = datasets.find(d => isTargetDataset(d));
+        const hasNativeTarget = !!existingTargetDs;
+
+        const defaultTargets = existingTargetDs
+          ? extractNumericArray(existingTargetDs.data)
+          : computeDefaultTargets(canvasId, config, unit);
+
+        const store = loadStore();
+        const saved = store[storageKey];
+        const finalTargets = resolveTargetArray(saved, Math.max(labels.length, defaultTargets.length, 1), defaultTargets);
+
+        if (!isPieLike) {
+          if (existingTargetDs) {
+            if (saved) existingTargetDs.data = finalTargets.slice();
+          } else {
+            datasets.push(buildTargetDataset(chartType, isHorizontal, finalTargets));
+          }
+        }
+
+        const chart = Reflect.construct(target, [ctx, config], newTarget);
+        chart._uctMeta = {
+          canvas,
+          canvasId,
+          storageKey,
+          unit,
+          labels,
+          defaultTargets,
+          targets: finalTargets,
+          hasNativeTarget
+        };
+
+        activeCharts.set(storageKey, chart);
+
+        const origDestroy = chart.destroy.bind(chart);
+        chart.destroy = function () {
+          if (activeCharts.get(storageKey) === chart) {
+            activeCharts.delete(storageKey);
+          }
+          return origDestroy();
+        };
+
+        renderControlBar(chart);
+        maybeRenderTargetIssues(chart);
+        syncFromDbOnce();
+
+        return chart;
+      }
+    });
+
+    WrappedChart.__uctWrapped = true;
+    window.Chart = WrappedChart;
+  }
+
+  hookChartJs();
+
+  // Also support declarative data cards/tables via [data-uct-target]
+  function enhanceDataElements() {
+    document.querySelectorAll('[data-uct-target]').forEach(el => {
+      if (el.dataset.uctDone) return;
+      el.dataset.uctDone = '1';
+      const key = el.getAttribute('data-uct-key') || el.id || 'data-item';
+      const actual = parseFloat(el.getAttribute('data-uct-actual') || '0');
+      const defTarget = parseFloat(el.getAttribute('data-uct-target') || '0');
+      const unit = el.getAttribute('data-uct-unit') || '';
+      const store = loadStore();
+      const sKey = getStorageKey(key);
+      const tgt = store[sKey] && store[sKey].uniform !== undefined ? Number(store[sKey].uniform) : defTarget;
+      const ach = tgt > 0 ? (actual / tgt) * 100 : 0;
+      const gap = actual - tgt;
+
+      const badge = document.createElement('div');
+      badge.style.cssText = 'margin-top:6px;padding:4px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:10.5px;display:flex;align-items:center;justify-content:space-between;gap:6px;';
+      badge.innerHTML = `
+        <span>🎯 Target: <b>${formatVal(tgt, unit)}</b> | Ach: <b style="color:${ach >= 100 ? '#15803d' : (ach >= 85 ? '#b45309' : '#b91c1c')}">${ach.toFixed(1)}%</b> (GAP: ${gap >= 0 ? '+' : ''}${formatVal(gap, unit)})</span>
+      `;
+      el.appendChild(badge);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhanceDataElements);
+  } else {
+    enhanceDataElements();
+  }
+
+  window.UniversalChartTargets = {
+    getStore: loadStore,
+    saveStore,
+    enhanceDataElements,
+    refreshAll() {
+      activeCharts.forEach(c => renderControlBar(c));
+    }
+  };
+})();
