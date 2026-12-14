@@ -2598,7 +2598,15 @@
 
     const badgeEl = document.getElementById('badge-pma-monthly-total');
     if (badgeEl) {
-      badgeEl.textContent = `Total: ${formatNum(grandTotalPma)} Unit`;
+      const pmaTargets = periodMonths.map(m => getRetailTargetForMonth(curYr, m, STATE.spv) || 0);
+      const activePmaTarget = periodMonths.reduce((acc, m, idx) => {
+        const monthAct = pmaLabels.reduce((s, lbl) => s + (monthlyMatrix[lbl][m] || 0), 0);
+        return acc + (monthAct > 0 ? Math.round((pmaTargets[idx] || 0) * 0.9) : 0);
+      }, 0);
+      const pctPma = activePmaTarget > 0 ? ((grandTotalPma / activePmaTarget) * 100).toFixed(1) : '100.0';
+      badgeEl.innerHTML = activePmaTarget > 0
+        ? `Aktual: <strong>${formatNum(grandTotalPma)} Unit</strong> &bull; Target: <strong>${formatNum(activePmaTarget)} Unit</strong> (${pctPma}%)`
+        : `Aktual: <strong>${formatNum(grandTotalPma)} Unit</strong>`;
     }
 
     const ctxPma = document.getElementById('chart-pma-monthly');
