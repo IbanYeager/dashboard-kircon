@@ -658,6 +658,22 @@
     }, 80);
   }
 
+  function isExcludedFromTarget(canvasId, chartType, hasNativeTarget) {
+    // Grafik komposisi/proporsi (doughnut, pie, polarArea) tidak butuh target keras
+    if (chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea') {
+      return true;
+    }
+    // Grafik diagnostik (alasan, feedback, distribusi bintang, status, sentimen) & referensi pasar
+    // tidak butuh target kecuali memang sudah punya dataset target bawaan
+    if (!hasNativeTarget) {
+      const idLow = String(canvasId || '').toLowerCase();
+      if (/reason|feedback|review-dist|statusdist|sft-status|sentiment|composition|msbrand|msenergy|ms-brand|ms-energy|polreg/i.test(idLow)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   function hookChartJs() {
     if (typeof window.Chart !== 'function' || window.Chart.__uctWrapped) return;
     const OrigChart = window.Chart;
@@ -689,6 +705,10 @@
         const unit = inferUnit(canvasId, config);
         const existingTargetDs = datasets.find(d => isTargetDataset(d));
         const hasNativeTarget = !!existingTargetDs;
+
+        if (isExcludedFromTarget(canvasId, chartType, hasNativeTarget)) {
+          return Reflect.construct(target, [ctx, config], newTarget);
+        }
 
         const defaultTargets = existingTargetDs
           ? extractNumericArray(existingTargetDs.data)
