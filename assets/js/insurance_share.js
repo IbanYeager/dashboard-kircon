@@ -2,7 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'sales_insurance_share_v1';
-  const TBP_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=227870091';
+  const TBP_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663';
 
   const DEFAULT_PARTNERS = [
     { id: 'ins-1', partner: 'Asuransi Astra (Garda Oto)', category: 'Collaborated', sharePct: 16.5, unitEst: 143, note: 'Bundling paket kredit ACC & TAF' },

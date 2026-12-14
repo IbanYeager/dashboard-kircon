@@ -61,8 +61,8 @@
   async function fetchLiveGoogleSheetsAr() {
     try {
       const [resSr, resBk] = await Promise.all([
-        fetch('https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/export?format=csv&gid=1304926310'),
-        fetch('https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/export?format=csv&gid=812990235')
+        fetch('https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/export?format=csv&gid=266801233'),
+        fetch('https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/export?format=csv&gid=1356142208')
       ]);
 
       if (!resSr.ok || !resBk.ok) return null;
