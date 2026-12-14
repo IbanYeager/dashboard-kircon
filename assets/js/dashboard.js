@@ -2598,14 +2598,11 @@
 
     const badgeEl = document.getElementById('badge-pma-monthly-total');
     if (badgeEl) {
-      const pmaTargets = periodMonths.map(m => getRetailTargetForMonth(curYr, m, STATE.spv) || 0);
-      const activePmaTarget = periodMonths.reduce((acc, m, idx) => {
-        const monthAct = pmaLabels.reduce((s, lbl) => s + (monthlyMatrix[lbl][m] || 0), 0);
-        return acc + (monthAct > 0 ? Math.round((pmaTargets[idx] || 0) * 0.9) : 0);
-      }, 0);
-      const pctPma = activePmaTarget > 0 ? ((grandTotalPma / activePmaTarget) * 100).toFixed(1) : '100.0';
-      badgeEl.innerHTML = activePmaTarget > 0
-        ? `Aktual: <strong>${formatNum(grandTotalPma)} Unit</strong> &bull; Target: <strong>${formatNum(activePmaTarget)} Unit</strong> (${pctPma}%)`
+      const foaMap = (OPERATIONAL_TARGETS_2026 && OPERATIONAL_TARGETS_2026.foa) || {};
+      const pmaCoreTarget = (foaMap['KOTA BANDUNG'] || 0) + (foaMap['KAB. BANDUNG'] || 0) + (foaMap['KAB. BANDUNG BARAT'] || 0) + (foaMap['KOTA CIMAHI'] || 0);
+      const pctPma = pmaCoreTarget > 0 ? ((grandTotalPma / pmaCoreTarget) * 100).toFixed(1) : '100.0';
+      badgeEl.innerHTML = pmaCoreTarget > 0
+        ? `Aktual: <strong>${formatNum(grandTotalPma)} Unit</strong> &bull; Target: <strong>${formatNum(pmaCoreTarget)} Unit</strong> (${pctPma}%)`
         : `Aktual: <strong>${formatNum(grandTotalPma)} Unit</strong>`;
     }
 
@@ -3226,7 +3223,7 @@
 
     const totalCustAreaEl = document.getElementById('total-cust-area-badge');
     if (totalCustAreaEl) {
-      totalCustAreaEl.textContent = `${formatNum(pmaCoreAct)} / ${formatNum(pmaCoreTgt)} Unit (${pmaCorePct}%)`;
+      totalCustAreaEl.textContent = `Aktual: ${formatNum(pmaCoreAct)} / Target: ${formatNum(pmaCoreTgt)} Unit (${pmaCorePct}%)`;
       totalCustAreaEl.className = pmaCoreAct >= pmaCoreTgt ? 'chart-badge-total green' : 'chart-badge-total';
     }
 
