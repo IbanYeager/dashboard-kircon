@@ -6,19 +6,6 @@ const SECRET_KEY = process.env.AUTH_SECRET || 'tunas-toyota-kc-auth-secret-key-2
 const PIN_FILE_PATH = path.join(__dirname, '.pin_secret.json');
 const DEFAULT_FALLBACK_PIN = '1993';
 
-// In-memory rate limiting map: ip -> { count: number, lockedUntil: number }
-const rateLimitMap = new Map();
-const MAX_ATTEMPTS = 5;
-const LOCKOUT_DURATION_MS = 15 * 60 * 1000; // 15 minutes
-
-function getClientIp(req) {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (forwarded) {
-    return forwarded.split(',')[0].trim();
-  }
-  return req.socket ? req.socket.remoteAddress : 'unknown';
-}
-
 function getStoredPin() {
   if (process.env.DASHBOARD_PIN) {
     return String(process.env.DASHBOARD_PIN).trim();
@@ -108,23 +95,6 @@ module.exports = async function handler(req, res) {
   if (!body) body = {};
 
   const action = body.action || req.query.action || (req.method === 'GET' ? 'verify_token' : 'login');
-  const ip = getClientIp(req);
-  const now = Date.now();
-
-  // Rate Limiting Check for sensitive actions (login / change_pin)
-  if (action === 'login' || action === 'change_pin') {
-    const limitInfo = rateLimitMap.get(ip) || { count: 0, lockedUntil: 0 };
-    if (limitInfo.lockedUntil > now) {
-      const waitSeconds = Math.ceil((limitInfo.lockedUntil - now) / 1000);
-      const waitMinutes = Math.ceil(waitSeconds / 60);
-      return res.status(429).json({
-        success: false,
-        message: `Akses terkunci sementara karena terlalu banyak percobaan gagal. Silakan tunggu ${waitMinutes} menit lagi.`,
-        locked: true,
-        retryAfterSeconds: waitSeconds
-      });
-    }
-  }
 
   // ACTION 1: VERIFY TOKEN
   if (action === 'verify_token') {
@@ -155,11 +125,7 @@ module.exports = async function handler(req, res) {
     const currentTargetPin = getStoredPin();
     const isMatch = timingSafeCheck(inputPin, currentTargetPin);
 
-    const limitInfo = rateLimitMap.get(ip) || { count: 0, lockedUntil: 0 };
-
     if (isMatch) {
-      // Success -> Reset rate limit
-      rateLimitMap.delete(ip);
       const token = createToken(12); // 12 hours valid
       return res.status(200).json({
         success: true,
@@ -168,26 +134,10 @@ module.exports = async function handler(req, res) {
         message: 'PIN Otorisasi Berhasil Diverifikasi.'
       });
     } else {
-      // Failed -> Increment rate limit
-      limitInfo.count++;
-      if (limitInfo.count >= MAX_ATTEMPTS) {
-        limitInfo.lockedUntil = now + LOCKOUT_DURATION_MS;
-        rateLimitMap.set(ip, limitInfo);
-        return res.status(429).json({
-          success: false,
-          message: `PIN salah. Batas percobaan habis (${MAX_ATTEMPTS}/${MAX_ATTEMPTS}). Akses terkunci selama 15 menit.`,
-          locked: true,
-          retryAfterSeconds: Math.ceil(LOCKOUT_DURATION_MS / 1000)
-        });
-      } else {
-        rateLimitMap.set(ip, limitInfo);
-        const remaining = MAX_ATTEMPTS - limitInfo.count;
-        return res.status(401).json({
-          success: false,
-          message: `PIN salah. Sisa kesempatan: ${remaining} kali percobaan.`,
-          remainingAttempts: remaining
-        });
-      }
+      return res.status(401).json({
+        success: false,
+        message: 'PIN salah. Silakan coba lagi.'
+      });
     }
   }
 
