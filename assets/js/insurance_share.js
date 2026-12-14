@@ -144,11 +144,11 @@
               <h3 style="margin-bottom: 0; font-size: 15px; font-weight: 800; color: #0f172a;">Collaborated Insurance Share (Sales)</h3>
               <span class="tag-badge green" id="ins-status-badge">Capai Target</span>
             </div>
-            <p style="margin-top: 4px; font-size: 12px; color: #64748b;">Penetrasi asuransi rekanan (Collaborated Insurance) terhadap total penjualan unit cabang (Raw Data TBP &amp; Rekanan)</p>
+            <p style="margin-top: 4px; font-size: 12px; color: #64748b;">Distribusi asuransi penjualan unit cabang dari Sheet <strong>Asuransi</strong> (Total Bersama, AAB, Tidak Asuransi, &amp; Other)</p>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <a href="${TBP_SHEET_URL}" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet Data TBP Kontes">
-              Buka Sheet Data TBP
+            <a href="${TBP_SHEET_URL}" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet Asuransi di Spreadsheet Master Sales">
+              Buka Sheet Asuransi
             </a>
             <button type="button" id="ins-btn-add"
               style="padding: 6px 12px; font-size: 11.5px; font-weight: 700; border-radius: 8px; background: #4f46e5; color: #ffffff; border: none; cursor: pointer;">
@@ -161,7 +161,7 @@
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 18px;">
           <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc;">
-            <div style="font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Perbandingan Collaborated Insurance Share vs Target</div>
+            <div style="font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Volume Unit per Perusahaan Asuransi (Sheet Asuransi)</div>
             <div style="height: 210px;"><canvas id="chart-insurance-comparison"></canvas></div>
           </div>
           <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc;">
@@ -259,26 +259,44 @@
 
   function renderCharts() {
     if (typeof Chart === 'undefined') return;
+    const rows = partnerRows || [];
+    const labels = rows.map(r => r.partner || '-');
+    const units = rows.map(r => Number(r.unitEst) || 0);
+    const shares = rows.map(r => Number(r.sharePct) || 0);
+    const palette = ['#2563eb', '#10b981', '#f59e0b', '#64748b', '#8b5cf6', '#ec4899'];
+    const colors = labels.map((_, i) => palette[i % palette.length]);
+
     const c1 = document.getElementById('chart-insurance-comparison');
     if (c1) {
       if (barChart) barChart.destroy();
       barChart = new Chart(c1, {
         type: 'bar',
         data: {
-          labels: ['2025 Final', kpiStats.periodLabel, 'Target KPI'],
+          labels,
           datasets: [{
-            label: 'Share (%)',
-            data: [kpiStats.prevActual, kpiStats.ytmActual, kpiStats.ytmTarget],
-            backgroundColor: ['#f59e0b', '#2563eb', '#94a3b8'],
-            borderRadius: 6
+            label: 'Unit',
+            data: units,
+            backgroundColor: colors,
+            borderRadius: 6,
+            maxBarThickness: 48
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const idx = ctx.dataIndex;
+                  return ` ${labels[idx]}: ${units[idx]} Unit (${shares[idx]}%)`;
+                }
+              }
+            }
+          },
           scales: {
-            y: { beginAtZero: true, max: 50, ticks: { callback: (v) => `${v}%` } },
+            y: { beginAtZero: true, grace: '15%', grid: { color: '#f1f5f9' } },
             x: { grid: { display: false } }
           }
         }
@@ -288,20 +306,13 @@
     const c2 = document.getElementById('chart-insurance-partner');
     if (c2) {
       if (doughnutChart) doughnutChart.destroy();
-      const collabSum = partnerRows
-        .filter((r) => r.category === 'Collaborated')
-        .reduce((a, b) => a + (Number(b.sharePct) || 0), 0);
-      const nonCollabSum = partnerRows
-        .filter((r) => r.category !== 'Collaborated')
-        .reduce((a, b) => a + (Number(b.sharePct) || 0), 0);
-
       doughnutChart = new Chart(c2, {
         type: 'doughnut',
         data: {
-          labels: ['Collaborated Insurance', 'Non-Collaborated / Lainnya'],
+          labels,
           datasets: [{
-            data: [collabSum || kpiStats.ytmActual, nonCollabSum || Math.max(0, 100 - kpiStats.ytmActual)],
-            backgroundColor: ['#10b981', '#cbd5e1'],
+            data: shares,
+            backgroundColor: colors,
             borderWidth: 2,
             borderColor: '#ffffff'
           }]
@@ -309,7 +320,17 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom' } }
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: 600 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const idx = ctx.dataIndex;
+                  return ` ${labels[idx]}: ${shares[idx]}% (${units[idx]} Unit)`;
+                }
+              }
+            }
+          }
         }
       });
     }
