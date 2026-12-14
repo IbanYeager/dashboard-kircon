@@ -465,6 +465,7 @@
     const revData = months.map(m => (m[stream] ? m[stream].revenue / 1e9 : null));
     const gpData = months.map(m => (m[stream] ? m[stream].gp / 1e9 : null));
     const pbtData = months.map(m => (m[stream] ? m[stream].pbt / 1e9 : null));
+    const opexDataTrend = months.map(m => (m[stream] && m[stream].opex !== undefined ? Math.abs(m[stream].opex) / 1e9 : null));
 
     // 1. Trend Chart
     const ctxTrend = document.getElementById('chart-fin-trend');
@@ -509,6 +510,20 @@
               pointRadius: 4,
               order: 0,
               yAxisID: 'y1'
+            },
+            {
+              type: 'line',
+              label: 'OPEX (Miliar Rp)',
+              data: opexDataTrend,
+              borderColor: '#dc2626',
+              backgroundColor: '#dc2626',
+              borderWidth: 2.2,
+              borderDash: [4, 3],
+              tension: 0.3,
+              pointRadius: 3.5,
+              order: 0,
+              yAxisID: 'y1',
+              datalabels: { display: true }
             }
           ]
         },
@@ -691,6 +706,7 @@
           scales: {
             y: {
               beginAtZero: true,
+              grace: '15%',
               grid: { color: '#f1f5f9' },
               ticks: { callback: (v) => 'Rp ' + v + ' Jt' }
             },
