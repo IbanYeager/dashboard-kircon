@@ -195,23 +195,40 @@
 
     const headerStatusHtml = displayCards.length > 0
       ? `<div style="font-size:11px; font-weight:800; color:#b91c1c;">⚠ Issue &amp; Catatan Target (${displayCards.length})</div>`
-      : `<div style="font-size:11px; font-weight:700; color:#15803d;">✓ Seluruh bulan aktif mencapai target</div>`;
+      : `<div></div>`;
 
-    box.innerHTML = `
-      <div style="background:${displayCards.length > 0 ? '#ffffff' : '#f0fdf4'}; border:1px solid ${displayCards.length > 0 ? '#e2e8f0' : '#bbf7d0'}; border-radius:10px; padding:8px 12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; ${displayCards.length > 0 ? 'margin-bottom:8px;' : ''} flex-wrap:wrap; gap:6px;">
+    box.innerHTML = displayCards.length > 0 ? `
+      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
           ${headerStatusHtml}
           <div style="display:flex; gap:6px; align-items:center;">
-            ${displayCards.length > 0 ? `<button type="button" class="cti-btn-clear-all" style="font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; cursor:pointer;">Hapus Semua</button>` : ''}
+            <button type="button" class="cti-btn-clear-all" style="font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; cursor:pointer;">Hapus Semua</button>
             <button type="button" class="cti-btn-add" style="font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #fecaca; background:#fef2f2; color:#b91c1c; cursor:pointer;">+ Tambah Issue</button>
           </div>
         </div>
-        ${displayCards.length > 0 ? `
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:8px;">
-            ${cardsHtml}
-          </div>
-        ` : ''}
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:8px;">
+          ${cardsHtml}
+        </div>
         <div class="cti-editor" style="display:none; margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
+          <div style="display:grid; grid-template-columns:130px 1fr; gap:8px; margin-bottom:8px;">
+            <select class="cti-sel-month" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px; font-weight:700;">
+              ${allMonthOptions.map(m => `<option value="${escapeHtml(m.key)}">${escapeHtml(m.key)} (${formatVal(m.actual, unit)})</option>`).join('')}
+            </select>
+            <input type="text" class="cti-inp-title" placeholder="Judul issue (mis: Stok / Follow Up / Promo)" style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px;">
+          </div>
+          <textarea class="cti-inp-desc" rows="2" placeholder="Tuliskan penyebab tidak mencapai target &amp; rencana perbaikan..." style="width:100%; box-sizing:border-box; padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px; margin-bottom:8px;"></textarea>
+          <div style="display:flex; justify-content:flex-end; gap:6px;">
+            <button type="button" class="cti-btn-cancel" style="padding:5px 12px; font-size:11px; font-weight:700; border:1px solid #cbd5e1; background:#ffffff; border-radius:6px; cursor:pointer;">Batal</button>
+            <button type="button" class="cti-btn-save" style="padding:5px 12px; font-size:11px; font-weight:700; border:none; background:#dc2626; color:#ffffff; border-radius:6px; cursor:pointer;">Simpan Issue</button>
+          </div>
+        </div>
+      </div>
+    ` : `
+      <div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="cti-btn-add" style="font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #e2e8f0; background:#f8fafc; color:#475569; cursor:pointer;">+ Tambah Issue</button>
+        </div>
+        <div class="cti-editor" style="display:none; margin-top:8px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
           <div style="display:grid; grid-template-columns:130px 1fr; gap:8px; margin-bottom:8px;">
             <select class="cti-sel-month" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px; font-weight:700;">
               ${allMonthOptions.map(m => `<option value="${escapeHtml(m.key)}">${escapeHtml(m.key)} (${formatVal(m.actual, unit)})</option>`).join('')}
