@@ -22,10 +22,12 @@
 
   let partnerRows = DEFAULT_PARTNERS.map((x) => ({ ...x }));
   let asuransiByYear = null;
+  let currentMonthly = [];
   let selectedInsYear = 'all';
   let editingId = null;
   let barChart = null;
   let doughnutChart = null;
+  let monthlyChart = null;
   let initialized = false;
 
   function escapeHtml(str) {
@@ -94,6 +96,7 @@
     const entry = asuransiByYear[selectedInsYear] || asuransiByYear['2026'] || asuransiByYear['all'];
     if (!entry) return;
     partnerRows = (entry.breakdown || []).map(x => ({ ...x }));
+    currentMonthly = Array.isArray(entry.monthly) ? entry.monthly : [];
     kpiStats.ytmActual = entry.collaboratedPct;
     kpiStats.ytmTarget = 20.0;
     kpiStats.ytmGap = Number((entry.collaboratedPct - 20.0).toFixed(1));
@@ -182,6 +185,11 @@
             <div style="font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Komposisi Asuransi Rekanan vs Non-Collaborated</div>
             <div style="height: 210px;"><canvas id="chart-insurance-partner"></canvas></div>
           </div>
+        </div>
+
+        <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc; margin-bottom: 18px;">
+          <div style="font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Tren Asuransi Per Bulan (Jan–Des)</div>
+          <div style="height: 240px;"><canvas id="chart-insurance-monthly"></canvas></div>
         </div>
 
         <div id="ins-form-wrap" style="display: none; margin-bottom: 14px; padding: 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #cbd5e1;">
@@ -377,6 +385,41 @@
                 }
               }
             }
+          }
+        }
+      });
+    }
+
+    const c3 = document.getElementById('chart-insurance-monthly');
+    if (c3 && Array.isArray(currentMonthly) && currentMonthly.length > 0) {
+      if (monthlyChart) monthlyChart.destroy();
+      const mLabels = currentMonthly.map(m => m.month);
+      monthlyChart = new Chart(c3, {
+        type: 'bar',
+        data: {
+          labels: mLabels,
+          datasets: [
+            { label: 'Total Bersama', data: currentMonthly.map(m => m['Total Bersama'] || 0), backgroundColor: '#2563eb', borderRadius: 3 },
+            { label: 'AAB', data: currentMonthly.map(m => m['AAB'] || 0), backgroundColor: '#10b981', borderRadius: 3 },
+            { label: 'Tidak Asuransi', data: currentMonthly.map(m => m['Tidak Asuransi'] || 0), backgroundColor: '#f59e0b', borderRadius: 3 },
+            { label: 'Other', data: currentMonthly.map(m => m['Other'] || 0), backgroundColor: '#64748b', borderRadius: 3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 11, font: { size: 11, weight: 700 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw} Unit`
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, grace: '12%', grid: { color: '#f1f5f9' } }
           }
         }
       });
