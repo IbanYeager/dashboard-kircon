@@ -15,9 +15,9 @@
   let currentMonth = 'all';      // 'all' | 'Jan' | 'Feb' ... 'Des'
   const financeYearCache = {};
   const YEAR_GIDS = {
-    '2024': '320111322',
-    '2025': '1265089562',
-    '2026': '1267605544'
+    '2024': '2040146563',
+    '2025': '713490400',
+    '2026': '603279558'
   };
 
   // Chart instances
@@ -63,7 +63,7 @@
 
     const sheetLink = document.getElementById('fin-master-sheet-link');
     const gid = YEAR_GIDS[currentYear] || YEAR_GIDS['2026'];
-    if (sheetLink) sheetLink.href = `https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=${gid}`;
+    if (sheetLink) sheetLink.href = `https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=${gid}`;
   }
 
   async function loadFinanceData(year = currentYear, forceRefresh = false) {

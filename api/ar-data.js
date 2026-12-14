@@ -2,8 +2,10 @@
 // Fetches live data from Google Spreadsheet Master (AR Showroom & AR Bengkel)
 const https = require('https');
 
-function fetchCsv(gid) {
-  const url = `https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/export?format=csv&gid=${gid}`;
+const FINANCE_SHEET_ID = '1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g';
+const FALLBACK_SHEET_ID = '1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4';
+
+function fetchUrlText(url) {
   return new Promise((resolve, reject) => {
     https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
       if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
@@ -13,11 +15,22 @@ function fetchCsv(gid) {
           res2.on('end', () => resolve(data));
         }).on('error', reject);
       }
+      if (res.statusCode >= 400) return reject(new Error('HTTP ' + res.statusCode));
       let data = '';
       res.on('data', chunk => data += chunk);
       res.on('end', () => resolve(data));
     }).on('error', reject);
   });
+}
+
+async function fetchCsv(gid, fallbackGid) {
+  const primaryUrl = `https://docs.google.com/spreadsheets/d/${FINANCE_SHEET_ID}/export?format=csv&gid=${gid}`;
+  try {
+    const text = await fetchUrlText(primaryUrl);
+    if (text && !/^\s*<!doctype|^\s*<html/i.test(text)) return text;
+  } catch (_) {}
+  const fbUrl = `https://docs.google.com/spreadsheets/d/${FALLBACK_SHEET_ID}/export?format=csv&gid=${fallbackGid || gid}`;
+  return fetchUrlText(fbUrl);
 }
 
 function parseCsv(text) {
@@ -260,8 +273,8 @@ module.exports = async (req, res) => {
 
   try {
     const [showroomRaw, bengkelRaw] = await Promise.all([
-      fetchCsv('1304926310'),
-      fetchCsv('812990235')
+      fetchCsv('266801233', '1304926310'),
+      fetchCsv('1356142208', '812990235')
     ]);
 
     // 1. Process Showroom (matches gid=1304926310: NO, Inv/CN No, Transaction Date, Due Date, DO No, Customer, Sales Person, Financing Company, Keterangan, Monitoring Kacab)

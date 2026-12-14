@@ -2,8 +2,14 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const SHEET_ID = '1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4';
+const SHEET_ID = '1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g';
+const FALLBACK_SHEET_ID = '1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4';
 const YEAR_GIDS = {
+  '2024': '2040146563',
+  '2025': '713490400',
+  '2026': '603279558'
+};
+const FALLBACK_YEAR_GIDS = {
   '2024': '320111322',
   '2025': '1265089562',
   '2026': '1267605544'
@@ -327,8 +333,18 @@ module.exports = async (req, res) => {
   }
 
   const csvUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${gid}&_t=${now}`;
+  const fallbackGid = FALLBACK_YEAR_GIDS[year] || FALLBACK_YEAR_GIDS['2026'];
+  const fallbackCsvUrl = `https://docs.google.com/spreadsheets/d/${FALLBACK_SHEET_ID}/export?format=csv&gid=${fallbackGid}&_t=${now}`;
   try {
-    const csvText = await fetchUrl(csvUrl);
+    let csvText = '';
+    try {
+      csvText = await fetchUrl(csvUrl);
+      if (!csvText || /^\s*<!doctype|^\s*<html/i.test(csvText)) {
+        throw new Error('Spreadsheet requires public link sharing; falling back');
+      }
+    } catch (_) {
+      csvText = await fetchUrl(fallbackCsvUrl);
+    }
     const parsed = parseFinancePnlCsv(csvText, year);
 
     // Preserve Tunas benchmarks (ytd & monthly) if local JSON exists (2024, 2025 & 2026)
