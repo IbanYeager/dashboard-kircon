@@ -99,7 +99,7 @@
     'AVANZA': 112, 'CALYA': 107, 'VELOZ': 163, 'INNOVA ZENIX HYBRID': 84,
     'INNOVA REBORN': 59, 'INNOVA': 59, 'HIACE': 48, 'RUSH': 61, 'HILUX': 48,
     'AGYA': 37, 'RAIZE': 24, 'FORTUNER': 25, 'ALPHARD HYBRID': 24,
-    'YARIS CROSS GAS': 24, 'INNOVA ZENIX GAS': 24, 'LANDCRUISER 300': 12, 'VELLFIRE HYBRID': 11
+    'YARIS CROSS GAS': 0, 'YARIS CROSS HYBRID': 24, 'INNOVA ZENIX GAS': 24, 'LANDCRUISER 300': 12, 'VELLFIRE HYBRID': 11
   };
 
   const RYAN_TOP_MODEL_TARGETS = {
@@ -7653,10 +7653,30 @@
   // DYNAMIC TARGET MODEL LOADER (GOOGLE SPREADSHEET SHEET "TARGET PER MODEL")
   // -------------------------------------------------------------
   async function loadTargetModelData(forceRefresh = false) {
+    const refreshLiveInBg = () => {
+      setTimeout(async () => {
+        try {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 8000);
+          const res = await fetch('/api/target-model?t=' + Date.now(), { cache: 'no-store', signal: ctrl.signal });
+          clearTimeout(tid);
+          if (res.ok) {
+            const fresh = await res.json();
+            if (fresh && fresh.topModelTargetsYtd10) {
+              saveSyncedCache('target_model', fresh);
+              applyTargetModelData(fresh);
+              if (typeof renderCharts === 'function') renderCharts();
+              if (typeof renderModelTargetsTable === 'function') renderModelTargetsTable();
+            }
+          }
+        } catch (e) {}
+      }, 250);
+    };
     if (!forceRefresh) {
       const cached = loadSyncedCache('target_model');
       if (cached && cached.data && cached.data.topModelTargetsYtd10 && cached.data.spvs && cached.data.spvs.FERYANTO) {
         applyTargetModelData(cached.data);
+        refreshLiveInBg();
         return cached.data;
       }
       // Fast-path: load static JSON immediately so initDashboard() never blocks on cold API
@@ -7666,22 +7686,7 @@
           const json = await resStatic.json();
           if (json && json.topModelTargetsYtd10) {
             applyTargetModelData(json);
-            setTimeout(async () => {
-              try {
-                const ctrl = new AbortController();
-                const tid = setTimeout(() => ctrl.abort(), 8000);
-                const res = await fetch('/api/target-model?t=' + Date.now(), { cache: 'no-store', signal: ctrl.signal });
-                clearTimeout(tid);
-                if (res.ok) {
-                  const fresh = await res.json();
-                  if (fresh && fresh.topModelTargetsYtd10) {
-                    saveSyncedCache('target_model', fresh);
-                    applyTargetModelData(fresh);
-                    if (typeof renderModelTargetsTable === 'function') renderModelTargetsTable();
-                  }
-                }
-              } catch (e) {}
-            }, 350);
+            refreshLiveInBg();
             return json;
           }
         }

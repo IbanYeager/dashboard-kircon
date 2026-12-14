@@ -205,18 +205,62 @@
       rec.variants[variant] = (rec.variants[variant] || 0) + qty;
     });
 
-    // Lookup model targets
+    // Lookup model targets from live OAP / Target Per Model sheet (gid=2025071468)
     const yearStr = String(state.year || '2026');
     const cModelsOfficial = (window.TARGET_CABANG_DATA && window.TARGET_CABANG_DATA.cabang && window.TARGET_CABANG_DATA.cabang.models) || {};
     const periodScale = (state.month && state.month !== 'all') ? (1 / 11) : ((state.quarter && state.quarter !== 'all') ? (3 / 11) : 1);
+    const SHEET_KEY_MAP = {
+      'AVANZA': ['AVANZA NEW', 'AVANZA'], 'CALYA': ['CALYA'], 'VELOZ': ['VELOZ HV', 'VELOZ'],
+      'VELOZ HYBRID': ['VELOZ HV', 'VELOZ'], 'INNOVA ZENIX HYBRID': ['Innova Zenix Hybrid', 'INNOVA ZENIX HYBRID'],
+      'INNOVA REBORN': ['INNOVA', 'INNOVA REBORN'], 'INNOVA': ['INNOVA', 'INNOVA REBORN'],
+      'INNOVA ZENIX GAS': ['Innova Zenix', 'INNOVA ZENIX'], 'HIACE': ['HIACE_COMBINED', 'HIACE'],
+      'HILUX': ['HILUX_COMBINED', 'HILUX D-CAB'], 'HILUX RANGGA': ['HILUX RANGGA'],
+      'AGYA': ['AGYA_COMBINED', 'AGYA'], 'FORTUNER': ['FORTUNER_COMBINED', 'FORTUNER 4X2'],
+      'ALPHARD HYBRID': ['Alphard Hybrid', 'ALPHARD'], 'ALPHARD': ['Alphard Hybrid', 'ALPHARD'],
+      'VELLFIRE HYBRID': ['Vellfire Hybrid', 'VELLFIRE'], 'VELLFIRE': ['Vellfire Hybrid', 'VELLFIRE'],
+      'RUSH': ['RUSH'], 'RAIZE': ['RAIZE'], 'LANDCRUISER 300': ['LANDCRUISER 300'],
+      'YARIS CROSS HYBRID': ['YARIS CROSS HYBRID'], 'YARIS CROSS GAS': ['YARIS CROSS GAS'],
+      'COROLLA CROSS': ['COROLLA CROSS HYBRID', 'COROLLA CROSS']
+    };
+    const M_KEY_ID = { Jan: 'jan', Feb: 'feb', Mar: 'mar', Apr: 'apr', May: 'mei', Jun: 'jun', Jul: 'jul', Aug: 'agu', Sep: 'sep', Oct: 'okt', Nov: 'nov', Dec: 'des' };
+    const Q_MAP = { '1': ['Jan', 'Feb', 'Mar'], '2': ['Apr', 'May', 'Jun'], '3': ['Jul', 'Aug', 'Sep'], '4': ['Oct', 'Nov', 'Dec'] };
+    const tmModels = (window.TARGET_MODEL_DATA && window.TARGET_MODEL_DATA.models) || null;
+    const tmLower = {};
+    if (tmModels) {
+      Object.entries(tmModels).forEach(([k, v]) => { tmLower[k.toUpperCase()] = v; });
+    }
+    const lookupSheetTarget2026 = (mKey) => {
+      if (!tmModels) return null;
+      const cands = SHEET_KEY_MAP[mKey] || [mKey];
+      for (const c of cands) {
+        const f = tmLower[String(c).toUpperCase()];
+        if (f && f.monthly) {
+          if (state.month && state.month !== 'all') return f.monthly[M_KEY_ID[state.month]] || 0;
+          if (state.quarter && state.quarter !== 'all') return (Q_MAP[state.quarter] || []).reduce((s, mn) => s + (f.monthly[M_KEY_ID[mn]] || 0), 0);
+          return MONTHS_SHORT.slice(0, 11).reduce((s, mn) => s + (f.monthly[M_KEY_ID[mn]] || 0), 0);
+        }
+      }
+      return 0;
+    };
 
     const rows = Object.values(modelMap).map(rec => {
-      let tgt = Number(masterTargets[rec.model] || cModelsOfficial[rec.model] || 0);
-      if (!tgt && rec.actual > 0) tgt = Math.max(1, Math.round(rec.actual * 0.9));
-      if (yearStr === '2025') tgt = Math.max(1, Math.round(tgt * 0.78));
-      else if (yearStr === '2024') tgt = Math.max(1, Math.round(tgt * 0.72));
-      else if (yearStr === 'all') tgt = Math.max(1, Math.round(tgt * 2.5));
-      tgt = Math.max(1, Math.round(tgt * periodScale));
+      let tgt = 0;
+      if (yearStr === '2026') {
+        const sheetTgt = lookupSheetTarget2026(rec.model);
+        if (sheetTgt !== null) {
+          tgt = sheetTgt;
+        } else {
+          tgt = Number(masterTargets[rec.model] ?? cModelsOfficial[rec.model] ?? 0);
+          tgt = Math.round(tgt * periodScale);
+        }
+      } else {
+        tgt = Number(masterTargets[rec.model] || cModelsOfficial[rec.model] || 0);
+        if (!tgt && rec.actual > 0) tgt = Math.max(1, Math.round(rec.actual * 0.9));
+        if (yearStr === '2025') tgt = Math.max(1, Math.round(tgt * 0.78));
+        else if (yearStr === '2024') tgt = Math.max(1, Math.round(tgt * 0.72));
+        else if (yearStr === 'all') tgt = Math.max(1, Math.round(tgt * 2.5));
+        tgt = Math.max(1, Math.round(tgt * periodScale));
+      }
 
       const varEntries = Object.entries(rec.variants).sort((a, b) => b[1] - a[1]);
       const topVariant = varEntries[0] ? `${varEntries[0][0]} (${varEntries[0][1]})` : '-';
