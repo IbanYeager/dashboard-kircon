@@ -1,14 +1,14 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'sales_insurance_share_v1';
-  const TBP_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663';
+  const STORAGE_KEY = 'sales_insurance_share_v2';
+  const TBP_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=138447456';
 
   const DEFAULT_PARTNERS = [
-    { id: 'ins-1', partner: 'Asuransi Astra (Garda Oto)', category: 'Collaborated', sharePct: 16.5, unitEst: 143, note: 'Bundling paket kredit ACC & TAF' },
-    { id: 'ins-2', partner: 'Asuransi MSIG / Mitsui', category: 'Collaborated', sharePct: 9.2, unitEst: 80, note: 'Program fleet & passenger reguler' },
-    { id: 'ins-3', partner: 'BCA Insurance / Rekanan Leasing', category: 'Collaborated', sharePct: 7.8, unitEst: 68, note: 'Penetrasi kredit BCA Finance & Mandiri Tunas' },
-    { id: 'ins-4', partner: 'Non-Collaborated / Asuransi Mandiri Konsumen', category: 'Non-Collaborated', sharePct: 66.5, unitEst: 577, note: 'Pembelian tunai / asuransi pilihan konsumen' }
+    { id: 'ins-tb', partner: 'Total Bersama', category: 'Collaborated', sharePct: 32.0, unitEst: 281, note: 'Total Bersama Insurance (Sheet Asuransi)' },
+    { id: 'ins-aab', partner: 'AAB', category: 'Collaborated', sharePct: 31.0, unitEst: 272, note: 'Asuransi Astra Buana / AAB (Sheet Asuransi)' },
+    { id: 'ins-none', partner: 'Tidak Asuransi', category: 'Non-Collaborated', sharePct: 3.0, unitEst: 26, note: 'Tanpa Asuransi / Kosong (Sheet Asuransi)' },
+    { id: 'ins-other', partner: 'Other', category: 'Other', sharePct: 34.0, unitEst: 299, note: 'Perusahaan asuransi lainnya (Sheet Asuransi)' }
   ];
 
   let kpiStats = {
@@ -41,6 +41,22 @@
   }
 
   async function loadOfficialTbpInsurance() {
+    try {
+      const rAs = await fetch('/api/asuransi-data?year=2026');
+      if (rAs.ok) {
+        const asJson = await rAs.json();
+        if (asJson && asJson.ok && Array.isArray(asJson.breakdown)) {
+          partnerRows = asJson.breakdown;
+          kpiStats.ytmActual = asJson.collaboratedPct;
+          kpiStats.ytmTarget = 20.0;
+          kpiStats.ytmGap = Number((asJson.collaboratedPct - 20.0).toFixed(1));
+          kpiStats.prevActual = asJson.prevCollaboratedPct || kpiStats.prevActual;
+          kpiStats.periodLabel = `Sheet Asuransi 2026 (${asJson.total} Unit)`;
+          return;
+        }
+      }
+    } catch (_) {}
+
     let data = null;
     try {
       const r = await fetch('/api/tbp-data');

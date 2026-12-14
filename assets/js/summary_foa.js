@@ -412,21 +412,16 @@
                    <i class="fa-solid fa-location-dot" style="color: #94a3b8; margin-right: 6px;"></i>KEC. ${d.kecamatan}
                  </span>`;
 
-            // FOA target: 1 unit / bln
-            let targetCell = '';
-            if (isFoa) {
-              const tgt = activeMonths;
-              const achv = ((d.rs2026 / tgt) * 100).toFixed(0);
-              const isAchieved = d.rs2026 >= tgt;
-              targetCell = `
-                <td class="numeric" style="text-align: center; background: ${isAchieved ? '#ecfdf5' : '#fef2f2'}; border: 1px solid #e2e8f0;">
-                  <span style="font-weight: 800; color: ${isAchieved ? '#15803d' : '#b91c1c'};">${tgt} Unit</span>
-                  <span style="font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 4px; ${isAchieved ? 'background: #dcfce7; color: #166534;' : 'background: #fee2e2; color: #991b1b;'}">${achv}%</span>
-                </td>
-              `;
-            } else {
-              targetCell = `<td style="text-align: center; color: #94a3b8; font-size: 11px;">-</td>`;
-            }
+            // Target semua kecamatan: 1 unit / bln
+            const tgt = activeMonths;
+            const achv = tgt > 0 ? ((d.rs2026 / tgt) * 100).toFixed(0) : '0';
+            const isAchieved = d.rs2026 >= tgt;
+            const targetCell = `
+              <td class="numeric" style="text-align: center; background: ${isAchieved ? '#ecfdf5' : '#fef2f2'}; border: 1px solid #e2e8f0;">
+                <span style="font-weight: 800; color: ${isAchieved ? '#15803d' : '#b91c1c'};">${tgt} Unit</span>
+                <span style="font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 4px; ${isAchieved ? 'background: #dcfce7; color: #166534;' : 'background: #fee2e2; color: #991b1b;'}">${achv}%</span>
+              </td>
+            `;
 
             return `
               <tr class="${isFoa ? 'row-foa-district' : ''}" style="${rowStyle}">
@@ -454,10 +449,8 @@
         list.forEach(d => {
           tot25 += (d.rs2025 || 0);
           tot26 += (d.rs2026 || 0);
-          if (d.isFoa) {
-            totTgtFoa += activeMonths;
-            foaCount++;
-          }
+          totTgtFoa += activeMonths;
+          foaCount++;
         });
         const netDiff = tot26 - tot25;
         const netDiffPct = tot25 > 0 ? ((netDiff / tot25) * 100).toFixed(1) : '0.0';

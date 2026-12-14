@@ -73,6 +73,17 @@
     return maxIdx + 1;
   }
 
+  function setStackedTargetBadge(el, title, actual, target, pct, unit = 'Unit') {
+    if (!el) return;
+    const u = unit ? ` ${unit}` : '';
+    el.innerHTML = `<span style="display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.25;font-size:10.5px;text-align:left;">` +
+      (title ? `<span style="font-size:9.5px;font-weight:800;opacity:0.85;">${title}</span>` : '') +
+      `<span>Aktual : <strong>${formatNum(actual)}${u}</strong></span>` +
+      `<span>Target : <strong>${formatNum(target)}${u}</strong></span>` +
+      `<span style="font-weight:900;">${pct}%</span>` +
+      `</span>`;
+  }
+
   function getRunningCabangTarget2026(activeCount) {
     const count = activeCount || getActiveMonths2026Count();
     return MONTHLY_CABANG_TARGETS.slice(0, count).reduce((a, b) => a + b, 0);
@@ -2601,9 +2612,11 @@
       const foaMap = (OPERATIONAL_TARGETS_2026 && OPERATIONAL_TARGETS_2026.foa) || {};
       const pmaCoreTarget = (foaMap['KOTA BANDUNG'] || 0) + (foaMap['KAB. BANDUNG'] || 0) + (foaMap['KAB. BANDUNG BARAT'] || 0) + (foaMap['KOTA CIMAHI'] || 0);
       const pctPma = pmaCoreTarget > 0 ? ((grandTotalPma / pmaCoreTarget) * 100).toFixed(1) : '100.0';
-      badgeEl.innerHTML = pmaCoreTarget > 0
-        ? `Aktual: <strong>${formatNum(grandTotalPma)} Unit</strong> &bull; Target: <strong>${formatNum(pmaCoreTarget)} Unit</strong> (${pctPma}%)`
-        : `Aktual: <strong>${formatNum(grandTotalPma)} Unit</strong>`;
+      if (pmaCoreTarget > 0) {
+        setStackedTargetBadge(badgeEl, 'PMA', grandTotalPma, pmaCoreTarget, pctPma, 'Unit');
+      } else {
+        badgeEl.innerHTML = `Aktual : <strong>${formatNum(grandTotalPma)} Unit</strong>`;
+      }
     }
 
     const ctxPma = document.getElementById('chart-pma-monthly');
@@ -2808,12 +2821,12 @@
 
     const b30 = document.getElementById('badge-foa30-total');
     if (b30) {
-      b30.textContent = `30 Kec: ${formatNum(total30Sum)} / ${formatNum(target30Ytd)} (${foa30Pct}%)`;
+      setStackedTargetBadge(b30, '30 Kec', total30Sum, target30Ytd, foa30Pct, 'Unit');
       b30.className = total30Sum >= target30Ytd ? 'chart-badge-total green' : 'chart-badge-total';
     }
     const b8 = document.getElementById('badge-foa8-total');
     if (b8) {
-      b8.textContent = `Fokus 8 Kec: ${formatNum(foa8Sum)} / ${formatNum(target8Ytd)} (${foa8Pct}%)`;
+      setStackedTargetBadge(b8, 'Fokus 8 Kec', foa8Sum, target8Ytd, foa8Pct, 'Unit');
       b8.className = foa8Sum >= target8Ytd ? 'chart-badge-total green' : 'chart-badge-total';
     }
 
@@ -3223,7 +3236,7 @@
 
     const totalCustAreaEl = document.getElementById('total-cust-area-badge');
     if (totalCustAreaEl) {
-      totalCustAreaEl.textContent = `Aktual: ${formatNum(pmaCoreAct)} / Target: ${formatNum(pmaCoreTgt)} Unit (${pmaCorePct}%)`;
+      setStackedTargetBadge(totalCustAreaEl, 'PMA', pmaCoreAct, pmaCoreTgt, pmaCorePct, 'Unit');
       totalCustAreaEl.className = pmaCoreAct >= pmaCoreTgt ? 'chart-badge-total green' : 'chart-badge-total';
     }
 
@@ -3303,7 +3316,7 @@
 
     const totalLeasingEl = document.getElementById('leasing-share-badge');
     if (totalLeasingEl) {
-      totalLeasingEl.textContent = `${formatNum(totCredit)} / ${formatNum(totalLeasingTarget)} Unit Kredit (${leasingAchPct}%)`;
+      setStackedTargetBadge(totalLeasingEl, 'Leasing', totCredit, totalLeasingTarget, leasingAchPct, 'Unit');
       totalLeasingEl.className = totCredit >= totalLeasingTarget ? 'chart-badge-total green' : 'chart-badge-total';
     }
 
@@ -3575,7 +3588,8 @@
       const sumTop10Tgt = top10Target.reduce((a, b) => a + b, 0);
       const topBadge = document.getElementById('top-models-total-badge');
       if (topBadge) {
-        topBadge.textContent = `${formatNum(sumTop10Act)} / ${formatNum(sumTop10Tgt)} Unit (${sumTop10Tgt > 0 ? ((sumTop10Act / sumTop10Tgt) * 100).toFixed(1) : 0}%)`;
+        const topPct = sumTop10Tgt > 0 ? ((sumTop10Act / sumTop10Tgt) * 100).toFixed(1) : '0.0';
+        setStackedTargetBadge(topBadge, '', sumTop10Act, sumTop10Tgt, topPct, 'Unit');
         topBadge.className = sumTop10Act >= sumTop10Tgt ? 'chart-badge-total green' : 'chart-badge-total';
       }
 
