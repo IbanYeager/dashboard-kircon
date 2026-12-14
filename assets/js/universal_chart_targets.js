@@ -418,7 +418,17 @@
 
     const parent = canvas.parentElement;
     if (parent && parent.parentElement) {
-      parent.parentElement.insertBefore(bar, parent.nextSibling);
+      let host = parent.parentElement;
+      const cs = window.getComputedStyle(host);
+      if (!host.classList.contains('uct-chart-col') && (cs.display === 'grid' || cs.display === 'inline-grid' || (cs.display === 'flex' && cs.flexDirection !== 'column'))) {
+        const colWrap = document.createElement('div');
+        colWrap.className = 'uct-chart-col';
+        colWrap.style.cssText = 'min-width:0;display:flex;flex-direction:column;';
+        host.insertBefore(colWrap, parent);
+        colWrap.appendChild(parent);
+        host = colWrap;
+      }
+      host.insertBefore(bar, parent.nextSibling);
     } else if (parent) {
       parent.appendChild(bar);
     }
