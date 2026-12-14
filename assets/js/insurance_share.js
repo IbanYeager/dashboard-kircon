@@ -42,7 +42,7 @@
 
   async function loadOfficialTbpInsurance() {
     try {
-      const rAs = await fetch('/api/asuransi-data?year=2026');
+      const rAs = await fetch('/api/market-issues?__asuransi=1&year=2026');
       if (rAs.ok) {
         const asJson = await rAs.json();
         if (asJson && asJson.ok && Array.isArray(asJson.breakdown)) {

@@ -82,6 +82,9 @@ module.exports = async (req, res) => {
   if (reqUrl.includes('__snapshot=1')) {
     return require('../lib/snapshot_handler')(req, res);
   }
+  if (reqUrl.includes('__asuransi=1')) {
+    return require('../lib/asuransi_handler')(req, res);
+  }
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
 
