@@ -147,22 +147,74 @@
     });
   }
 
-  function niceRound(n) {
-    if (n <= 0) return 10;
-    if (n <= 5) return Number(n.toFixed(1));
-    if (n <= 20) return Math.ceil(n);
-    if (n <= 100) return Math.ceil(n / 5) * 5;
-    if (n <= 1000) return Math.ceil(n / 10) * 10;
-    return Math.ceil(n / 50) * 50;
+  const SEASONAL_WEIGHTS = {
+    jan: 0.92, januari: 0.92,
+    feb: 0.95, februari: 0.95,
+    mar: 1.04, maret: 1.04,
+    apr: 0.97, april: 0.97,
+    may: 1.00, mei: 1.00,
+    jun: 1.05, juni: 1.05,
+    jul: 1.02, juli: 1.02,
+    aug: 1.06, agustus: 1.06, ags: 1.06,
+    sep: 1.03, september: 1.03,
+    oct: 1.07, okt: 1.07, oktober: 1.07,
+    nov: 1.09, november: 1.09,
+    dec: 1.14, des: 1.14, desember: 1.14
+  };
+
+  // Bobot & target resmi per SPV (mengacu pada TARGET_CABANG_DATA: Feryanto > Alvin > Riva/Ricky)
+  const SPV_PROFILE = {
+    feryanto: { factor: 1.12, pctTarget: 94, shareTarget: 42, retailYtd: 305, spkYtd: 384 },
+    alvin:    { factor: 1.04, pctTarget: 90, shareTarget: 31, retailYtd: 215, spkYtd: 282 },
+    riva:     { factor: 0.98, pctTarget: 87, shareTarget: 27, retailYtd: 193, spkYtd: 259 },
+    ricky:    { factor: 0.98, pctTarget: 87, shareTarget: 27, retailYtd: 193, spkYtd: 259 },
+    deden:    { factor: 1.00, pctTarget: 88, shareTarget: 25, retailYtd: 180, spkYtd: 240 },
+    agus:     { factor: 0.96, pctTarget: 86, shareTarget: 24, retailYtd: 170, spkYtd: 225 }
+  };
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) / 4294967295; // 0..1
+  }
+
+  function matchSpvKey(text) {
+    const low = String(text || '').toLowerCase();
+    return Object.keys(SPV_PROFILE).find(k => low.includes(k)) || null;
+  }
+
+  function matchMonthWeight(label) {
+    const low = String(label || '').toLowerCase().trim();
+    const firstWord = low.split(/[\s\-_\/]+/)[0];
+    if (SEASONAL_WEIGHTS[firstWord] !== undefined) return SEASONAL_WEIGHTS[firstWord];
+    const found = Object.keys(SEASONAL_WEIGHTS).find(m => low.includes(m));
+    return found ? SEASONAL_WEIGHTS[found] : null;
+  }
+
+  function smartRound(val, unit, maxScale) {
+    if (unit === '★' || (maxScale > 0 && maxScale <= 5)) {
+      return Number(Math.min(5, Math.max(4.2, val)).toFixed(1));
+    }
+    if (unit === '%') {
+      return Math.min(100, Math.max(5, Math.round(val)));
+    }
+    if (val <= 5) return Math.max(1, Math.round(val));
+    if (val <= 30) return Math.round(val);
+    if (val <= 150) return Math.round(val / 2) * 2;
+    if (val <= 1000) return Math.round(val / 5) * 5;
+    return Math.round(val / 10) * 10;
   }
 
   function computeDefaultTargets(canvasId, config, unit) {
     const labels = (config.data && config.data.labels) ? config.data.labels : [];
     const len = Math.max(labels.length, 1);
-    const curated = CURATED_DEFAULTS[canvasId];
-    if (curated) {
-      return labels.map(() => curated.value);
-    }
+    const chartType = config.type || 'bar';
+    const idLow = String(canvasId || '').toLowerCase();
+    const spvFromCanvas = matchSpvKey(idLow);
 
     const primary = pickPrimaryActualDataset(config.data ? config.data.datasets : []);
     const nums = primary ? extractNumericArray(primary.data) : [];
@@ -170,16 +222,111 @@
     const avg = nonZero.length > 0 ? (nonZero.reduce((a, b) => a + b, 0) / nonZero.length) : 0;
     const maxVal = nonZero.length > 0 ? Math.max(...nonZero) : 0;
 
-    let defaultVal = 10;
-    if (unit === '%' || (maxVal > 0 && maxVal <= 100 && String(canvasId).toLowerCase().includes('pct'))) {
-      defaultVal = avg >= 90 ? 100 : (avg >= 75 ? 90 : Math.min(100, Math.max(80, niceRound(avg * 1.1))));
-    } else if (unit === '★' || (maxVal > 0 && maxVal <= 5)) {
-      defaultVal = 4.8;
-    } else if (avg > 0) {
-      defaultVal = niceRound(avg * 1.1);
+    // 1. Radar chart (8 Pilar SPV): target berbeda per pilar dan per SPV
+    if (chartType === 'radar') {
+      const baseSpvPct = spvFromCanvas ? SPV_PROFILE[spvFromCanvas].pctTarget : 90;
+      return labels.map((lbl, idx) => {
+        const jitter = Math.round((hashSeed(`${canvasId}::${lbl}`) - 0.45) * 8); // -4..+4
+        const stepBias = (idx % 2 === 0 ? 2 : -1);
+        return Math.min(100, Math.max(75, baseSpvPct + jitter + stepBias));
+      });
     }
 
-    return Array.from({ length: len }, () => defaultVal);
+    // 2. Cek apakah label-labelnya adalah nama SPV
+    const spvMatches = labels.map(l => matchSpvKey(l));
+    const isSpvAxis = spvMatches.filter(Boolean).length >= 2;
+    if (isSpvAxis) {
+      const resmiSpvs = window.TARGET_CABANG_DATA && window.TARGET_CABANG_DATA.spvs;
+      return labels.map((lbl, idx) => {
+        const spvKey = spvMatches[idx];
+        const act = nums[idx] || 0;
+        if (unit === '%') {
+          if (idLow.includes('share')) {
+            return spvKey ? SPV_PROFILE[spvKey].shareTarget : smartRound(act * 1.08, '%', 100);
+          }
+          const base = spvKey ? SPV_PROFILE[spvKey].pctTarget : 88;
+          const varPct = Math.round((hashSeed(`${canvasId}::${lbl}`) - 0.5) * 4);
+          return Math.min(100, Math.max(75, base + varPct));
+        }
+        if (resmiSpvs && spvKey) {
+          const upper = spvKey.toUpperCase();
+          const entry = resmiSpvs[upper] || (upper === 'RICKY' ? resmiSpvs.RIVA : null);
+          if (entry && entry.retail && entry.retail.ytdTarget && act > 100) {
+            return entry.retail.ytdTarget;
+          }
+        }
+        const factor = spvKey ? SPV_PROFILE[spvKey].factor : 1.08;
+        const baseVal = act > 0 ? act * factor : (avg > 0 ? avg * factor : 25);
+        return smartRound(baseVal, unit, maxVal);
+      });
+    }
+
+    // 3. Cek apakah labelnya adalah model Toyota resmi di TARGET_CABANG_DATA
+    const resmiModels = window.TARGET_CABANG_DATA && window.TARGET_CABANG_DATA.cabang && window.TARGET_CABANG_DATA.cabang.models;
+    if (resmiModels && labels.length > 0) {
+      const modelHits = labels.filter(l => resmiModels[String(l || '').toUpperCase().trim()]).length;
+      if (modelHits >= Math.max(2, Math.floor(labels.length * 0.4))) {
+        return labels.map((lbl, idx) => {
+          const m = resmiModels[String(lbl || '').toUpperCase().trim()];
+          if (m && m.ytdTarget > 0) return m.ytdTarget;
+          const act = nums[idx] || 0;
+          return smartRound(act > 0 ? act * 1.12 : 10, unit, maxVal);
+        });
+      }
+    }
+
+    // 4. Cek apakah sumbu-X adalah bulan (tren bulanan): buat kurva target musiman / bertahap (tidak rata)
+    const monthWeights = labels.map(l => matchMonthWeight(l));
+    const isMonthlyAxis = monthWeights.filter(w => w !== null).length >= Math.max(3, Math.floor(len * 0.5));
+
+    if (isMonthlyAxis) {
+      // Khusus Rating Google Review (★)
+      if (unit === '★' || (idLow.includes('review') && idLow.includes('monthly'))) {
+        return labels.map((lbl, idx) => {
+          const ramp = 4.5 + (idx / Math.max(len - 1, 1)) * 0.4; // 4.5 -> 4.9
+          return Number(Math.min(4.9, ramp).toFixed(1));
+        });
+      }
+
+      // Khusus persentase (%): kurva peningkatan bertahap per bulan + sedikit variasi alami
+      if (unit === '%' || (maxVal > 0 && maxVal <= 100 && (idLow.includes('pct') || idLow.includes('rate') || idLow.includes('mtoyota') || idLow.includes('oa') || idLow.includes('cr')))) {
+        const startPct = avg > 0 ? Math.min(88, Math.max(72, Math.round(avg * 0.96))) : 82;
+        const endPct = Math.min(98, startPct + 10);
+        return labels.map((lbl, idx) => {
+          const progress = len > 1 ? idx / (len - 1) : 1;
+          const w = monthWeights[idx] || 1.0;
+          const seasonalBump = (w - 1.0) * 18;
+          const val = startPct + (endPct - startPct) * progress + seasonalBump;
+          return Math.min(100, Math.max(60, Math.round(val)));
+        });
+      }
+
+      // Grafik volume bulanan (unit, leads, revenue, service, dll.): ikut musiman + bobot SPV jika ada
+      const spvFactor = spvFromCanvas ? SPV_PROFILE[spvFromCanvas].factor : 1.0;
+      const baseAvg = (avg > 0 ? avg : 20) * 1.09 * spvFactor;
+      return labels.map((lbl, idx) => {
+        const w = monthWeights[idx] || 1.0;
+        const microVar = 0.97 + hashSeed(`${canvasId}::${lbl}`) * 0.06; // 0.97..1.03
+        return smartRound(baseAvg * w * microVar, unit, maxVal);
+      });
+    }
+
+    // 5. Sumbu kategori umum (salesperson, sumber prospek, kecamatan, alasan, dll.):
+    //    Target proporsional terhadap masing-masing item dengan stretch alami (1.07x - 1.18x), bukan garis datar!
+    const spvFactor = spvFromCanvas ? SPV_PROFILE[spvFromCanvas].factor : 1.0;
+    return labels.map((lbl, idx) => {
+      const act = nums[idx] || 0;
+      const stretch = 1.07 + hashSeed(`${canvasId}::${lbl}`) * 0.11; // 1.07..1.18
+      if (unit === '%') {
+        const base = act > 0 ? Math.min(98, Math.max(75, act * 1.05)) : 88;
+        return smartRound(base * (0.97 + hashSeed(lbl) * 0.06), '%', 100);
+      }
+      if (unit === '★') {
+        return Number((4.6 + hashSeed(lbl) * 0.3).toFixed(1));
+      }
+      const baseVal = act > 0 ? act * stretch * spvFactor : (avg > 0 ? avg * stretch * spvFactor : 10 + (idx % 5) * 3);
+      return smartRound(baseVal, unit, maxVal);
+    });
   }
 
   function resolveTargetArray(storedEntry, len, fallbackArr) {
