@@ -1044,6 +1044,21 @@
       if (panel.querySelector('.uct-quick-filter-bar')) return;
       if (panel.querySelector('#filter-year, #filter-month')) return;
 
+      const existingText = Array.from(panel.querySelectorAll('select'))
+        .map(s => `${s.id} ${s.title} ${(s.options[0] && s.options[0].text) || ''}`.toLowerCase())
+        .join(' | ');
+      const panelHasFilter = (filterId) => {
+        if (filterId === 'filter-spv') return /spv|supervisor/.test(existingText);
+        if (filterId === 'filter-month') return /bulan|month/.test(existingText);
+        if (filterId === 'filter-year') return /tahun|year/.test(existingText);
+        if (filterId === 'filter-quarter') return /kuartal|quarter/.test(existingText);
+        if (filterId === 'filter-payment') return /metode|bayar|payment/.test(existingText);
+        return false;
+      };
+
+      const toAdd = active.filter(f => !panelHasFilter(f.id));
+      if (!toAdd.length) return;
+
       const bar = document.createElement('div');
       bar.className = 'uct-quick-filter-bar';
       bar.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 8px 0;padding:5px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:11px;';
@@ -1053,7 +1068,7 @@
       tag.textContent = 'Filter:';
       bar.appendChild(tag);
 
-      active.forEach(f => {
+      toAdd.forEach(f => {
         const sel = document.createElement('select');
         sel.setAttribute('data-uct-filter', f.id);
         sel.title = `Filter ${f.label}`;
