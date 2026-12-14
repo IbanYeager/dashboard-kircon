@@ -638,7 +638,9 @@
     const meta = chart._uctMeta;
     if (!meta || !meta.canvasId) return;
     const chartType = chart.config.type;
-    if (chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea' || chartType === 'radar') return;
+    const isHorizontal = chartType === 'bar' && chart.config.options && chart.config.options.indexAxis === 'y';
+    if (chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea' || chartType === 'radar' || isHorizontal) return;
+    if (String(meta.canvasId).toLowerCase() === 'kec30-chart-canvas') return;
 
     // Defer slightly so native ChartTargetIssues.render() calls right after `new Chart()` run first
     setTimeout(() => {
@@ -663,10 +665,14 @@
     if (chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea') {
       return true;
     }
+    const idLow = String(canvasId || '').toLowerCase();
+    // Penjualan FOA 30 Kecamatan sudah memiliki target bawaan sendiri (1/Kec/Bln) di districts_monthly_chart.js
+    if (idLow === 'kec30-chart-canvas') {
+      return true;
+    }
     // Grafik diagnostik (alasan, feedback, distribusi bintang, status, sentimen) & referensi pasar
     // tidak butuh target kecuali memang sudah punya dataset target bawaan
     if (!hasNativeTarget) {
-      const idLow = String(canvasId || '').toLowerCase();
       if (/reason|feedback|review-dist|statusdist|sft-status|sentiment|composition|msbrand|msenergy|ms-brand|ms-energy|polreg/i.test(idLow)) {
         return true;
       }
