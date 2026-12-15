@@ -224,6 +224,13 @@
     return c === 'KOTA BANDUNG';
   }
 
+  function isPmaCity(city, ownerCity) {
+    const c = String(ownerCity || city || '').trim().toUpperCase().replace(/\./g, '').replace(/\s+/g, ' ');
+    return c === 'KOTA BANDUNG' || c === 'KAB BANDUNG' || c === 'KABUPATEN BANDUNG' ||
+           c === 'KAB BANDUNG BARAT' || c === 'KABUPATEN BANDUNG BARAT' ||
+           c === 'KOTA CIMAHI' || c === 'CIMAHI';
+  }
+
   function get2026MonthlyTarget(m) {
     const idx = MONTHS.indexOf(m);
     return idx >= 0 ? MONTHLY_TARGETS_2026_DEFAULT[idx] : 69;
@@ -526,7 +533,10 @@
           const activeCount26 = hasDec ? 12 : 11;
           spvList.forEach(spvCode => {
             if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
-            let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode).length;
+            const spvMatchedRows = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode);
+            let actual = spvMatchedRows.length;
+            const foaActual = spvMatchedRows.filter(r => isFoaCity(r.city || r.City, r['Owner City'] || r.owner_city)).length;
+            const pmaActual = spvMatchedRows.filter(r => isPmaCity(r.city || r.City, r['Owner City'] || r.owner_city)).length;
             if (yr === '2026') {
               const s26Val = get2026SummarySpvActual(spvCode);
               if (s26Val !== null && s26Val > actual) actual = s26Val;
@@ -534,7 +544,7 @@
             const tgt = (yr === '2026' && SPV_TARGETS_MONTHLY_2026[spvCode])
               ? MONTHS.slice(0, activeCount26).reduce((a, m) => a + (SPV_TARGETS_MONTHLY_2026[spvCode][m] || 0), 0)
               : Math.round(ANNUAL_TARGETS[yr].rs * (SPV_SHARES[spvCode] || 0.3));
-            spvRows.push({ year: yr, month: 'Total YTD', spv: spvLabel(spvCode), target: tgt, actual, isSummary: true, isPending: false });
+            spvRows.push({ year: yr, month: 'Total YTD', spv: spvLabel(spvCode), target: tgt, actual, foa: foaActual, pma: pmaActual, isSummary: true, isPending: false });
           });
         }
 
@@ -555,7 +565,10 @@
                 : Math.max(1, Math.round(get2026MonthlyTarget(m) * share));
             }
 
-            let actual = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode && normMonth(r.Month || r.month) === m).length;
+            const spvMonthRows = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode && normMonth(r.Month || r.month) === m);
+            let actual = spvMonthRows.length;
+            const foaActual = spvMonthRows.filter(r => isFoaCity(r.city || r.City, r['Owner City'] || r.owner_city)).length;
+            const pmaActual = spvMonthRows.filter(r => isPmaCity(r.city || r.City, r['Owner City'] || r.owner_city)).length;
             if (yr === '2026' && m === 'Nov') {
               const s26Val = get2026SummarySpvActual(spvCode);
               const janOctSum = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode && normMonth(r.Month || r.month) !== 'Nov' && normMonth(r.Month || r.month) !== 'Dec').length;
@@ -564,7 +577,7 @@
               }
             }
             const isPending = (yr === '2026' && m === 'Dec' && actual === 0);
-            spvRows.push({ year: yr, month: FULL_MONTHS[idx], spv: spvLabel(spvCode), target: tgt, actual, isSummary: false, isPending });
+            spvRows.push({ year: yr, month: FULL_MONTHS[idx], spv: spvLabel(spvCode), target: tgt, actual, foa: foaActual, pma: pmaActual, isSummary: false, isPending });
           });
         });
       });
@@ -580,6 +593,8 @@
             <td style="font-weight:800; color:#0f172a;">${r.spv}</td>
             <td class="numeric" style="font-weight:700; color:#475569;">${r.target.toLocaleString('id-ID')} Unit</td>
             <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.isPending ? '-' : r.actual.toLocaleString('id-ID') + ' Unit'}</td>
+            <td class="numeric" style="font-weight:700; color:#0891b2;">${r.isPending ? '-' : (r.foa || 0).toLocaleString('id-ID') + ' Unit'}</td>
+            <td class="numeric" style="font-weight:700; color:#0284c7;">${r.isPending ? '-' : (r.pma || 0).toLocaleString('id-ID') + ' Unit'}</td>
             <td class="numeric" style="font-weight:700; color:${r.isPending ? '#94a3b8' : (gap >= 0 ? '#15803d' : '#dc2626')};">${r.isPending ? '-' : (gap >= 0 ? '+' : '') + gap}</td>
             <td class="numeric" style="font-weight:800;">${r.isPending ? '-' : pct + '%'}</td>
             <td style="text-align:center;">${statusBadge(r.actual, r.target, r.isPending)}</td>
@@ -707,6 +722,8 @@
     const sourceModels = spvNode?.models || targetModelData.models || {};
 
     const actualByModel = {};
+    const foaByModel = {};
+    const pmaByModel = {};
     rows.forEach(r => {
       const m = normMonth(r.Month || r.month);
       if (monthFilter !== 'ALL' && m !== monthFilter) return;
@@ -719,6 +736,10 @@
       if (effSpv !== 'ALL' && spvCode !== effSpv) return;
       const key = mapTxModelToTargetKey(r);
       actualByModel[key] = (actualByModel[key] || 0) + 1;
+      const c = r.city || r.City;
+      const oc = r['Owner City'] || r.owner_city;
+      if (isFoaCity(c, oc)) foaByModel[key] = (foaByModel[key] || 0) + 1;
+      if (isPmaCity(c, oc)) pmaByModel[key] = (pmaByModel[key] || 0) + 1;
     });
 
     const allModelKeys = new Set([
@@ -740,7 +761,7 @@
         }
       }
       const act = actualByModel[k] || 0;
-      return { model: k, target: tgt, actual: act };
+      return { model: k, target: tgt, actual: act, foa: foaByModel[k] || 0, pma: pmaByModel[k] || 0 };
     }).filter(x => x.target > 0 || x.actual > 0);
 
     if (modelSearch) {
@@ -757,12 +778,14 @@
     }
 
     if (modelRows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:#64748b;">Tidak ada data target/aktual model pada filter ini.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:24px; color:#64748b;">Tidak ada data target/aktual model pada filter ini.</td></tr>';
       return;
     }
 
     const totTgt = modelRows.reduce((a, r) => a + r.target, 0);
     const totAct = modelRows.reduce((a, r) => a + r.actual, 0);
+    const totFoa = modelRows.reduce((a, r) => a + (r.foa || 0), 0);
+    const totPma = modelRows.reduce((a, r) => a + (r.pma || 0), 0);
     const totGap = totAct - totTgt;
     const totPct = totTgt > 0 ? ((totAct / totTgt) * 100).toFixed(1) : (totAct > 0 ? '100.0' : '0.0');
 
@@ -775,6 +798,8 @@
           <td style="font-weight:800; color:#0f172a;">${esc(r.model)}</td>
           <td class="numeric" style="font-weight:700; color:#475569;">${r.target} Unit</td>
           <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.actual} Unit</td>
+          <td class="numeric" style="font-weight:700; color:#0891b2;">${r.foa || 0} Unit</td>
+          <td class="numeric" style="font-weight:700; color:#0284c7;">${r.pma || 0} Unit</td>
           <td class="numeric" style="font-weight:700; color:${gap >= 0 ? '#15803d' : '#dc2626'};">${gap >= 0 ? '+' : ''}${gap}</td>
           <td class="numeric" style="font-weight:800;">${pct}%</td>
           <td style="text-align:center;">${statusBadge(r.actual, r.target, false)}</td>
@@ -786,6 +811,8 @@
         <td style="color:#0f172a;">Total Keseluruhan</td>
         <td class="numeric">${totTgt.toLocaleString('id-ID')} Unit</td>
         <td class="numeric" style="color:#1d4ed8;">${totAct.toLocaleString('id-ID')} Unit</td>
+        <td class="numeric" style="color:#0891b2;">${totFoa.toLocaleString('id-ID')} Unit</td>
+        <td class="numeric" style="color:#0284c7;">${totPma.toLocaleString('id-ID')} Unit</td>
         <td class="numeric" style="color:${totGap >= 0 ? '#15803d' : '#dc2626'};">${totGap >= 0 ? '+' : ''}${totGap.toLocaleString('id-ID')}</td>
         <td class="numeric">${totPct}%</td>
         <td style="text-align:center;">${statusBadge(totAct, totTgt, false)}</td>
