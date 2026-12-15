@@ -61,7 +61,7 @@ const MONTH_NORM = {
   'sep': 'Sep', 'september': 'Sep',
   'okt': 'Oct', 'oktober': 'Oct', 'oct': 'Oct',
   'nov': 'Nov', 'november': 'Nov',
-  'des': 'Dec', 'desember': 'Dec'
+  'des': 'Dec', 'desember': 'Dec', 'dec': 'Dec', 'december': 'Dec'
 };
 
 module.exports = async function handler(req, res) {
@@ -76,18 +76,25 @@ module.exports = async function handler(req, res) {
   const isSync = (req.query && (req.query.sync === 'true' || req.query.refresh === '1'));
   const cachePath = path.join(__dirname, '..', 'data', 'one_account_data.json');
 
-  // 1. If not forced sync, prefer last synced snapshot from Neon Postgres DB
+  // 1. If not forced sync, prefer last synced snapshot from Neon Postgres DB (unless local cache is larger/newer)
   if (!isSync) {
+    let fileCached = null;
+    if (fs.existsSync(cachePath)) {
+      try {
+        fileCached = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+      } catch (err) {}
+    }
     const dbSnap = await db.getSnapshot('one_account');
-    if (dbSnap && dbSnap.payload && Array.isArray(dbSnap.payload.records) && dbSnap.payload.records.length > 0) {
+    const dbCount = (dbSnap && dbSnap.payload && Array.isArray(dbSnap.payload.records)) ? dbSnap.payload.records.length : 0;
+    const fileCount = (fileCached && Array.isArray(fileCached.records)) ? fileCached.records.length : 0;
+    if (dbCount > 0 && dbCount >= fileCount) {
       res.setHeader('X-Cache', 'DB-HIT');
       return res.status(200).json(dbSnap.payload);
     }
-    if (fs.existsSync(cachePath)) {
-      try {
-        const cached = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
-        return res.status(200).json(cached);
-      } catch (err) {}
+    if (fileCount > 0) {
+      await db.saveSnapshot('one_account', fileCached, 'local_cache_sync');
+      res.setHeader('X-Cache', 'FILE-HEAL');
+      return res.status(200).json(fileCached);
     }
   }
 
@@ -103,6 +110,9 @@ module.exports = async function handler(req, res) {
     const header = parseCSVLine(rawLines[0]).map(h => h.trim().toUpperCase());
     const idxBulan = header.indexOf('BULAN');
     const idxOa = header.indexOf('ONE_ACCOUNT_ID');
+    if (idxBulan === -1 || idxOa === -1) {
+      throw new Error('Invalid CSV header returned from Google Sheet (sheet may be private)');
+    }
     const idxVdo = header.indexOf('NVDO');
     const idxSpk = header.indexOf('NVSO_SPK');
     const idxChassis = header.indexOf('NOKA_CHASSIS');
@@ -192,10 +202,12 @@ module.exports = async function handler(req, res) {
     return res.status(200).json(payload);
   } catch (error) {
     console.error('Error fetching One Account data from Google Sheets:', error);
-    // Fallback to cache if available
+    // Fallback to cache if available (and heal DB if corrupted)
     if (fs.existsSync(cachePath)) {
       try {
         const cached = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+        await db.saveSnapshot('one_account', cached, 'local_cache_fallback');
+        res.setHeader('X-Cache', 'FILE-FALLBACK');
         return res.status(200).json(cached);
       } catch (e) {}
     }
