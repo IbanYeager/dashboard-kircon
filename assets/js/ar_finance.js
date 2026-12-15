@@ -277,10 +277,11 @@
 
   function renderShowroomKpis() {
     if (!rawArData || !rawArData.showroom) return;
-    const s = rawArData.showroom.summary;
     const bySpv = rawArData.showroom.by_spv;
-    const recs = rawArData.showroom.records || [];
-    const total = recs.length || s.count || 0;
+    const recs = (srSpv !== 'all' || srLeasing !== 'all' || srSearch)
+      ? (filteredShowroom || [])
+      : (rawArData.showroom.records || []);
+    const total = recs.length;
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -351,6 +352,7 @@
       return true;
     });
 
+    renderShowroomKpis();
     renderShowroomTable();
     renderShowroomPagination();
   }
@@ -737,6 +739,7 @@
       });
     }
 
+    renderShowroomKpis();
     renderShowroomKpis();
     renderShowroomTable();
     renderShowroomPagination();
