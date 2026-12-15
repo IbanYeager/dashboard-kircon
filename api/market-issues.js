@@ -188,6 +188,24 @@ module.exports = async (req, res) => {
         res.statusCode = 200;
         return res.end(JSON.stringify({ success: ok, data: store.__chart_targets__, persistedDb: hasDatabase() }));
       }
+      if (action === 'sheet_link_update') {
+        const key = String(body.key || '').trim();
+        if (!key) {
+          res.statusCode = 400;
+          return res.end(JSON.stringify({ success: false, message: 'Parameter key wajib diisi.' }));
+        }
+        if (!store.__sheet_links__ || typeof store.__sheet_links__ !== 'object') {
+          store.__sheet_links__ = {};
+        }
+        if (!body.url) {
+          delete store.__sheet_links__[key];
+        } else {
+          store.__sheet_links__[key] = String(body.url).trim();
+        }
+        const ok = await persistStore(store);
+        res.statusCode = 200;
+        return res.end(JSON.stringify({ success: ok, data: store.__sheet_links__, persistedDb: hasDatabase() }));
+      }
       if (action === 'action_plan_save') {
         store.__action_plan__ = body.actionPlan && typeof body.actionPlan === 'object' ? body.actionPlan : {};
         const ok = await persistStore(store);

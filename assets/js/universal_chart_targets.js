@@ -1160,17 +1160,156 @@
 
   function scheduleQuickFilters() {
     if (qfTimer) clearTimeout(qfTimer);
-    qfTimer = setTimeout(attachQuickFilters, 180);
+    qfTimer = setTimeout(() => {
+      attachQuickFilters();
+      if (typeof applyAndEnhanceSheetButtons === 'function') applyAndEnhanceSheetButtons();
+    }, 180);
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       enhanceDataElements();
       scheduleQuickFilters();
+      initCustomSheetLinks();
     });
   } else {
     enhanceDataElements();
     scheduleQuickFilters();
+    initCustomSheetLinks();
+  }
+
+  // Custom Sheet Link Editor (syncs to localStorage + Neon DB /api/market-issues)
+  const SHEET_LINKS_LS_KEY = 'kircon_custom_sheet_links_v1';
+  let sheetLinksStore = null;
+  let sheetLinksSynced = false;
+
+  function loadSheetLinksStore() {
+    if (sheetLinksStore) return sheetLinksStore;
+    try {
+      const raw = localStorage.getItem(SHEET_LINKS_LS_KEY);
+      sheetLinksStore = raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      sheetLinksStore = {};
+    }
+    if (!sheetLinksStore || typeof sheetLinksStore !== 'object') sheetLinksStore = {};
+    return sheetLinksStore;
+  }
+
+  function saveSheetLinkKey(key, url) {
+    const s = loadSheetLinksStore();
+    if (!url) delete s[key];
+    else s[key] = url;
+    sheetLinksStore = s;
+    try { localStorage.setItem(SHEET_LINKS_LS_KEY, JSON.stringify(s)); } catch (e) {}
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'sheet_link_update', key, url: url || null })
+    }).catch(() => {});
+  }
+
+  function getSheetBtnKey(el, idx) {
+    if (el.dataset.uctSheetKey) return el.dataset.uctSheetKey;
+    const panel = el.closest('.executive-panel, .kpi-card, .table-viewport-card, .prospect-header-card');
+    const h = panel ? (panel.querySelector('h2, h3, .kpi-label')?.textContent || '').trim().slice(0, 40) : '';
+    const txt = (el.textContent || '').trim().slice(0, 25);
+    const key = `${getPageKey()}::${el.id || h || 'sheet'}::${txt}::${idx}`;
+    el.dataset.uctSheetKey = key;
+    return key;
+  }
+
+  function openSheetLinkEditorModal(btn, key) {
+    let modal = document.getElementById('uct-sheet-link-modal');
+    if (modal) modal.remove();
+
+    const curHref = btn.getAttribute('href') || '';
+    const origHref = btn.dataset.uctOrigHref || curHref;
+    const panel = btn.closest('.executive-panel, .kpi-card, .table-viewport-card, .prospect-header-card');
+    const title = panel ? (panel.querySelector('h2, h3, .kpi-label')?.textContent || 'Tombol Sheet').trim() : 'Tombol Sheet';
+
+    modal = document.createElement('div');
+    modal.id = 'uct-sheet-link-modal';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:16px;';
+    modal.innerHTML = `
+      <div style="background:#ffffff;border-radius:12px;max-width:500px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.25);font-family:Inter,sans-serif;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">Atur Link Spreadsheet</h3>
+          <button type="button" id="uct-sl-close" style="background:none;border:none;font-size:18px;cursor:pointer;color:#64748b;">&times;</button>
+        </div>
+        <p style="margin:0 0 10px;font-size:12px;color:#475569;">Panel: <strong>${title}</strong></p>
+        <label style="display:block;font-size:11px;font-weight:700;color:#334155;margin-bottom:4px;">URL Google Spreadsheet (link lengkap dengan #gid=...)</label>
+        <input type="url" id="uct-sl-input" value="${curHref.replace(/"/g, '&quot;')}"
+          placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=..."
+          style="width:100%;box-sizing:border-box;padding:8px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:7px;margin-bottom:14px;" />
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="uct-sl-reset" style="padding:7px 11px;font-size:11.5px;font-weight:700;background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;border-radius:7px;cursor:pointer;">Reset Default</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="uct-sl-cancel" style="padding:7px 12px;font-size:11.5px;font-weight:700;background:#ffffff;color:#475569;border:1px solid #cbd5e1;border-radius:7px;cursor:pointer;">Batal</button>
+            <button type="button" id="uct-sl-save" style="padding:7px 14px;font-size:11.5px;font-weight:700;background:#2563eb;color:#ffffff;border:none;border-radius:7px;cursor:pointer;">Simpan Link</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => modal.remove();
+    modal.querySelector('#uct-sl-close').onclick = close;
+    modal.querySelector('#uct-sl-cancel').onclick = close;
+    modal.onclick = (e) => { if (e.target === modal) close(); };
+
+    modal.querySelector('#uct-sl-reset').onclick = () => {
+      saveSheetLinkKey(key, null);
+      btn.href = origHref;
+      close();
+    };
+    modal.querySelector('#uct-sl-save').onclick = () => {
+      const val = (modal.querySelector('#uct-sl-input').value || '').trim();
+      if (!val) return;
+      saveSheetLinkKey(key, val);
+      btn.href = val;
+      close();
+    };
+  }
+
+  function applyAndEnhanceSheetButtons() {
+    const store = loadSheetLinksStore();
+    document.querySelectorAll('a.btn-sheet-link-sm, a[id$="-sheet-link"]').forEach((btn, idx) => {
+      if (!btn.dataset.uctOrigHref) btn.dataset.uctOrigHref = btn.getAttribute('href') || '';
+      const key = getSheetBtnKey(btn, idx);
+      if (store[key]) btn.href = store[key];
+
+      if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('uct-edit-sheet-btn')) return;
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'uct-edit-sheet-btn';
+      editBtn.title = 'Atur link spreadsheet tombol ini';
+      editBtn.innerHTML = '&#9998;';
+      editBtn.style.cssText = 'padding:2px 5px;font-size:10px;line-height:1;background:#ffffff;color:#475569;border:1px solid #cbd5e1;border-radius:5px;cursor:pointer;margin-left:2px;flex-shrink:0;';
+      editBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openSheetLinkEditorModal(btn, key);
+      });
+      btn.insertAdjacentElement('afterend', editBtn);
+    });
+  }
+
+  async function initCustomSheetLinks() {
+    applyAndEnhanceSheetButtons();
+    if (!sheetLinksSynced) {
+      sheetLinksSynced = true;
+      try {
+        const res = await fetch(API_URL + '?v=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.success && json.persistedDb && json.data && json.data.__sheet_links__) {
+            sheetLinksStore = { ...json.data.__sheet_links__ };
+            try { localStorage.setItem(SHEET_LINKS_LS_KEY, JSON.stringify(sheetLinksStore)); } catch (e) {}
+            applyAndEnhanceSheetButtons();
+          }
+        }
+      } catch (e) {}
+    }
   }
 
   window.UniversalChartTargets = {
