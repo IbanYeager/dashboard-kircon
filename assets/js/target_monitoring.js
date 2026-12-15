@@ -162,6 +162,7 @@
   let txHist = [];
   let summary2026 = null;
   let targetModelData = null;
+  let sheetTargetSalesMap = null;
   let modelSpvView = 'SYNC'; // 'SYNC' (follows top filter), 'ALL', 'FERYANTO', 'ALVIN', 'RIVA'
   let customIssuesStore = loadLocalIssues();
   let isLoaded = false;
@@ -629,19 +630,49 @@
       const monthMult = monthFilter === 'ALL' ? activeMonths : 1;
 
       const map = {};
+      const useSheet26 = (targetYear === '2026' && sheetTargetSalesMap && Object.keys(sheetTargetSalesMap).length > 0);
+
       Object.entries(SALES_DESEMBER_ROSTER).forEach(([salesName, spvCode]) => {
         if (spvFilter !== 'ALL' && spvCode !== spvFilter) return;
-        const monthlyTgt = getSalesMonthlyTarget(salesName);
-        map[salesName] = { name: salesName, spv: spvLabel(spvCode), monthlyTgt, target: monthlyTgt * monthMult, actual: 0 };
+        const shRow = useSheet26 ? sheetTargetSalesMap[salesName] : null;
+        if (shRow) {
+          let tgt = 0;
+          let act = 0;
+          if (monthFilter !== 'ALL') {
+            tgt = shRow.targets[monthFilter] || 0;
+            act = shRow.actuals[monthFilter] || 0;
+          } else {
+            MONTHS.slice(0, activeMonths).forEach(m => {
+              tgt += (shRow.targets[m] || 0);
+              act += (shRow.actuals[m] || 0);
+            });
+          }
+          const activeTgtMonths = MONTHS.slice(0, activeMonths).filter(m => (shRow.targets[m] || 0) > 0).length;
+          const avgMonthlyTgt = activeTgtMonths > 0 ? +(tgt / activeTgtMonths).toFixed(1).replace(/\.0$/, '') : 0;
+          map[salesName] = {
+            name: salesName,
+            spv: spvLabel(spvCode),
+            monthlyTgt: monthFilter !== 'ALL' ? tgt : avgMonthlyTgt,
+            ttlTarget: shRow.ttlTarget,
+            target: tgt,
+            actual: act,
+            fromSheet: true
+          };
+        } else {
+          const monthlyTgt = getSalesMonthlyTarget(salesName);
+          map[salesName] = { name: salesName, spv: spvLabel(spvCode), monthlyTgt, target: monthlyTgt * monthMult, actual: 0 };
+        }
       });
 
-      rows.forEach(r => {
-        const m = normMonth(r.Month || r.month);
-        if (monthFilter !== 'ALL' && m !== monthFilter) return;
-        const salesName = String(r['Sales Person'] || r.sales_person || '').trim().toUpperCase();
-        if (!salesName || !map[salesName]) return;
-        map[salesName].actual += 1;
-      });
+      if (!useSheet26) {
+        rows.forEach(r => {
+          const m = normMonth(r.Month || r.month);
+          if (monthFilter !== 'ALL' && m !== monthFilter) return;
+          const salesName = String(r['Sales Person'] || r.sales_person || '').trim().toUpperCase();
+          if (!salesName || !map[salesName]) return;
+          map[salesName].actual += 1;
+        });
+      }
 
       let list = Object.values(map).sort((a, b) => b.actual - a.actual);
       if (salesSearch) {
@@ -671,7 +702,7 @@
               <td style="text-align:center; color:#64748b;">${idx + 1}</td>
               <td style="font-weight:800; color:#0f172a;">${esc(s.name)}</td>
               <td style="font-size:11.5px; font-weight:600; color:#475569;">${esc(s.spv)}</td>
-              <td class="numeric" style="font-weight:700; color:#475569;">${s.target} Unit <span style="font-size:10px; color:#94a3b8;">(${s.monthlyTgt}/bln)</span></td>
+              <td class="numeric" style="font-weight:700; color:#475569;">${s.target} Unit <span style="font-size:10px; color:#94a3b8;">(${s.fromSheet && monthFilter === 'ALL' ? 'Thn: ' + s.ttlTarget : s.monthlyTgt + '/bln'})</span></td>
               <td class="numeric" style="font-weight:800; color:#1d4ed8;">${s.actual} Unit</td>
               <td class="numeric" style="font-weight:700; color:${gap >= 0 ? '#15803d' : '#dc2626'};">${gap >= 0 ? '+' : ''}${gap}</td>
               <td style="text-align:center;">${statusBadge(s.actual, s.target, false)} <span style="font-size:11px; font-weight:700; color:#475569; margin-left:4px;">${pct}%</span></td>
@@ -994,22 +1025,86 @@
     } catch (e) {}
   }
 
+  async function fetchTargetSalesFromSheet() {
+    try {
+      const url = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/export?format=csv&gid=1262824378';
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      const text = await res.text();
+      if (!text || /^\s*<!doctype|^\s*<html/i.test(text)) return null;
+
+      const parseCsvLine = (line) => {
+        const row = [];
+        let cur = '';
+        let inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const c = line[i];
+          if (c === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQ = !inQ;
+          } else if (c === ',' && !inQ) {
+            row.push(cur.trim());
+            cur = '';
+          } else cur += c;
+        }
+        row.push(cur.trim());
+        return row;
+      };
+
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      const rows = lines.map(parseCsvLine);
+      const startIdx = rows.findIndex(r => String(r[0] || '').toUpperCase().includes('RAHMAWATI'));
+      if (startIdx < 0) return null;
+
+      const out = {};
+      for (let i = startIdx; i < rows.length; i++) {
+        const r = rows[i];
+        const name = String(r[0] || '').trim().toUpperCase();
+        if (!name || name === 'TTL') continue;
+        const targets = {};
+        const actuals = {};
+        let ttlTgt = 0;
+        let ttlAct = 0;
+        MONTHS.forEach((m, mi) => {
+          const t = parseInt(r[1 + mi * 2], 10) || 0;
+          const a = parseInt(r[2 + mi * 2], 10) || 0;
+          targets[m] = t;
+          actuals[m] = a;
+          ttlTgt += t;
+          ttlAct += a;
+        });
+        out[name] = {
+          name,
+          targets,
+          actuals,
+          ttlTarget: parseInt(r[25], 10) || ttlTgt,
+          ttlActual: parseInt(r[26], 10) || ttlAct
+        };
+      }
+      return out;
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function loadTargetData() {
     if (isLoaded) {
       render();
       return;
     }
     try {
-      const [r26, rHist, rSum26, rModel] = await Promise.all([
+      const [r26, rHist, rSum26, rModel, rSheetSales] = await Promise.all([
         fetch('data/sales_transactions.json').then(r => r.ok ? r.json() : []),
         fetch('data/sales_historical_2024_2025.json').then(r => r.ok ? r.json() : []),
         fetch('data/summary_2026.json').then(r => r.ok ? r.json() : null),
-        fetch('data/target_per_model.json').then(r => r.ok ? r.json() : null)
+        fetch('data/target_per_model.json').then(r => r.ok ? r.json() : null),
+        fetchTargetSalesFromSheet()
       ]);
       tx2026 = Array.isArray(r26) ? r26 : [];
       txHist = Array.isArray(rHist) ? rHist : [];
       summary2026 = rSum26;
       targetModelData = rModel;
+      sheetTargetSalesMap = rSheetSales;
       isLoaded = true;
       render();
       syncIssuesFromServer();
