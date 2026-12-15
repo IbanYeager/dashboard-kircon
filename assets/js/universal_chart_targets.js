@@ -908,7 +908,7 @@
         const existingTargetDs = datasets.find(d => isTargetDataset(d));
         const hasNativeTarget = !!existingTargetDs;
 
-        if (isExcludedFromTarget(canvasId, chartType, hasNativeTarget)) {
+        if (canvasId.startsWith('chart-expense-') || isExcludedFromTarget(canvasId, chartType, hasNativeTarget)) {
           return Reflect.construct(target, [ctx, config], newTarget);
         }
 
@@ -1099,7 +1099,7 @@
 
     const candidates = new Set();
     document.querySelectorAll('canvas').forEach(canvas => {
-      if (canvas.closest('#exec-sumber-prospek-grid')) return;
+      if (canvas.closest('#exec-sumber-prospek-grid, #pane-expense-dealer')) return;
       const panel = canvas.closest('.executive-panel, .chart-card, .chart-panel, .kpi-chart-card');
       if (panel) candidates.add(panel);
     });
