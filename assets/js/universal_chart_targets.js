@@ -485,8 +485,18 @@
 
     const chartType = chart.config.type;
     const isPieLike = chartType === 'doughnut' || chartType === 'pie' || chartType === 'polarArea';
-    const primary = pickPrimaryActualDataset(chart.data.datasets);
-    const actualNums = primary ? extractNumericArray(primary.data) : [];
+    const SUM_ALL_DS_IDS = new Set(['chart-pma-monthly', 'chart-exec-sumber-prospek', 'chart-insurance-monthly']);
+    let actualNums = [];
+    if (SUM_ALL_DS_IDS.has(meta.canvasId)) {
+      const nonTgt = (chart.data.datasets || []).filter(d => !isTargetDataset(d) && d.type !== 'line');
+      const len = Math.max(...nonTgt.map(d => (d.data || []).length), 0);
+      for (let i = 0; i < len; i++) {
+        actualNums.push(nonTgt.reduce((s, d) => s + (Number((d.data || [])[i]) || 0), 0));
+      }
+    } else {
+      const primary = pickPrimaryActualDataset(chart.data.datasets);
+      actualNums = primary ? extractNumericArray(primary.data) : [];
+    }
     const targetNums = meta.targets || [];
     const unit = meta.unit || '';
 
