@@ -88,6 +88,9 @@ module.exports = async (req, res) => {
   if (reqUrl.includes('__summary_foa_2025=1')) {
     return require('../lib/summary_foa_2025_handler')(req, res);
   }
+  if (reqUrl.includes('__customer_profiling=1')) {
+    return require('../lib/customer_profiling_handler')(req, res);
+  }
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
 

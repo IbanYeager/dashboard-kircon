@@ -565,6 +565,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-cr-google-review">
             <i class="fa-solid fa-star" style="color: #f59e0b; margin-right: 5px;"></i>Google Review
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-cr-customer-profiling">
+            <i class="fa-solid fa-id-card-clip" style="color: #7c3aed; margin-right: 5px;"></i>Customer Profiling
+          </button>
         </nav>
       </div>
 
@@ -1827,6 +1830,153 @@
       </div>
     </div>
 
+    <!-- TAB: CUSTOMER PROFILING -->
+    <div id="pane-cr-customer-profiling" class="tab-pane-container">
+      <div class="executive-panel" style="margin-bottom: 18px; padding: 18px 22px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: #faf5ff; border: 1px solid #e9d5ff; color: #7c3aed; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;">
+              <i class="fa-solid fa-id-card-clip"></i>
+            </div>
+            <div>
+              <h2 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0;">CUSTOMER PROFILING TUNAS TOYOTA KIARACONDONG</h2>
+              <p style="margin: 2px 0 0 0; font-size: 12px; color: #64748b;">Profil demografi konsumen, generasi, pekerjaan, penghasilan, motif beli, model diminati &amp; status SPK (Live Google Sheets)</p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="chart-badge-total" id="cp-count-badge">0 Konsumen</span>
+            <a href="https://docs.google.com/spreadsheets/d/1OZfxVhWvgGo2HVI8RQ8PwTiNXKcAnHp3SKCoSdCdeCQ/edit?usp=sharing"
+              target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm"
+              style="padding: 6px 12px; font-size: 11.5px; font-weight: 700; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; border-radius: 7px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+              <i class="fa-solid fa-table"></i> Buka Sheet Profiling
+            </a>
+            <button type="button" id="btn-cp-sync"
+              style="padding: 6px 12px; font-size: 11.5px; font-weight: 700; background: #0f172a; color: #ffffff; border: none; border-radius: 7px; cursor: pointer;">
+              <i class="fa-solid fa-rotate"></i> Sinkronkan Data
+            </button>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+          <input type="text" id="cp-search-input" placeholder="Cari konsumen, sales, kecamatan, pekerjaan, model..."
+            style="flex: 1; min-width: 220px; padding: 7px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 7px;" />
+          <select id="cp-filter-spk" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-weight: 600;">
+            <option value="ALL">Semua Status SPK</option>
+            <option value="SUDAH">Sudah SPK</option>
+            <option value="BELUM">Belum SPK</option>
+          </select>
+          <select id="cp-filter-gender" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-weight: 600;">
+            <option value="ALL">Semua Gender</option>
+            <option value="L">Laki-laki</option>
+            <option value="P">Perempuan</option>
+          </select>
+          <select id="cp-filter-payment" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-weight: 600;">
+            <option value="ALL">Semua Pembayaran</option>
+            <option value="KREDIT">Kredit</option>
+            <option value="TUNAI">Tunai</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 14px 16px;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Profil Konsumen</div>
+          <div id="cp-kpi-total" style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 4px 0;">-</div>
+          <div id="cp-kpi-total-sub" style="font-size: 11.5px; color: #475569;">-</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Generasi Dominan</div>
+          <div id="cp-kpi-gen" style="font-size: 19px; font-weight: 800; color: #2563eb; margin: 4px 0;">-</div>
+          <div id="cp-kpi-gen-sub" style="font-size: 11.5px; color: #475569;">-</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Motif Beli Utama</div>
+          <div id="cp-kpi-motive" style="font-size: 19px; font-weight: 800; color: #7c3aed; margin: 4px 0;">-</div>
+          <div id="cp-kpi-motive-sub" style="font-size: 11.5px; color: #475569;">-</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Model Paling Diminati</div>
+          <div id="cp-kpi-model" style="font-size: 19px; font-weight: 800; color: #059669; margin: 4px 0;">-</div>
+          <div id="cp-kpi-model-sub" style="font-size: 11.5px; color: #475569;">-</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="chart-panels-duo" style="margin-bottom: 18px;">
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
+          <div class="panel-title-block">
+            <h3>DISTRIBUSI GENERASI PENGGUNA</h3>
+            <p>Sebaran segmen usia/generasi konsumen (Milenial, Gen X, Gen Z)</p>
+          </div>
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 280px;">
+            <canvas id="chart-cp-generation"></canvas>
+          </div>
+        </div>
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
+          <div class="panel-title-block">
+            <h3>MOTIF PEMBELIAN UTAMA</h3>
+            <p>Alasan utama pembelian kendaraan oleh konsumen</p>
+          </div>
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 280px;">
+            <canvas id="chart-cp-motive"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="chart-panels-duo" style="margin-bottom: 18px;">
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
+          <div class="panel-title-block">
+            <h3>TOP 10 MODEL TOYOTA PALING DIMINATI</h3>
+            <p>Model kendaraan Toyota pilihan konsumen dalam profiling</p>
+          </div>
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 310px;">
+            <canvas id="chart-cp-model"></canvas>
+          </div>
+        </div>
+        <div class="executive-panel" style="display: flex; flex-direction: column;">
+          <div class="panel-title-block">
+            <h3>STATUS SPK &amp; METODE PEMBAYARAN</h3>
+            <p>Perbandingan konsumen Sudah SPK vs Belum SPK serta Kredit vs Tunai</p>
+          </div>
+          <div class="chart-canvas-shell" style="flex: 1; min-height: 310px;">
+            <canvas id="chart-cp-payment-spk"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="table-viewport-card">
+        <div class="table-header-stripe flex-between">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <h3 style="font-size: 14px; font-weight: 700; color: #1e293b; margin: 0;">Database Customer Profiling</h3>
+            <span style="font-size: 11px; color: #64748b;">Data lengkap responden dari Google Form / Spreadsheet Customer Profiling</span>
+          </div>
+        </div>
+        <div class="table-scroller" style="max-height: 520px; overflow: auto;">
+          <table class="corporate-data-table" style="font-size: 11.5px;">
+            <thead>
+              <tr>
+                <th style="width: 36px; text-align: center;">No</th>
+                <th>Konsumen</th>
+                <th>Usia / Gender</th>
+                <th>Pekerjaan</th>
+                <th>Penghasilan / Pengeluaran</th>
+                <th>Kecamatan / Jarak</th>
+                <th>Model Diminati</th>
+                <th>Motif Beli</th>
+                <th>Bayar</th>
+                <th>Status SPK</th>
+                <th>Mobil Saat Ini</th>
+                <th>Sales</th>
+              </tr>
+            </thead>
+            <tbody id="cp-table-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <div id="cr-nps-improvement-section" style="margin-top: 22px;"></div>
   </main>
 
@@ -1861,6 +2011,9 @@
         pane.classList.toggle('active', pane.id === targetId);
       });
       window.scrollTo({ top: 380, behavior: 'smooth' });
+      if (targetId === 'pane-cr-customer-profiling' && typeof window.initCrCustomerProfiling === 'function') {
+        window.initCrCustomerProfiling();
+      }
     }
 
     // Tab Slider Dragging and Scrolling Logic (Identical to Sales)
@@ -3003,6 +3156,7 @@
   <script src="../assets/js/cr_google_review.js?v=20261212_gr_v1"></script>
   <script src="../assets/js/cr_real_promotor_issues.js?v=20261210_v2"></script>
   <script src="../assets/js/cr_improvement.js?v=20261212_imp_v1"></script>
+  <script src="../assets/js/cr_customer_profiling.js?v=20261215_cp_v1"></script>
   <script src="../assets/js/pin_lock.js?v=20261214_global"></script>
 </body>
 </html>
