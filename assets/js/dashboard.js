@@ -3877,22 +3877,15 @@
         maxBarThickness: 18
       }));
 
-      // Target rata-rata per tim SPV per bulan (tampilkan sebagai batang jika 1 bulan terpilih agar terlihat jelas)
-      const isSingleM1 = activeMonthIdxs.length === 1;
-      barDatasets.push(isSingleM1 ? {
-        label: 'Target Tim / Bulan',
-        data: activeMonthIdxs.map(mi => Math.round((MONTHLY_RETAIL_TARGET[mi] || 70) / 3)),
-        backgroundColor: '#f59e0b',
-        borderRadius: 4,
-        maxBarThickness: 24
-      } : {
+      // Target rata-rata per tim SPV per bulan
+      barDatasets.push({
         type: 'line',
         label: 'Target Tim / Bulan',
         data: activeMonthIdxs.map(mi => Math.round((MONTHLY_RETAIL_TARGET[mi] || 70) / 3)),
         borderColor: '#dc2626',
         borderWidth: 2,
         borderDash: [5, 4],
-        pointRadius: 2.5,
+        pointRadius: 3,
         fill: false
       });
 
@@ -3920,22 +3913,15 @@
       spvData = [totActual, totTarget];
       spvColors = [spvColor, '#dc2626'];
 
-      const isSingleM2 = activeMonthIdxs.length === 1;
       barDatasets = [
         {
           label: `Tim ${spvDisplayName}`,
           data: activeMonthIdxs.map(mi => teamMonthly[mi]),
           backgroundColor: spvColor,
           borderRadius: 4,
-          maxBarThickness: 28
+          maxBarThickness: 26
         },
-        isSingleM2 ? {
-          label: 'Target Tim / Bulan',
-          data: targetPerMonthArr,
-          backgroundColor: '#f59e0b',
-          borderRadius: 4,
-          maxBarThickness: 28
-        } : {
+        {
           type: 'line',
           label: 'Target Tim / Bulan',
           data: targetPerMonthArr,
@@ -4244,11 +4230,15 @@
           maxBarThickness: 28
         },
         {
+          type: 'line',
           label: 'Target',
           data: tgtArr,
-          backgroundColor: '#f59e0b',
-          borderRadius: 4,
-          maxBarThickness: 28
+          borderColor: '#dc2626',
+          borderWidth: 2.2,
+          borderDash: [5, 4],
+          pointRadius: 3.5,
+          pointBackgroundColor: '#dc2626',
+          fill: false
         }
       ];
       totAct = actArr.reduce((a, b) => a + b, 0);

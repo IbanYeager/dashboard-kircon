@@ -967,6 +967,60 @@
 
     WrappedChart.__uctWrapped = true;
     window.Chart = WrappedChart;
+
+    // Draw horizontal dashed red target line across full chart when only 1 month/point is selected
+    if (typeof OrigChart.register === 'function' && !OrigChart._uctSingleLineRegistered) {
+      OrigChart._uctSingleLineRegistered = true;
+      OrigChart.register({
+        id: 'uctSinglePointTargetLine',
+        afterDatasetsDraw(chart) {
+          const labels = chart.data && chart.data.labels;
+          if (!Array.isArray(labels) || labels.length !== 1) return;
+          if (chart.config && (chart.config.type === 'doughnut' || chart.config.type === 'pie' || chart.config.type === 'polarArea' || chart.config.type === 'radar')) return;
+          const isHorizontal = chart.config && chart.config.options && chart.config.options.indexAxis === 'y';
+          if (isHorizontal) return;
+
+          const datasets = (chart.data && chart.data.datasets) || [];
+          const tgtDs = datasets.find(d => isTargetDataset(d) && d.type === 'line');
+          if (!tgtDs || !Array.isArray(tgtDs.data) || tgtDs.data.length === 0) return;
+          const val = Number(tgtDs.data[0]);
+          if (!Number.isFinite(val)) return;
+
+          const yScale = chart.scales && chart.scales.y;
+          const area = chart.chartArea;
+          if (!yScale || !area) return;
+
+          const yPix = yScale.getPixelForValue(val);
+          if (yPix < area.top - 4 || yPix > area.bottom + 4) return;
+
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(area.left, yPix);
+          ctx.lineTo(area.right, yPix);
+          ctx.stroke();
+
+          const text = `Target: ${val.toLocaleString('id-ID')}`;
+          ctx.font = '700 10px Inter, sans-serif';
+          const tw = ctx.measureText(text).width + 10;
+          const boxX = Math.max(area.left + 4, area.right - tw - 6);
+          const boxY = Math.max(area.top + 2, yPix - 18);
+          ctx.fillStyle = 'rgba(254, 242, 242, 0.95)';
+          ctx.strokeStyle = '#fecaca';
+          ctx.setLineDash([]);
+          ctx.lineWidth = 1;
+          ctx.fillRect(boxX, boxY, tw, 15);
+          ctx.strokeRect(boxX, boxY, tw, 15);
+          ctx.fillStyle = '#dc2626';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, boxX + 5, boxY + 7.5);
+          ctx.restore();
+        }
+      });
+    }
   }
 
   hookChartJs();
