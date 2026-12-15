@@ -231,6 +231,18 @@
            c === 'KOTA CIMAHI' || c === 'CIMAHI';
   }
 
+  function getFoaTargetRatio(yr) {
+    if (String(yr) === '2024') return 350 / 500;
+    if (String(yr) === '2025') return 426 / 610;
+    return 556 / 779;
+  }
+
+  function getPmaTargetRatio(yr) {
+    if (String(yr) === '2024') return 440 / 500;
+    if (String(yr) === '2025') return 541 / 610;
+    return 681 / 779;
+  }
+
   function get2026MonthlyTarget(m) {
     const idx = MONTHS.indexOf(m);
     return idx >= 0 ? MONTHLY_TARGETS_2026_DEFAULT[idx] : 69;
@@ -585,6 +597,10 @@
       tbodySpv.innerHTML = spvRows.map((r, i) => {
         const gap = r.actual - r.target;
         const pct = r.target > 0 ? ((r.actual / r.target) * 100).toFixed(1) : '0.0';
+        const foaTgt = Math.round(r.target * getFoaTargetRatio(r.year));
+        const pmaTgt = Math.round(r.target * getPmaTargetRatio(r.year));
+        const foaOk = (r.foa || 0) >= foaTgt;
+        const pmaOk = (r.pma || 0) >= pmaTgt;
         const rowBg = r.isSummary ? 'background:#eff6ff; font-weight:800;' : (i % 2 === 1 ? 'background:#f8fafc;' : '');
         return `
           <tr style="${rowBg}">
@@ -593,8 +609,8 @@
             <td style="font-weight:800; color:#0f172a;">${r.spv}</td>
             <td class="numeric" style="font-weight:700; color:#475569;">${r.target.toLocaleString('id-ID')} Unit</td>
             <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.isPending ? '-' : r.actual.toLocaleString('id-ID') + ' Unit'}</td>
-            <td class="numeric" style="font-weight:700; color:#0891b2;">${r.isPending ? '-' : (r.foa || 0).toLocaleString('id-ID') + ' Unit'}</td>
-            <td class="numeric" style="font-weight:700; color:#0284c7;">${r.isPending ? '-' : (r.pma || 0).toLocaleString('id-ID') + ' Unit'}</td>
+            <td class="numeric" style="font-weight:700; color:${r.isPending ? '#94a3b8' : (foaOk ? '#15803d' : '#0891b2')};">${r.isPending ? '-' : (r.foa || 0).toLocaleString('id-ID') + ' / ' + foaTgt.toLocaleString('id-ID')}</td>
+            <td class="numeric" style="font-weight:700; color:${r.isPending ? '#94a3b8' : (pmaOk ? '#15803d' : '#0284c7')};">${r.isPending ? '-' : (r.pma || 0).toLocaleString('id-ID') + ' / ' + pmaTgt.toLocaleString('id-ID')}</td>
             <td class="numeric" style="font-weight:700; color:${r.isPending ? '#94a3b8' : (gap >= 0 ? '#15803d' : '#dc2626')};">${r.isPending ? '-' : (gap >= 0 ? '+' : '') + gap}</td>
             <td class="numeric" style="font-weight:800;">${r.isPending ? '-' : pct + '%'}</td>
             <td style="text-align:center;">${statusBadge(r.actual, r.target, r.isPending)}</td>
@@ -721,6 +737,13 @@
     const spvNode = (effSpv !== 'ALL' && effSpv !== 'ADRIAN') ? targetModelData.spvs?.[effSpv] : null;
     const sourceModels = spvNode?.models || targetModelData.models || {};
 
+    const masterTargetsMap = (() => {
+      if (effSpv === 'FERYANTO' && window.RYAN_TOP_MODEL_TARGETS) return window.RYAN_TOP_MODEL_TARGETS;
+      if (effSpv === 'ALVIN' && window.ALVIN_TOP_MODEL_TARGETS) return window.ALVIN_TOP_MODEL_TARGETS;
+      if (effSpv === 'RIVA' && window.RIVA_TOP_MODEL_TARGETS) return window.RIVA_TOP_MODEL_TARGETS;
+      return window.MASTER_TOP_MODEL_TARGETS || {};
+    })();
+
     const actualByModel = {};
     const foaByModel = {};
     const pmaByModel = {};
@@ -734,7 +757,7 @@
         else if (spvCode === 'RIVA') spvCode = '';
       }
       if (effSpv !== 'ALL' && spvCode !== effSpv) return;
-      const key = mapTxModelToTargetKey(r);
+      const key = String(r.Model2 || r.model || r.Model1 || 'LAINNYA').trim().toUpperCase();
       actualByModel[key] = (actualByModel[key] || 0) + 1;
       const c = r.city || r.City;
       const oc = r['Owner City'] || r.owner_city;
@@ -743,25 +766,34 @@
     });
 
     const allModelKeys = new Set([
-      ...Object.keys(sourceModels).filter(k => !k.endsWith('_COMBINED')),
+      ...Object.keys(masterTargetsMap),
       ...Object.keys(actualByModel)
     ]);
 
     const yearScale = targetYear === '2024' ? (500 / 863) : (targetYear === '2025' ? (610 / 863) : 1);
+    const foaRatio = getFoaTargetRatio(targetYear);
+    const pmaRatio = getPmaTargetRatio(targetYear);
     let modelRows = [...allModelKeys].map(k => {
-      const mObj = sourceModels[k];
+      let baseTgt = Number(masterTargetsMap[k] || 0);
+      if (!baseTgt && k === 'INNOVA' && masterTargetsMap['INNOVA REBORN']) baseTgt = Number(masterTargetsMap['INNOVA REBORN']);
       let tgt = 0;
-      if (mObj) {
+      if (baseTgt > 0) {
         if (monthFilter !== 'ALL') {
-          tgt = Number(mObj.monthly?.[monthKeyMap[monthFilter]] || 0);
-        } else if (targetYear === '2026') {
-          tgt = hasDec ? Number(mObj.fullYear || 0) : Number(mObj.ytd11 || 0);
+          tgt = Math.max(1, Math.round(baseTgt / 12));
         } else {
-          tgt = Math.round(Number(mObj.fullYear || 0) * yearScale);
+          tgt = Math.round(baseTgt * yearScale);
         }
       }
       const act = actualByModel[k] || 0;
-      return { model: k, target: tgt, actual: act, foa: foaByModel[k] || 0, pma: pmaByModel[k] || 0 };
+      return {
+        model: k,
+        target: tgt,
+        actual: act,
+        foa: foaByModel[k] || 0,
+        foaTarget: Math.round(tgt * foaRatio),
+        pma: pmaByModel[k] || 0,
+        pmaTarget: Math.round(tgt * pmaRatio)
+      };
     }).filter(x => x.target > 0 || x.actual > 0);
 
     if (modelSearch) {
@@ -785,21 +817,25 @@
     const totTgt = modelRows.reduce((a, r) => a + r.target, 0);
     const totAct = modelRows.reduce((a, r) => a + r.actual, 0);
     const totFoa = modelRows.reduce((a, r) => a + (r.foa || 0), 0);
+    const totFoaTgt = modelRows.reduce((a, r) => a + (r.foaTarget || 0), 0);
     const totPma = modelRows.reduce((a, r) => a + (r.pma || 0), 0);
+    const totPmaTgt = modelRows.reduce((a, r) => a + (r.pmaTarget || 0), 0);
     const totGap = totAct - totTgt;
     const totPct = totTgt > 0 ? ((totAct / totTgt) * 100).toFixed(1) : (totAct > 0 ? '100.0' : '0.0');
 
     tbody.innerHTML = modelRows.map((r, i) => {
       const gap = r.actual - r.target;
       const pct = r.target > 0 ? ((r.actual / r.target) * 100).toFixed(1) : (r.actual > 0 ? '100.0' : '0.0');
+      const foaOk = (r.foa || 0) >= (r.foaTarget || 0);
+      const pmaOk = (r.pma || 0) >= (r.pmaTarget || 0);
       return `
         <tr style="${i % 2 === 1 ? 'background:#f8fafc;' : ''}">
           <td style="text-align:center; color:#64748b;">${i + 1}</td>
           <td style="font-weight:800; color:#0f172a;">${esc(r.model)}</td>
           <td class="numeric" style="font-weight:700; color:#475569;">${r.target} Unit</td>
           <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.actual} Unit</td>
-          <td class="numeric" style="font-weight:700; color:#0891b2;">${r.foa || 0} Unit</td>
-          <td class="numeric" style="font-weight:700; color:#0284c7;">${r.pma || 0} Unit</td>
+          <td class="numeric" style="font-weight:700; color:${foaOk ? '#15803d' : '#0891b2'};">${r.foa || 0} / ${r.foaTarget || 0}</td>
+          <td class="numeric" style="font-weight:700; color:${pmaOk ? '#15803d' : '#0284c7'};">${r.pma || 0} / ${r.pmaTarget || 0}</td>
           <td class="numeric" style="font-weight:700; color:${gap >= 0 ? '#15803d' : '#dc2626'};">${gap >= 0 ? '+' : ''}${gap}</td>
           <td class="numeric" style="font-weight:800;">${pct}%</td>
           <td style="text-align:center;">${statusBadge(r.actual, r.target, false)}</td>
@@ -811,8 +847,8 @@
         <td style="color:#0f172a;">Total Keseluruhan</td>
         <td class="numeric">${totTgt.toLocaleString('id-ID')} Unit</td>
         <td class="numeric" style="color:#1d4ed8;">${totAct.toLocaleString('id-ID')} Unit</td>
-        <td class="numeric" style="color:#0891b2;">${totFoa.toLocaleString('id-ID')} Unit</td>
-        <td class="numeric" style="color:#0284c7;">${totPma.toLocaleString('id-ID')} Unit</td>
+        <td class="numeric" style="color:#0891b2;">${totFoa.toLocaleString('id-ID')} / ${totFoaTgt.toLocaleString('id-ID')}</td>
+        <td class="numeric" style="color:#0284c7;">${totPma.toLocaleString('id-ID')} / ${totPmaTgt.toLocaleString('id-ID')}</td>
         <td class="numeric" style="color:${totGap >= 0 ? '#15803d' : '#dc2626'};">${totGap >= 0 ? '+' : ''}${totGap.toLocaleString('id-ID')}</td>
         <td class="numeric">${totPct}%</td>
         <td style="text-align:center;">${statusBadge(totAct, totTgt, false)}</td>
