@@ -5878,8 +5878,58 @@
     const data = await loadTcoData();
     if (!data) return;
 
-    const s = data.summary || {};
-    const monthlyData = data.monthly_calculation || [];
+    const s = { ...(data.summary || {}) };
+    const rawMonthlyData = data.monthly_calculation || [];
+
+    // Recompute Total RS AFI, Unit Non TCO (Hiace & Hilux Rangga), Unit TCO, and Target Bulanan (Unit TCO * 250.000) from Total DO 2026
+    const tcoSales2026 = (typeof allTransactions !== 'undefined' && Array.isArray(allTransactions))
+      ? allTransactions.filter(t => String(t.year) === '2026')
+      : [];
+    const TCO_MONTH_MAP = {
+      JAN: 'Jan', FEB: 'Feb', MAR: 'Mar', APR: 'Apr', MEI: 'May', MAY: 'May',
+      JUN: 'Jun', JUNI: 'Jun', JUL: 'Jul', JULI: 'Jul', AGU: 'Aug', AGUSTUS: 'Aug', AUG: 'Aug',
+      SEP: 'Sep', OKT: 'Oct', OCT: 'Oct', NOV: 'Nov', NOVEMBER: 'Nov', DES: 'Dec', DESEMBER: 'Dec', DEC: 'Dec'
+    };
+    const monthlyData = rawMonthlyData.map(m => {
+      const kUp = String(m.key || m.month_label || m.month || '').trim().toUpperCase().split(/\s+/)[0];
+      const mShort = TCO_MONTH_MAP[kUp] || TCO_MONTH_MAP[kUp.slice(0, 3)] || '';
+      const mTxs = mShort ? tcoSales2026.filter(t => String(t.month || '').trim().slice(0, 3) === mShort) : [];
+      const afiUnits = mTxs.reduce((sum, t) => sum + (t.qty !== undefined ? Number(t.qty) : 1), 0);
+      const nonTcoUnits = mTxs.filter(t => {
+        const mv = `${t.model || ''} ${t.variant || ''}`.toUpperCase();
+        return mv.includes('HIACE') || mv.includes('RANGGA');
+      }).reduce((sum, t) => sum + (t.qty !== undefined ? Number(t.qty) : 1), 0);
+      const tcoUnits = Math.max(0, afiUnits - nonTcoUnits);
+      const targetNominal = tcoUnits * 250000;
+      const actRev = Number(m.actual_revenue || 0);
+      const achPct = targetNominal > 0 ? ((actRev / targetNominal) * 100).toFixed(1) : (actRev > 0 ? '100.0' : '0.0');
+      const ratioPct = tcoUnits > 0 && m.afi_units_with_tco ? +((Number(m.afi_units_with_tco) / tcoUnits) * 100).toFixed(1) : 0;
+      return {
+        ...m,
+        afi_units: afiUnits,
+        non_tco_units: nonTcoUnits,
+        tco_units: tcoUnits,
+        target_nominal: targetNominal,
+        achievement_percent: achPct,
+        unit_ratio_percent: ratioPct,
+        is_meet_target: actRev >= targetNominal,
+        revenue_per_rs: tcoUnits > 0 ? Math.round(actRev / tcoUnits) : actRev
+      };
+    });
+
+    const sumAfi = monthlyData.reduce((acc, m) => acc + (m.afi_units || 0), 0);
+    const sumNonTco = monthlyData.reduce((acc, m) => acc + (m.non_tco_units || 0), 0);
+    const sumTcoUnits = monthlyData.reduce((acc, m) => acc + (m.tco_units || 0), 0);
+    const sumTargetNom = monthlyData.reduce((acc, m) => acc + (m.target_nominal || 0), 0);
+    const sumWithTco = monthlyData.reduce((acc, m) => acc + (Number(m.afi_units_with_tco) || 0), 0);
+    const sumActRev = Number(s.total_actual_revenue || monthlyData.reduce((acc, m) => acc + (m.actual_revenue || 0), 0));
+    s.total_all_rs_units = sumAfi;
+    s.total_non_tco_units = sumNonTco;
+    s.total_tco_units = sumTcoUnits;
+    s.total_target_nominal = sumTargetNom;
+    s.total_surplus_deficit = sumActRev - sumTargetNom;
+    s.achievement_percent = sumTargetNom > 0 ? ((sumActRev / sumTargetNom) * 100).toFixed(1) : '0.0';
+    s.penetration_percent = sumTcoUnits > 0 ? ((sumWithTco / sumTcoUnits) * 100).toFixed(1) : '0.0';
 
     // 1. Setup Live Sync Button and info
     const btnSync = document.getElementById('btn-sync-tco-live');
@@ -6049,7 +6099,7 @@
           datasets: [
             {
               type: 'line',
-              label: 'Target Bulanan (RS × 200k)',
+              label: 'Target Bulanan (Unit TCO × 250rb)',
               data: targetJuta,
               borderColor: '#dc2626',
               backgroundColor: '#dc2626',
@@ -6162,16 +6212,16 @@
     if (tfoot) {
       tfoot.innerHTML = `
         <tr>
-          <td colspan="2" style="text-align: right; padding-right: 14px; font-weight: 800;">TOTAL (Feb - Nov 2026):</td>
-          <td class="numeric">${s.total_all_rs_units || 783} Unit</td>
-          <td class="numeric" style="color: #dc2626;">${s.total_non_tco_units || 12} Unit</td>
-          <td class="numeric" style="font-weight: 800; color: #1d4ed8;">${s.total_tco_units || 771} Unit</td>
-          <td class="numeric">${s.afi_units_with_tco || 204} Unit</td>
-          <td class="numeric">${s.total_transactions || 365} Transaksi</td>
-          <td style="text-align: center; font-weight: 800; color: #059669;">${s.penetration_percent || '26.5'}%</td>
-          <td class="numeric">${formatRp(s.total_target_nominal || 142000000)}</td>
-          <td class="numeric" style="font-weight: 800; color: #059669;">${formatRp(s.total_actual_revenue || 417605500)}</td>
-          <td class="numeric" style="font-weight: 800; color: #1e293b;">${formatRp(Math.round((s.total_actual_revenue || 417605500) / (s.total_all_rs_units || 783)))}</td>
+          <td colspan="2" style="text-align: right; padding-right: 14px; font-weight: 800;">TOTAL (Feb - Des 2026):</td>
+          <td class="numeric">${s.total_all_rs_units || 0} Unit</td>
+          <td class="numeric" style="color: #dc2626;">${s.total_non_tco_units || 0} Unit</td>
+          <td class="numeric" style="font-weight: 800; color: #1d4ed8;">${s.total_tco_units || 0} Unit</td>
+          <td class="numeric">${s.afi_units_with_tco || 0} Unit</td>
+          <td class="numeric">${s.total_transactions || 0} Transaksi</td>
+          <td style="text-align: center; font-weight: 800; color: #059669;">${s.penetration_percent || '0.0'}%</td>
+          <td class="numeric">${formatRp(s.total_target_nominal || 0)}</td>
+          <td class="numeric" style="font-weight: 800; color: #059669;">${formatRp(s.total_actual_revenue || 0)}</td>
+          <td class="numeric" style="font-weight: 800; color: #1e293b;">${formatRp(s.total_tco_units > 0 ? Math.round((s.total_actual_revenue || 0) / s.total_tco_units) : 0)}</td>
         </tr>
       `;
     }
