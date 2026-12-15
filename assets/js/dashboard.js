@@ -4021,23 +4021,24 @@
         : (spvSel && spvSel.value !== 'all' ? spvSel.value.toUpperCase() : 'ALL');
       if (isSpvFiltered && spvSel) spvSel.value = effSpv;
 
-      const scopedTxs = txs.filter(t => {
-        const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
-        if (!sp || sp.includes('OTHER')) return false;
-        if (effSpv === 'ALL') return true;
-        const s = getEffectiveSpv(t);
-        if (effSpv === 'FERYANTO') return s.includes('FERYANTO') || s.includes('RYAN');
-        if (effSpv === 'ALVIN') return s.includes('ALVIN');
-        if (effSpv === 'RIVA') return s.includes('RIVA') || s.includes('CAISARIVA');
-        return true;
+      const salesTotalsMap = {};
+      Object.entries(DECEMBER_SALES_SPV_MAP).forEach(([salesName, spvCode]) => {
+        if (effSpv !== 'ALL' && !spvCode.toUpperCase().includes(effSpv)) return;
+        salesTotalsMap[salesName] = 0;
       });
 
-      const salesTotalsMap = {};
+      const scopedTxs = txs.filter(t => {
+        const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
+        if (!sp || !DECEMBER_SALES_SPV_MAP[sp]) return false;
+        if (effSpv === 'ALL') return true;
+        return DECEMBER_SALES_SPV_MAP[sp].toUpperCase().includes(effSpv);
+      });
+
       scopedTxs.forEach(t => {
-        const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').trim();
-        if (!sp) return;
+        const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
+        if (!sp || salesTotalsMap[sp] === undefined) return;
         const qty = (t.qty !== undefined ? t.qty : 1);
-        salesTotalsMap[sp] = (salesTotalsMap[sp] || 0) + qty;
+        salesTotalsMap[sp] += qty;
       });
 
       const sortedSalesNames = Object.keys(salesTotalsMap).sort((a, b) => salesTotalsMap[b] - salesTotalsMap[a]);
