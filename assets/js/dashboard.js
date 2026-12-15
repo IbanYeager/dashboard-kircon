@@ -5794,6 +5794,11 @@
     const sheetSalesData = (STATE.year === '2026' && window.SHEET_TARGET_SALES_DATA && Array.isArray(window.SHEET_TARGET_SALES_DATA.list) && window.SHEET_TARGET_SALES_DATA.list.length > 0)
       ? window.SHEET_TARGET_SALES_DATA
       : null;
+    if (!sheetSalesData && STATE.year === '2026' && typeof window.loadTargetSalesSheetData === 'function') {
+      window.loadTargetSalesSheetData(false).then(data => {
+        if (data && data.list && data.list.length > 0) renderSalesmenLeaderboard();
+      });
+    }
     const activeRosterMap = sheetSalesData
       ? Object.fromEntries(sheetSalesData.list.map(s => [s.name, s.spv]))
       : DECEMBER_SALES_SPV_MAP;
@@ -5885,6 +5890,9 @@
       });
     }
 
+    const rosterTotalUnits = Object.values(spMap).reduce((s, sp) => s + (sp.units || 0), 0);
+    const effectiveTotalUnits = sheetSalesData ? rosterTotalUnits : sourceTxs.length;
+
     const list = Object.values(spMap).map(sp => {
       if (STATE.spv === 'all' && activeRosterMap[sp.name]) {
         sp.spv = activeRosterMap[sp.name];
@@ -5908,7 +5916,7 @@
 
       const initials = sp.name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'SP';
       const creditPct = sp.units > 0 ? ((sp.credit / sp.units) * 100).toFixed(1) : '0.0';
-      const sharePct = sourceTxs.length > 0 ? ((sp.units / sourceTxs.length) * 100).toFixed(1) : '0.0';
+      const sharePct = effectiveTotalUnits > 0 ? ((sp.units / effectiveTotalUnits) * 100).toFixed(1) : '0.0';
 
       return {
         ...sp,
@@ -5934,13 +5942,13 @@
     const statLocalUnits = document.getElementById('stat-total-local-units');
 
     const totalSalesmen = list.length;
-    const avgUnitsPerSalesman = totalSalesmen > 0 ? (sourceTxs.length / totalSalesmen).toFixed(1) : '0';
+    const avgUnitsPerSalesman = totalSalesmen > 0 ? (effectiveTotalUnits / totalSalesmen).toFixed(1) : '0';
     const highTierCount = list.filter(s => s.units >= 20).length;
 
     if (statTotalSalesmen) statTotalSalesmen.textContent = totalSalesmen + ' Wiraniaga';
     if (statAvgSales) statAvgSales.textContent = avgUnitsPerSalesman + ' Unit / Sales';
     if (statHighSales) statHighSales.textContent = highTierCount + ' Orang (≥ 20 Unit)';
-    if (statLocalUnits) statLocalUnits.textContent = formatNum(sourceTxs.length) + ' Unit';
+    if (statLocalUnits) statLocalUnits.textContent = formatNum(effectiveTotalUnits) + ' Unit';
 
     // 2. Populate Olympic Podium (Order: 2 - 1 - 3)
     // #1 GOLD CHAMPION (Center)
@@ -6102,7 +6110,7 @@
 
       // 4. Update Summary Tfoot (16 Columns Total)
       if (tfoot) {
-        const useTeamTotals = isFeryantoLeaderboard && !q;
+        const useTeamTotals = !sheetSalesData && isFeryantoLeaderboard && !q;
         const sumUnits = useTeamTotals ? sourceTxs.length : filtered.reduce((s, item) => s + item.units, 0);
         const sumCredit = useTeamTotals
           ? sourceTxs.filter(t => t.mop === 'KREDIT').length
