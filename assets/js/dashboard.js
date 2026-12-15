@@ -3253,7 +3253,7 @@
       if (pmaCity) pmaMap[pmaCity] += q;
     });
 
-    if (currentYear === '2025' && spvCode === 'ALL' && !isMonthlyFilter && !isQuarterlyFilter) {
+    if (currentYear === '2025' && !spvCode && (!STATE.payment || STATE.payment === 'all') && !isMonthlyFilter && !isQuarterlyFilter) {
       pmaMap['KOTA BANDUNG'] = 411;
     }
 
