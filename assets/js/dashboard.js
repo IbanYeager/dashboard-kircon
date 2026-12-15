@@ -3989,6 +3989,218 @@
     renderExecSumberProspekChart();
 
     // -------------------------------------------------------------
+    // 6a-2. TARGET VS AKTUAL PER SALES PERSON (BULANAN)
+    // -------------------------------------------------------------
+    (function renderExecSalespersonMonthlyChart() {
+      const ctxSalesExec = document.getElementById('chart-exec-salesperson-monthly');
+      if (!ctxSalesExec) return;
+
+      const spvSel = document.getElementById('exec-sp-sales-spv-filter');
+      const salesSel = document.getElementById('exec-sp-salesperson-filter');
+      const headingEl = document.getElementById('heading-exec-salesperson');
+      const subheadingEl = document.getElementById('subheading-exec-salesperson');
+      const badgeEl = document.getElementById('total-exec-salesperson-badge');
+      const legendEl = document.getElementById('legend-exec-salesperson');
+
+      if (spvSel && !spvSel.dataset.bound) {
+        spvSel.dataset.bound = '1';
+        spvSel.addEventListener('change', () => {
+          if (salesSel) salesSel.value = 'all';
+          renderCharts();
+        });
+      }
+      if (salesSel && !salesSel.dataset.bound) {
+        salesSel.dataset.bound = '1';
+        salesSel.addEventListener('change', () => renderCharts());
+      }
+
+      const effSpv = isSpvFiltered
+        ? STATE.spv.toUpperCase()
+        : (spvSel && spvSel.value !== 'all' ? spvSel.value.toUpperCase() : 'ALL');
+      if (isSpvFiltered && spvSel) spvSel.value = effSpv;
+
+      const scopedTxs = txs.filter(t => {
+        const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').toUpperCase().trim();
+        if (!sp || sp.includes('OTHER')) return false;
+        if (effSpv === 'ALL') return true;
+        const s = getEffectiveSpv(t);
+        if (effSpv === 'FERYANTO') return s.includes('FERYANTO') || s.includes('RYAN');
+        if (effSpv === 'ALVIN') return s.includes('ALVIN');
+        if (effSpv === 'RIVA') return s.includes('RIVA') || s.includes('CAISARIVA');
+        return true;
+      });
+
+      const salesTotalsMap = {};
+      scopedTxs.forEach(t => {
+        const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').trim();
+        if (!sp) return;
+        const qty = (t.qty !== undefined ? t.qty : 1);
+        salesTotalsMap[sp] = (salesTotalsMap[sp] || 0) + qty;
+      });
+
+      const sortedSalesNames = Object.keys(salesTotalsMap).sort((a, b) => salesTotalsMap[b] - salesTotalsMap[a]);
+
+      if (salesSel) {
+        const prevVal = salesSel.value || 'all';
+        salesSel.innerHTML = `<option value="all">Semua Sales (${sortedSalesNames.length})</option>` +
+          sortedSalesNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)} (${salesTotalsMap[n]})</option>`).join('');
+        salesSel.value = sortedSalesNames.includes(prevVal) ? prevVal : 'all';
+      }
+
+      const selectedSales = salesSel ? salesSel.value : 'all';
+      const TARGET_PER_SALES_MONTHLY = 5;
+      const TARGET_PER_SALES_YEARLY = TARGET_PER_SALES_MONTHLY * 12;
+
+      let chartLabels = [];
+      let chartDatasets = [];
+
+      if (selectedSales !== 'all') {
+        const monthlyActuals = new Array(12).fill(0);
+        scopedTxs.forEach(t => {
+          const sp = (t['Sales Person'] || t.sales || t.salesman || t.sales_person || '').trim();
+          if (sp !== selectedSales) return;
+          const mi = getTxMonthIdx(t);
+          if (mi >= 0) monthlyActuals[mi] += (t.qty !== undefined ? t.qty : 1);
+        });
+
+        const totActual = activeMonthIdxs.reduce((sum, mi) => sum + monthlyActuals[mi], 0);
+        const totTarget = activeMonthIdxs.length * TARGET_PER_SALES_MONTHLY;
+        const achPct = totTarget > 0 ? ((totActual / totTarget) * 100).toFixed(1) : '0.0';
+        const yearlyPct = ((totActual / TARGET_PER_SALES_YEARLY) * 100).toFixed(1);
+
+        if (headingEl) headingEl.textContent = `TARGET VS AKTUAL BULANAN: ${selectedSales.toUpperCase()}`;
+        if (subheadingEl) subheadingEl.textContent = `Aktual penjualan per bulan vs Target (${TARGET_PER_SALES_MONTHLY} Unit/bln • ${TARGET_PER_SALES_YEARLY} Unit/tahun)`;
+        if (badgeEl) badgeEl.textContent = `${selectedSales}: ${formatNum(totActual)} / ${formatNum(totTarget)} Unit (${achPct}%)`;
+
+        chartLabels = barMonthLabels;
+        chartDatasets = [
+          {
+            label: `Aktual (${selectedSales})`,
+            data: activeMonthIdxs.map(mi => monthlyActuals[mi]),
+            backgroundColor: activeMonthIdxs.map(mi => monthlyActuals[mi] >= TARGET_PER_SALES_MONTHLY ? '#10b981' : '#2563eb'),
+            borderRadius: 4,
+            maxBarThickness: 28
+          },
+          {
+            type: 'line',
+            label: `Target (${TARGET_PER_SALES_MONTHLY} Unit/bln)`,
+            data: activeMonthIdxs.map(() => TARGET_PER_SALES_MONTHLY),
+            borderColor: '#dc2626',
+            backgroundColor: 'rgba(220,38,38,0.08)',
+            borderWidth: 2,
+            borderDash: [5, 4],
+            pointRadius: 3,
+            fill: false
+          }
+        ];
+
+        if (legendEl) {
+          legendEl.innerHTML = `
+            <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px 10px;border-radius:6px;font-size:11px;">
+              <span style="width:8px;height:8px;border-radius:50%;background:#2563eb;display:inline-block;"></span>
+              <span style="font-weight:700;color:#1e293b;">Aktual Periode:</span>
+              <strong style="color:#0f172a;">${formatNum(totActual)} Unit</strong>
+            </div>
+            <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px 10px;border-radius:6px;font-size:11px;">
+              <span style="width:8px;height:8px;border-radius:50%;background:#dc2626;display:inline-block;"></span>
+              <span style="font-weight:700;color:#1e293b;">Target Periode (${activeMonthIdxs.length} bln):</span>
+              <strong style="color:#0f172a;">${formatNum(totTarget)} Unit (${achPct}%)</strong>
+            </div>
+            <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:6px;font-size:11px;">
+              <span style="font-weight:700;color:#1d4ed8;">Target Setahun:</span>
+              <strong style="color:#1e3a8a;">${formatNum(TARGET_PER_SALES_YEARLY)} Unit (${yearlyPct}%)</strong>
+            </div>
+          `;
+        }
+      } else {
+        const periodTargetPerSales = activeMonthIdxs.length * TARGET_PER_SALES_MONTHLY;
+        const actualsArr = sortedSalesNames.map(n => salesTotalsMap[n]);
+        const totActualAll = actualsArr.reduce((a, b) => a + b, 0);
+        const totTargetAll = sortedSalesNames.length * periodTargetPerSales;
+        const achAllPct = totTargetAll > 0 ? ((totActualAll / totTargetAll) * 100).toFixed(1) : '0.0';
+        const hitCount = actualsArr.filter(v => v >= periodTargetPerSales).length;
+
+        if (headingEl) headingEl.textContent = 'TARGET VS AKTUAL PER SALES PERSON (BULANAN)';
+        if (subheadingEl) subheadingEl.textContent = `Perbandingan aktual per wiraniaga vs target periode (${formatNum(periodTargetPerSales)} Unit = ${activeMonthIdxs.length} bln × ${TARGET_PER_SALES_MONTHLY} Unit/bln)`;
+        if (badgeEl) badgeEl.textContent = `${sortedSalesNames.length} Sales: ${formatNum(totActualAll)} / ${formatNum(totTargetAll)} Unit (${achAllPct}%)`;
+
+        chartLabels = sortedSalesNames.map(n => n.length > 16 ? n.slice(0, 15) + '…' : n);
+        chartDatasets = [
+          {
+            label: 'Aktual Penjualan (Unit)',
+            data: actualsArr,
+            backgroundColor: actualsArr.map(v => v >= periodTargetPerSales ? '#10b981' : '#2563eb'),
+            borderRadius: 4,
+            maxBarThickness: 22
+          },
+          {
+            type: 'line',
+            label: `Target Periode (${formatNum(periodTargetPerSales)} Unit/Sales)`,
+            data: sortedSalesNames.map(() => periodTargetPerSales),
+            borderColor: '#dc2626',
+            backgroundColor: 'rgba(220,38,38,0.08)',
+            borderWidth: 2,
+            borderDash: [5, 4],
+            pointRadius: 2,
+            fill: false
+          }
+        ];
+
+        if (legendEl) {
+          legendEl.innerHTML = `
+            <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px 10px;border-radius:6px;font-size:11px;">
+              <span style="width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block;"></span>
+              <span style="font-weight:700;color:#1e293b;">Capai Target (≥ ${formatNum(periodTargetPerSales)}):</span>
+              <strong style="color:#15803d;">${hitCount} Sales</strong>
+            </div>
+            <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px 10px;border-radius:6px;font-size:11px;">
+              <span style="width:8px;height:8px;border-radius:50%;background:#2563eb;display:inline-block;"></span>
+              <span style="font-weight:700;color:#1e293b;">Di Bawah Target:</span>
+              <strong style="color:#0f172a;">${Math.max(0, sortedSalesNames.length - hitCount)} Sales</strong>
+            </div>
+            <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:6px;font-size:11px;">
+              <span style="font-weight:700;color:#1d4ed8;">Target Standar:</span>
+              <strong style="color:#1e3a8a;">${TARGET_PER_SALES_MONTHLY} Unit/Bln • ${TARGET_PER_SALES_YEARLY} Unit/Thn</strong>
+            </div>
+          `;
+        }
+      }
+
+      if (charts.execSalespersonMonthly) charts.execSalespersonMonthly.destroy();
+      charts.execSalespersonMonthly = new Chart(ctxSalesExec, {
+        type: 'bar',
+        data: {
+          labels: chartLabels,
+          datasets: chartDatasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom' },
+            datalabels: {
+              display: (c) => c.dataset.type !== 'line' && c.dataset.data[c.dataIndex] > 0,
+              anchor: 'end',
+              align: 'top',
+              offset: 1,
+              color: '#334155',
+              font: { size: 10, weight: '700' },
+              formatter: (v) => v > 0 ? v : ''
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10, weight: '600' }, maxRotation: 45, minRotation: 0 }
+            },
+            y: { beginAtZero: true, grace: '14%' }
+          }
+        }
+      });
+    })();
+
+    // -------------------------------------------------------------
     // 6b. GRAFIK HASIL PENJUALAN PER SALES BULANAN (FILTERABLE PER TIM SPV)
     // -------------------------------------------------------------
     const salesPerfSpvSel = document.getElementById('sales-perf-spv-filter');
