@@ -34,6 +34,23 @@
 
       renderSummaryView();
       renderFoaModelsExplorer();
+
+      // Sync live 2025 Summary & FOA from gid=2082103758
+      fetch('/api/market-issues?__summary_foa_2025=1&t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(live => {
+          if (live && live.ok && live.summary2025 && summaryData && summaryData.summary2025) {
+            if (live.summary2025.kpis) summaryData.summary2025.kpis = live.summary2025.kpis;
+            if (Array.isArray(live.summary2025.sourcesRS) && live.summary2025.sourcesRS.length) {
+              summaryData.summary2025.sourcesRS = live.summary2025.sourcesRS;
+            }
+            if (Array.isArray(live.summary2025.sourcesFOA) && live.summary2025.sourcesFOA.length) {
+              summaryData.summary2025.sourcesFOA = live.summary2025.sourcesFOA;
+            }
+            if (currentYear === '2025') renderSummaryView();
+          }
+        })
+        .catch(() => {});
     } catch (e) {
       console.warn('Gagal memuat data summary & FOA models:', e);
     }
