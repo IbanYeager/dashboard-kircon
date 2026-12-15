@@ -13243,9 +13243,9 @@ _Generated automatically via Tunas Toyota Kiaracondong Aftersales Dashboard_`;
         note: 'Kendaraan yang memiliki hak gratis servis berkala T-Care aktif'
       },
 
-      // Section 5: Service Advisor (SS)
+      // Section 5: Supervisor (SS)
       {
-        category: 'PERFORMA SERVICE ADVISOR (SS)',
+        category: 'PERFORMA SUPERVISOR (SS)',
         icon: '👨‍🔧',
         name: 'SS Feryanto',
         base: mBase.ssFery,
