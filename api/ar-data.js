@@ -256,11 +256,16 @@ async function handleBookingCalendar(req, res) {
 
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=120');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
+  }
+
+  if (req.method === 'POST' || (req.url && req.url.includes('monitoring=1')) || (req.query && req.query.monitoring === '1')) {
+    return require('../lib/ar_monitoring_handler')(req, res);
   }
 
   if (req.query && req.query.type === 'booking-calendar') {

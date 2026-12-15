@@ -182,7 +182,7 @@
   async function applyArMonitoringOverrides(data) {
     if (!data) return data;
     try {
-      const res = await fetch('/api/ar-monitoring?t=' + Date.now());
+      const res = await fetch('/api/ar-data?monitoring=1&t=' + Date.now());
       if (res.ok) {
         const json = await res.json();
         arAppsScriptConfigured = Boolean(json && json.appsScriptConfigured);
@@ -795,7 +795,7 @@
     }
 
     try {
-      const res = await fetch('/api/ar-monitoring', {
+      const res = await fetch('/api/ar-data?monitoring=1', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type, inv_no: invNo, value: nextVal })
@@ -904,7 +904,7 @@
       msgEl.textContent = 'Menyimpan...';
       msgEl.style.color = '#64748b';
       try {
-        const res = await fetch('/api/ar-monitoring', {
+        const res = await fetch('/api/ar-data?monitoring=1', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'save_config', appsScriptUrl: urlVal })
