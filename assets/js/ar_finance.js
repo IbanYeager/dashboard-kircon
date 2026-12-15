@@ -427,10 +427,10 @@
   // 2. RENDER BENGKEL
   function renderBengkelKpis() {
     if (!rawArData || !rawArData.bengkel) return;
-    const b = rawArData.bengkel.summary;
-    const aging = rawArData.bengkel.by_aging || {};
-    const recs = rawArData.bengkel.records || [];
-    const total = recs.length || b.count || 0;
+    const recs = (bkAging !== 'all' || bkSearch)
+      ? (filteredBengkel || [])
+      : (rawArData.bengkel.records || []);
+    const total = recs.length;
 
     const elTotalBal = document.getElementById('ar-bk-kpi-bal');
     const elTotalInv = document.getElementById('ar-bk-kpi-inv');
@@ -439,25 +439,23 @@
     const elOverdueCount = document.getElementById('ar-bk-kpi-overdue-count');
 
     let overdueCount = 0;
-    let currentCount = aging['Not Overdue']?.count || 0;
+    let currentCount = 0;
     let gt30Count = 0;
+    let hasRemark = 0;
 
-    for (const [k, stats] of Object.entries(aging)) {
-      if (k !== 'Not Overdue') {
-        overdueCount += stats.count || 0;
-        if (['31-45', '46-90', '91-180'].includes(k)) {
-          gt30Count += stats.count || 0;
+    recs.forEach(r => {
+      const cat = r.aging_category || r.kategori_aging || 'Not Overdue';
+      if (cat === 'Not Overdue') {
+        currentCount++;
+      } else {
+        overdueCount++;
+        if (['31-45', '46-90', '91-180'].includes(cat) || (r.aging_overdue > 30)) {
+          gt30Count++;
         }
       }
-    }
-    if (!currentCount && total > 0) {
-      currentCount = Math.max(0, total - overdueCount);
-    }
-
-    const hasRemark = recs.filter(r => {
       const rm = String(r.remark || '').trim();
-      return rm && rm !== '-';
-    }).length;
+      if (rm && rm !== '-') hasRemark++;
+    });
 
     const overPct = total > 0 ? ((overdueCount / total) * 100).toFixed(1) : '0.0';
     const curPct = total > 0 ? ((currentCount / total) * 100).toFixed(1) : '0.0';
@@ -493,6 +491,7 @@
       return true;
     });
 
+    renderBengkelKpis();
     renderBengkelTable();
     renderBengkelPagination();
   }
@@ -744,6 +743,7 @@
     renderShowroomTable();
     renderShowroomPagination();
 
+    renderBengkelKpis();
     renderBengkelKpis();
     renderBengkelTable();
     renderBengkelPagination();
