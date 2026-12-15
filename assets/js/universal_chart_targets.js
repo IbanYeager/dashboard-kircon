@@ -1272,26 +1272,7 @@
   }
 
   function applyAndEnhanceSheetButtons() {
-    const store = loadSheetLinksStore();
-    document.querySelectorAll('a.btn-sheet-link-sm, a[id$="-sheet-link"]').forEach((btn, idx) => {
-      if (!btn.dataset.uctOrigHref) btn.dataset.uctOrigHref = btn.getAttribute('href') || '';
-      const key = getSheetBtnKey(btn, idx);
-      if (store[key]) btn.href = store[key];
-
-      if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('uct-edit-sheet-btn')) return;
-      const editBtn = document.createElement('button');
-      editBtn.type = 'button';
-      editBtn.className = 'uct-edit-sheet-btn';
-      editBtn.title = 'Atur link spreadsheet tombol ini';
-      editBtn.innerHTML = '&#9998;';
-      editBtn.style.cssText = 'padding:2px 5px;font-size:10px;line-height:1;background:#ffffff;color:#475569;border:1px solid #cbd5e1;border-radius:5px;cursor:pointer;margin-left:2px;flex-shrink:0;';
-      editBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        openSheetLinkEditorModal(btn, key);
-      });
-      btn.insertAdjacentElement('afterend', editBtn);
-    });
+    document.querySelectorAll('.uct-edit-sheet-btn').forEach(el => el.remove());
   }
 
   async function initCustomSheetLinks() {
