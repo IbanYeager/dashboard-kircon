@@ -2854,8 +2854,8 @@
     const foa8Sum = foa8List.reduce((s, d) => s + d.total, 0);
     const activeM = ds.activeMonths || 11;
     const tgtPerKecYtd = activeM * 1; // Target: 1 unit per bulan per kecamatan
-    const target8Ytd = activeM * 8;
-    const target30Ytd = yr === '2025' ? 426 : (yr === 'all' ? (426 + (activeM - 12) * 30) : (activeM * 30));
+    const target8Ytd = yr === '2026' ? 100 : (yr === '2025' ? 100 : (yr === 'all' ? 200 : activeM * 8));
+    const target30Ytd = yr === '2026' ? 556 : (yr === '2025' ? 426 : (yr === 'all' ? 982 : activeM * 30));
     const foa8Pct = target8Ytd > 0 ? ((foa8Sum / target8Ytd) * 100).toFixed(1) : '0.0';
     const foa30Pct = target30Ytd > 0 ? ((total30Sum / target30Ytd) * 100).toFixed(1) : '0.0';
 
