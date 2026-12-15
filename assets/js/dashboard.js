@@ -5813,6 +5813,9 @@
           category: s.category || '',
           joinMonthIdx: s.joinMonthIdx || 0,
           sheetActuals: s.actuals,
+          sheetTargets: s.targets || null,
+          ttlTargetYear: s.ttlTarget || 0,
+          targetUnits: 0,
           _spvCounts: { [s.spv]: 1 },
           units: 0,
           credit: 0,
@@ -5874,19 +5877,28 @@
         Q3: ['Jul', 'Aug', 'Sep'],
         Q4: ['Oct', 'Nov', 'Dec']
       };
+      const hasDecSheetAct = sheetSalesData.list.some(s => (s.actuals && s.actuals.Dec > 0));
+      const ytdMonths = hasDecSheetAct ? MONTHS : MONTHS.slice(0, 11);
       const allowedMonths = STATE.month !== 'all'
         ? [STATE.month]
-        : (STATE.quarter !== 'all' && qMonthsMap[STATE.quarter] ? qMonthsMap[STATE.quarter] : MONTHS);
+        : (STATE.quarter !== 'all' && qMonthsMap[STATE.quarter] ? qMonthsMap[STATE.quarter] : ytdMonths);
 
       Object.values(spMap).forEach(sp => {
         if (!sp.sheetActuals) return;
         let sumUnits = 0;
+        let sumTgt = 0;
         MONTHS.forEach(m => {
-          const val = allowedMonths.includes(m) ? (sp.sheetActuals[m] || 0) : 0;
+          const isAllowed = allowedMonths.includes(m);
+          const val = isAllowed ? (sp.sheetActuals[m] || 0) : 0;
+          const tgtVal = (isAllowed && sp.sheetTargets && sp.sheetTargets[m] !== null && sp.sheetTargets[m] !== undefined)
+            ? sp.sheetTargets[m]
+            : 0;
           sp.months[m] = val;
           sumUnits += val;
+          sumTgt += tgtVal;
         });
         sp.units = sumUnits;
+        sp.targetUnits = sumTgt;
       });
     }
 
@@ -6057,18 +6069,21 @@
 
         const spvBadgeColor = sp.spv === 'FERYANTO' ? 'blue' : sp.spv === 'ALVIN' ? 'green' : 'amber';
 
-        // Monthly TDs (Jan s/d Des = 12 kolom)
+        // Monthly TDs (Jan s/d Des = 12 kolom) - tampilkan aktual / target dari spreadsheet
         const monthTds = LEADERBOARD_MONTHS.map((m, mIdx) => {
           const val = sp.months[m] || 0;
-          if (val === 0) {
+          const tgt = (sp.sheetTargets && sp.sheetTargets[m] !== null && sp.sheetTargets[m] !== undefined) ? sp.sheetTargets[m] : null;
+          if (val === 0 && (tgt === null || tgt === 0)) {
             if (sp.joinMonthIdx > 0 && mIdx < sp.joinMonthIdx) {
               const joinLbl = MONTH_NAMES_FULL[MONTHS[sp.joinMonthIdx]] || MONTHS[sp.joinMonthIdx];
               return '<td class="col-month" title="Belum bekerja (masuk ' + joinLbl + ')" style="text-align: center; background: #f1f5f9; color: #94a3b8; font-size: 10px;">—</td>';
             }
             return '<td class="col-month" style="text-align: center; color: #cbd5e1; font-size: 11px;">-</td>';
           }
-          const isHigh = val >= 5;
-          return '<td class="col-month" style="text-align: center; font-weight: ' + (isHigh ? '800' : '600') + '; color: ' + (isHigh ? '#1d4ed8' : '#334155') + ';">' + val + '</td>';
+          const hitTgt = tgt !== null && tgt > 0 ? val >= tgt : val >= 5;
+          const valColor = tgt !== null && tgt > 0 ? (hitTgt ? '#15803d' : '#1d4ed8') : (val >= 5 ? '#1d4ed8' : '#334155');
+          const tgtHtml = (tgt !== null && tgt > 0) ? '<span style="font-size:9.5px; color:#94a3b8; font-weight:500;">/' + tgt + '</span>' : '';
+          return '<td class="col-month" style="text-align: center; font-weight: 700; color: ' + valColor + '; white-space: nowrap;">' + (val > 0 ? val : '0') + tgtHtml + '</td>';
         }).join('');
 
         const metaBadges = [];
@@ -6078,6 +6093,12 @@
         if (sp.joinMonthIdx > 0) {
           metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 5px; margin-left: 4px; background: #fef3c7; color: #92400e;">Mulai ' + MONTHS[sp.joinMonthIdx] + '</span>');
         }
+
+        const spTarget = sp.targetUnits || 0;
+        const spGap = sp.units - spTarget;
+        const spAchvPct = spTarget > 0 ? ((sp.units / spTarget) * 100).toFixed(1) : '-';
+        const achvBadgeColor = spTarget === 0 ? '#64748b' : (sp.units >= spTarget ? '#15803d' : (Number(spAchvPct) >= 80 ? '#b45309' : '#dc2626'));
+        const achvBadgeBg = spTarget === 0 ? '#f1f5f9' : (sp.units >= spTarget ? '#dcfce7' : (Number(spAchvPct) >= 80 ? '#fef3c7' : '#fee2e2'));
 
         return '<tr class="' + rowClass + '">' +
           '<td class="col-rank" style="text-align: center;">' +
@@ -6094,8 +6115,16 @@
             '<span class="tag-badge ' + spvBadgeColor + '">Tim ' + sp.spv + '</span>' +
           '</td>' +
           monthTds +
+          '<td class="col-target numeric" style="background: #fffbeb; font-weight: 800; color: #b45309; text-align: center;">' +
+            (spTarget > 0 ? formatNum(spTarget) + ' Unit' : '-') +
+          '</td>' +
           '<td class="col-total numeric" style="background: #eff6ff; font-weight: 800; color: #1d4ed8; text-align: center;">' +
             formatNum(sp.units) + ' Unit' +
+          '</td>' +
+          '<td class="col-achv" style="text-align: center; white-space: nowrap;">' +
+            (spTarget > 0
+              ? '<span style="display:inline-block; padding:2px 7px; border-radius:999px; font-size:10.5px; font-weight:800; background:' + achvBadgeBg + '; color:' + achvBadgeColor + ';">' + spAchvPct + '%</span> <span style="font-size:10.5px; font-weight:700; color:' + (spGap >= 0 ? '#15803d' : '#dc2626') + ';">(' + (spGap >= 0 ? '+' : '') + spGap + ')</span>'
+              : '<span style="color:#94a3b8; font-size:11px;">-</span>') +
           '</td>' +
           '<td class="col-credit" style="text-align: center;">' +
             '<span style="color: #2563eb; font-weight: 700;">' + sp.credit + ' Unit</span> ' +
@@ -6124,13 +6153,23 @@
           return '<td class="col-month" style="text-align: center; font-weight: 800; color: #1e293b;">' + totMonth + '</td>';
         }).join('');
 
+        const sumTargets = filtered.reduce((s, item) => s + (item.targetUnits || 0), 0);
+        const sumGap = sumUnits - sumTargets;
+        const sumAchvPct = sumTargets > 0 ? ((sumUnits / sumTargets) * 100).toFixed(1) : '-';
+
         tfoot.innerHTML = '<tr style="background: #f8fafc; font-weight: 800; border-top: 2px solid #cbd5e1;">' +
           '<td colspan="3" style="text-align: right; padding-right: 12px; color: #1e293b;">' +
             'TOTAL (' + filtered.length + ' WIRANIAGA):' +
           '</td>' +
           sumMonthsTds +
+          '<td class="col-target numeric" style="background: #fffbeb; color: #b45309; text-align: center; font-size: 13px;">' +
+            (sumTargets > 0 ? formatNum(sumTargets) + ' Unit' : '-') +
+          '</td>' +
           '<td class="col-total numeric" style="background: #eff6ff; color: #1d4ed8; text-align: center; font-size: 13px;">' +
             formatNum(sumUnits) + ' Unit' +
+          '</td>' +
+          '<td class="col-achv" style="text-align: center; font-size: 12px; color: ' + (sumGap >= 0 ? '#15803d' : '#dc2626') + ';">' +
+            (sumTargets > 0 ? sumAchvPct + '% (' + (sumGap >= 0 ? '+' : '') + sumGap + ')' : '-') +
           '</td>' +
           '<td class="col-credit" style="text-align: center; color: #2563eb;">' +
             formatNum(sumCredit) + ' Unit (' + sumCreditPct + '%)' +
