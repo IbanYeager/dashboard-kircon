@@ -354,10 +354,12 @@
           const ttlTargetCol = parseInt(String(r[janTgtIdx + 24] ?? '').replace(/[^\d-]/g, ''), 10);
           const ttlActualCol = parseInt(String(r[janTgtIdx + 25] ?? '').replace(/[^\d-]/g, ''), 10);
 
+          const isResigned = /resign|keluar|nonaktif|alumni/i.test(category);
           const item = {
             name,
             spv: spv || 'FERYANTO',
             category,
+            isResigned,
             targets,
             actuals,
             joinMonthIdx,
@@ -5811,6 +5813,7 @@
           name: s.name,
           spv: s.spv,
           category: s.category || '',
+          isResigned: !!s.isResigned,
           joinMonthIdx: s.joinMonthIdx || 0,
           sheetActuals: s.actuals,
           sheetTargets: s.targets || null,
@@ -6040,12 +6043,14 @@
       });
 
       if (counterEl) {
-        const activeRosterUnits = list.reduce((a, sp) => a + sp.units, 0);
-        const diffUnits = Math.max(0, sourceTxs.length - activeRosterUnits);
-        counterEl.innerHTML = 'Menampilkan ' + filtered.length + ' dari ' + list.length + ' Wiraniaga Aktif' +
-          (diffUnits > 0
-            ? ' &bull; Total <strong>' + formatNum(activeRosterUnits) + ' Unit</strong> <span style="color:#64748b;">(selisih ' + formatNum(diffUnits) + ' Unit dari total cabang ' + formatNum(sourceTxs.length) + ' Unit berasal dari wiraniaga yang sudah resign/mutasi)</span>'
-            : '');
+        const activeList = list.filter(sp => !sp.isResigned);
+        const resignedList = list.filter(sp => sp.isResigned);
+        const activeRosterUnits = activeList.reduce((a, sp) => a + sp.units, 0);
+        const totalRosterUnits = list.reduce((a, sp) => a + sp.units, 0);
+        counterEl.innerHTML = 'Menampilkan ' + filtered.length + ' Wiraniaga (' + activeList.length + ' Aktif' +
+          (resignedList.length > 0 ? ', ' + resignedList.length + ' Sudah Resign' : '') +
+          ') &bull; Total <strong>' + formatNum(totalRosterUnits) + ' Unit</strong>' +
+          (resignedList.length > 0 ? ' <span style="color:#64748b;">(' + formatNum(activeRosterUnits) + ' Unit aktif + ' + formatNum(totalRosterUnits - activeRosterUnits) + ' Unit sudah resign)</span>' : '');
       }
 
       tbody.innerHTML = filtered.map((sp, idx) => {
@@ -6087,10 +6092,12 @@
         }).join('');
 
         const metaBadges = [];
-        if (sp.category) {
+        if (sp.isResigned) {
+          metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 6px; margin-left: 5px; background: #fee2e2; color: #b91c1c; font-weight: 700;">Sudah Resign</span>');
+        } else if (sp.category) {
           metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 5px; margin-left: 5px; background: #f1f5f9; color: #475569;">' + escapeHtml(sp.category) + '</span>');
         }
-        if (sp.joinMonthIdx > 0) {
+        if (!sp.isResigned && sp.joinMonthIdx > 0) {
           metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 5px; margin-left: 4px; background: #fef3c7; color: #92400e;">Mulai ' + MONTHS[sp.joinMonthIdx] + '</span>');
         }
 

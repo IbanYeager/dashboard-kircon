@@ -653,6 +653,7 @@
             name: shRow.name,
             spv: spvLabel(spvCode),
             category: shRow.category || '',
+            isResigned: !!shRow.isResigned || /resign|keluar|nonaktif|alumni/i.test(shRow.category || ''),
             joinMonthIdx: shRow.joinMonthIdx || 0,
             monthlyTgt: monthFilter !== 'ALL' ? tgt : avgMonthlyTgt,
             ttlTarget: shRow.ttlTarget,
@@ -715,8 +716,9 @@
           const foaOk = (s.foa || 0) >= foaTgt;
           const pmaOk = (s.pma || 0) >= pmaTgt;
           const badges = [];
-          if (s.category) badges.push(`<span style="font-size:9.5px; background:#f1f5f9; color:#475569; padding:1px 5px; border-radius:4px; margin-left:4px; font-weight:700;">${esc(s.category)}</span>`);
-          if ((s.joinMonthIdx || 0) > 0) badges.push(`<span style="font-size:9.5px; background:#fef3c7; color:#92400e; padding:1px 5px; border-radius:4px; margin-left:4px; font-weight:700;">Mulai ${MONTHS[s.joinMonthIdx]}</span>`);
+          if (s.isResigned) badges.push(`<span style="font-size:9.5px; background:#fee2e2; color:#b91c1c; padding:1px 6px; border-radius:4px; margin-left:4px; font-weight:700;">Sudah Resign</span>`);
+          else if (s.category) badges.push(`<span style="font-size:9.5px; background:#f1f5f9; color:#475569; padding:1px 5px; border-radius:4px; margin-left:4px; font-weight:700;">${esc(s.category)}</span>`);
+          if (!s.isResigned && (s.joinMonthIdx || 0) > 0) badges.push(`<span style="font-size:9.5px; background:#fef3c7; color:#92400e; padding:1px 5px; border-radius:4px; margin-left:4px; font-weight:700;">Mulai ${MONTHS[s.joinMonthIdx]}</span>`);
           return `
             <tr style="${idx % 2 === 1 ? 'background:#f8fafc;' : ''}">
               <td style="text-align:center; color:#64748b;">${idx + 1}</td>
@@ -1121,6 +1123,7 @@
           name,
           spv: spvIdx >= 0 ? normSpv(r[spvIdx] || '') : '',
           category: catIdx >= 0 ? String(r[catIdx] || '').trim() : '',
+          isResigned: catIdx >= 0 ? /resign|keluar|nonaktif|alumni/i.test(String(r[catIdx] || '')) : false,
           joinMonthIdx: firstTgtIdx !== -1 ? firstTgtIdx : (firstActIdx !== -1 ? firstActIdx : 0),
           targets,
           actuals,
