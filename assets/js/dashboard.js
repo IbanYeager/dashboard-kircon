@@ -56,8 +56,8 @@
   const SPVS = ['FERYANTO', 'ALVIN', 'RIVA'];
   const SPV_TARGETS_YTD = { FERYANTO: 299, ALVIN: 213, RIVA: 199 };
   const SPV_TARGETS_MONTHLY = {
-    FERYANTO: { Jan: 25, Feb: 27, Mar: 21, Apr: 25, May: 25, Jun: 25, Jul: 25, Aug: 26, Sep: 25, Oct: 26, Nov: 25, Dec: 37 },
-    ALVIN: { Jan: 23, Feb: 25, Mar: 20, Apr: 23, May: 22, Jun: 20, Jul: 20, Aug: 21, Sep: 20, Oct: 21, Nov: 20, Dec: 39 },
+    FERYANTO: { Jan: 25, Feb: 27, Mar: 21, Apr: 25, May: 25, Jun: 25, Jul: 25, Aug: 26, Sep: 25, Oct: 26, Nov: 25, Dec: 44 },
+    ALVIN: { Jan: 23, Feb: 25, Mar: 20, Apr: 23, May: 22, Jun: 20, Jul: 20, Aug: 21, Sep: 20, Oct: 21, Nov: 20, Dec: 40 },
     RIVA: { Jan: 22, Feb: 21, Mar: 17, Apr: 20, May: 20, Jun: 19, Jul: 19, Aug: 19, Sep: 18, Oct: 18, Nov: 18, Dec: 0 }
   };
   const MONTHLY_CABANG_TARGETS = [75, 79, 62, 73, 72, 69, 70, 72, 68, 70, 69, 84];
@@ -1575,7 +1575,28 @@
   // -------------------------------------------------------------
   // 5. EXECUTIVE DUO CHARTS (MONTHLY BAR + TARGET LINE & CUMULATIVE)
   // -------------------------------------------------------------
+  function syncDynamicSheetLinks(yearVal) {
+    const yr = String(yearVal || '2026');
+    const base = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit';
+    const totalDoGid = yr === '2025' ? '389587875' : (yr === '2024' ? '1874347009' : '0');
+    const totalDoLabel = yr === '2025' ? 'Total DO YTD 2025' : (yr === '2024' ? 'Total DO 2024' : 'Total DO 2026');
+    const summaryGid = yr === '2025' ? '2082103758' : (yr === '2024' ? '1874347009' : '2109739455');
+    const summaryLabel = yr === '2025' ? 'Summary 2025' : (yr === '2024' ? 'Total DO 2024' : 'Summary 2026');
+
+    document.querySelectorAll('a[data-sheet-mode="total_do"]').forEach(a => {
+      if (a.dataset.customSheetOverride) return;
+      a.href = `${base}#gid=${totalDoGid}`;
+      a.title = `Buka Sheet ${totalDoLabel} di Google Sheets`;
+    });
+    document.querySelectorAll('a[data-sheet-mode="summary"]').forEach(a => {
+      if (a.dataset.customSheetOverride) return;
+      a.href = `${base}#gid=${summaryGid}`;
+      a.title = `Buka Sheet ${summaryLabel} di Google Sheets`;
+    });
+  }
+
   function renderCharts() {
+    syncDynamicSheetLinks(STATE.year);
     if (typeof window.renderSegmentasiModelPane === 'function' && document.getElementById('pane-segmentasi-model')?.classList.contains('active')) {
       window.renderSegmentasiModelPane();
     }
@@ -3907,7 +3928,12 @@
         teamMonthly[mi] += (t.qty !== undefined ? t.qty : 1);
       });
 
-      const targetPerMonthArr = activeMonthIdxs.map(mi => Math.round((MONTHLY_RETAIL_TARGET[mi] || 70) / 3));
+      const targetPerMonthArr = activeMonthIdxs.map(mi => {
+        const mKey = MONTHS[mi];
+        const spvT = SPV_TARGETS_MONTHLY[effectiveSpvCode];
+        if (spvT && mKey && spvT[mKey] !== undefined) return spvT[mKey];
+        return Math.round((MONTHLY_RETAIL_TARGET[mi] || 70) / 3);
+      });
       const totActual = teamMonthly.reduce((a, b) => a + b, 0);
       const totTarget = targetPerMonthArr.reduce((a, b) => a + b, 0);
 
