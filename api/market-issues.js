@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { hasDatabase, getSnapshot, saveSnapshot } = require('../lib/db');
+const { hasDatabase, isDbHealthy, getLastDbError, getSnapshot, saveSnapshot } = require('../lib/db');
 
 const SNAPSHOT_KEY = 'market_issues';
 const LOCAL_FILE = path.join(__dirname, '..', 'data', 'market_issues.json');
@@ -103,7 +103,7 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
       const data = await loadStore();
       res.statusCode = 200;
-      return res.end(JSON.stringify({ success: true, data, persistedDb: hasDatabase() }));
+      return res.end(JSON.stringify({ success: true, data, persistedDb: isDbHealthy(), dbError: getLastDbError() }));
     }
 
     if (req.method === 'POST') {
