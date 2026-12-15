@@ -129,6 +129,8 @@
     }
     return 2;
   }
+  window.getSalesMonthlyTarget = getSalesMonthlyTarget;
+  window.SALES_MONTHLY_DO_TARGETS = SALES_MONTHLY_DO_TARGETS;
 
   const DEFAULT_MONTHLY_ISSUES_2026 = {
     Jan: {

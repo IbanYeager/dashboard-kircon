@@ -3802,7 +3802,9 @@
         if (mi >= 0) sMonthly[mi] += (t.qty !== undefined ? t.qty : 1);
       });
 
-      const targetPerSales = 5;
+      const targetPerSales = (typeof window.getSalesMonthlyTarget === 'function')
+        ? window.getSalesMonthlyTarget(selectedSalesName)
+        : 5;
       const totActual = sMonthly.reduce((a, b) => a + b, 0);
       const totTarget = activeMonthIdxs.length * targetPerSales;
       spvLabels = [selectedSalesName, `Target (${targetPerSales}/bln)`];
@@ -4048,8 +4050,9 @@
       }
 
       const selectedSales = salesSel ? salesSel.value : 'all';
-      const TARGET_PER_SALES_MONTHLY = 5;
-      const TARGET_PER_SALES_YEARLY = TARGET_PER_SALES_MONTHLY * 12;
+      const getSalesTgt = (name) => (typeof window.getSalesMonthlyTarget === 'function')
+        ? window.getSalesMonthlyTarget(name)
+        : 5;
 
       let chartLabels = [];
       let chartDatasets = [];
@@ -4063,13 +4066,15 @@
           if (mi >= 0) monthlyActuals[mi] += (t.qty !== undefined ? t.qty : 1);
         });
 
+        const targetPerMonth = getSalesTgt(selectedSales);
+        const targetYearly = targetPerMonth * 12;
         const totActual = activeMonthIdxs.reduce((sum, mi) => sum + monthlyActuals[mi], 0);
-        const totTarget = activeMonthIdxs.length * TARGET_PER_SALES_MONTHLY;
+        const totTarget = activeMonthIdxs.length * targetPerMonth;
         const achPct = totTarget > 0 ? ((totActual / totTarget) * 100).toFixed(1) : '0.0';
-        const yearlyPct = ((totActual / TARGET_PER_SALES_YEARLY) * 100).toFixed(1);
+        const yearlyPct = targetYearly > 0 ? ((totActual / targetYearly) * 100).toFixed(1) : '0.0';
 
         if (headingEl) headingEl.textContent = `TARGET VS AKTUAL BULANAN: ${selectedSales.toUpperCase()}`;
-        if (subheadingEl) subheadingEl.textContent = `Aktual penjualan per bulan vs Target (${TARGET_PER_SALES_MONTHLY} Unit/bln • ${TARGET_PER_SALES_YEARLY} Unit/tahun)`;
+        if (subheadingEl) subheadingEl.textContent = `Aktual penjualan per bulan vs Target (${targetPerMonth} Unit/bln • ${targetYearly} Unit/tahun)`;
         if (badgeEl) badgeEl.textContent = `${selectedSales}: ${formatNum(totActual)} / ${formatNum(totTarget)} Unit (${achPct}%)`;
 
         chartLabels = barMonthLabels;
@@ -4077,14 +4082,14 @@
           {
             label: `Aktual (${selectedSales})`,
             data: activeMonthIdxs.map(mi => monthlyActuals[mi]),
-            backgroundColor: activeMonthIdxs.map(mi => monthlyActuals[mi] >= TARGET_PER_SALES_MONTHLY ? '#10b981' : '#2563eb'),
+            backgroundColor: activeMonthIdxs.map(mi => monthlyActuals[mi] >= targetPerMonth ? '#10b981' : '#2563eb'),
             borderRadius: 4,
             maxBarThickness: 28
           },
           {
             type: 'line',
-            label: `Target (${TARGET_PER_SALES_MONTHLY} Unit/bln)`,
-            data: activeMonthIdxs.map(() => TARGET_PER_SALES_MONTHLY),
+            label: `Target (${targetPerMonth} Unit/bln)`,
+            data: activeMonthIdxs.map(() => targetPerMonth),
             borderColor: '#dc2626',
             backgroundColor: 'rgba(220,38,38,0.08)',
             borderWidth: 2,
@@ -4103,25 +4108,25 @@
             </div>
             <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px 10px;border-radius:6px;font-size:11px;">
               <span style="width:8px;height:8px;border-radius:50%;background:#dc2626;display:inline-block;"></span>
-              <span style="font-weight:700;color:#1e293b;">Target Periode (${activeMonthIdxs.length} bln):</span>
+              <span style="font-weight:700;color:#1e293b;">Target Periode (${activeMonthIdxs.length} bln × ${targetPerMonth}):</span>
               <strong style="color:#0f172a;">${formatNum(totTarget)} Unit (${achPct}%)</strong>
             </div>
             <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:6px;font-size:11px;">
               <span style="font-weight:700;color:#1d4ed8;">Target Setahun:</span>
-              <strong style="color:#1e3a8a;">${formatNum(TARGET_PER_SALES_YEARLY)} Unit (${yearlyPct}%)</strong>
+              <strong style="color:#1e3a8a;">${formatNum(targetYearly)} Unit (${yearlyPct}%)</strong>
             </div>
           `;
         }
       } else {
-        const periodTargetPerSales = activeMonthIdxs.length * TARGET_PER_SALES_MONTHLY;
         const actualsArr = sortedSalesNames.map(n => salesTotalsMap[n]);
+        const targetsArr = sortedSalesNames.map(n => getSalesTgt(n) * activeMonthIdxs.length);
         const totActualAll = actualsArr.reduce((a, b) => a + b, 0);
-        const totTargetAll = sortedSalesNames.length * periodTargetPerSales;
+        const totTargetAll = targetsArr.reduce((a, b) => a + b, 0);
         const achAllPct = totTargetAll > 0 ? ((totActualAll / totTargetAll) * 100).toFixed(1) : '0.0';
-        const hitCount = actualsArr.filter(v => v >= periodTargetPerSales).length;
+        const hitCount = actualsArr.filter((v, i) => v >= targetsArr[i]).length;
 
         if (headingEl) headingEl.textContent = 'TARGET VS AKTUAL PER SALES PERSON (BULANAN)';
-        if (subheadingEl) subheadingEl.textContent = `Perbandingan aktual per wiraniaga vs target periode (${formatNum(periodTargetPerSales)} Unit = ${activeMonthIdxs.length} bln × ${TARGET_PER_SALES_MONTHLY} Unit/bln)`;
+        if (subheadingEl) subheadingEl.textContent = `Perbandingan aktual per wiraniaga vs target masing-masing (${activeMonthIdxs.length} bln berjalan)`;
         if (badgeEl) badgeEl.textContent = `${sortedSalesNames.length} Sales: ${formatNum(totActualAll)} / ${formatNum(totTargetAll)} Unit (${achAllPct}%)`;
 
         chartLabels = sortedSalesNames.map(n => n.length > 16 ? n.slice(0, 15) + '…' : n);
@@ -4129,19 +4134,19 @@
           {
             label: 'Aktual Penjualan (Unit)',
             data: actualsArr,
-            backgroundColor: actualsArr.map(v => v >= periodTargetPerSales ? '#10b981' : '#2563eb'),
+            backgroundColor: actualsArr.map((v, i) => v >= targetsArr[i] ? '#10b981' : '#2563eb'),
             borderRadius: 4,
             maxBarThickness: 22
           },
           {
             type: 'line',
-            label: `Target Periode (${formatNum(periodTargetPerSales)} Unit/Sales)`,
-            data: sortedSalesNames.map(() => periodTargetPerSales),
+            label: `Target Periode (${activeMonthIdxs.length} Bln)`,
+            data: targetsArr,
             borderColor: '#dc2626',
             backgroundColor: 'rgba(220,38,38,0.08)',
             borderWidth: 2,
             borderDash: [5, 4],
-            pointRadius: 2,
+            pointRadius: 3,
             fill: false
           }
         ];
@@ -4150,7 +4155,7 @@
           legendEl.innerHTML = `
             <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px 10px;border-radius:6px;font-size:11px;">
               <span style="width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block;"></span>
-              <span style="font-weight:700;color:#1e293b;">Capai Target (≥ ${formatNum(periodTargetPerSales)}):</span>
+              <span style="font-weight:700;color:#1e293b;">Capai Target:</span>
               <strong style="color:#15803d;">${hitCount} Sales</strong>
             </div>
             <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px 10px;border-radius:6px;font-size:11px;">
@@ -4159,8 +4164,8 @@
               <strong style="color:#0f172a;">${Math.max(0, sortedSalesNames.length - hitCount)} Sales</strong>
             </div>
             <div class="legend-pill" style="display:inline-flex;align-items:center;gap:5px;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:6px;font-size:11px;">
-              <span style="font-weight:700;color:#1d4ed8;">Target Standar:</span>
-              <strong style="color:#1e3a8a;">${TARGET_PER_SALES_MONTHLY} Unit/Bln • ${TARGET_PER_SALES_YEARLY} Unit/Thn</strong>
+              <span style="font-weight:700;color:#1d4ed8;">Total Target Periode:</span>
+              <strong style="color:#1e3a8a;">${formatNum(totTargetAll)} Unit</strong>
             </div>
           `;
         }
