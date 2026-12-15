@@ -699,6 +699,41 @@
         </div>
       </div>
 
+      <!-- WS Performance Aftersales (Khusus Data Nominal Rp) -->
+      <div class="table-viewport-card" style="margin-bottom: 24px;">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h3 style="margin-bottom: 0;">WS Performance Aftersales (Data Nominal Rp)</h3>
+              <span class="tag-badge blue" id="fin-ws-nom-count-badge" style="font-weight: 700;">17 Indikator Nominal</span>
+            </div>
+            <p style="margin: 3px 0 0 0;">Ringkasan indikator keuangan bengkel berformat nominal Rupiah (Revenue, GP, Sales/Unit, Opex &amp; PBT)</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;" id="fin-ws-nom-pills"></div>
+        </div>
+        <div style="padding: 16px 20px;">
+          <div style="height: 260px; position: relative; margin-bottom: 14px;">
+            <canvas id="chart-fin-ws-nominal"></canvas>
+          </div>
+          <div class="table-scroller" style="max-height: 460px; overflow-y: auto;">
+            <table class="corporate-data-table" id="fin-ws-nominal-table">
+              <thead>
+                <tr>
+                  <th style="width: 45px; text-align: center;">No</th>
+                  <th style="min-width: 170px; text-align: left;">Indikator Nominal (Rp)</th>
+                  <th class="numeric">Jan</th><th class="numeric">Feb</th><th class="numeric">Mar</th><th class="numeric">Apr</th>
+                  <th class="numeric">Mei</th><th class="numeric">Jun</th><th class="numeric">Jul</th><th class="numeric">Agu</th>
+                  <th class="numeric">Sep</th><th class="numeric">Okt</th><th class="numeric">Nov</th><th class="numeric">Des</th>
+                  <th class="numeric" style="background: #eff6ff; color: #1d4ed8;">Total YTD</th>
+                  <th class="numeric" style="background: #fff7ed; color: #c2410c;">Nas. Tunas</th>
+                </tr>
+              </thead>
+              <tbody id="fin-ws-nominal-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <!-- Evaluasi Biaya Investasi & Benefit Program Kaizen Cabang (Cost & Benefit ROI) -->
       <div class="table-viewport-card" style="margin-top: 22px; margin-bottom: 10px;">
         <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
@@ -1032,7 +1067,7 @@
   <!-- Scripts -->
   <script src="../assets/js/finance_data.js?v=20261120_tunas_benchmarks_v6"></script>
   <script src="../assets/js/chart_target_issues.js?v=20261212_cti_v1"></script>
-  <script src="../assets/js/finance.js?v=20261215_abs_v1"></script>
+  <script src="../assets/js/finance.js?v=20261215_ws_nom_v1"></script>
   <script src="../assets/js/ar_finance.js?v=20261215_ar_mon_v1"></script>
   <script src="../assets/js/tbp_kontes.js?v=20261130_tbp_dist_v2"></script>
 

@@ -870,11 +870,117 @@
     }
   }
 
+  let finWsNominalChart = null;
+
+  function fmtWsNominalRp(valInThousands) {
+    if (valInThousands === null || valInThousands === undefined || isNaN(valInThousands) || valInThousands === 0) return '-';
+    const rp = valInThousands * 1000;
+    const abs = Math.abs(rp);
+    const sign = rp < 0 ? '-' : '';
+    if (abs >= 1e9) return sign + 'Rp ' + (abs / 1e9).toFixed(2).replace('.', ',') + ' M';
+    if (abs >= 1e6) return sign + 'Rp ' + (abs / 1e6).toFixed(1).replace('.', ',') + ' Jt';
+    return sign + 'Rp ' + Math.round(abs).toLocaleString('id-ID');
+  }
+
+  async function loadAndRenderWsNominal() {
+    const tbody = document.getElementById('fin-ws-nominal-tbody');
+    const ctx = document.getElementById('chart-fin-ws-nominal');
+    if (!tbody && !ctx) return;
+
+    let rows = [];
+    try {
+      const res = await fetch('../bengkel/data/dashboard_data.json?v=' + Date.now());
+      if (res.ok) {
+        const json = await res.json();
+        const allWs = (json.ws_matrix_kabeng && json.ws_matrix_kabeng.rows) || [];
+        rows = allWs.filter(r => String(r.satuan || '').trim().toLowerCase() === 'rp');
+      }
+    } catch (_) {}
+
+    if (!rows.length) return;
+
+    const badge = document.getElementById('fin-ws-nom-count-badge');
+    if (badge) badge.textContent = `${rows.length} Indikator Nominal`;
+
+    const findRow = (kw) => rows.find(r => String(r.kpi || '').toLowerCase().includes(kw));
+    const rRev = findRow('revenue total');
+    const rGp = findRow('total gp bengkel');
+    const rOpex = findRow('opex bengkel');
+    const rPbt = findRow('pbt');
+
+    const pillsEl = document.getElementById('fin-ws-nom-pills');
+    if (pillsEl) {
+      const pillItems = [
+        { lbl: 'Revenue', val: rRev ? fmtWsNominalRp(rRev.total) : '-', bg: '#eff6ff', col: '#1d4ed8' },
+        { lbl: 'Total GP', val: rGp ? fmtWsNominalRp(rGp.total) : '-', bg: '#f0fdf4', col: '#15803d' },
+        { lbl: 'Opex', val: rOpex ? fmtWsNominalRp(rOpex.total) : '-', bg: '#fef2f2', col: '#b91c1c' },
+        { lbl: 'PBT', val: rPbt ? fmtWsNominalRp(rPbt.total) : '-', bg: '#f8fafc', col: '#0f172a' }
+      ];
+      pillsEl.innerHTML = pillItems.map(p =>
+        `<span style="background:${p.bg};color:${p.col};padding:4px 9px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid rgba(15,23,42,0.08);">${p.lbl}: <strong>${p.val}</strong></span>`
+      ).join('');
+    }
+
+    if (ctx && typeof Chart !== 'undefined') {
+      if (finWsNominalChart) finWsNominalChart.destroy();
+      const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const toJt = (r) => (r && Array.isArray(r.months))
+        ? r.months.map(v => (typeof v === 'number' && v !== 0) ? +((v * 1000) / 1e6).toFixed(1) : null)
+        : [];
+      finWsNominalChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Revenue Total (Jt)', data: toJt(rRev), backgroundColor: '#2563eb', borderRadius: 4, maxBarThickness: 18 },
+            { label: 'Total GP Bengkel (Jt)', data: toJt(rGp), backgroundColor: '#10b981', borderRadius: 4, maxBarThickness: 18 },
+            { label: 'PBT (Jt)', data: toJt(rPbt), backgroundColor: '#f59e0b', borderRadius: 4, maxBarThickness: 18 },
+            { label: 'Opex Bengkel (Jt)', data: toJt(rOpex), backgroundColor: '#ef4444', borderRadius: 4, maxBarThickness: 18 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom' },
+            datalabels: { display: false }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: { ticks: { callback: (v) => v + ' Jt' } }
+          }
+        }
+      });
+    }
+
+    if (tbody) {
+      tbody.innerHTML = rows.map(r => {
+        const kpiLow = String(r.kpi || '').toLowerCase();
+        const isBoldRow = ['revenue total', 'total gp bengkel', 'opex bengkel', 'pbt'].includes(kpiLow);
+        const rowStyle = isBoldRow ? 'background:#f8fafc;font-weight:800;' : '';
+        const mCells = (r.months || []).slice(0, 12).map(v =>
+          `<td class="numeric" style="white-space:nowrap;${v < 0 ? 'color:#b91c1c;' : ''}">${fmtWsNominalRp(v)}</td>`
+        ).join('');
+        return `
+          <tr style="${rowStyle}">
+            <td style="text-align:center;color:#64748b;">#${r.no || '-'}</td>
+            <td style="font-weight:${isBoldRow ? '800' : '600'};color:#0f172a;white-space:nowrap;">${r.kpi || '-'}</td>
+            ${mCells}
+            <td class="numeric" style="background:#eff6ff;font-weight:800;color:${r.total < 0 ? '#b91c1c' : '#1d4ed8'};white-space:nowrap;">${fmtWsNominalRp(r.total)}</td>
+            <td class="numeric" style="background:#fff7ed;font-weight:700;color:#c2410c;white-space:nowrap;">${fmtWsNominalRp(r.nas_tunas)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+  }
+
   // Start initialization immediately or on DOM ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       loadFinanceData();
       loadAndRenderAbsorptionRate();
+      loadAndRenderWsNominal();
       const selectMonth = document.getElementById('filter-fin-month');
       if (selectMonth) {
         selectMonth.addEventListener('change', (e) => {
@@ -885,6 +991,7 @@
   } else {
     loadFinanceData();
     loadAndRenderAbsorptionRate();
+    loadAndRenderWsNominal();
     const selectMonth = document.getElementById('filter-fin-month');
     if (selectMonth) {
       selectMonth.addEventListener('change', (e) => {
