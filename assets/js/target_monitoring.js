@@ -656,23 +656,27 @@
             ttlTarget: shRow.ttlTarget,
             target: tgt,
             actual: act,
+            foa: 0,
+            pma: 0,
             fromSheet: true
           };
         } else {
           const monthlyTgt = getSalesMonthlyTarget(salesName);
-          map[salesName] = { name: salesName, spv: spvLabel(spvCode), monthlyTgt, target: monthlyTgt * monthMult, actual: 0 };
+          map[salesName] = { name: salesName, spv: spvLabel(spvCode), monthlyTgt, target: monthlyTgt * monthMult, actual: 0, foa: 0, pma: 0 };
         }
       });
 
-      if (!useSheet26) {
-        rows.forEach(r => {
-          const m = normMonth(r.Month || r.month);
-          if (monthFilter !== 'ALL' && m !== monthFilter) return;
-          const salesName = String(r['Sales Person'] || r.sales_person || '').trim().toUpperCase();
-          if (!salesName || !map[salesName]) return;
-          map[salesName].actual += 1;
-        });
-      }
+      rows.forEach(r => {
+        const m = normMonth(r.Month || r.month);
+        if (monthFilter !== 'ALL' && m !== monthFilter) return;
+        const salesName = String(r['Sales Person'] || r.sales_person || '').trim().toUpperCase();
+        if (!salesName || !map[salesName]) return;
+        if (!useSheet26) map[salesName].actual += 1;
+        const c = r.CITY || r.city || r.City;
+        const oc = r['Owner City'] || r.owner_city;
+        if (isFoaCity(c, oc)) map[salesName].foa += 1;
+        if (isPmaCity(c, oc)) map[salesName].pma += 1;
+      });
 
       let list = Object.values(map).sort((a, b) => b.actual - a.actual);
       if (salesSearch) {
@@ -692,11 +696,17 @@
       }
 
       if (list.length === 0) {
-        tbodySales.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:#64748b;">Tidak ada transaksi sales pada filter ini.</td></tr>';
+        tbodySales.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:24px; color:#64748b;">Tidak ada transaksi sales pada filter ini.</td></tr>';
       } else {
+        const foaRatioS = getFoaTargetRatio(targetYear);
+        const pmaRatioS = getPmaTargetRatio(targetYear);
         tbodySales.innerHTML = list.map((s, idx) => {
           const gap = s.actual - s.target;
           const pct = s.target > 0 ? ((s.actual / s.target) * 100).toFixed(1) : '0.0';
+          const foaTgt = Math.round(s.target * foaRatioS);
+          const pmaTgt = Math.round(s.target * pmaRatioS);
+          const foaOk = (s.foa || 0) >= foaTgt;
+          const pmaOk = (s.pma || 0) >= pmaTgt;
           return `
             <tr style="${idx % 2 === 1 ? 'background:#f8fafc;' : ''}">
               <td style="text-align:center; color:#64748b;">${idx + 1}</td>
@@ -704,6 +714,8 @@
               <td style="font-size:11.5px; font-weight:600; color:#475569;">${esc(s.spv)}</td>
               <td class="numeric" style="font-weight:700; color:#475569;">${s.target} Unit <span style="font-size:10px; color:#94a3b8;">(${s.fromSheet && monthFilter === 'ALL' ? 'Thn: ' + s.ttlTarget : s.monthlyTgt + '/bln'})</span></td>
               <td class="numeric" style="font-weight:800; color:#1d4ed8;">${s.actual} Unit</td>
+              <td class="numeric" style="font-weight:700; color:${foaOk ? '#15803d' : '#0891b2'};">${s.foa || 0} / ${foaTgt}</td>
+              <td class="numeric" style="font-weight:700; color:${pmaOk ? '#15803d' : '#0284c7'};">${s.pma || 0} / ${pmaTgt}</td>
               <td class="numeric" style="font-weight:700; color:${gap >= 0 ? '#15803d' : '#dc2626'};">${gap >= 0 ? '+' : ''}${gap}</td>
               <td style="text-align:center;">${statusBadge(s.actual, s.target, false)} <span style="font-size:11px; font-weight:700; color:#475569; margin-left:4px;">${pct}%</span></td>
             </tr>
