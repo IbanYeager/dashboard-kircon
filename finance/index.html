@@ -664,6 +664,41 @@
         </div>
       </div>
 
+      <!-- Absorbtion Rate (Aftersales GP vs Fixed Expense / OPEX) -->
+      <div class="table-viewport-card" style="margin-bottom: 24px;">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h3 style="margin-bottom: 0;">Absorbtion Rate Cabang (Aftersales GP vs OPEX)</h3>
+              <span class="tag-badge blue" id="fin-abs-ytd-badge" style="font-weight: 800;">Total YTD: 62.5%</span>
+              <span class="tag-badge green" id="fin-abs-bench-badge" style="font-weight: 800;">Nas. Tunas (Benchmark): 100.0%</span>
+            </div>
+            <p style="margin: 3px 0 0 0;">Rasio kemampuan Gross Profit Bengkel &amp; Sparepart menutup biaya operasional tetap cabang</p>
+          </div>
+          <span class="tag-badge amber" id="fin-abs-gap-badge" style="font-weight: 700;">Gap: -37.5%</span>
+        </div>
+        <div style="padding: 16px 20px;">
+          <div style="height: 250px; position: relative; margin-bottom: 14px;">
+            <canvas id="chart-fin-absorption"></canvas>
+          </div>
+          <div class="table-scroller">
+            <table class="corporate-data-table" id="fin-absorption-table">
+              <thead>
+                <tr>
+                  <th style="padding: 8px 10px; text-align: left;">Metrik</th>
+                  <th class="numeric">Jan</th><th class="numeric">Feb</th><th class="numeric">Mar</th><th class="numeric">Apr</th>
+                  <th class="numeric">Mei</th><th class="numeric">Jun</th><th class="numeric">Jul</th><th class="numeric">Agu</th>
+                  <th class="numeric">Sep</th><th class="numeric">Okt</th><th class="numeric">Nov</th><th class="numeric">Des</th>
+                  <th class="numeric" style="background: #eff6ff; color: #1d4ed8;">Total YTD</th>
+                  <th class="numeric" style="background: #f0fdf4; color: #15803d;">Nas. Tunas</th>
+                </tr>
+              </thead>
+              <tbody id="fin-absorption-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <!-- Evaluasi Biaya Investasi & Benefit Program Kaizen Cabang (Cost & Benefit ROI) -->
       <div class="table-viewport-card" style="margin-top: 22px; margin-bottom: 10px;">
         <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
@@ -997,7 +1032,7 @@
   <!-- Scripts -->
   <script src="../assets/js/finance_data.js?v=20261120_tunas_benchmarks_v6"></script>
   <script src="../assets/js/chart_target_issues.js?v=20261212_cti_v1"></script>
-  <script src="../assets/js/finance.js?v=20261210_card6_fix_v2"></script>
+  <script src="../assets/js/finance.js?v=20261215_abs_v1"></script>
   <script src="../assets/js/ar_finance.js?v=20261215_ar_mon_v1"></script>
   <script src="../assets/js/tbp_kontes.js?v=20261130_tbp_dist_v2"></script>
 

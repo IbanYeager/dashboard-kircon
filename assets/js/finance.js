@@ -760,10 +760,121 @@
     renderAll();
   };
 
+  let finAbsorptionChart = null;
+
+  async function loadAndRenderAbsorptionRate() {
+    const ctx = document.getElementById('chart-fin-absorption');
+    const tbody = document.getElementById('fin-absorption-tbody');
+    if (!ctx && !tbody) return;
+
+    let absRow = null;
+    try {
+      const res = await fetch('../data/bengkel_analytics.json?v=' + Date.now());
+      if (res.ok) {
+        const json = await res.json();
+        absRow = (json.ws_matrix_rows || []).find(r => /absor/i.test(r.kpi || ''));
+      }
+    } catch (_) {}
+
+    const monthsArr = (absRow && Array.isArray(absRow.months))
+      ? absRow.months
+      : [0.77, 0.55, 0.57, 0.63, 0.58, 0.75, 0.74, 0.5377, 0.5473, 0.5755, 0, 0];
+    const pctArr = monthsArr.map(v => (typeof v === 'number' && v > 0) ? +(v * 100).toFixed(1) : null);
+    const validVals = pctArr.filter(v => v !== null);
+    const ytdPct = (absRow && typeof absRow.total === 'number')
+      ? +(absRow.total * 100).toFixed(1)
+      : (validVals.length > 0 ? +(validVals.reduce((a, b) => a + b, 0) / validVals.length).toFixed(1) : 0);
+    const benchPct = (absRow && typeof absRow.nas_tunas === 'number')
+      ? +(absRow.nas_tunas * 100).toFixed(1)
+      : 100.0;
+    const gapPct = +(ytdPct - benchPct).toFixed(1);
+
+    const elYtd = document.getElementById('fin-abs-ytd-badge');
+    const elBench = document.getElementById('fin-abs-bench-badge');
+    const elGap = document.getElementById('fin-abs-gap-badge');
+    if (elYtd) elYtd.textContent = `Total YTD: ${ytdPct.toFixed(1)}%`;
+    if (elBench) elBench.textContent = `Nas. Tunas (Benchmark): ${benchPct.toFixed(1)}%`;
+    if (elGap) {
+      elGap.textContent = `Gap: ${gapPct >= 0 ? '+' : ''}${gapPct.toFixed(1)}%`;
+      elGap.className = 'tag-badge ' + (gapPct >= 0 ? 'green' : 'amber');
+    }
+
+    if (ctx && typeof Chart !== 'undefined') {
+      if (finAbsorptionChart) finAbsorptionChart.destroy();
+      const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      finAbsorptionChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Absorbtion Rate Aktual (%)',
+              data: pctArr,
+              backgroundColor: pctArr.map(v => (v !== null && v >= benchPct) ? '#10b981' : '#2563eb'),
+              borderRadius: 5,
+              maxBarThickness: 28
+            },
+            {
+              type: 'line',
+              label: `Nas. Tunas Benchmark (${benchPct.toFixed(1)}%)`,
+              data: labels.map(() => benchPct),
+              borderColor: '#dc2626',
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom' },
+            datalabels: {
+              display: (c) => c.datasetIndex === 0 && c.dataset.data[c.dataIndex] !== null,
+              anchor: 'end',
+              align: 'top',
+              offset: 2,
+              color: '#1e293b',
+              font: { size: 10, weight: '700' },
+              formatter: (v) => v !== null ? v.toFixed(1) + '%' : ''
+            }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 115,
+              ticks: { callback: (v) => v + '%' }
+            }
+          }
+        }
+      });
+    }
+
+    if (tbody) {
+      const mCells = pctArr.map(v => v === null
+        ? '<td class="numeric" style="color:#cbd5e1;">-</td>'
+        : `<td class="numeric" style="font-weight:700;color:${v >= benchPct ? '#15803d' : '#1e293b'};">${v.toFixed(1)}%</td>`
+      ).join('');
+      tbody.innerHTML = `
+        <tr>
+          <td style="font-weight:700;color:#0f172a;white-space:nowrap;">Absorbtion Rate (%)</td>
+          ${mCells}
+          <td class="numeric" style="background:#eff6ff;font-weight:800;color:#1d4ed8;">${ytdPct.toFixed(1)}%</td>
+          <td class="numeric" style="background:#f0fdf4;font-weight:800;color:#15803d;">${benchPct.toFixed(1)}%</td>
+        </tr>
+      `;
+    }
+  }
+
   // Start initialization immediately or on DOM ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       loadFinanceData();
+      loadAndRenderAbsorptionRate();
       const selectMonth = document.getElementById('filter-fin-month');
       if (selectMonth) {
         selectMonth.addEventListener('change', (e) => {
@@ -773,6 +884,7 @@
     });
   } else {
     loadFinanceData();
+    loadAndRenderAbsorptionRate();
     const selectMonth = document.getElementById('filter-fin-month');
     if (selectMonth) {
       selectMonth.addEventListener('change', (e) => {

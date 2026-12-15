@@ -1446,7 +1446,7 @@
     {
       "no": "46",
       "kpi": "Absorbtion Rate",
-      "total": null,
+      "total": 0.6250448433901822,
       "months": [
         0.77,
         0.55,
@@ -1462,10 +1462,10 @@
         0
       ],
       "satuan": "%",
-      "target": null,
+      "target": 1,
       "row_idx": 52,
       "category": "KUALITAS & ABSORPTION",
-      "nas_tunas": null
+      "nas_tunas": 1
     }
   ]
 }
