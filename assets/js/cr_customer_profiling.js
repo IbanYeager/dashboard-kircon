@@ -359,4 +359,10 @@
     bindUi();
     loadData(false);
   };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.initCrCustomerProfiling);
+  } else {
+    window.initCrCustomerProfiling();
+  }
 })();

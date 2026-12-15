@@ -2059,6 +2059,9 @@
           const targetId = btn.getAttribute('data-target');
           const targetPane = document.getElementById(targetId);
           if (targetPane) targetPane.classList.add('active');
+          if (targetId === 'pane-cr-customer-profiling' && typeof window.initCrCustomerProfiling === 'function') {
+            window.initCrCustomerProfiling();
+          }
         });
       });
     }
