@@ -221,12 +221,12 @@
   }
 
   function isFoaCity(city, ownerCity) {
-    const c = String(ownerCity || city || '').trim().toUpperCase();
+    const c = String(city || ownerCity || '').trim().toUpperCase().replace(/\./g, '').replace(/\s+/g, ' ');
     return c === 'KOTA BANDUNG';
   }
 
   function isPmaCity(city, ownerCity) {
-    const c = String(ownerCity || city || '').trim().toUpperCase().replace(/\./g, '').replace(/\s+/g, ' ');
+    const c = String(city || ownerCity || '').trim().toUpperCase().replace(/\./g, '').replace(/\s+/g, ' ');
     return c === 'KOTA BANDUNG' || c === 'KAB BANDUNG' || c === 'KABUPATEN BANDUNG' ||
            c === 'KAB BANDUNG BARAT' || c === 'KABUPATEN BANDUNG BARAT' ||
            c === 'KOTA CIMAHI' || c === 'CIMAHI';
@@ -548,8 +548,8 @@
             if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
             const spvMatchedRows = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode);
             let actual = spvMatchedRows.length;
-            const foaActual = spvMatchedRows.filter(r => isFoaCity(r.city || r.City, r['Owner City'] || r.owner_city)).length;
-            const pmaActual = spvMatchedRows.filter(r => isPmaCity(r.city || r.City, r['Owner City'] || r.owner_city)).length;
+            const foaActual = spvMatchedRows.filter(r => isFoaCity(r.CITY || r.city || r.City, r['Owner City'] || r.owner_city)).length;
+            const pmaActual = spvMatchedRows.filter(r => isPmaCity(r.CITY || r.city || r.City, r['Owner City'] || r.owner_city)).length;
             if (yr === '2026') {
               const s26Val = get2026SummarySpvActual(spvCode);
               if (s26Val !== null && s26Val > actual) actual = s26Val;
@@ -580,8 +580,8 @@
 
             const spvMonthRows = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode && normMonth(r.Month || r.month) === m);
             let actual = spvMonthRows.length;
-            const foaActual = spvMonthRows.filter(r => isFoaCity(r.city || r.City, r['Owner City'] || r.owner_city)).length;
-            const pmaActual = spvMonthRows.filter(r => isPmaCity(r.city || r.City, r['Owner City'] || r.owner_city)).length;
+            const foaActual = spvMonthRows.filter(r => isFoaCity(r.CITY || r.city || r.City, r['Owner City'] || r.owner_city)).length;
+            const pmaActual = spvMonthRows.filter(r => isPmaCity(r.CITY || r.city || r.City, r['Owner City'] || r.owner_city)).length;
             if (yr === '2026' && m === 'Nov') {
               const s26Val = get2026SummarySpvActual(spvCode);
               const janOctSum = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode && normMonth(r.Month || r.month) !== 'Nov' && normMonth(r.Month || r.month) !== 'Dec').length;
@@ -790,7 +790,7 @@
       if (effSpv !== 'ALL' && spvCode !== effSpv) return;
       const key = String(r.Model2 || r.model || r.Model1 || 'LAINNYA').trim().toUpperCase();
       actualByModel[key] = (actualByModel[key] || 0) + 1;
-      const c = r.city || r.City;
+      const c = r.CITY || r.city || r.City;
       const oc = r['Owner City'] || r.owner_city;
       if (isFoaCity(c, oc)) foaByModel[key] = (foaByModel[key] || 0) + 1;
       if (isPmaCity(c, oc)) pmaByModel[key] = (pmaByModel[key] || 0) + 1;
