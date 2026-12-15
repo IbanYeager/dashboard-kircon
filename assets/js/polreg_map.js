@@ -24,10 +24,21 @@
   let baseDistricts2026 = [];
   let currentLabelMode = 'smart'; // 'smart', 'dots', 'alltext'
   const KEC8_FOA_IDS = new Set(['andir', 'antapani', 'arcamanik', 'bojongloa_kidul', 'cidadap', 'buahbatu', 'ujungberung', 'kiaracondong']);
+  function getDistRegencyId(d) {
+    if (!d) return '';
+    if (d.regencyId) return d.regencyId;
+    const c = String(d.city || d.regency || '').toLowerCase();
+    if (c.includes('cimahi')) return 'kota_cimahi';
+    if (c.includes('bandung barat') || c.includes('kbb')) return 'kab_bandung_barat';
+    if (c.includes('kab') && c.includes('bandung')) return 'kab_bandung';
+    if (c.includes('bandung')) return 'kota_bandung';
+    return '';
+  }
+
   function matchesRegency(d) {
     if (!currentRegencyFilter || currentRegencyFilter === 'all') return true;
     if (currentRegencyFilter === 'kec8_foa') return KEC8_FOA_IDS.has(String(d.id || '').toLowerCase());
-    return d.regencyId === currentRegencyFilter;
+    return getDistRegencyId(d) === currentRegencyFilter;
   }
 
   // Car population & comparison charts state
@@ -126,7 +137,7 @@
         fetch('data/polreg_toyota_customers.json?v=' + Date.now())
       ]);
       const data = await resDist.json();
-      allDistricts = (data.districts || []).map(d => ({ ...d }));
+      allDistricts = (data.districts || []).map(d => ({ ...d, regencyId: getDistRegencyId(d) }));
       baseDistricts2026 = allDistricts.map(d => ({ ...d }));
       window.PolregData = allDistricts;
 
@@ -2646,6 +2657,7 @@
             const g = prevGeo[d.id] || prevGeo[(d.name || '').toLowerCase()];
             return {
               ...d,
+              regencyId: getDistRegencyId(d),
               polygon: d.polygon || (g && g.polygon),
               center: d.center || (g && g.center)
             };

@@ -418,8 +418,8 @@
             }
           },
           scales: {
-            x: { stacked: true, grid: { display: false } },
-            y: { stacked: true, beginAtZero: true, grace: '12%', grid: { color: '#f1f5f9' } }
+            x: { stacked: false, grid: { display: false } },
+            y: { stacked: false, beginAtZero: true, grace: '14%', grid: { color: '#f1f5f9' } }
           }
         }
       });

@@ -1085,7 +1085,9 @@
               Sheet</a>
           </div>
         </div>
-        <div id="exec-sumber-prospek-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; margin-top: 8px;"></div>
+        <div class="chart-canvas-shell" style="min-height: 320px;">
+          <canvas id="chart-exec-sumber-prospek"></canvas>
+        </div>
         <div class="legend-custom-row" id="legend-exec-sumber-prospek"
           style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;"></div>
       </div>
@@ -1404,28 +1406,6 @@
           <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Segmen Dominan</div>
           <div id="seg-kpi-top-seg" style="font-size: 20px; font-weight: 800; color: #7c3aed; margin: 4px 0;">-</div>
           <div id="seg-kpi-top-seg-sub" style="font-size: 11.5px; color: #475569;">-</div>
-        </div>
-      </div>
-
-      <!-- Charts Row 1 -->
-      <div class="chart-panels-duo" style="margin-bottom: 18px;">
-        <div class="executive-panel" style="display: flex; flex-direction: column;">
-          <div class="panel-title-block">
-            <h3>DISTRIBUSI SEGMEN KENDARAAN VS TARGET</h3>
-            <p>Perbandingan realisasi unit per segmen (MPV, SUV, Hatchback, Commercial) terhadap target segmen</p>
-          </div>
-          <div class="chart-canvas-shell" style="flex: 1; min-height: 290px;">
-            <canvas id="chart-segmen-dist"></canvas>
-          </div>
-        </div>
-        <div class="executive-panel" style="display: flex; flex-direction: column;">
-          <div class="panel-title-block">
-            <h3>TREN PENJUALAN BULANAN PER SEGMEN</h3>
-            <p>Komposisi penjualan bulanan Jan–Des berdasarkan segmen kendaraan vs target cabang</p>
-          </div>
-          <div class="chart-canvas-shell" style="flex: 1; min-height: 290px;">
-            <canvas id="chart-segmen-monthly"></canvas>
-          </div>
         </div>
       </div>
 
@@ -5072,10 +5052,6 @@
             <i class="fa-solid fa-trophy"></i>
             <span>Peringkat &amp; Komparasi YoY</span>
           </button>
-          <button type="button" id="btn-ms-competitor" class="ms-subtab-btn">
-            <i class="fa-solid fa-bolt"></i>
-            <span>Kompetitor Brand, Energi &amp; EV</span>
-          </button>
         </div>
         <div style="display: flex; align-items: center; gap: 8px;">
           <span class="tag-badge green" style="font-weight: 700; font-size: 11.5px; padding: 4px 10px;">
@@ -5224,153 +5200,6 @@
               <!-- Dynamically populated via marketshare.js?v=20261120_v5_final -->
             </tbody>
           </table>
-        </div>
-      </div>
-
-      <!-- VIEW 4: KOMPETITOR MULTI-BRAND BANDUNG, SEGMEN ENERGI (ICE/HEV/EV), OUTLET EV & DEMOGRAFI -->
-      <div id="view-ms-competitor" style="display: none;">
-        <div class="chart-panels-duo" style="margin-bottom: 20px;">
-          <div class="executive-panel">
-            <div class="panel-title-block flex-between">
-              <div>
-                <h3>Retail Sales Top 10 Brand di Bandung (2024 vs 2025)</h3>
-                <p>Komparasi volume pasar Toyota vs kompetitor termasuk merek China (Chery, BYD, Wuling)</p>
-              </div>
-              <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663"
-                target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg> Raw Data
-              </a>
-            </div>
-            <div class="chart-canvas-shell" style="height: 290px;">
-              <canvas id="msTbpChartBrand"></canvas>
-            </div>
-          </div>
-
-          <div class="executive-panel">
-            <div class="panel-title-block flex-between">
-              <div>
-                <h3>Pergeseran Segmen Energi: ICE vs HEV vs EV (2024 vs 2025)</h3>
-                <p>Pangsa HEV naik ke 12,5% (dipimpin Toyota) &amp; EV naik ke 14,6%</p>
-              </div>
-              <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663"
-                target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg> Raw Data
-              </a>
-            </div>
-            <div class="chart-canvas-shell" style="height: 290px;">
-              <canvas id="msTbpChartEnergy"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div
-          style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; margin-bottom: 20px;">
-          <div class="table-viewport-card" style="margin-bottom: 0;">
-            <div class="table-header-stripe flex-between">
-              <div class="panel-title-block" style="margin-bottom: 0;">
-                <h3>Rincian Market Share Top 10 Brand Bandung (2024–2025)</h3>
-                <p>Volume Retail Sales, Market Share %, selisih YoY, dan status tren per brand</p>
-              </div>
-              <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663"
-                target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg> Sheet Data TBP
-              </a>
-            </div>
-            <div class="table-scroller">
-              <table class="corporate-data-table" style="font-size: 12px;">
-                <thead>
-                  <tr>
-                    <th style="text-align: center;">Rank</th>
-                    <th>Brand</th>
-                    <th class="numeric">RS 2024</th>
-                    <th class="numeric">MS 2024</th>
-                    <th class="numeric">RS 2025</th>
-                    <th class="numeric">MS 2025</th>
-                    <th class="numeric">Diff RS</th>
-                    <th class="numeric">Diff MS</th>
-                    <th style="text-align: center;">Tren</th>
-                  </tr>
-                </thead>
-                <tbody id="ms-tbp-brand-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="table-viewport-card" style="margin-bottom: 0;">
-            <div class="table-header-stripe flex-between">
-              <div class="panel-title-block" style="margin-bottom: 0;">
-                <h3>Ekspansi Outlet EV Bandung (7 &rarr; 14) &amp; Demografi</h3>
-                <p>Outlet brand EV (2024–2026), harga BBM, SPBU/SPKLU, &amp; profil penduduk</p>
-              </div>
-            </div>
-            <div style="padding: 14px;">
-              <table class="corporate-data-table" style="font-size: 11.5px; margin-bottom: 14px;">
-                <thead>
-                  <tr>
-                    <th>Brand EV</th>
-                    <th class="numeric">2024</th>
-                    <th class="numeric">2025</th>
-                    <th class="numeric">2026</th>
-                  </tr>
-                </thead>
-                <tbody id="ms-tbp-ev-outlet-tbody"></tbody>
-              </table>
-              <div id="ms-tbp-env-cards" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- POLREG BANDUNG 2020-2026 KOMPETITOR BRAND -->
-        <div class="table-viewport-card" style="margin-top: 20px;">
-          <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
-            <div class="panel-title-block" style="margin-bottom: 0;">
-              <h3>Kompetitor Brand Polreg Bandung (2020–2026 YTD)</h3>
-              <p>Data Polreg Bandung 2020–2026 (Jan–Jul 2026 YTD) mencakup merek Jepang, Korea &amp; China (BYD, Jaecoo,
-                Chery, Geely, Aion, VinFast)</p>
-            </div>
-            <span class="tag-badge blue" id="ms-polreg-2026-total-badge"
-              style="font-size: 11px; font-weight: 800;">Total 2026 YTD: 16.469 Unit</span>
-          </div>
-          <div style="padding: 16px;">
-            <div class="chart-canvas-shell" style="height: 290px; margin-bottom: 18px;">
-              <canvas id="msPolreg2020_2026Chart"></canvas>
-            </div>
-            <div class="table-scroller">
-              <table class="corporate-data-table" style="font-size: 11.5px;">
-                <thead>
-                  <tr>
-                    <th style="text-align: center;">Rank</th>
-                    <th>Brand</th>
-                    <th class="numeric">2020</th>
-                    <th class="numeric">2021</th>
-                    <th class="numeric">2022</th>
-                    <th class="numeric">2023</th>
-                    <th class="numeric">2024</th>
-                    <th class="numeric">2025</th>
-                    <th class="numeric">2026 YTD</th>
-                    <th class="numeric">MS 2025</th>
-                    <th class="numeric">MS 2026</th>
-                  </tr>
-                </thead>
-                <tbody id="ms-polreg-brand-2020-2026-tbody"></tbody>
-              </table>
-            </div>
-          </div>
         </div>
       </div>
 
