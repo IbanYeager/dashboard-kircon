@@ -3133,7 +3133,7 @@
       if (!found || !found.monthly) return 0;
       if (isMonthlyFilter) return found.monthly[monthKeyMap[STATE.month]] || 0;
       if (isQuarterlyFilter) return (qMonthsMap[STATE.quarter] || []).reduce((s, m) => s + (found.monthly[monthKeyMap[m]] || 0), 0);
-      return MONTHS.slice(0, activeMonths2026).reduce((s, m) => s + (found.monthly[monthKeyMap[m]] || 0), 0);
+      return MONTHS.reduce((s, m) => s + (found.monthly[monthKeyMap[m]] || 0), 0);
     }
 
     // 1. FOKUS MODEL KENDARAAN (Model Prioritas Penjualan vs Target)
