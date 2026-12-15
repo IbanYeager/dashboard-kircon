@@ -3877,8 +3877,15 @@
         maxBarThickness: 18
       }));
 
-      // Target rata-rata per tim SPV per bulan
-      barDatasets.push({
+      // Target rata-rata per tim SPV per bulan (tampilkan sebagai batang jika 1 bulan terpilih agar terlihat jelas)
+      const isSingleM1 = activeMonthIdxs.length === 1;
+      barDatasets.push(isSingleM1 ? {
+        label: 'Target Tim / Bulan',
+        data: activeMonthIdxs.map(mi => Math.round((MONTHLY_RETAIL_TARGET[mi] || 70) / 3)),
+        backgroundColor: '#f59e0b',
+        borderRadius: 4,
+        maxBarThickness: 24
+      } : {
         type: 'line',
         label: 'Target Tim / Bulan',
         data: activeMonthIdxs.map(mi => Math.round((MONTHLY_RETAIL_TARGET[mi] || 70) / 3)),
@@ -3913,15 +3920,22 @@
       spvData = [totActual, totTarget];
       spvColors = [spvColor, '#dc2626'];
 
+      const isSingleM2 = activeMonthIdxs.length === 1;
       barDatasets = [
         {
           label: `Tim ${spvDisplayName}`,
           data: activeMonthIdxs.map(mi => teamMonthly[mi]),
           backgroundColor: spvColor,
           borderRadius: 4,
-          maxBarThickness: 26
+          maxBarThickness: 28
         },
-        {
+        isSingleM2 ? {
+          label: 'Target Tim / Bulan',
+          data: targetPerMonthArr,
+          backgroundColor: '#f59e0b',
+          borderRadius: 4,
+          maxBarThickness: 28
+        } : {
           type: 'line',
           label: 'Target Tim / Bulan',
           data: targetPerMonthArr,
@@ -3968,11 +3982,19 @@
           interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { position: 'bottom' },
-            datalabels: { display: false }
+            datalabels: {
+              display: (c) => activeMonthIdxs.length === 1 || (c.dataset.type !== 'line' && c.dataset.data[c.dataIndex] > 0),
+              anchor: 'end',
+              align: 'top',
+              offset: 1,
+              color: '#334155',
+              font: { size: 10, weight: '700' },
+              formatter: (v) => v > 0 ? v : ''
+            }
           },
           scales: {
             x: { grid: { display: false } },
-            y: { beginAtZero: true }
+            y: { beginAtZero: true, grace: '14%' }
           }
         }
       });
@@ -4203,11 +4225,35 @@
       ? SOURCES
       : SOURCES.filter(s => s.key === selectedSrc);
 
+    let chartLabels = labels;
     let datasets = [];
     let totAct = 0;
     let totTgt = 0;
 
-    if (selectedSrc === 'ALL') {
+    if (activeIdxs.length === 1) {
+      const mi = activeIdxs[0];
+      const actArr = sourcesToRender.map(src => monthlyBySrc[src.key][mi]);
+      const tgtArr = sourcesToRender.map(src => Math.round((MONTHLY_CABANG_TARGETS[mi] || 70) * src.share * spvRatio));
+      chartLabels = sourcesToRender.map(src => `${src.label} (${MONTHS[mi]})`);
+      datasets = [
+        {
+          label: 'Aktual',
+          data: actArr,
+          backgroundColor: sourcesToRender.map(src => src.color),
+          borderRadius: 4,
+          maxBarThickness: 28
+        },
+        {
+          label: 'Target',
+          data: tgtArr,
+          backgroundColor: '#f59e0b',
+          borderRadius: 4,
+          maxBarThickness: 28
+        }
+      ];
+      totAct = actArr.reduce((a, b) => a + b, 0);
+      totTgt = tgtArr.reduce((a, b) => a + b, 0);
+    } else if (selectedSrc === 'ALL') {
       datasets = SOURCES.map(src => ({
         label: src.label,
         data: activeIdxs.map(mi => monthlyBySrc[src.key][mi]),
@@ -4289,7 +4335,7 @@
     if (charts.execSumberProspek) charts.execSumberProspek.destroy();
     charts.execSumberProspek = new Chart(ctx, {
       type: 'bar',
-      data: { labels, datasets },
+      data: { labels: chartLabels, datasets },
       options: {
         responsive: true,
         maintainAspectRatio: false,
