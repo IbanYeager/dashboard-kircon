@@ -267,6 +267,121 @@
   window.CURRENT_SALES_SPV_MAP = CURRENT_SALES_SPV_MAP;
   window.DECEMBER_SALES_SPV_MAP = DECEMBER_SALES_SPV_MAP;
 
+  // Live loader for Google Sheet "Target  Sales" (gid=1262824378)
+  function parseCsvRowsFull(text) {
+    const rows = [];
+    let row = [];
+    let cur = '';
+    let inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (c === '"') {
+        if (inQ && text[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if (c === ',' && !inQ) {
+        row.push(cur.trim());
+        cur = '';
+      } else if ((c === '\n' || c === '\r') && !inQ) {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(cur.trim());
+        if (row.some(cell => cell !== '')) rows.push(row);
+        row = [];
+        cur = '';
+      } else {
+        cur += c;
+      }
+    }
+    row.push(cur.trim());
+    if (row.some(cell => cell !== '')) rows.push(row);
+    return rows;
+  }
+
+  let _targetSalesPromise = null;
+  window.loadTargetSalesSheetData = function (forceRefresh = false) {
+    if (!forceRefresh && window.SHEET_TARGET_SALES_DATA) {
+      return Promise.resolve(window.SHEET_TARGET_SALES_DATA);
+    }
+    if (!forceRefresh && _targetSalesPromise) return _targetSalesPromise;
+
+    const url = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/export?format=csv&gid=1262824378' + (forceRefresh ? '&t=' + Date.now() : '');
+    _targetSalesPromise = fetch(url)
+      .then(res => (res.ok ? res.text() : ''))
+      .then(text => {
+        if (!text || /^\s*<!doctype|^\s*<html/i.test(text)) return null;
+        const rows = parseCsvRowsFull(text);
+        const startIdx = rows.findIndex(r => String(r[1] || '').toUpperCase().includes('RAHMAWATI') || String(r[0] || '').toUpperCase().includes('RAHMAWATI'));
+        if (startIdx < 0) return null;
+
+        // Detect column offset: A=Supervisor, B=Sales Person, C=Katagory => nameIdx=1, janTgtIdx=3
+        const isShifted = String(rows[startIdx][1] || '').toUpperCase().includes('RAHMAWATI');
+        const nameIdx = isShifted ? 1 : 0;
+        const spvIdx = isShifted ? 0 : -1;
+        const catIdx = isShifted ? 2 : -1;
+        const janTgtIdx = isShifted ? 3 : 1;
+
+        const list = [];
+        const map = {};
+        for (let i = startIdx; i < rows.length; i++) {
+          const r = rows[i];
+          const name = String(r[nameIdx] || '').trim().toUpperCase();
+          if (!name || name === 'TTL') continue;
+          const spv = spvIdx >= 0 ? normalizeSpvCode(r[spvIdx] || '') : (DECEMBER_SALES_SPV_MAP[name] || CURRENT_SALES_SPV_MAP[name] || '');
+          const category = catIdx >= 0 ? String(r[catIdx] || '').trim() : '';
+
+          const targets = {};
+          const actuals = {};
+          let ttlTgt = 0;
+          let ttlAct = 0;
+          let firstTgtIdx = -1;
+          let firstActIdx = -1;
+
+          MONTHS.forEach((m, mi) => {
+            const rawT = String(r[janTgtIdx + mi * 2] ?? '').trim();
+            const rawA = String(r[janTgtIdx + 1 + mi * 2] ?? '').trim();
+            const tVal = rawT === '' ? null : (parseInt(rawT.replace(/[^\d-]/g, ''), 10) || 0);
+            const aVal = rawA === '' ? 0 : (parseInt(rawA.replace(/[^\d-]/g, ''), 10) || 0);
+            targets[m] = tVal;
+            actuals[m] = aVal;
+            if (tVal !== null) {
+              ttlTgt += tVal;
+              if (firstTgtIdx === -1) firstTgtIdx = mi;
+            }
+            if (aVal > 0 && firstActIdx === -1) firstActIdx = mi;
+            ttlAct += aVal;
+          });
+
+          const joinMonthIdx = firstTgtIdx !== -1 ? firstTgtIdx : (firstActIdx !== -1 ? firstActIdx : 0);
+          const ttlTargetCol = parseInt(String(r[janTgtIdx + 24] ?? '').replace(/[^\d-]/g, ''), 10);
+          const ttlActualCol = parseInt(String(r[janTgtIdx + 25] ?? '').replace(/[^\d-]/g, ''), 10);
+
+          const item = {
+            name,
+            spv: spv || 'FERYANTO',
+            category,
+            targets,
+            actuals,
+            joinMonthIdx,
+            ttlTarget: !isNaN(ttlTargetCol) ? ttlTargetCol : ttlTgt,
+            ttlActual: !isNaN(ttlActualCol) ? ttlActualCol : ttlAct
+          };
+          list.push(item);
+          map[name] = item;
+
+          if (item.spv) {
+            CURRENT_SALES_SPV_MAP[name] = item.spv;
+            DECEMBER_SALES_SPV_MAP[name] = item.spv;
+          }
+        }
+
+        const payload = { list, map, updatedAt: new Date().toISOString() };
+        window.SHEET_TARGET_SALES_DATA = payload;
+        return payload;
+      })
+      .catch(() => null);
+
+    return _targetSalesPromise;
+  };
+
   function normalizeSpvCode(raw) {
     const s = (raw || '').toUpperCase().trim();
     if (!s) return '';
@@ -5676,23 +5791,51 @@
     };
 
     const spMap = {};
-    const activeRosterMap = DECEMBER_SALES_SPV_MAP;
+    const sheetSalesData = (STATE.year === '2026' && window.SHEET_TARGET_SALES_DATA && Array.isArray(window.SHEET_TARGET_SALES_DATA.list) && window.SHEET_TARGET_SALES_DATA.list.length > 0)
+      ? window.SHEET_TARGET_SALES_DATA
+      : null;
+    const activeRosterMap = sheetSalesData
+      ? Object.fromEntries(sheetSalesData.list.map(s => [s.name, s.spv]))
+      : DECEMBER_SALES_SPV_MAP;
 
-    // Gunakan roster resmi 30 sales aktif untuk Sales Person Leaderboard
-    Object.entries(DECEMBER_SALES_SPV_MAP).forEach(([salesName, spvCode]) => {
-      if (STATE.spv !== 'all' && !spvCode.includes(STATE.spv.toUpperCase())) return;
-      spMap[salesName] = {
-        name: salesName,
-        spv: spvCode,
-        _spvCounts: { [spvCode]: 1 },
-        units: 0,
-        credit: 0,
-        cash: 0,
-        months: {},
-        models: {}
-      };
-      MONTHS.forEach(m => spMap[salesName].months[m] = 0);
-    });
+    // Gunakan roster live dari Google Sheet "Target  Sales" (fallback ke DECEMBER_SALES_SPV_MAP)
+    if (sheetSalesData) {
+      sheetSalesData.list.forEach(s => {
+        if (STATE.spv !== 'all' && !s.spv.includes(STATE.spv.toUpperCase())) return;
+        spMap[s.name] = {
+          name: s.name,
+          spv: s.spv,
+          category: s.category || '',
+          joinMonthIdx: s.joinMonthIdx || 0,
+          sheetActuals: s.actuals,
+          _spvCounts: { [s.spv]: 1 },
+          units: 0,
+          credit: 0,
+          cash: 0,
+          months: {},
+          models: {}
+        };
+        MONTHS.forEach(m => spMap[s.name].months[m] = 0);
+      });
+    } else {
+      Object.entries(DECEMBER_SALES_SPV_MAP).forEach(([salesName, spvCode]) => {
+        if (STATE.spv !== 'all' && !spvCode.includes(STATE.spv.toUpperCase())) return;
+        spMap[salesName] = {
+          name: salesName,
+          spv: spvCode,
+          category: '',
+          joinMonthIdx: 0,
+          sheetActuals: null,
+          _spvCounts: { [spvCode]: 1 },
+          units: 0,
+          credit: 0,
+          cash: 0,
+          months: {},
+          models: {}
+        };
+        MONTHS.forEach(m => spMap[salesName].months[m] = 0);
+      });
+    }
 
     const addTxToSpMap = (t, forcedSpName) => {
       const rawSp = (t.sales_person || 'SALES').toUpperCase().trim();
@@ -5716,6 +5859,31 @@
     };
 
     sourceTxs.forEach(t => addTxToSpMap(t, null));
+
+    // Jika data dari spreadsheet Target  Sales tersedia dan tidak ada filter model/leasing/search khusus,
+    // gunakan angka DO bulanan langsung dari spreadsheet agar selalu sinkron 100%
+    if (sheetSalesData && STATE.model === 'all' && STATE.leasing === 'all' && (!STATE.city || STATE.city === 'all')) {
+      const qMonthsMap = {
+        Q1: ['Jan', 'Feb', 'Mar'],
+        Q2: ['Apr', 'May', 'Jun'],
+        Q3: ['Jul', 'Aug', 'Sep'],
+        Q4: ['Oct', 'Nov', 'Dec']
+      };
+      const allowedMonths = STATE.month !== 'all'
+        ? [STATE.month]
+        : (STATE.quarter !== 'all' && qMonthsMap[STATE.quarter] ? qMonthsMap[STATE.quarter] : MONTHS);
+
+      Object.values(spMap).forEach(sp => {
+        if (!sp.sheetActuals) return;
+        let sumUnits = 0;
+        MONTHS.forEach(m => {
+          const val = allowedMonths.includes(m) ? (sp.sheetActuals[m] || 0) : 0;
+          sp.months[m] = val;
+          sumUnits += val;
+        });
+        sp.units = sumUnits;
+      });
+    }
 
     const list = Object.values(spMap).map(sp => {
       if (STATE.spv === 'all' && activeRosterMap[sp.name]) {
@@ -5881,15 +6049,27 @@
 
         const spvBadgeColor = sp.spv === 'FERYANTO' ? 'blue' : sp.spv === 'ALVIN' ? 'green' : 'amber';
 
-        // Monthly TDs (Jan s/d Okt = 10 kolom)
-        const monthTds = LEADERBOARD_MONTHS.map(m => {
+        // Monthly TDs (Jan s/d Des = 12 kolom)
+        const monthTds = LEADERBOARD_MONTHS.map((m, mIdx) => {
           const val = sp.months[m] || 0;
           if (val === 0) {
+            if (sp.joinMonthIdx > 0 && mIdx < sp.joinMonthIdx) {
+              const joinLbl = MONTH_NAMES_FULL[MONTHS[sp.joinMonthIdx]] || MONTHS[sp.joinMonthIdx];
+              return '<td class="col-month" title="Belum bekerja (masuk ' + joinLbl + ')" style="text-align: center; background: #f1f5f9; color: #94a3b8; font-size: 10px;">—</td>';
+            }
             return '<td class="col-month" style="text-align: center; color: #cbd5e1; font-size: 11px;">-</td>';
           }
           const isHigh = val >= 5;
           return '<td class="col-month" style="text-align: center; font-weight: ' + (isHigh ? '800' : '600') + '; color: ' + (isHigh ? '#1d4ed8' : '#334155') + ';">' + val + '</td>';
         }).join('');
+
+        const metaBadges = [];
+        if (sp.category) {
+          metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 5px; margin-left: 5px; background: #f1f5f9; color: #475569;">' + escapeHtml(sp.category) + '</span>');
+        }
+        if (sp.joinMonthIdx > 0) {
+          metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 5px; margin-left: 4px; background: #fef3c7; color: #92400e;">Mulai ' + MONTHS[sp.joinMonthIdx] + '</span>');
+        }
 
         return '<tr class="' + rowClass + '">' +
           '<td class="col-rank" style="text-align: center;">' +
@@ -5899,6 +6079,7 @@
             '<div class="salesman-avatar-pill">' +
               '<span class="salesman-avatar-xs">' + sp.initials + '</span>' +
               '<span style="font-weight: 700; color: #0f172a;">' + escapeHtml(sp.name) + '</span>' +
+              metaBadges.join('') +
             '</div>' +
           '</td>' +
           '<td class="col-spv" style="text-align: center;">' +
@@ -8554,6 +8735,7 @@
       if (manualTrigger) {
         await Promise.all([
           safeExec(() => loadDealerSalesData(true), 'Sales'),
+          safeExec(() => (typeof window.loadTargetSalesSheetData === 'function' ? window.loadTargetSalesSheetData(true) : null), 'TargetSales'),
           safeExec(() => loadTargetModelData(true), 'TargetModel'),
           safeExec(() => loadSPMData(true), 'SPM'),
           safeExec(() => loadOneAccountData(true), 'OneAccount'),
@@ -8575,6 +8757,7 @@
       } else {
         await Promise.all([
           safeExec(() => loadDealerSalesData(false), 'Sales'),
+          safeExec(() => (typeof window.loadTargetSalesSheetData === 'function' ? window.loadTargetSalesSheetData(false) : null), 'TargetSales'),
           safeExec(() => loadTargetModelData(false), 'TargetModel'),
           safeExec(() => loadSPMData(false), 'SPM')
         ]);
@@ -8661,7 +8844,8 @@
         (cachedSpm && cachedSpm.data) ? Promise.resolve(null) : fetch('data/spm_activity_data.json?v=20261211').catch(() => null),
         loadTargetModelData().catch(() => null),
         loadOneAccountData().catch(() => null),
-        loadFokusModelData().catch(() => null)
+        loadFokusModelData().catch(() => null),
+        (typeof window.loadTargetSalesSheetData === 'function' ? window.loadTargetSalesSheetData(false).catch(() => null) : Promise.resolve(null))
       ]);
 
       if (resSales && resSales.ok) {

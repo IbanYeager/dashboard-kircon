@@ -632,26 +632,28 @@
       const map = {};
       const useSheet26 = (targetYear === '2026' && sheetTargetSalesMap && Object.keys(sheetTargetSalesMap).length > 0);
 
-      Object.entries(SALES_DESEMBER_ROSTER).forEach(([salesName, spvCode]) => {
-        if (spvFilter !== 'ALL' && spvCode !== spvFilter) return;
-        const shRow = useSheet26 ? sheetTargetSalesMap[salesName] : null;
-        if (shRow) {
+      if (useSheet26) {
+        Object.values(sheetTargetSalesMap).forEach(shRow => {
+          const spvCode = normSpv(shRow.spv || SALES_DESEMBER_ROSTER[shRow.name] || '');
+          if (spvFilter !== 'ALL' && spvCode !== spvFilter) return;
           let tgt = 0;
           let act = 0;
           if (monthFilter !== 'ALL') {
-            tgt = shRow.targets[monthFilter] || 0;
-            act = shRow.actuals[monthFilter] || 0;
+            tgt = (shRow.targets && shRow.targets[monthFilter]) ? shRow.targets[monthFilter] : 0;
+            act = (shRow.actuals && shRow.actuals[monthFilter]) ? shRow.actuals[monthFilter] : 0;
           } else {
             MONTHS.slice(0, activeMonths).forEach(m => {
-              tgt += (shRow.targets[m] || 0);
-              act += (shRow.actuals[m] || 0);
+              tgt += ((shRow.targets && shRow.targets[m]) ? shRow.targets[m] : 0);
+              act += ((shRow.actuals && shRow.actuals[m]) ? shRow.actuals[m] : 0);
             });
           }
-          const activeTgtMonths = MONTHS.slice(0, activeMonths).filter(m => (shRow.targets[m] || 0) > 0).length;
+          const activeTgtMonths = MONTHS.slice(0, activeMonths).filter(m => shRow.targets && shRow.targets[m] !== null && shRow.targets[m] !== undefined).length;
           const avgMonthlyTgt = activeTgtMonths > 0 ? +(tgt / activeTgtMonths).toFixed(1).replace(/\.0$/, '') : 0;
-          map[salesName] = {
-            name: salesName,
+          map[shRow.name] = {
+            name: shRow.name,
             spv: spvLabel(spvCode),
+            category: shRow.category || '',
+            joinMonthIdx: shRow.joinMonthIdx || 0,
             monthlyTgt: monthFilter !== 'ALL' ? tgt : avgMonthlyTgt,
             ttlTarget: shRow.ttlTarget,
             target: tgt,
@@ -660,11 +662,14 @@
             pma: 0,
             fromSheet: true
           };
-        } else {
+        });
+      } else {
+        Object.entries(SALES_DESEMBER_ROSTER).forEach(([salesName, spvCode]) => {
+          if (spvFilter !== 'ALL' && spvCode !== spvFilter) return;
           const monthlyTgt = getSalesMonthlyTarget(salesName);
-          map[salesName] = { name: salesName, spv: spvLabel(spvCode), monthlyTgt, target: monthlyTgt * monthMult, actual: 0, foa: 0, pma: 0 };
-        }
-      });
+          map[salesName] = { name: salesName, spv: spvLabel(spvCode), category: '', joinMonthIdx: 0, monthlyTgt, target: monthlyTgt * monthMult, actual: 0, foa: 0, pma: 0 };
+        });
+      }
 
       rows.forEach(r => {
         const m = normMonth(r.Month || r.month);
@@ -700,24 +705,29 @@
       } else {
         const foaRatioS = getFoaTargetRatio(targetYear);
         const pmaRatioS = getPmaTargetRatio(targetYear);
+        const selMonthIdx = monthFilter !== 'ALL' ? MONTHS.indexOf(monthFilter) : -1;
         tbodySales.innerHTML = list.map((s, idx) => {
+          const isPreJoin = selMonthIdx >= 0 && (s.joinMonthIdx || 0) > 0 && selMonthIdx < s.joinMonthIdx && s.target === 0 && s.actual === 0;
           const gap = s.actual - s.target;
           const pct = s.target > 0 ? ((s.actual / s.target) * 100).toFixed(1) : '0.0';
           const foaTgt = Math.round(s.target * foaRatioS);
           const pmaTgt = Math.round(s.target * pmaRatioS);
           const foaOk = (s.foa || 0) >= foaTgt;
           const pmaOk = (s.pma || 0) >= pmaTgt;
+          const badges = [];
+          if (s.category) badges.push(`<span style="font-size:9.5px; background:#f1f5f9; color:#475569; padding:1px 5px; border-radius:4px; margin-left:4px; font-weight:700;">${esc(s.category)}</span>`);
+          if ((s.joinMonthIdx || 0) > 0) badges.push(`<span style="font-size:9.5px; background:#fef3c7; color:#92400e; padding:1px 5px; border-radius:4px; margin-left:4px; font-weight:700;">Mulai ${MONTHS[s.joinMonthIdx]}</span>`);
           return `
             <tr style="${idx % 2 === 1 ? 'background:#f8fafc;' : ''}">
               <td style="text-align:center; color:#64748b;">${idx + 1}</td>
-              <td style="font-weight:800; color:#0f172a;">${esc(s.name)}</td>
+              <td style="font-weight:800; color:#0f172a;">${esc(s.name)}${badges.join('')}</td>
               <td style="font-size:11.5px; font-weight:600; color:#475569;">${esc(s.spv)}</td>
-              <td class="numeric" style="font-weight:700; color:#475569;">${s.target} Unit <span style="font-size:10px; color:#94a3b8;">(${s.fromSheet && monthFilter === 'ALL' ? 'Thn: ' + s.ttlTarget : s.monthlyTgt + '/bln'})</span></td>
-              <td class="numeric" style="font-weight:800; color:#1d4ed8;">${s.actual} Unit</td>
-              <td class="numeric" style="font-weight:700; color:${foaOk ? '#15803d' : '#0891b2'};">${s.foa || 0} / ${foaTgt}</td>
-              <td class="numeric" style="font-weight:700; color:${pmaOk ? '#15803d' : '#0284c7'};">${s.pma || 0} / ${pmaTgt}</td>
-              <td class="numeric" style="font-weight:700; color:${gap >= 0 ? '#15803d' : '#dc2626'};">${gap >= 0 ? '+' : ''}${gap}</td>
-              <td style="text-align:center;">${statusBadge(s.actual, s.target, false)} <span style="font-size:11px; font-weight:700; color:#475569; margin-left:4px;">${pct}%</span></td>
+              <td class="numeric" style="font-weight:700; color:#475569;">${isPreJoin ? '-' : `${s.target} Unit <span style="font-size:10px; color:#94a3b8;">(${s.fromSheet && monthFilter === 'ALL' ? 'Thn: ' + s.ttlTarget : s.monthlyTgt + '/bln'})</span>`}</td>
+              <td class="numeric" style="font-weight:800; color:#1d4ed8;">${isPreJoin ? '-' : `${s.actual} Unit`}</td>
+              <td class="numeric" style="font-weight:700; color:${isPreJoin ? '#94a3b8' : (foaOk ? '#15803d' : '#0891b2')};">${isPreJoin ? '-' : `${s.foa || 0} / ${foaTgt}`}</td>
+              <td class="numeric" style="font-weight:700; color:${isPreJoin ? '#94a3b8' : (pmaOk ? '#15803d' : '#0284c7')};">${isPreJoin ? '-' : `${s.pma || 0} / ${pmaTgt}`}</td>
+              <td class="numeric" style="font-weight:700; color:${isPreJoin ? '#94a3b8' : (gap >= 0 ? '#15803d' : '#dc2626')};">${isPreJoin ? '-' : `${gap >= 0 ? '+' : ''}${gap}`}</td>
+              <td style="text-align:center;">${isPreJoin ? '<span style="display:inline-block; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:700; background:#f1f5f9; color:#64748b;">Belum Bekerja</span>' : `${statusBadge(s.actual, s.target, false)} <span style="font-size:11px; font-weight:700; color:#475569; margin-left:4px;">${pct}%</span>`}</td>
             </tr>
           `;
         }).join('');
@@ -1039,58 +1049,83 @@
 
   async function fetchTargetSalesFromSheet() {
     try {
+      if (typeof window.loadTargetSalesSheetData === 'function') {
+        const shared = await window.loadTargetSalesSheetData(false);
+        if (shared && shared.map) return shared.map;
+      }
       const url = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/export?format=csv&gid=1262824378';
       const res = await fetch(url);
       if (!res.ok) return null;
       const text = await res.text();
       if (!text || /^\s*<!doctype|^\s*<html/i.test(text)) return null;
 
-      const parseCsvLine = (line) => {
-        const row = [];
-        let cur = '';
-        let inQ = false;
-        for (let i = 0; i < line.length; i++) {
-          const c = line[i];
-          if (c === '"') {
-            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
-            else inQ = !inQ;
-          } else if (c === ',' && !inQ) {
-            row.push(cur.trim());
-            cur = '';
-          } else cur += c;
-        }
-        row.push(cur.trim());
-        return row;
-      };
+      const rows = [];
+      let curRow = [];
+      let cur = '';
+      let inQ = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (c === '"') {
+          if (inQ && text[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if (c === ',' && !inQ) {
+          curRow.push(cur.trim());
+          cur = '';
+        } else if ((c === '\n' || c === '\r') && !inQ) {
+          if (c === '\r' && text[i + 1] === '\n') i++;
+          curRow.push(cur.trim());
+          if (curRow.some(cell => cell !== '')) rows.push(curRow);
+          curRow = [];
+          cur = '';
+        } else cur += c;
+      }
+      curRow.push(cur.trim());
+      if (curRow.some(cell => cell !== '')) rows.push(curRow);
 
-      const lines = text.split(/\r?\n/).filter(l => l.trim());
-      const rows = lines.map(parseCsvLine);
-      const startIdx = rows.findIndex(r => String(r[0] || '').toUpperCase().includes('RAHMAWATI'));
+      const startIdx = rows.findIndex(r => String(r[1] || '').toUpperCase().includes('RAHMAWATI') || String(r[0] || '').toUpperCase().includes('RAHMAWATI'));
       if (startIdx < 0) return null;
+      const isShifted = String(rows[startIdx][1] || '').toUpperCase().includes('RAHMAWATI');
+      const nameIdx = isShifted ? 1 : 0;
+      const spvIdx = isShifted ? 0 : -1;
+      const catIdx = isShifted ? 2 : -1;
+      const janTgtIdx = isShifted ? 3 : 1;
 
       const out = {};
       for (let i = startIdx; i < rows.length; i++) {
         const r = rows[i];
-        const name = String(r[0] || '').trim().toUpperCase();
+        const name = String(r[nameIdx] || '').trim().toUpperCase();
         if (!name || name === 'TTL') continue;
         const targets = {};
         const actuals = {};
         let ttlTgt = 0;
         let ttlAct = 0;
+        let firstTgtIdx = -1;
+        let firstActIdx = -1;
         MONTHS.forEach((m, mi) => {
-          const t = parseInt(r[1 + mi * 2], 10) || 0;
-          const a = parseInt(r[2 + mi * 2], 10) || 0;
-          targets[m] = t;
-          actuals[m] = a;
-          ttlTgt += t;
-          ttlAct += a;
+          const rawT = String(r[janTgtIdx + mi * 2] ?? '').trim();
+          const rawA = String(r[janTgtIdx + 1 + mi * 2] ?? '').trim();
+          const tVal = rawT === '' ? null : (parseInt(rawT.replace(/[^\d-]/g, ''), 10) || 0);
+          const aVal = rawA === '' ? 0 : (parseInt(rawA.replace(/[^\d-]/g, ''), 10) || 0);
+          targets[m] = tVal;
+          actuals[m] = aVal;
+          if (tVal !== null) {
+            ttlTgt += tVal;
+            if (firstTgtIdx === -1) firstTgtIdx = mi;
+          }
+          if (aVal > 0 && firstActIdx === -1) firstActIdx = mi;
+          ttlAct += aVal;
         });
+        const ttlTargetCol = parseInt(String(r[janTgtIdx + 24] ?? '').replace(/[^\d-]/g, ''), 10);
+        const ttlActualCol = parseInt(String(r[janTgtIdx + 25] ?? '').replace(/[^\d-]/g, ''), 10);
         out[name] = {
           name,
+          spv: spvIdx >= 0 ? normSpv(r[spvIdx] || '') : '',
+          category: catIdx >= 0 ? String(r[catIdx] || '').trim() : '',
+          joinMonthIdx: firstTgtIdx !== -1 ? firstTgtIdx : (firstActIdx !== -1 ? firstActIdx : 0),
           targets,
           actuals,
-          ttlTarget: parseInt(r[25], 10) || ttlTgt,
-          ttlActual: parseInt(r[26], 10) || ttlAct
+          ttlTarget: !isNaN(ttlTargetCol) ? ttlTargetCol : ttlTgt,
+          ttlActual: !isNaN(ttlActualCol) ? ttlActualCol : ttlAct
         };
       }
       return out;
