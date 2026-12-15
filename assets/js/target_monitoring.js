@@ -695,7 +695,7 @@
 
     const sheetLink = document.getElementById('tgt-model-sheet-link');
     if (sheetLink) {
-      const gids = { FERYANTO: '1625655616', ALVIN: '196756535', RIVA: '349386653' };
+      const gids = { FERYANTO: '191887309', ALVIN: '191887309', RIVA: '191887309' };
       const gid = gids[effSpv] || '2025071468';
       sheetLink.href = `https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=${gid}`;
     }

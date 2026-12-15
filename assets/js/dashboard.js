@@ -5049,9 +5049,9 @@
 
       const badgeColor = parseFloat(ach) >= 100 ? 'green' : parseFloat(ach) >= 80 ? 'blue' : 'red';
       const spvGids = {
-        'FERYANTO': '1625655616',
-        'ALVIN': '196756535',
-        'RIVA': '349386653'
+        'FERYANTO': '191887309',
+        'ALVIN': '191887309',
+        'RIVA': '191887309'
       };
       const spvGid = spvGids[spvName] || '0';
 
