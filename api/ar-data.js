@@ -1,6 +1,7 @@
 // Vercel Serverless Function: /api/ar-data
 // Fetches live data from Google Spreadsheet Master (AR Showroom & AR Bengkel)
 const https = require('https');
+const { hasDatabase, getSnapshot } = require('../lib/db');
 
 const FINANCE_SHEET_ID = '1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g';
 const FALLBACK_SHEET_ID = '1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4';
@@ -391,12 +392,18 @@ module.exports = async (req, res) => {
       }
     }
 
+    const bkHdrs = (bengkelHeaderIdx >= 0 && bengkelRows[bengkelHeaderIdx])
+      ? bengkelRows[bengkelHeaderIdx].map(h => String(h || '').toLowerCase().trim())
+      : [];
+    const iBkMon = bkHdrs.findIndex(h => h.includes('monitoring kacab') || h.includes('monitoring'));
+
     const bengkelData = [];
     for (let i = bengkelHeaderIdx + 1; i < bengkelRows.length; i++) {
       const r = bengkelRows[i];
       if (!r[2] || r[2] === '' || String(r[2]).toLowerCase().includes('inv') || String(r[13] || '').toUpperCase().includes('KATAGORI')) continue;
 
       const agingCat = (r[13] || 'Not Overdue').trim();
+      const bkMonKacab = (iBkMon >= 0 ? r[iBkMon] : '') || '-';
       bengkelData.push({
         bu: r[0],
         reversing: r[1],
@@ -415,8 +422,32 @@ module.exports = async (req, res) => {
         remark: r[11] || '-',
         aging_overdue: parseInt(r[12], 10) || 0,
         kategori_aging: agingCat,
-        aging_category: agingCat
+        aging_category: agingCat,
+        monitoring_kacab: bkMonKacab || '-'
       });
+    }
+
+    if (hasDatabase()) {
+      try {
+        const snap = await getSnapshot('ar_monitoring_kacab_v1');
+        const ov = snap && snap.payload ? snap.payload : null;
+        if (ov && typeof ov === 'object') {
+          if (ov.showroom) {
+            showroomData.forEach(item => {
+              if (item.inv_no && ov.showroom[item.inv_no]) {
+                item.monitoring_kacab = ov.showroom[item.inv_no];
+              }
+            });
+          }
+          if (ov.bengkel) {
+            bengkelData.forEach(item => {
+              if (item.inv_no && ov.bengkel[item.inv_no]) {
+                item.monitoring_kacab = ov.bengkel[item.inv_no];
+              }
+            });
+          }
+        }
+      } catch (_) {}
     }
 
     const bengkelByAging = {};

@@ -811,6 +811,9 @@
             </select>
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="btn-ar-sync-setup" onclick="window.openArSyncSetupModal && window.openArSyncSetupModal()" style="padding: 6px 10px; font-size: 11.5px; font-weight: 700; border: 1px solid #bfdbfe; border-radius: 6px; background: #eff6ff; color: #1d4ed8; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;" title="Hubungkan Google Apps Script untuk sinkronisasi langsung Monitoring Kacab ke Google Spreadsheet">
+              <i class="fa-solid fa-plug"></i> Sync Sheet
+            </button>
             <span style="font-size: 11.5px; color: #64748b;">Tampilkan:</span>
             <select id="ar-sr-page-size" style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
               <option value="10">10</option>
@@ -933,6 +936,9 @@
             </select>
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="btn-ar-sync-setup" onclick="window.openArSyncSetupModal && window.openArSyncSetupModal()" style="padding: 6px 10px; font-size: 11.5px; font-weight: 700; border: 1px solid #bfdbfe; border-radius: 6px; background: #eff6ff; color: #1d4ed8; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;" title="Hubungkan Google Apps Script untuk sinkronisasi langsung Monitoring Kacab ke Google Spreadsheet">
+              <i class="fa-solid fa-plug"></i> Sync Sheet
+            </button>
             <span style="font-size: 11.5px; color: #64748b;">Tampilkan:</span>
             <select id="ar-bk-page-size" style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
               <option value="10">10</option>
@@ -956,6 +962,7 @@
                 <th style="padding: 10px 12px;">Customer</th>
                 <th style="padding: 10px 12px; text-align: center;">Kategori Aging</th>
                 <th style="padding: 10px 12px;">Remark / Keterangan</th>
+                <th style="padding: 10px 12px; min-width: 190px;">Monitoring Kacab</th>
               </tr>
             </thead>
             <tbody id="ar-bk-table-tbody">

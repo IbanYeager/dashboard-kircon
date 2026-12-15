@@ -115,22 +115,27 @@
         });
       }
 
-      // Parse Bengkel (start row 2)
+      // Parse Bengkel (gid=1356142208)
+      let bkStart = rowsBk.findIndex(r => (r[2] && r[2].includes('Inv')) || r[0] === 'BU');
+      if (bkStart < 0) bkStart = 1;
+      const bkHdrs = (rowsBk[bkStart] || []).map(h => String(h || '').toLowerCase().trim());
+      const iBkMon = bkHdrs.findIndex(h => h.includes('monitoring kacab') || h.includes('monitoring'));
       const bengkel = [];
-      for (let i = 2; i < rowsBk.length; i++) {
+      for (let i = bkStart + 1; i < rowsBk.length; i++) {
         const r = rowsBk[i];
-        if (!r[0] && !r[1]) continue;
+        if (!r[2] || String(r[2]).toLowerCase().includes('inv')) continue;
         const parseNum = v => parseFloat((v || '').replace(/[^0-9.-]/g, '')) || 0;
         bengkel.push({
-          inv_no: r[0] || '',
-          tgl_transaksi: r[1] || '',
-          jatuh_tempo: r[2] || '',
-          no_polisi: r[3] || '',
-          customer: r[4] || '',
-          inv_amount: parseNum(r[5]),
-          balance: parseNum(r[6]),
-          aging_category: r[7] || 'Not Overdue',
-          remark: r[8] || ''
+          inv_no: r[2] || '',
+          tgl_transaksi: r[3] || '',
+          jatuh_tempo: r[4] || '',
+          no_polisi: r[5] || '',
+          customer: r[7] || '',
+          inv_amount: parseNum(r[8]),
+          balance: parseNum(r[10]),
+          aging_category: r[13] || 'Not Overdue',
+          remark: r[11] || '',
+          monitoring_kacab: (iBkMon >= 0 ? r[iBkMon] : '') || '-'
         });
       }
 
@@ -172,6 +177,39 @@
     }
   }
 
+  let arAppsScriptConfigured = false;
+
+  async function applyArMonitoringOverrides(data) {
+    if (!data) return data;
+    try {
+      const res = await fetch('/api/ar-monitoring?t=' + Date.now());
+      if (res.ok) {
+        const json = await res.json();
+        arAppsScriptConfigured = Boolean(json && json.appsScriptConfigured);
+        document.querySelectorAll('.btn-ar-sync-setup').forEach(btn => {
+          if (arAppsScriptConfigured) {
+            btn.style.background = '#dcfce7';
+            btn.style.borderColor = '#86efac';
+            btn.style.color = '#15803d';
+            btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Sync Sheet Aktif';
+          }
+        });
+        const ov = json && json.overrides ? json.overrides : {};
+        if (ov.showroom && data.showroom && Array.isArray(data.showroom.records)) {
+          data.showroom.records.forEach(r => {
+            if (r.inv_no && ov.showroom[r.inv_no]) r.monitoring_kacab = ov.showroom[r.inv_no];
+          });
+        }
+        if (ov.bengkel && data.bengkel && Array.isArray(data.bengkel.records)) {
+          data.bengkel.records.forEach(r => {
+            if (r.inv_no && ov.bengkel[r.inv_no]) r.monitoring_kacab = ov.bengkel[r.inv_no];
+          });
+        }
+      }
+    } catch (_) {}
+    return data;
+  }
+
   async function loadArData(forceRefresh = false) {
     if (rawArData && !forceRefresh) return rawArData;
 
@@ -179,7 +217,10 @@
     if (forceRefresh) {
       try {
         const liveGsheets = await fetchLiveGoogleSheetsAr();
-        if (liveGsheets) { rawArData = liveGsheets; return rawArData; }
+        if (liveGsheets) {
+          rawArData = await applyArMonitoringOverrides(liveGsheets);
+          return rawArData;
+        }
       } catch (eg) {}
     }
 
@@ -188,7 +229,7 @@
       const url = '/api/ar-data' + (forceRefresh ? '?refresh=1&t=' + Date.now() : '');
       const res = await fetch(url);
       if (res.ok) {
-        rawArData = await res.json();
+        rawArData = await applyArMonitoringOverrides(await res.json());
         return rawArData;
       }
     } catch (e) {
@@ -355,7 +396,7 @@
           </td>
           <td style="padding: 10px 14px; font-weight: 600; color: #2563eb;">${r.leasing || '-'}</td>
           <td style="padding: 10px 14px; color: #334155; font-weight: 600;">${r.keterangan || '-'}</td>
-          <td style="padding: 10px 14px; color: #64748b;">${r.monitoring_kacab || '-'}</td>
+          <td style="padding: 8px 12px; min-width: 190px;">${renderMonitoringKacabInput('showroom', r.inv_no, r.monitoring_kacab)}</td>
         </tr>
       `;
     });
@@ -498,6 +539,7 @@
           <td style="padding: 10px 14px; font-weight: 600; color: #0f172a;">${r.customer || '-'}</td>
           <td style="padding: 10px 14px;">${agingBadge}</td>
           <td style="padding: 10px 14px; color: #64748b; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${r.remark}">${r.remark || '-'}</td>
+          <td style="padding: 8px 12px; min-width: 190px;">${renderMonitoringKacabInput('bengkel', r.inv_no, r.monitoring_kacab)}</td>
         </tr>
       `;
     });
@@ -703,6 +745,189 @@
     renderBengkelTable();
     renderBengkelPagination();
   }
+
+  function escapeAttr(val) {
+    return String(val == null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function renderMonitoringKacabInput(type, invNo, currentVal) {
+    const cleanVal = (!currentVal || currentVal === '-') ? '' : String(currentVal);
+    const safeInv = escapeAttr(invNo || '');
+    const safeVal = escapeAttr(cleanVal);
+    return `
+      <div style="display:flex;align-items:center;gap:4px;">
+        <input type="text"
+          class="ar-mon-input"
+          data-ar-type="${type}"
+          data-ar-inv="${safeInv}"
+          data-prev-val="${safeVal}"
+          value="${safeVal}"
+          placeholder="Ketik monitoring..."
+          onkeydown="if(event.key==='Enter'){this.blur();}"
+          onblur="window.saveArMonitoringKacab && window.saveArMonitoringKacab(this)"
+          style="width:100%;min-width:155px;padding:5px 8px;font-size:11.5px;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;outline:none;transition:border-color 0.15s,background 0.15s;"
+          onfocus="this.style.background='#ffffff';this.style.borderColor='#2563eb';" />
+        <span class="ar-mon-status" style="font-size:10px;font-weight:700;white-space:nowrap;min-width:18px;text-align:center;"></span>
+      </div>
+    `;
+  }
+
+  window.saveArMonitoringKacab = async function (inputEl) {
+    if (!inputEl) return;
+    const type = inputEl.getAttribute('data-ar-type') || 'showroom';
+    const invNo = inputEl.getAttribute('data-ar-inv') || '';
+    const prevVal = inputEl.getAttribute('data-prev-val') || '';
+    const nextVal = String(inputEl.value || '').trim();
+    const statusEl = inputEl.parentElement ? inputEl.parentElement.querySelector('.ar-mon-status') : null;
+
+    inputEl.style.background = '#f8fafc';
+    inputEl.style.borderColor = '#cbd5e1';
+
+    if (nextVal === prevVal) return;
+
+    if (statusEl) {
+      statusEl.textContent = '...';
+      statusEl.style.color = '#64748b';
+    }
+
+    try {
+      const res = await fetch('/api/ar-monitoring', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type, inv_no: invNo, value: nextVal })
+      });
+      const json = await res.json();
+      if (!res.ok || !json.ok) throw new Error((json && json.error) || 'Gagal menyimpan');
+
+      inputEl.setAttribute('data-prev-val', nextVal);
+      const list = type === 'bengkel' ? bengkelRecords : showroomRecords;
+      const targetRec = list.find(r => r.inv_no === invNo);
+      if (targetRec) targetRec.monitoring_kacab = nextVal || '-';
+
+      if (statusEl) {
+        if (json.syncedSheet) {
+          statusEl.innerHTML = '<i class="fa-solid fa-check" title="Tersimpan ke DB & Google Spreadsheet"></i>';
+          statusEl.style.color = '#15803d';
+        } else {
+          statusEl.innerHTML = '<i class="fa-solid fa-database" title="Tersimpan ke DB. Klik Sync Sheet untuk menghubungkan langsung ke Google Spreadsheet."></i>';
+          statusEl.style.color = '#2563eb';
+        }
+        setTimeout(() => {
+          if (statusEl) statusEl.textContent = '';
+        }, 3000);
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation" title="' + escapeAttr(err.message) + '"></i>';
+        statusEl.style.color = '#dc2626';
+      }
+    }
+  };
+
+  window.openArSyncSetupModal = function () {
+    let modal = document.getElementById('ar-sync-setup-modal');
+    if (modal) {
+      modal.style.display = 'flex';
+      return;
+    }
+
+    const appsScriptCode = [
+      'function doPost(e) {',
+      '  try {',
+      '    var body = JSON.parse((e && e.postData && e.postData.contents) || "{}");',
+      '    if (body.action !== "update_monitoring_kacab") return jsonOut({ ok: false, error: "Unknown action" });',
+      '    var ss = SpreadsheetApp.getActiveSpreadsheet();',
+      '    var sheetName = body.type === "bengkel" ? "AR Bengkel" : "AR Showroom";',
+      '    var sh = ss.getSheetByName(sheetName);',
+      '    if (!sh) return jsonOut({ ok: false, error: "Sheet not found: " + sheetName });',
+      '    var values = sh.getDataRange().getValues();',
+      '    var headerRow = 1; // row 2 (0-based 1)',
+      '    var hdrs = values[headerRow].map(function(h){ return String(h || "").toLowerCase().trim(); });',
+      '    var invCol = hdrs.findIndex(function(h){ return h.indexOf("inv") >= 0; });',
+      '    var monCol = hdrs.findIndex(function(h){ return h.indexOf("monitoring kacab") >= 0 || h.indexOf("monitoring") >= 0; });',
+      '    if (invCol < 0 || monCol < 0) return jsonOut({ ok: false, error: "Kolom Inv atau MONITORING KACAB tidak ditemukan" });',
+      '    var targetInv = String(body.inv_no || "").trim();',
+      '    for (var r = headerRow + 1; r < values.length; r++) {',
+      '      if (String(values[r][invCol] || "").trim() === targetInv) {',
+      '        sh.getRange(r + 1, monCol + 1).setValue(body.value || "");',
+      '        return jsonOut({ ok: true, row: r + 1 });',
+      '      }',
+      '    }',
+      '    return jsonOut({ ok: false, error: "Invoice tidak ditemukan: " + targetInv });',
+      '  } catch (err) {',
+      '    return jsonOut({ ok: false, error: String(err) });',
+      '  }',
+      '}',
+      'function jsonOut(obj) {',
+      '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
+      '}'
+    ].join('\n');
+
+    modal = document.createElement('div');
+    modal.id = 'ar-sync-setup-modal';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:16px;';
+    modal.innerHTML = `
+      <div style="background:#fff;border-radius:12px;max-width:640px;width:100%;padding:20px 22px;box-shadow:0 20px 45px rgba(15,23,42,0.25);max-height:90vh;overflow-y:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;"><i class="fa-solid fa-plug" style="color:#2563eb;margin-right:6px;"></i>Sinkronisasi Monitoring Kacab ke Google Spreadsheet</h3>
+          <button type="button" onclick="document.getElementById('ar-sync-setup-modal').style.display='none'" style="border:none;background:none;font-size:18px;cursor:pointer;color:#64748b;">&times;</button>
+        </div>
+        <p style="font-size:12px;color:#475569;margin:0 0 10px 0;line-height:1.5;">
+          Setiap ketikan di kolom <strong>Monitoring Kacab</strong> otomatis tersimpan ke database dashboard. Agar otomatis tertulis langsung ke sheet <strong>AR Showroom</strong> &amp; <strong>AR Bengkel</strong> di Google Spreadsheet:
+        </p>
+        <ol style="font-size:12px;color:#334155;margin:0 0 12px 18px;padding:0;line-height:1.6;">
+          <li>Buka Google Spreadsheet Finance &rarr; klik <strong>Ekstensi &rarr; Apps Script</strong>.</li>
+          <li>Paste kode di bawah ini, lalu klik <strong>Deploy &rarr; New deployment &rarr; Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).</li>
+          <li>Copy URL Web App (` + '`https://script.google.com/macros/s/.../exec`' + `) lalu tempel di kolom di bawah.</li>
+        </ol>
+        <div style="position:relative;margin-bottom:12px;">
+          <textarea id="ar-apps-script-code" readonly style="width:100%;height:150px;font-family:monospace;font-size:11px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;resize:vertical;">${escapeAttr(appsScriptCode)}</textarea>
+          <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('ar-apps-script-code').value);this.textContent='Tersalin!';setTimeout(()=>this.textContent='Salin Kode',1500);" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;font-weight:700;background:#1e293b;color:#fff;border:none;border-radius:6px;cursor:pointer;">Salin Kode</button>
+        </div>
+        <label style="display:block;font-size:11.5px;font-weight:700;color:#1e293b;margin-bottom:5px;">URL Web App Google Apps Script</label>
+        <div style="display:flex;gap:8px;">
+          <input type="url" id="ar-apps-script-url-input" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;padding:8px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px;" />
+          <button type="button" id="ar-save-apps-script-btn" style="padding:8px 14px;font-size:12px;font-weight:700;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;">Simpan</button>
+        </div>
+        <div id="ar-apps-script-msg" style="margin-top:8px;font-size:11.5px;font-weight:600;"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById('ar-save-apps-script-btn').addEventListener('click', async () => {
+      const urlVal = document.getElementById('ar-apps-script-url-input').value.trim();
+      const msgEl = document.getElementById('ar-apps-script-msg');
+      msgEl.textContent = 'Menyimpan...';
+      msgEl.style.color = '#64748b';
+      try {
+        const res = await fetch('/api/ar-monitoring', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save_config', appsScriptUrl: urlVal })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) throw new Error(json.error || 'Gagal menyimpan');
+        arAppsScriptConfigured = Boolean(json.appsScriptConfigured);
+        msgEl.textContent = arAppsScriptConfigured ? 'Terhubung! Edit Monitoring Kacab sekarang otomatis masuk ke Google Spreadsheet.' : 'Konfigurasi dihapus.';
+        msgEl.style.color = '#15803d';
+        document.querySelectorAll('.btn-ar-sync-setup').forEach(btn => {
+          if (arAppsScriptConfigured) {
+            btn.style.background = '#dcfce7';
+            btn.style.borderColor = '#86efac';
+            btn.style.color = '#15803d';
+            btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Sync Sheet Aktif';
+          }
+        });
+      } catch (err) {
+        msgEl.textContent = err.message;
+        msgEl.style.color = '#dc2626';
+      }
+    });
+  };
 
   window.initArFinanceModule = initArFinanceModule;
   window.initArEventListeners = initArEventListeners;
