@@ -5870,7 +5870,7 @@
 
     // Jika data dari spreadsheet Target  Sales tersedia dan tidak ada filter model/leasing/search khusus,
     // gunakan angka DO bulanan langsung dari spreadsheet agar selalu sinkron 100%
-    if (sheetSalesData && STATE.model === 'all' && STATE.leasing === 'all' && (!STATE.city || STATE.city === 'all')) {
+    if (sheetSalesData && (!STATE.payment || STATE.payment === 'all') && (!STATE.model || STATE.model === 'all') && (!STATE.leasing || STATE.leasing === 'all') && (!STATE.city || STATE.city === 'all')) {
       const qMonthsMap = {
         Q1: ['Jan', 'Feb', 'Mar'],
         Q2: ['Apr', 'May', 'Jun'],
