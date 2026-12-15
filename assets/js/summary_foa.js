@@ -130,71 +130,104 @@
       return [...nonTotal, ...totalRows];
     }
 
-    // Render Table 1: RS by Sumber Prospek (Total moved to bottom + per-SPV targets)
+    // Render Table 1 (Cabang) & Table 3 (SPV): RS by Sumber Prospek
     const tbodyRS = document.getElementById('tbody-sum-rs');
-    if (tbodyRS) {
+    const tbodyRSSpv = document.getElementById('tbody-sum-rs-spv');
+    if (tbodyRS || tbodyRSSpv) {
       const orderedRS = orderTotalLast(data.sourcesRS);
       const runningTgt2026 = 779; // Jan-Nov running target matching dashboard.js & target_monitoring.js
       const baseTotalRS = (orderedRS.find(r => String(r.kpi || '').toUpperCase() === 'RS' || String(r.kpi || '').toUpperCase() === 'TOTAL') || {}).targetCabang || 711;
       const rsScale = currentYear === '2026' && baseTotalRS > 0 && baseTotalRS !== runningTgt2026 ? (runningTgt2026 / baseTotalRS) : 1;
 
-      tbodyRS.innerHTML = orderedRS.map((s, idx) => {
-        const isTotal = String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL';
-        const label = isTotal ? 'Total' : s.kpi;
-        const rowStyle = isTotal
-          ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;'
-          : (idx % 2 === 1 ? 'background: #f8fafc;' : '');
+      if (tbodyRS) {
+        tbodyRS.innerHTML = orderedRS.map((s, idx) => {
+          const isTotal = String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL';
+          const label = isTotal ? 'Total' : s.kpi;
+          const rowStyle = isTotal
+            ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;'
+            : (idx % 2 === 1 ? 'background: #f8fafc;' : '');
+          const rowTarget = isTotal && currentYear === '2026' ? runningTgt2026 : Math.round((s.targetCabang || 0) * rsScale);
+          const achv = rowTarget > 0 ? ((s.actualRS / rowTarget) * 100).toFixed(1) : (s.actualRS > 0 ? '100.0' : '0.0');
+          const badgeStyle = parseFloat(achv) >= 100
+            ? 'background: #ecfdf5; color: #047857; font-weight: 800; padding: 2px 7px; border-radius: 5px;'
+            : 'background: #fee2e2; color: #b91c1c; font-weight: 800; padding: 2px 7px; border-radius: 5px;';
+          return `
+            <tr style="${rowStyle}">
+              <td style="font-weight: 800; color: #0f172a;">${label}</td>
+              <td class="numeric" style="font-weight: 700; color: #475569;">${rowTarget > 0 ? rowTarget.toLocaleString('id-ID') : '-'}</td>
+              <td class="numeric" style="font-weight: 800; color: #1d4ed8; background: #eff6ff;">${s.actualRS.toLocaleString('id-ID')}</td>
+              <td style="text-align: center;"><span style="${badgeStyle}">${achv}%</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
 
-        const rowTarget = isTotal && currentYear === '2026' ? runningTgt2026 : Math.round((s.targetCabang || 0) * rsScale);
-        const achv = rowTarget > 0 ? ((s.actualRS / rowTarget) * 100).toFixed(1) : (s.actualRS > 0 ? '100.0' : '0.0');
-        const badgeStyle = parseFloat(achv) >= 100
-          ? 'background: #ecfdf5; color: #047857; font-weight: 800; padding: 2px 7px; border-radius: 5px;'
-          : 'background: #fee2e2; color: #b91c1c; font-weight: 800; padding: 2px 7px; border-radius: 5px;';
-        const spvTgt = buildSpvTargets(rowTarget);
-
-        return `
-          <tr style="${rowStyle}">
-            <td style="font-weight: 800; color: #0f172a;">${label}</td>
-            <td class="numeric" style="font-weight: 700; color: #475569;">${rowTarget > 0 ? rowTarget.toLocaleString('id-ID') : '-'}</td>
-            <td class="numeric" style="font-weight: 800; color: #1d4ed8; background: #eff6ff;">${s.actualRS.toLocaleString('id-ID')}</td>
-            <td style="text-align: center;"><span style="${badgeStyle}">${achv}%</span></td>
-            ${renderSpvCell(s.actualRyan, spvTgt.ryan, '#6d28d9')}
-            ${renderSpvCell(s.actualAlvin, spvTgt.alvin, '#047857')}
-            ${renderSpvCell(s.actualRiva, spvTgt.riva, '#b45309')}
-          </tr>
-        `;
-      }).join('');
+      if (tbodyRSSpv) {
+        tbodyRSSpv.innerHTML = orderedRS.map((s, idx) => {
+          const isTotal = String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL';
+          const label = isTotal ? 'Total' : s.kpi;
+          const rowStyle = isTotal
+            ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;'
+            : (idx % 2 === 1 ? 'background: #f8fafc;' : '');
+          const rowTarget = isTotal && currentYear === '2026' ? runningTgt2026 : Math.round((s.targetCabang || 0) * rsScale);
+          const spvTgt = buildSpvTargets(rowTarget);
+          return `
+            <tr style="${rowStyle}">
+              <td style="font-weight: 800; color: #0f172a;">${label}</td>
+              ${renderSpvCell(s.actualRyan, spvTgt.ryan, '#6d28d9')}
+              ${renderSpvCell(s.actualAlvin, spvTgt.alvin, '#047857')}
+              ${renderSpvCell(s.actualRiva, spvTgt.riva, '#b45309')}
+            </tr>
+          `;
+        }).join('');
+      }
     }
 
-    // Render Table 2: RS FOA by Sumber Prospek (Total moved to bottom + per-SPV targets)
+    // Render Table 2 (Cabang) & Table 4 (SPV): RS FOA by Sumber Prospek
     const tbodyFOA = document.getElementById('tbody-sum-foa');
-    if (tbodyFOA) {
+    const tbodyFOASpv = document.getElementById('tbody-sum-foa-spv');
+    if (tbodyFOA || tbodyFOASpv) {
       const orderedFOA = orderTotalLast(data.sourcesFOA);
-      tbodyFOA.innerHTML = orderedFOA.map((s, idx) => {
-        const isTotal = String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL';
-        const label = isTotal ? 'Total' : s.kpi;
-        const rowStyle = isTotal
-          ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;'
-          : (idx % 2 === 1 ? 'background: #f8fafc;' : '');
+      if (tbodyFOA) {
+        tbodyFOA.innerHTML = orderedFOA.map((s, idx) => {
+          const isTotal = String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL';
+          const label = isTotal ? 'Total' : s.kpi;
+          const rowStyle = isTotal
+            ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;'
+            : (idx % 2 === 1 ? 'background: #f8fafc;' : '');
+          const achv = s.targetFoa > 0 ? ((s.actualFoa / s.targetFoa) * 100).toFixed(1) : (s.actualFoa > 0 ? '100.0' : '0.0');
+          const badgeStyle = parseFloat(achv) >= 100
+            ? 'background: #ecfdf5; color: #047857; font-weight: 800; padding: 2px 7px; border-radius: 5px;'
+            : 'background: #fee2e2; color: #b91c1c; font-weight: 800; padding: 2px 7px; border-radius: 5px;';
+          return `
+            <tr style="${rowStyle}">
+              <td style="font-weight: 800; color: #0f172a;">${label}</td>
+              <td class="numeric" style="font-weight: 700; color: #475569;">${s.targetFoa > 0 ? s.targetFoa.toLocaleString('id-ID') : '-'}</td>
+              <td class="numeric" style="font-weight: 800; color: #0891b2; background: #ecfeff;">${s.actualFoa.toLocaleString('id-ID')}</td>
+              <td style="text-align: center;"><span style="${badgeStyle}">${achv}%</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
 
-        const achv = s.targetFoa > 0 ? ((s.actualFoa / s.targetFoa) * 100).toFixed(1) : (s.actualFoa > 0 ? '100.0' : '0.0');
-        const badgeStyle = parseFloat(achv) >= 100
-          ? 'background: #ecfdf5; color: #047857; font-weight: 800; padding: 2px 7px; border-radius: 5px;'
-          : 'background: #fee2e2; color: #b91c1c; font-weight: 800; padding: 2px 7px; border-radius: 5px;';
-        const spvTgt = buildSpvTargets(s.targetFoa);
-
-        return `
-          <tr style="${rowStyle}">
-            <td style="font-weight: 800; color: #0f172a;">${label}</td>
-            <td class="numeric" style="font-weight: 700; color: #475569;">${s.targetFoa > 0 ? s.targetFoa.toLocaleString('id-ID') : '-'}</td>
-            <td class="numeric" style="font-weight: 800; color: #0891b2; background: #ecfeff;">${s.actualFoa.toLocaleString('id-ID')}</td>
-            <td style="text-align: center;"><span style="${badgeStyle}">${achv}%</span></td>
-            ${renderSpvCell(s.actualRyan, spvTgt.ryan, '#6d28d9')}
-            ${renderSpvCell(s.actualAlvin, spvTgt.alvin, '#047857')}
-            ${renderSpvCell(s.actualRiva, spvTgt.riva, '#b45309')}
-          </tr>
-        `;
-      }).join('');
+      if (tbodyFOASpv) {
+        tbodyFOASpv.innerHTML = orderedFOA.map((s, idx) => {
+          const isTotal = String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL';
+          const label = isTotal ? 'Total' : s.kpi;
+          const rowStyle = isTotal
+            ? 'background: #f1f5f9; font-weight: 800; border-top: 2px solid #94a3b8;'
+            : (idx % 2 === 1 ? 'background: #f8fafc;' : '');
+          const spvTgt = buildSpvTargets(s.targetFoa);
+          return `
+            <tr style="${rowStyle}">
+              <td style="font-weight: 800; color: #0f172a;">${label}</td>
+              ${renderSpvCell(s.actualRyan, spvTgt.ryan, '#6d28d9')}
+              ${renderSpvCell(s.actualAlvin, spvTgt.alvin, '#047857')}
+              ${renderSpvCell(s.actualRiva, spvTgt.riva, '#b45309')}
+            </tr>
+          `;
+        }).join('');
+      }
     }
 
     // Render Table 3: 30 Kecamatan / Monitoring Kecamatan (Dynamic 2025 vs 2026)
