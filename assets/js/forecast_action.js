@@ -702,15 +702,25 @@
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="fa-cross-takeover-grid"></div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+            <h4 class="text-sm font-bold text-slate-800">Progress Takeover (2024 – 2026)</h4>
+            <button type="button" id="fa-btn-add-takeover" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">+ Tambah Fase</button>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="fa-takeover-grid"></div>
 
           <div class="pt-2 border-t border-slate-200">
-            <h4 class="text-sm font-bold text-slate-800 mb-3">Narasi Evaluasi Cabang (Format S – T – A – R)</h4>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h4 class="text-sm font-bold text-slate-800">Narasi Evaluasi Cabang (Format S – T – A – R)</h4>
+              <button type="button" id="fa-btn-add-star" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">+ Tambah Narasi</button>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="fa-star-grid"></div>
           </div>
 
           <div class="pt-2 border-t border-slate-200">
-            <h4 class="text-sm font-bold text-slate-800 mb-3">Sales Force System — 4 Pilar Penggerak (Quick Monitoring, Quick Action)</h4>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h4 class="text-sm font-bold text-slate-800">Sales Force System — 4 Pilar Penggerak (Quick Monitoring, Quick Action)</h4>
+              <button type="button" id="fa-btn-add-pillar" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">+ Tambah Pilar</button>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="fa-pillars-grid"></div>
           </div>
         </div>
@@ -1069,27 +1079,125 @@
       }
     }
 
-    if (!actionState.quarterStrategies) {
-      actionState.quarterStrategies = JSON.parse(JSON.stringify(DEFAULT_QUARTER_STRATEGIES));
-    }
-    const strat = actionState.quarterStrategies[selectedQuarter] || DEFAULT_QUARTER_STRATEGIES[selectedQuarter];
-    const stratBox = document.getElementById('fa-quarter-strategy-box');
-    if (stratBox && strat) {
-      stratBox.innerHTML = `
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Business Strategy — ${escapeHtml(qInfo.label)}</h4>
-        <div class="bg-white border border-slate-200 rounded-lg p-3">
-          <div class="text-[11px] font-bold text-indigo-700 mb-0.5">1. Fokus Produk &amp; Segmen</div>
-          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(strat.product)}</p>
+    function openFaTextModal(titleText, fields, onSave) {
+      let modal = document.getElementById('fa-crud-text-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'fa-crud-text-modal';
+        modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:16px;';
+        document.body.appendChild(modal);
+      }
+      modal.style.display = 'flex';
+      const fieldsHtml = fields.map((f, idx) => `
+        <div style="margin-bottom:10px;">
+          <label style="display:block;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:4px;">${escapeHtml(f.label)}</label>
+          ${f.type === 'textarea'
+            ? `<textarea id="fa-crud-field-${idx}" rows="3" style="width:100%;padding:8px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;resize:vertical;">${escapeHtml(f.value || '')}</textarea>`
+            : `<input type="text" id="fa-crud-field-${idx}" value="${escapeHtml(f.value || '')}" style="width:100%;padding:8px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;" />`
+          }
         </div>
-        <div class="bg-white border border-slate-200 rounded-lg p-3">
-          <div class="text-[11px] font-bold text-emerald-700 mb-0.5">2. Strategi Area (PMA &amp; 8 Kec. FOA)</div>
-          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(strat.area)}</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-lg p-3">
-          <div class="text-[11px] font-bold text-amber-700 mb-0.5">3. Program Pembiayaan, Asuransi &amp; Promo</div>
-          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(strat.promo)}</p>
+      `).join('');
+      modal.innerHTML = `
+        <div style="background:#fff;border-radius:12px;max-width:520px;width:100%;padding:18px 20px;box-shadow:0 20px 45px rgba(15,23,42,0.25);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;font-size:14px;font-weight:800;color:#0f172a;">${escapeHtml(titleText)}</h3>
+            <button type="button" id="fa-crud-close-x" style="border:none;background:none;font-size:18px;cursor:pointer;color:#64748b;">&times;</button>
+          </div>
+          ${fieldsHtml}
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+            <button type="button" id="fa-crud-cancel" style="padding:7px 14px;font-size:12px;font-weight:600;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;cursor:pointer;">Batal</button>
+            <button type="button" id="fa-crud-save" style="padding:7px 14px;font-size:12px;font-weight:700;border:none;border-radius:8px;background:#4f46e5;color:#fff;cursor:pointer;">Simpan</button>
+          </div>
         </div>
       `;
+      const closeModal = () => { modal.style.display = 'none'; };
+      document.getElementById('fa-crud-close-x').onclick = closeModal;
+      document.getElementById('fa-crud-cancel').onclick = closeModal;
+      document.getElementById('fa-crud-save').onclick = () => {
+        const vals = fields.map((f, idx) => document.getElementById(`fa-crud-field-${idx}`).value.trim());
+        onSave(vals);
+        closeModal();
+      };
+    }
+
+    function normalizeQuarterStrategyList(qKey) {
+      if (!actionState.quarterStrategies) {
+        actionState.quarterStrategies = JSON.parse(JSON.stringify(DEFAULT_QUARTER_STRATEGIES));
+      }
+      const raw = actionState.quarterStrategies[qKey] || DEFAULT_QUARTER_STRATEGIES[qKey];
+      if (Array.isArray(raw)) return raw;
+      const list = [
+        { id: `${qKey}-1`, title: '1. Fokus Produk & Segmen', desc: raw.product || '' },
+        { id: `${qKey}-2`, title: '2. Strategi Area (PMA & 8 Kec. FOA)', desc: raw.area || '' },
+        { id: `${qKey}-3`, title: '3. Program Pembiayaan, Asuransi & Promo', desc: raw.promo || '' }
+      ];
+      actionState.quarterStrategies[qKey] = list;
+      return list;
+    }
+
+    const stratList = normalizeQuarterStrategyList(selectedQuarter);
+    const stratBox = document.getElementById('fa-quarter-strategy-box');
+    if (stratBox) {
+      const palette = ['text-indigo-700', 'text-emerald-700', 'text-amber-700', 'text-sky-700', 'text-rose-700'];
+      stratBox.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Business Strategy — ${escapeHtml(qInfo.label)}</h4>
+          <button type="button" id="fa-btn-add-qstrat-card" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">+ Tambah Kotak</button>
+        </div>
+        ${stratList.length === 0 ? '<div class="text-xs text-slate-400 italic py-3">Belum ada kotak strategi. Klik "+ Tambah Kotak".</div>' : stratList.map((item, idx) => `
+          <div class="bg-white border border-slate-200 rounded-lg p-3">
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <div class="text-[11px] font-bold ${palette[idx % palette.length]}">${escapeHtml(item.title)}</div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-edit-qstrat="${idx}" class="text-[11px] font-semibold text-indigo-600 hover:underline">Edit</button>
+                <button type="button" data-del-qstrat="${idx}" class="text-[11px] font-semibold text-rose-600 hover:underline">Hapus</button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.desc)}</p>
+          </div>
+        `).join('')}
+      `;
+
+      const addBtn = document.getElementById('fa-btn-add-qstrat-card');
+      if (addBtn) {
+        addBtn.onclick = () => {
+          openFaTextModal(`Tambah Kotak Strategi (${selectedQuarter})`, [
+            { label: 'Judul Strategi', type: 'text', value: `${stratList.length + 1}. ` },
+            { label: 'Deskripsi', type: 'textarea', value: '' }
+          ], ([title, desc]) => {
+            if (!title) return;
+            stratList.push({ id: `${selectedQuarter}-${Date.now()}`, title, desc: desc || '-' });
+            persistActionState();
+            renderNextQuarterSection();
+          });
+        };
+      }
+
+      stratBox.querySelectorAll('[data-edit-qstrat]').forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.getAttribute('data-edit-qstrat'));
+          const cur = stratList[idx];
+          if (!cur) return;
+          openFaTextModal(`Edit Strategi (${selectedQuarter})`, [
+            { label: 'Judul Strategi', type: 'text', value: cur.title },
+            { label: 'Deskripsi', type: 'textarea', value: cur.desc }
+          ], ([title, desc]) => {
+            if (title) cur.title = title;
+            if (desc !== '') cur.desc = desc;
+            persistActionState();
+            renderNextQuarterSection();
+          });
+        };
+      });
+
+      stratBox.querySelectorAll('[data-del-qstrat]').forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.getAttribute('data-del-qstrat'));
+          stratList.splice(idx, 1);
+          persistActionState();
+          renderNextQuarterSection();
+        };
+      });
     }
   }
 
@@ -1143,6 +1251,59 @@
     tbody.innerHTML = rowsHtml + totalRow;
   }
 
+  function openFaModalGlobal(titleText, fields, onSave) {
+    let modal = document.getElementById('fa-crud-text-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'fa-crud-text-modal';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:16px;';
+      document.body.appendChild(modal);
+    }
+    modal.style.display = 'flex';
+    const fieldsHtml = fields.map((f, idx) => `
+      <div style="margin-bottom:10px;">
+        <label style="display:block;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:4px;">${escapeHtml(f.label)}</label>
+        ${f.type === 'textarea'
+          ? `<textarea id="fa-crud-field-${idx}" rows="3" style="width:100%;padding:8px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;resize:vertical;">${escapeHtml(f.value || '')}</textarea>`
+          : `<input type="text" id="fa-crud-field-${idx}" value="${escapeHtml(f.value || '')}" style="width:100%;padding:8px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;" />`
+        }
+      </div>
+    `).join('');
+    modal.innerHTML = `
+      <div style="background:#fff;border-radius:12px;max-width:520px;width:100%;padding:18px 20px;box-shadow:0 20px 45px rgba(15,23,42,0.25);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:14px;font-weight:800;color:#0f172a;">${escapeHtml(titleText)}</h3>
+          <button type="button" id="fa-crud-close-x" style="border:none;background:none;font-size:18px;cursor:pointer;color:#64748b;">&times;</button>
+        </div>
+        ${fieldsHtml}
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+          <button type="button" id="fa-crud-cancel" style="padding:7px 14px;font-size:12px;font-weight:600;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;cursor:pointer;">Batal</button>
+          <button type="button" id="fa-crud-save" style="padding:7px 14px;font-size:12px;font-weight:700;border:none;border-radius:8px;background:#4f46e5;color:#fff;cursor:pointer;">Simpan</button>
+        </div>
+      </div>
+    `;
+    const closeModal = () => { modal.style.display = 'none'; };
+    document.getElementById('fa-crud-close-x').onclick = closeModal;
+    document.getElementById('fa-crud-cancel').onclick = closeModal;
+    document.getElementById('fa-crud-save').onclick = () => {
+      const vals = fields.map((f, idx) => document.getElementById(`fa-crud-field-${idx}`).value.trim());
+      onSave(vals);
+      closeModal();
+    };
+  }
+
+  function ensureStarItems() {
+    if (Array.isArray(actionState.starItems)) return actionState.starItems;
+    const s = actionState.starSummary || DEFAULT_STAR_SUMMARY;
+    actionState.starItems = [
+      { key: 'S — Situation', text: s.situation, bg: 'bg-slate-50 border-slate-200 text-slate-800' },
+      { key: 'T — Task', text: s.task, bg: 'bg-blue-50 border-blue-200 text-blue-900' },
+      { key: 'A — Action', text: s.action, bg: 'bg-indigo-50 border-indigo-200 text-indigo-900' },
+      { key: 'R — Result', text: s.result, bg: 'bg-emerald-50 border-emerald-200 text-emerald-900' }
+    ];
+    return actionState.starItems;
+  }
+
   function renderTakeoverAndPillars() {
     const tGrid = document.getElementById('fa-takeover-grid');
     if (tGrid) {
@@ -1151,7 +1312,10 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="px-2 py-0.5 text-xs font-bold rounded bg-slate-800 text-white">${escapeHtml(item.year)}</span>
-              <button type="button" data-edit-takeover="${idx}" class="text-xs font-semibold text-indigo-600 hover:underline">Edit</button>
+              <div class="flex items-center gap-2">
+                <button type="button" data-edit-takeover="${idx}" class="text-xs font-semibold text-indigo-600 hover:underline">Edit</button>
+                <button type="button" data-del-takeover="${idx}" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
+              </div>
             </div>
             <h4 class="text-sm font-bold text-slate-800">${escapeHtml(item.title)}</h4>
             <p class="text-xs font-semibold text-emerald-700 mt-1">${escapeHtml(item.kpi)}</p>
@@ -1160,17 +1324,48 @@
         </div>
       `).join('');
 
+      const addTakeoverBtn = document.getElementById('fa-btn-add-takeover');
+      if (addTakeoverBtn) {
+        addTakeoverBtn.onclick = () => {
+          openFaModalGlobal('Tambah Fase Takeover / Tahun', [
+            { label: 'Tahun / Label', type: 'text', value: '2027' },
+            { label: 'Judul Fase', type: 'text', value: '' },
+            { label: 'Ringkasan KPI', type: 'text', value: '' },
+            { label: 'Tantangan / Progress', type: 'textarea', value: '' }
+          ], ([year, title, kpi, challenge]) => {
+            if (!year || !title) return;
+            actionState.takeover.push({ year, title, kpi: kpi || '-', challenge: challenge || '-' });
+            persistActionState();
+            renderTakeoverAndPillars();
+          });
+        };
+      }
+
       tGrid.querySelectorAll('[data-edit-takeover]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-edit-takeover'));
           const cur = actionState.takeover[idx];
           if (!cur) return;
-          const newKpi = window.prompt(`Edit KPI ${cur.year}:`, cur.kpi);
-          if (newKpi === null) return;
-          const newChallenge = window.prompt(`Edit Tantangan / Progress ${cur.year}:`, cur.challenge);
-          if (newChallenge === null) return;
-          cur.kpi = newKpi.trim() || cur.kpi;
-          cur.challenge = newChallenge.trim() || cur.challenge;
+          openFaModalGlobal(`Edit Fase ${cur.year}`, [
+            { label: 'Tahun / Label', type: 'text', value: cur.year },
+            { label: 'Judul Fase', type: 'text', value: cur.title },
+            { label: 'Ringkasan KPI', type: 'text', value: cur.kpi },
+            { label: 'Tantangan / Progress', type: 'textarea', value: cur.challenge }
+          ], ([year, title, kpi, challenge]) => {
+            cur.year = year || cur.year;
+            cur.title = title || cur.title;
+            cur.kpi = kpi || cur.kpi;
+            cur.challenge = challenge || cur.challenge;
+            persistActionState();
+            renderTakeoverAndPillars();
+          });
+        });
+      });
+
+      tGrid.querySelectorAll('[data-del-takeover]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-del-takeover'));
+          actionState.takeover.splice(idx, 1);
           persistActionState();
           renderTakeoverAndPillars();
         });
@@ -1179,30 +1374,127 @@
 
     const pGrid = document.getElementById('fa-pillars-grid');
     if (pGrid) {
-      pGrid.innerHTML = actionState.pillars.map((p) => `
+      pGrid.innerHTML = actionState.pillars.map((p, idx) => `
         <div class="border border-slate-200 rounded-xl p-3.5 bg-white">
-          <div class="text-xs font-extrabold text-indigo-600 mb-1">PILAR ${escapeHtml(p.code)}</div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="text-xs font-extrabold text-indigo-600">PILAR ${escapeHtml(p.code)}</div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-edit-pillar="${idx}" class="text-[11px] font-semibold text-indigo-600 hover:underline">Edit</button>
+              <button type="button" data-del-pillar="${idx}" class="text-[11px] font-semibold text-rose-600 hover:underline">Hapus</button>
+            </div>
+          </div>
           <div class="text-xs font-bold text-slate-800 mb-1">${escapeHtml(p.title)}</div>
           <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(p.desc)}</p>
         </div>
       `).join('');
+
+      const addPillarBtn = document.getElementById('fa-btn-add-pillar');
+      if (addPillarBtn) {
+        addPillarBtn.onclick = () => {
+          openFaModalGlobal('Tambah Pilar Sales Force', [
+            { label: 'Nomor / Kode Pilar', type: 'text', value: String(actionState.pillars.length + 1).padStart(2, '0') },
+            { label: 'Judul Pilar', type: 'text', value: '' },
+            { label: 'Deskripsi', type: 'textarea', value: '' }
+          ], ([code, title, desc]) => {
+            if (!title) return;
+            actionState.pillars.push({ code: code || '05', title, desc: desc || '-' });
+            persistActionState();
+            renderTakeoverAndPillars();
+          });
+        };
+      }
+
+      pGrid.querySelectorAll('[data-edit-pillar]').forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.getAttribute('data-edit-pillar'));
+          const cur = actionState.pillars[idx];
+          if (!cur) return;
+          openFaModalGlobal(`Edit PILAR ${cur.code}`, [
+            { label: 'Nomor / Kode Pilar', type: 'text', value: cur.code },
+            { label: 'Judul Pilar', type: 'text', value: cur.title },
+            { label: 'Deskripsi', type: 'textarea', value: cur.desc }
+          ], ([code, title, desc]) => {
+            cur.code = code || cur.code;
+            cur.title = title || cur.title;
+            cur.desc = desc || cur.desc;
+            persistActionState();
+            renderTakeoverAndPillars();
+          });
+        };
+      });
+
+      pGrid.querySelectorAll('[data-del-pillar]').forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.getAttribute('data-del-pillar'));
+          actionState.pillars.splice(idx, 1);
+          persistActionState();
+          renderTakeoverAndPillars();
+        };
+      });
     }
 
     const starGrid = document.getElementById('fa-star-grid');
     if (starGrid) {
-      const s = actionState.starSummary || DEFAULT_STAR_SUMMARY;
-      const items = [
-        { key: 'S — Situation', text: s.situation, bg: 'bg-slate-50 border-slate-200 text-slate-800' },
-        { key: 'T — Task', text: s.task, bg: 'bg-blue-50 border-blue-200 text-blue-900' },
-        { key: 'A — Action', text: s.action, bg: 'bg-indigo-50 border-indigo-200 text-indigo-900' },
-        { key: 'R — Result', text: s.result, bg: 'bg-emerald-50 border-emerald-200 text-emerald-900' }
+      const items = ensureStarItems();
+      const bgs = [
+        'bg-slate-50 border-slate-200 text-slate-800',
+        'bg-blue-50 border-blue-200 text-blue-900',
+        'bg-indigo-50 border-indigo-200 text-indigo-900',
+        'bg-emerald-50 border-emerald-200 text-emerald-900'
       ];
-      starGrid.innerHTML = items.map((x) => `
-        <div class="border rounded-xl p-3.5 ${x.bg}">
-          <div class="text-xs font-extrabold uppercase mb-1">${x.key}</div>
+      starGrid.innerHTML = items.map((x, idx) => `
+        <div class="border rounded-xl p-3.5 ${x.bg || bgs[idx % bgs.length]}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="text-xs font-extrabold uppercase">${escapeHtml(x.key)}</div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-edit-star-item="${idx}" class="text-[11px] font-semibold text-indigo-700 hover:underline">Edit</button>
+              <button type="button" data-del-star-item="${idx}" class="text-[11px] font-semibold text-rose-600 hover:underline">Hapus</button>
+            </div>
+          </div>
           <p class="text-xs leading-relaxed">${escapeHtml(x.text)}</p>
         </div>
       `).join('');
+
+      const addStarBtn = document.getElementById('fa-btn-add-star');
+      if (addStarBtn) {
+        addStarBtn.onclick = () => {
+          openFaModalGlobal('Tambah Narasi Evaluasi', [
+            { label: 'Label / Kategori', type: 'text', value: '' },
+            { label: 'Isi Narasi', type: 'textarea', value: '' }
+          ], ([key, text]) => {
+            if (!key) return;
+            items.push({ key, text: text || '-', bg: bgs[items.length % bgs.length] });
+            persistActionState();
+            renderTakeoverAndPillars();
+          });
+        };
+      }
+
+      starGrid.querySelectorAll('[data-edit-star-item]').forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.getAttribute('data-edit-star-item'));
+          const cur = items[idx];
+          if (!cur) return;
+          openFaModalGlobal(`Edit ${cur.key}`, [
+            { label: 'Label / Kategori', type: 'text', value: cur.key },
+            { label: 'Isi Narasi', type: 'textarea', value: cur.text }
+          ], ([key, text]) => {
+            cur.key = key || cur.key;
+            cur.text = text || cur.text;
+            persistActionState();
+            renderTakeoverAndPillars();
+          });
+        };
+      });
+
+      starGrid.querySelectorAll('[data-del-star-item]').forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.getAttribute('data-del-star-item'));
+          items.splice(idx, 1);
+          persistActionState();
+          renderTakeoverAndPillars();
+        };
+      });
     }
   }
 
