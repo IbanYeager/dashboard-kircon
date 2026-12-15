@@ -137,7 +137,12 @@
         fetch('data/polreg_toyota_customers.json?v=' + Date.now())
       ]);
       const data = await resDist.json();
-      allDistricts = (data.districts || []).map(d => ({ ...d, regencyId: getDistRegencyId(d) }));
+      allDistricts = (data.districts || []).map(d => ({
+        ...d,
+        regencyId: getDistRegencyId(d),
+        targetShare: d.targetShare ?? d.targetEvolve ?? 35,
+        recommendedModel: d.recommendedModel || d.modelRekomendasiTAM || d.modelToyotaTerbanyakNo1 || '-'
+      }));
       baseDistricts2026 = allDistricts.map(d => ({ ...d }));
       window.PolregData = allDistricts;
 
@@ -687,7 +692,7 @@
     }
 
     if (elShare) elShare.textContent = `${dist.marketShare}%`;
-    if (elTarget) elTarget.textContent = `${dist.targetShare}%`;
+    if (elTarget) elTarget.textContent = `${dist.targetShare ?? dist.targetEvolve ?? 35}%`;
     if (elTotalPolreg) elTotalPolreg.textContent = `${dist.totalPolregMarket} Unit/bln`;
     if (elToyotaVol) elToyotaVol.textContent = `${dist.toyotaVolume} Unit`;
 
@@ -1902,7 +1907,7 @@
           <div class="dist-card-meta">
             <span>Pasar: <strong>${dist.totalPolregMarket} Unit</strong></span>
             <span>Customer KC: <strong style="color:#cc1426;">${custCount} Cust</strong></span>
-            <span>Target: <strong>${dist.targetShare}%</strong></span>
+            <span>Target: <strong>${dist.targetShare ?? dist.targetEvolve ?? 35}%</strong></span>
           </div>
 
           <div class="dist-card-model">
@@ -1963,14 +1968,9 @@
           <td class="numeric" style="font-weight:900;">
             <span class="dist-card-share-val ${shareCls}" style="font-size:14px;">${dist.marketShare}%</span>
           </td>
-          <td class="numeric" style="color:#64748b;">${dist.targetShare}%</td>
+          <td class="numeric" style="color:#64748b;">${dist.targetShare ?? dist.targetEvolve ?? 35}%</td>
           <td>${urgencyPill}</td>
-          <td><span style="font-size:11px; font-weight:700; color:#334155;">${escapeHtml(dist.modelBadge || dist.recommendedModel)}</span></td>
-          <td style="text-align:center;">
-            <button type="button" class="btn btn-sm btn-ghost" style="padding:4px 8px; font-size:11px;" onclick="event.stopPropagation(); window.PolregMap.selectDistrict('${dist.id}', true);">
-              <i class="fa-solid fa-eye" style="color:#cc1426;"></i> Fokus
-            </button>
-          </td>
+          <td><span style="font-size:11px; font-weight:700; color:#334155;">${escapeHtml(dist.modelBadge || dist.recommendedModel || dist.modelRekomendasiTAM || '-')}</span></td>
         </tr>
       `;
     }).join('');
@@ -2658,6 +2658,8 @@
             return {
               ...d,
               regencyId: getDistRegencyId(d),
+              targetShare: d.targetShare ?? d.targetEvolve ?? 35,
+              recommendedModel: d.recommendedModel || d.modelRekomendasiTAM || d.modelToyotaTerbanyakNo1 || '-',
               polygon: d.polygon || (g && g.polygon),
               center: d.center || (g && g.center)
             };
