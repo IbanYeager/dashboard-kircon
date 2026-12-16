@@ -568,7 +568,7 @@
               if (!labelCol.startsWith('TOTAL SPV')) return;
               const rawSpv = String(r[0] || '').trim();
               const spvCode = normSpv(rawSpv);
-              if (!spvCode) return;
+              if (!spvCode || spvMap[spvCode]) return;
               const months = {};
               MONTHS.forEach((m, mi) => {
                 const base = 2 + mi * 4;
