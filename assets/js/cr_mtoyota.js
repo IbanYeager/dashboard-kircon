@@ -131,6 +131,269 @@
     });
   }
 
+  // === M-TOYOTA PENDING ISSUES (SYNCED WITH SALES DASHBOARD VIA tunas_oa_issues_v1 + /api/market-issues) ===
+  const OA_ISSUE_STORAGE_KEY = 'tunas_oa_issues_v1';
+  const OA_MONTH_FULL_LABELS = {
+    Jan: 'Januari', Feb: 'Februari', Mar: 'Maret', Apr: 'April', May: 'Mei', Jun: 'Juni',
+    Jul: 'Juli', Aug: 'Agustus', Sep: 'September', Oct: 'Oktober', Nov: 'November', Dec: 'Desember'
+  };
+  let crOaIssuesCache = null;
+  let crOaIssuesSynced = false;
+  let crOaLastArgs = null;
+
+  function normCrOaMonth(m) {
+    const s = String(m || '').trim();
+    if (s === 'Mei') return 'May';
+    if (s === 'Agu' || s === 'Ags') return 'Aug';
+    if (s === 'Okt') return 'Oct';
+    if (s === 'Des') return 'Dec';
+    return s;
+  }
+
+  function loadLocalCrOaIssues() {
+    try {
+      const raw = localStorage.getItem(OA_ISSUE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch (e) {}
+    return {};
+  }
+
+  function saveLocalCrOaIssues(store) {
+    try {
+      localStorage.setItem(OA_ISSUE_STORAGE_KEY, JSON.stringify(store || {}));
+    } catch (e) {}
+  }
+
+  async function syncCrOaIssuesFromServer() {
+    if (crOaIssuesSynced) return;
+    crOaIssuesSynced = true;
+    try {
+      const res = await fetch('/api/market-issues?t=' + Date.now());
+      if (!res.ok) return;
+      const json = await res.json();
+      const serverMap = json && json.success && json.data && json.data.__chart_issues__ && json.data.__chart_issues__.oa_pending_issues;
+      if (serverMap && typeof serverMap === 'object') {
+        crOaIssuesCache = { ...(crOaIssuesCache || loadLocalCrOaIssues()), ...serverMap };
+        saveLocalCrOaIssues(crOaIssuesCache);
+        if (crOaLastArgs) renderCrOaPendingIssues(...crOaLastArgs);
+      }
+    } catch (e) {}
+  }
+
+  function ensureCrOaIssueModal() {
+    if (document.getElementById('cr-oa-issue-modal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'cr-oa-issue-modal';
+    modal.style.cssText = 'display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:9999; align-items:center; justify-content:center; padding:16px; backdrop-filter:blur(2px);';
+    modal.innerHTML = `
+      <div style="background:#ffffff; border-radius:14px; width:100%; max-width:460px; box-shadow:0 20px 50px rgba(15,23,42,0.25); overflow:hidden;">
+        <div style="padding:16px 20px; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; background:#fef2f2;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-triangle-exclamation" style="color:#dc2626;"></i>
+            <h4 style="margin:0; font-size:15px; font-weight:800; color:#0f172a;">Tambah / Edit Issue M-Toyota</h4>
+          </div>
+          <button type="button" id="cr-oa-modal-close" style="background:none; border:none; font-size:18px; color:#64748b; cursor:pointer;">&times;</button>
+        </div>
+        <form id="cr-oa-issue-form" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:5px;">Bulan</label>
+            <select id="cr-oa-modal-month" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; font-weight:600; color:#0f172a;">
+              <option value="Jan">Januari</option><option value="Feb">Februari</option><option value="Mar">Maret</option>
+              <option value="Apr">April</option><option value="May">Mei</option><option value="Jun">Juni</option>
+              <option value="Jul">Juli</option><option value="Aug">Agustus</option><option value="Sep">September</option>
+              <option value="Oct">Oktober</option><option value="Nov">November</option><option value="Dec">Desember</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:5px;">Judul Issue / Penyebab Pending</label>
+            <input type="text" id="cr-oa-modal-title" required placeholder="Contoh: Konsumen belum aktivasi OTP / HP ganti"
+              style="width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; color:#0f172a; box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:5px;">Keterangan &amp; Rencana Tindak Lanjut</label>
+            <textarea id="cr-oa-modal-desc" rows="3" placeholder="Tuliskan detail kendala & langkah follow up sales/admin..."
+              style="width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; color:#0f172a; resize:vertical; box-sizing:border-box;"></textarea>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px;">
+            <button type="button" id="cr-oa-modal-delete" style="display:none; padding:8px 12px; border-radius:8px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-size:12px; font-weight:700; cursor:pointer;">
+              <i class="fa-solid fa-trash"></i> Hapus Issue
+            </button>
+            <div style="display:flex; gap:8px; margin-left:auto;">
+              <button type="button" id="cr-oa-modal-cancel" style="padding:8px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; font-size:12px; font-weight:700; cursor:pointer;">Batal</button>
+              <button type="submit" style="padding:8px 16px; border-radius:8px; border:none; background:#dc2626; color:#ffffff; font-size:12px; font-weight:700; cursor:pointer;">Simpan Issue</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const closeModal = () => { modal.style.display = 'none'; };
+    document.getElementById('cr-oa-modal-close').addEventListener('click', closeModal);
+    document.getElementById('cr-oa-modal-cancel').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    document.getElementById('cr-oa-modal-month').addEventListener('change', () => {
+      const mKey = document.getElementById('cr-oa-modal-month').value;
+      const existing = (crOaIssuesCache || loadLocalCrOaIssues())[mKey];
+      document.getElementById('cr-oa-modal-title').value = existing ? (existing.title || '') : '';
+      document.getElementById('cr-oa-modal-desc').value = existing ? (existing.desc || '') : '';
+      document.getElementById('cr-oa-modal-delete').style.display = existing ? 'inline-flex' : 'none';
+    });
+
+    document.getElementById('cr-oa-issue-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const monthKey = document.getElementById('cr-oa-modal-month').value;
+      const title = document.getElementById('cr-oa-modal-title').value.trim();
+      const desc = document.getElementById('cr-oa-modal-desc').value.trim();
+      if (!title) return;
+      if (!crOaIssuesCache) crOaIssuesCache = loadLocalCrOaIssues();
+      const payload = { title, desc, updatedAt: new Date().toISOString() };
+      crOaIssuesCache[monthKey] = payload;
+      saveLocalCrOaIssues(crOaIssuesCache);
+      closeModal();
+      if (crOaLastArgs) renderCrOaPendingIssues(...crOaLastArgs);
+      try {
+        await fetch('/api/market-issues', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'chart_issue_update', chartId: 'oa_pending_issues', monthKey, value: payload })
+        });
+      } catch (err) {}
+    });
+
+    document.getElementById('cr-oa-modal-delete').addEventListener('click', async () => {
+      const monthKey = document.getElementById('cr-oa-modal-month').value;
+      await deleteCrOaIssue(monthKey);
+      closeModal();
+    });
+  }
+
+  function openCrOaIssueModal(monthKey) {
+    ensureCrOaIssueModal();
+    if (!crOaIssuesCache) crOaIssuesCache = loadLocalCrOaIssues();
+    const mKey = normCrOaMonth(monthKey) || 'Jan';
+    const existing = crOaIssuesCache[mKey];
+    document.getElementById('cr-oa-modal-month').value = mKey;
+    document.getElementById('cr-oa-modal-title').value = existing ? (existing.title || '') : '';
+    document.getElementById('cr-oa-modal-desc').value = existing ? (existing.desc || '') : '';
+    document.getElementById('cr-oa-modal-delete').style.display = existing ? 'inline-flex' : 'none';
+    document.getElementById('cr-oa-issue-modal').style.display = 'flex';
+  }
+
+  async function deleteCrOaIssue(monthKey) {
+    if (!crOaIssuesCache) crOaIssuesCache = loadLocalCrOaIssues();
+    const mKey = normCrOaMonth(monthKey);
+    if (crOaIssuesCache[mKey]) {
+      delete crOaIssuesCache[mKey];
+      saveLocalCrOaIssues(crOaIssuesCache);
+      if (crOaLastArgs) renderCrOaPendingIssues(...crOaLastArgs);
+    }
+    try {
+      await fetch('/api/market-issues', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'chart_issue_update', chartId: 'oa_pending_issues', monthKey: mKey, value: null })
+      });
+    } catch (err) {}
+  }
+
+  function renderCrOaPendingIssues(mLabels, mRegData, mPendData) {
+    crOaLastArgs = [mLabels, mRegData, mPendData];
+    if (!crOaIssuesCache) crOaIssuesCache = loadLocalCrOaIssues();
+    syncCrOaIssuesFromServer();
+
+    const btnAddHeader = document.getElementById('btn-cr-oa-add-issue');
+    if (btnAddHeader && !btnAddHeader._hasCrOaListener) {
+      btnAddHeader._hasCrOaListener = true;
+      btnAddHeader.addEventListener('click', () => {
+        let bestMonth = 'Jan';
+        let maxPend = -1;
+        if (crOaLastArgs) {
+          const [labs, , pend] = crOaLastArgs;
+          labs.forEach((k, i) => {
+            if ((pend[i] || 0) > maxPend) { maxPend = pend[i] || 0; bestMonth = normCrOaMonth(k); }
+          });
+        }
+        openCrOaIssueModal(bestMonth);
+      });
+    }
+
+    const container = document.getElementById('cr-oa-issues-list');
+    if (!container) return;
+
+    const rows = mLabels.map((rawMonth, idx) => {
+      const mKey = normCrOaMonth(rawMonth);
+      const reg = mRegData[idx] || 0;
+      const pend = mPendData[idx] || 0;
+      const tot = reg + pend;
+      const rate = tot > 0 ? Number(((reg / tot) * 100).toFixed(1)) : null;
+      const savedIssue = crOaIssuesCache[mKey] || null;
+      const isHighPending = pend >= 10 || (tot > 0 && (pend / tot) > 0.15);
+      return { mKey, label: OA_MONTH_FULL_LABELS[mKey] || rawMonth, reg, pend, tot, rate, savedIssue, isHighPending };
+    }).filter(r => r.savedIssue || r.isHighPending);
+
+    if (rows.length === 0) {
+      container.innerHTML = `
+        <div style="padding:16px; border:1px dashed #cbd5e1; border-radius:10px; background:#f8fafc; text-align:center; color:#64748b; font-size:12.5px;">
+          Belum ada bulan dengan Pending tinggi atau catatan issue. Klik <strong>+ Tambah Issue</strong> untuk menambahkan catatan manual.
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = rows.map(r => {
+      const rateTxt = r.rate !== null ? `${r.rate.toFixed(1)}% Adopsi` : '-';
+      const hasIssue = Boolean(r.savedIssue);
+      const borderCol = hasIssue ? '#fca5a5' : '#fecaca';
+      const bgCol = hasIssue ? '#fffafa' : '#ffffff';
+      return `
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 14px; border:1px solid ${borderCol}; border-left:4px solid #dc2626; border-radius:10px; background:${bgCol};">
+          <div style="flex:1; min-width:240px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+              <span style="font-size:13px; font-weight:800; color:#0f172a;">${escapeHtml(r.label)}</span>
+              <span style="font-size:11px; font-weight:800; color:#dc2626; background:#fef2f2; border:1px solid #fecaca; padding:2px 8px; border-radius:999px;">
+                ${r.pend} Pending (Merah)
+              </span>
+              <span style="font-size:11px; font-weight:700; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:999px;">
+                ${r.reg}/${r.tot} Terdaftar &bull; ${rateTxt}
+              </span>
+            </div>
+            ${hasIssue ? `
+              <div style="font-size:13px; font-weight:700; color:#991b1b; margin-top:4px;">${escapeHtml(r.savedIssue.title)}</div>
+              ${r.savedIssue.desc ? `<div style="font-size:12px; color:#475569; margin-top:2px; line-height:1.45;">${escapeHtml(r.savedIssue.desc)}</div>` : ''}
+            ` : `
+              <div style="font-size:12px; color:#94a3b8; font-style:italic; margin-top:3px;">Pending tinggi terdeteksi &mdash; belum ada catatan issue.</div>
+            `}
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            ${hasIssue ? `
+              <button type="button" class="btn-cr-oa-edit-issue" data-month="${r.mKey}" style="padding:6px 10px; border-radius:7px; border:1px solid #cbd5e1; background:#ffffff; color:#1e293b; font-size:11.5px; font-weight:700; cursor:pointer;">
+                <i class="fa-solid fa-pen"></i> Edit
+              </button>
+              <button type="button" class="btn-cr-oa-del-issue" data-month="${r.mKey}" style="padding:6px 10px; border-radius:7px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-size:11.5px; font-weight:700; cursor:pointer;">
+                <i class="fa-solid fa-trash"></i> Hapus
+              </button>
+            ` : `
+              <button type="button" class="btn-cr-oa-edit-issue" data-month="${r.mKey}" style="padding:6px 11px; border-radius:7px; border:none; background:#dc2626; color:#ffffff; font-size:11.5px; font-weight:700; cursor:pointer;">
+                <i class="fa-solid fa-plus"></i> Tambah Issue
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('.btn-cr-oa-edit-issue').forEach(btn => {
+      btn.addEventListener('click', () => openCrOaIssueModal(btn.getAttribute('data-month')));
+    });
+    container.querySelectorAll('.btn-cr-oa-del-issue').forEach(btn => {
+      btn.addEventListener('click', () => deleteCrOaIssue(btn.getAttribute('data-month')));
+    });
+  }
+
   function renderAll() {
     if (!oaData || !Array.isArray(oaData.records)) return;
     const spvVal = document.getElementById('cr-oa-filter-spv')?.value || 'all';
@@ -203,6 +466,8 @@
           }
         });
       }
+
+      renderCrOaPendingIssues(mLabels, mRegData, mPendData);
 
       const ctxS = document.getElementById('chart-cr-oa-status');
       if (ctxS) {
