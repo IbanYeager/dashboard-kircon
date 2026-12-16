@@ -701,6 +701,122 @@
       tbodySpv.innerHTML = spvDataList.map(s => buildSpvRowHtml(s, false)).join('') + (spvDataList.length > 1 ? buildSpvRowHtml(totalSpvItem, true) : '');
 
       if (tbodySpvQtr) {
+        const SPV_NOTES_LS_KEY = 'spv_quad_notes_v1';
+        if (!window.__spvQuadNotes) {
+          try {
+            window.__spvQuadNotes = JSON.parse(localStorage.getItem(SPV_NOTES_LS_KEY) || '{}') || {};
+          } catch (e) {
+            window.__spvQuadNotes = {};
+          }
+        }
+        if (!window.__spvQuadNotesFetched) {
+          window.__spvQuadNotesFetched = true;
+          fetch('/api/market-issues')
+            .then(r => r.ok ? r.json() : null)
+            .then(json => {
+              const remote = json && json.data && json.data.__chart_targets__ && json.data.__chart_targets__.spv_quad_notes;
+              if (remote && typeof remote === 'object') {
+                window.__spvQuadNotes = { ...window.__spvQuadNotes, ...remote };
+                try { localStorage.setItem(SPV_NOTES_LS_KEY, JSON.stringify(window.__spvQuadNotes)); } catch (e) {}
+                if (typeof renderAllTarget === 'function') renderAllTarget();
+              }
+            })
+            .catch(() => {});
+        }
+
+        const persistSpvQuadNotes = () => {
+          try { localStorage.setItem(SPV_NOTES_LS_KEY, JSON.stringify(window.__spvQuadNotes)); } catch (e) {}
+          fetch('/api/market-issues', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'chart_target_update',
+              key: 'spv_quad_notes',
+              value: window.__spvQuadNotes
+            })
+          }).catch(() => {});
+        };
+
+        window.editSpvQuadNote = function (spvName, periodKey) {
+          const nKey = `${spvName}__${periodKey}`;
+          const cell = document.querySelector(`[data-spv-note-key="${CSS.escape(nKey)}"]`);
+          if (!cell) return;
+          const curVal = cell.dataset.curNote || '';
+          cell.innerHTML = `
+            <div style="display:flex; align-items:center; gap:4px;">
+              <input type="text" value="${escHtml(curVal)}" placeholder="Ketik keterangan..."
+                style="flex:1; min-width:100px; font-size:11px; padding:4px 6px; border:1px solid #93c5fd; border-radius:6px; outline:none;">
+              <button type="button" title="Simpan" onclick="saveSpvQuadNote('${escHtml(spvName).replace(/'/g, "\\'")}', '${periodKey}')"
+                style="background:#16a34a; color:#fff; border:none; border-radius:5px; padding:4px 7px; font-size:10px; cursor:pointer;">✓</button>
+              <button type="button" title="Batal" onclick="window.__refreshSpvQtr && window.__refreshSpvQtr()"
+                style="background:#e2e8f0; color:#475569; border:none; border-radius:5px; padding:4px 7px; font-size:10px; cursor:pointer;">✕</button>
+            </div>
+          `;
+          const inp = cell.querySelector('input');
+          if (inp) {
+            inp.focus();
+            inp.addEventListener('keydown', (ev) => {
+              if (ev.key === 'Enter') {
+                ev.preventDefault();
+                window.saveSpvQuadNote(spvName, periodKey);
+              } else if (ev.key === 'Escape') {
+                window.__refreshSpvQtr && window.__refreshSpvQtr();
+              }
+            });
+          }
+        };
+
+        window.saveSpvQuadNote = function (spvName, periodKey) {
+          const nKey = `${spvName}__${periodKey}`;
+          const cell = document.querySelector(`[data-spv-note-key="${CSS.escape(nKey)}"]`);
+          const inp = cell ? cell.querySelector('input') : null;
+          if (!inp) return;
+          window.__spvQuadNotes[nKey] = inp.value.trim();
+          persistSpvQuadNotes();
+          window.__refreshSpvQtr && window.__refreshSpvQtr();
+        };
+
+        window.deleteSpvQuadNote = function (spvName, periodKey) {
+          const nKey = `${spvName}__${periodKey}`;
+          window.__spvQuadNotes[nKey] = '';
+          persistSpvQuadNotes();
+          window.__refreshSpvQtr && window.__refreshSpvQtr();
+        };
+
+        const getSpvAutoNote = (qObj) => {
+          const tgt = Number(qObj.target || 0);
+          const act = Number(qObj.actual || 0);
+          const gap = act - tgt;
+          const pct = tgt > 0 ? Math.round((act / tgt) * 100) : 0;
+          if (tgt === 0 && act === 0) return '';
+          if (gap >= 0) return `Tercapai (+${gap} unit, ${pct}%)`;
+          if (pct >= 80) return `Mendekati (kurang ${Math.abs(gap)} unit)`;
+          return `Kurang ${Math.abs(gap)} unit, perlu push`;
+        };
+
+        const renderSpvNoteTd = (spvName, periodKey, qObj, isTotalCol = false) => {
+          const nKey = `${spvName}__${periodKey}`;
+          const hasCustom = Object.prototype.hasOwnProperty.call(window.__spvQuadNotes, nKey);
+          const noteText = hasCustom ? window.__spvQuadNotes[nKey] : getSpvAutoNote(qObj);
+          const safeNameAttr = escHtml(spvName).replace(/'/g, "\\'");
+          return `
+            <td data-spv-note-key="${escHtml(nKey)}" data-cur-note="${escHtml(noteText)}" style="${isTotalCol ? 'background:#f8fafc;' : ''} padding:7px 8px; vertical-align:middle; min-width:155px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                <span onclick="editSpvQuadNote('${safeNameAttr}', '${periodKey}')" title="Klik untuk edit keterangan"
+                  style="font-size:11px; color:${noteText ? '#334155' : '#94a3b8'}; cursor:pointer; flex:1; line-height:1.3;">
+                  ${noteText ? escHtml(noteText) : '<em>+ Tambah keterangan</em>'}
+                </span>
+                <span style="display:inline-flex; gap:3px; flex-shrink:0;">
+                  <button type="button" title="Edit" onclick="editSpvQuadNote('${safeNameAttr}', '${periodKey}')"
+                    style="background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; border-radius:4px; padding:2px 5px; font-size:10px; cursor:pointer;">✎</button>
+                  ${noteText ? `<button type="button" title="Hapus" onclick="deleteSpvQuadNote('${safeNameAttr}', '${periodKey}')"
+                    style="background:#fef2f2; color:#dc2626; border:1px solid #fecaca; border-radius:4px; padding:2px 5px; font-size:10px; cursor:pointer;">✕</button>` : ''}
+                </span>
+              </div>
+            </td>
+          `;
+        };
+
         const fmtQCell = (q, isAnn = false) => {
           const pct = Number(q.pct || 0);
           const bg = q.gap >= 0 ? '#dcfce7' : (pct >= 80 ? '#fef3c7' : '#fee2e2');
@@ -716,24 +832,25 @@
           `;
         };
         const buildQRow = (item, isTotal = false) => {
-          const annPct = Number(item.annual.pct || 0);
-          const stBadge = item.annual.gap >= 0
-            ? '<span style="background:#dcfce7; color:#15803d; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Tercapai</span>'
-            : (annPct >= 80
-              ? '<span style="background:#fef3c7; color:#b45309; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Mendekati</span>'
-              : '<span style="background:#fee2e2; color:#dc2626; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Under Target</span>');
           return `
             <tr style="${isTotal ? 'background:#f8fafc; font-weight:800; border-top:2px solid #cbd5e1;' : ''}">
               <td style="font-weight:800; color:#0f172a; white-space:nowrap;">${escHtml(item.name)}</td>
               ${fmtQCell(item.q1)}
+              ${renderSpvNoteTd(item.name, 'q1', item.q1, false)}
               ${fmtQCell(item.q2)}
+              ${renderSpvNoteTd(item.name, 'q2', item.q2, false)}
               ${fmtQCell(item.q3)}
+              ${renderSpvNoteTd(item.name, 'q3', item.q3, false)}
               ${fmtQCell(item.annual, true)}
-              <td style="text-align:center;">${stBadge}</td>
+              ${renderSpvNoteTd(item.name, 'annual', item.annual, true)}
             </tr>
           `;
         };
-        tbodySpvQtr.innerHTML = spvDataList.map(s => buildQRow(s, false)).join('') + (spvDataList.length > 1 ? buildQRow(totalSpvItem, true) : '');
+        const renderQtrTable = () => {
+          tbodySpvQtr.innerHTML = spvDataList.map(s => buildQRow(s, false)).join('') + (spvDataList.length > 1 ? buildQRow(totalSpvItem, true) : '');
+        };
+        window.__refreshSpvQtr = renderQtrTable;
+        renderQtrTable();
       }
     }
 
