@@ -31,6 +31,37 @@
   let plans = DEFAULT_PLANS.map((x) => ({ ...x }));
   let editingId = null;
   let initialized = false;
+  let hasLocalMutation = false;
+
+  function getTodayWibStr() {
+    const now = new Date(Date.now() + 7 * 3600 * 1000);
+    return now.toISOString().slice(0, 10);
+  }
+
+  function addOneMonthStr(dateStr) {
+    const m = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    let y = parseInt(m[1], 10);
+    let mo = parseInt(m[2], 10); // 1..12
+    const d = parseInt(m[3], 10);
+    mo += 1;
+    if (mo > 12) { mo = 1; y += 1; }
+    const maxDay = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    const dd = Math.min(d, maxDay);
+    return `${y}-${String(mo).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+  }
+
+  function isExpiredOneMonth(dateStr) {
+    const expiry = addOneMonthStr(dateStr);
+    if (!expiry) return false;
+    return getTodayWibStr() >= expiry;
+  }
+
+  function pruneExpiredPlans() {
+    const before = plans.length;
+    plans = plans.filter((p) => !isExpiredOneMonth(p.date));
+    return plans.length !== before;
+  }
 
   function escapeHtml(str) {
     return String(str == null ? '' : str)
@@ -55,26 +86,29 @@
 
   async function fetchServer() {
     try {
-      const resp = await fetch('/api/market-issues');
+      const resp = await fetch('/api/market-issues?t=' + Date.now(), { cache: 'no-store' });
       if (!resp.ok) return;
       const json = await resp.json();
       const srv = json && json.data && json.data.__nps_improvement__;
-      if (srv && Array.isArray(srv.plans)) {
+      if (!hasLocalMutation && srv && Array.isArray(srv.plans)) {
         plans = srv.plans;
+        const pruned = pruneExpiredPlans();
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ plans }));
         } catch (_) {}
+        if (pruned) persist();
         renderTable();
       }
     } catch (_) {}
   }
 
   async function persist() {
+    hasLocalMutation = true;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ plans }));
     } catch (_) {}
     try {
-      await fetch('/api/market-issues', {
+      const resp = await fetch('/api/market-issues', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -82,6 +116,7 @@
           npsImprovement: { plans }
         })
       });
+      if (resp && resp.ok) hasLocalMutation = false;
     } catch (_) {}
   }
 
@@ -102,20 +137,15 @@
               <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">NPS Improvement Planning Form (Detractor &amp; Customer Voice)</h3>
               <span style="padding:2px 8px;border-radius:10px;background:#fef2f2;color:#b91c1c;font-size:11px;font-weight:700;border:1px solid #fecaca;">PDCA Customer Relation</span>
             </div>
-            <p style="margin:4px 0 0 0;font-size:12px;color:#64748b;">Dokumentasi rencana perbaikan atas Detractor/Passive NPS (&lt; 8), keluhan ISS, dan ulasan Google Review ★1–3.</p>
+            <p style="margin:4px 0 0 0;font-size:12px;color:#64748b;">Dokumentasi rencana perbaikan atas Detractor/Passive NPS (&lt; 8), keluhan ISS, dan ulasan Google Review ★1–3. <span style="color:#0f766e;font-weight:700;">(Issue otomatis hilang setelah 1 bulan)</span></p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="cr-imp-btn-ai"
-              style="padding:7px 13px;font-size:12px;font-weight:700;border-radius:8px;background:linear-gradient(135deg,#0f766e,#0d9488);color:#ffffff;border:none;cursor:pointer;box-shadow:0 2px 6px rgba(13,148,136,0.22);">
-              ✨ Rangkum Otomatis AI
-            </button>
             <button type="button" id="cr-imp-btn-add"
               style="padding:7px 14px;font-size:12px;font-weight:700;border-radius:8px;background:#4f46e5;color:#ffffff;border:none;cursor:pointer;">
               + Tambah Improvement Plan
             </button>
           </div>
         </div>
-        <div id="cr-imp-ai-status" style="display:none;margin-bottom:12px;padding:8px 12px;border-radius:8px;background:#f0fdfa;border:1px solid #99f6e4;font-size:11.5px;color:#0f766e;font-weight:600;"></div>
 
         <div id="cr-imp-form-wrap" style="display:none;margin-bottom:14px;padding:14px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;">
           <div id="cr-imp-form-title" style="font-size:12px;font-weight:800;color:#334155;margin-bottom:10px;">TAMBAH NPS IMPROVEMENT PLAN</div>
@@ -503,10 +533,6 @@
   }
 
   function bindEvents() {
-    const aiBtn = document.getElementById('cr-imp-btn-ai');
-    if (aiBtn) {
-      aiBtn.addEventListener('click', () => runAiAutoSummarize(true));
-    }
     const addBtn = document.getElementById('cr-imp-btn-add');
     const cancelBtn = document.getElementById('cr-imp-btn-cancel');
     const saveBtn = document.getElementById('cr-imp-btn-save');
@@ -599,10 +625,11 @@
     initialized = true;
 
     loadLocal();
+    pruneExpiredPlans();
     container.innerHTML = buildShell();
     bindEvents();
     renderTable();
-    fetchServer().then(() => runAiAutoSummarize(false));
+    fetchServer();
   }
 
   if (document.readyState === 'loading') {
