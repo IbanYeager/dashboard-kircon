@@ -221,12 +221,12 @@
   }
 
   function isFoaCity(city, ownerCity) {
-    const c = String(city || ownerCity || '').trim().toUpperCase().replace(/\./g, '').replace(/\s+/g, ' ');
+    const c = String(ownerCity || city || '').trim().toUpperCase().replace(/\./g, '').replace(/\s+/g, ' ');
     return c === 'KOTA BANDUNG';
   }
 
   function isPmaCity(city, ownerCity) {
-    const c = String(city || ownerCity || '').trim().toUpperCase().replace(/\./g, '').replace(/\s+/g, ' ');
+    const c = String(ownerCity || city || '').trim().toUpperCase().replace(/\./g, '').replace(/\s+/g, ' ');
     return c === 'KOTA BANDUNG' || c === 'KAB BANDUNG' || c === 'KABUPATEN BANDUNG' ||
            c === 'KAB BANDUNG BARAT' || c === 'KABUPATEN BANDUNG BARAT' ||
            c === 'KOTA CIMAHI' || c === 'CIMAHI';
@@ -298,11 +298,11 @@
       if (!m) return;
       monthlyActual[m] += 1;
       const city = r.CITY || r.city;
-      const ownerCity = r['Owner City'] || r.owner_city;
+      const ownerCity = r['Owner City'] || r.owner_city || r.ownerCity;
       if (year === '2026') {
         if (isFoaCity(city, ownerCity)) monthlyFoaActual[m] += 1;
       } else {
-        if (String(city || '').toUpperCase().includes('BANDUNG') || String(city || '').toUpperCase().includes('CIMAHI')) {
+        if (String(ownerCity || city || '').toUpperCase().includes('BANDUNG') || String(ownerCity || city || '').toUpperCase().includes('CIMAHI')) {
           monthlyFoaActual[m] += 1;
         }
       }
