@@ -317,12 +317,12 @@
       </div>
       <div class="ctrl-kpi-card teal">
         <div class="ctrl-kpi-top">
-          <span class="ctrl-kpi-title">Status Sinkronisasi</span>
-          <span class="tag-badge amber" id="ctrl-kpi-mode-badge">LIVE</span>
+          <span class="ctrl-kpi-title">SPK Cabang (Des)</span>
+          <span class="tag-badge amber">SPK</span>
         </div>
-        <div class="ctrl-kpi-val" id="ctrl-kpi-last-sync" style="font-size: 22px;">-</div>
-        <div class="ctrl-progress-track"><div class="ctrl-progress-fill" style="width: 100%; background: #0d9488;"></div></div>
-        <div class="ctrl-kpi-sub" id="ctrl-kpi-sync-desc">Edit angka langsung tersimpan ke Sheet</div>
+        <div class="ctrl-kpi-val" id="ctrl-kpi-spk-act">0 <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ 0 SPK</span></div>
+        <div class="ctrl-progress-track"><div class="ctrl-progress-fill" id="ctrl-kpi-spk-bar" style="background: #0d9488;"></div></div>
+        <div class="ctrl-kpi-sub" id="ctrl-kpi-spk-desc">Achievement: 0% &bull; Gap: 0 SPK</div>
       </div>
     </div>
 
@@ -347,7 +347,7 @@
     </div>
   </main>
 
-  <script src="../assets/js/controlling.js?v=20261211_v5"></script>
+  <script src="../assets/js/controlling.js?v=20261216_spk_kpi"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (typeof window.initControllingTab === 'function') {

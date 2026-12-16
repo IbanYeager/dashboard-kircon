@@ -206,6 +206,30 @@
     setCard('ctrl-kpi-cabang-act', 'ctrl-kpi-cabang-desc', 'ctrl-kpi-cabang-bar', t.cabang.actual, t.cabang.target);
     setCard('ctrl-kpi-fer-act', 'ctrl-kpi-fer-desc', 'ctrl-kpi-fer-bar', t.feryanto.actual, t.feryanto.target);
     setCard('ctrl-kpi-alv-act', 'ctrl-kpi-alv-desc', 'ctrl-kpi-alv-bar', t.alvin.actual, t.alvin.target);
+
+    // 4th KPI Card: Total SPK Cabang (Desember) from spv feryanto + SPV ALVIN sheets
+    let spkTgt = 0;
+    let spkAct = 0;
+    (state.sheets || []).forEach(s => {
+      if (!/spv\s+(feryanto|alvin)/i.test(s.name || '')) return;
+      (s.values || []).forEach(r => {
+        const no = String(r[0] || '').trim();
+        const nm = String(r[1] || '').trim();
+        if (/^\d+$/.test(no) && nm) {
+          spkTgt += toNum(r[3]);
+          spkAct += toNum(r[4]);
+        }
+      });
+    });
+    const elSpkAct = document.getElementById('ctrl-kpi-spk-act');
+    const elSpkDesc = document.getElementById('ctrl-kpi-spk-desc');
+    const elSpkBar = document.getElementById('ctrl-kpi-spk-bar');
+    const spkPctNum = spkTgt > 0 ? Math.min(100, (spkAct / spkTgt) * 100) : 0;
+    const spkPct = spkTgt > 0 ? ((spkAct / spkTgt) * 100).toFixed(1) : '0.0';
+    const spkGap = spkAct - spkTgt;
+    if (elSpkAct) elSpkAct.innerHTML = `${spkAct} <span style="font-size: 14px; font-weight: 600; color: #64748b;">/ ${spkTgt} SPK</span>`;
+    if (elSpkDesc) elSpkDesc.textContent = `Achievement: ${spkPct}% • Gap: ${spkGap >= 0 ? '+' : ''}${spkGap} SPK`;
+    if (elSpkBar) elSpkBar.style.width = `${spkPctNum.toFixed(1)}%`;
   }
 
   function renderSubTabs() {
