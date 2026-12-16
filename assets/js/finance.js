@@ -761,31 +761,65 @@
   };
 
   let finAbsorptionChart = null;
+  let finAbsorptionByYear = null;
 
-  async function loadAndRenderAbsorptionRate() {
+  function parseAbsCsvRows(text) {
+    const rows = [];
+    let row = [], cur = '', inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (c === '"') {
+        if (inQ && text[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if (c === ',' && !inQ) {
+        row.push(cur.trim()); cur = '';
+      } else if ((c === '\n' || c === '\r') && !inQ) {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(cur.trim());
+        if (row.some(x => x !== '')) rows.push(row);
+        row = []; cur = '';
+      } else {
+        cur += c;
+      }
+    }
+    row.push(cur.trim());
+    if (row.some(x => x !== '')) rows.push(row);
+    return rows;
+  }
+
+  function parseAbsNumId(val) {
+    const s = String(val || '').trim();
+    if (!s || s === '-') return null;
+    const cleaned = s.replace(/\./g, '').replace(/,/g, '.').replace(/[^\d.-]/g, '');
+    const n = parseFloat(cleaned);
+    return isNaN(n) ? null : n;
+  }
+
+  function fmtAbsRpCompact(val) {
+    if (val === null || val === undefined || isNaN(val) || val === 0) return '-';
+    const abs = Math.abs(val);
+    if (abs >= 1e9) return 'Rp ' + (abs / 1e9).toFixed(2).replace('.', ',') + ' M';
+    if (abs >= 1e6) return 'Rp ' + (abs / 1e6).toFixed(1).replace('.', ',') + ' Jt';
+    return 'Rp ' + Math.round(abs).toLocaleString('id-ID');
+  }
+
+  function renderAbsorptionYear(year) {
     const ctx = document.getElementById('chart-fin-absorption');
     const tbody = document.getElementById('fin-absorption-tbody');
-    if (!ctx && !tbody) return;
+    if (!finAbsorptionByYear) return;
+    const yrData = finAbsorptionByYear[String(year)];
+    if (!yrData) return;
 
-    let absRow = null;
-    try {
-      const res = await fetch('../data/bengkel_analytics.json?v=' + Date.now());
-      if (res.ok) {
-        const json = await res.json();
-        absRow = (json.ws_matrix_rows || []).find(r => /absor/i.test(r.kpi || ''));
-      }
-    } catch (_) {}
-
-    const monthsArr = (absRow && Array.isArray(absRow.months))
-      ? absRow.months
-      : [0.77, 0.55, 0.57, 0.63, 0.58, 0.75, 0.74, 0.5377, 0.5473, 0.5755, 0, 0];
-    const pctArr = monthsArr.map(v => (typeof v === 'number' && v > 0) ? +(v * 100).toFixed(1) : null);
+    const pctArr = yrData.months.map(m => m ? m.pct : null);
+    const fixedArr = yrData.months.map(m => m ? m.fixedCost : null);
+    const gpArr = yrData.months.map(m => m ? m.gpBengkel : null);
     const validVals = pctArr.filter(v => v !== null);
-    const ytdPct = (absRow && typeof absRow.total === 'number')
-      ? +(absRow.total * 100).toFixed(1)
+    const ytdPct = (yrData.grandTotal && yrData.grandTotal.pct !== null)
+      ? yrData.grandTotal.pct
       : (validVals.length > 0 ? +(validVals.reduce((a, b) => a + b, 0) / validVals.length).toFixed(1) : 0);
+
     const elYtd = document.getElementById('fin-abs-ytd-badge');
-    if (elYtd) elYtd.textContent = `Total YTD: ${ytdPct.toFixed(1)}%`;
+    if (elYtd) elYtd.textContent = `Total YTD (${year}): ${ytdPct.toFixed(1)}%`;
 
     if (ctx && typeof Chart !== 'undefined') {
       if (finAbsorptionChart) finAbsorptionChart.destroy();
@@ -796,7 +830,7 @@
           labels,
           datasets: [
             {
-              label: 'Absorbtion Rate Aktual (%)',
+              label: `Absorbtion Rate ${year} (%)`,
               data: pctArr,
               backgroundColor: '#2563eb',
               borderRadius: 5,
@@ -810,6 +844,18 @@
           interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { position: 'bottom' },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0] ? items[0].dataIndex : -1;
+                  if (idx < 0) return [];
+                  const lines = [];
+                  if (fixedArr[idx] !== null) lines.push(`Fixed Cost: ${fmtAbsRpCompact(fixedArr[idx])}`);
+                  if (gpArr[idx] !== null) lines.push(`GP Bengkel: ${fmtAbsRpCompact(gpArr[idx])}`);
+                  return lines;
+                }
+              }
+            },
             datalabels: {
               display: (c) => c.datasetIndex === 0 && c.dataset.data[c.dataIndex] !== null,
               anchor: 'end',
@@ -833,18 +879,133 @@
     }
 
     if (tbody) {
-      const mCells = pctArr.map(v => v === null
+      const gt = yrData.grandTotal || {};
+      const fcCells = fixedArr.map(v => v === null ? '<td class="numeric" style="color:#cbd5e1;">-</td>' : `<td class="numeric" style="color:#475569;font-size:11px;">${fmtAbsRpCompact(v)}</td>`).join('');
+      const gpCells = gpArr.map(v => v === null ? '<td class="numeric" style="color:#cbd5e1;">-</td>' : `<td class="numeric" style="color:#059669;font-size:11px;font-weight:600;">${fmtAbsRpCompact(v)}</td>`).join('');
+      const pctCells = pctArr.map(v => v === null
         ? '<td class="numeric" style="color:#cbd5e1;">-</td>'
         : `<td class="numeric" style="font-weight:700;color:#1e293b;">${v.toFixed(1)}%</td>`
       ).join('');
       tbody.innerHTML = `
         <tr>
-          <td style="font-weight:700;color:#0f172a;white-space:nowrap;">Absorbtion Rate (%)</td>
-          ${mCells}
+          <td style="font-weight:600;color:#475569;white-space:nowrap;">Fixed Cost / OPEX</td>
+          ${fcCells}
+          <td class="numeric" style="background:#f8fafc;font-weight:700;color:#334155;">${fmtAbsRpCompact(gt.fixedCost)}</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:#059669;white-space:nowrap;">GP Bengkel</td>
+          ${gpCells}
+          <td class="numeric" style="background:#f0fdf4;font-weight:700;color:#15803d;">${fmtAbsRpCompact(gt.gpBengkel)}</td>
+        </tr>
+        <tr>
+          <td style="font-weight:800;color:#0f172a;white-space:nowrap;">Absorbtion Rate (%)</td>
+          ${pctCells}
           <td class="numeric" style="background:#eff6ff;font-weight:800;color:#1d4ed8;">${ytdPct.toFixed(1)}%</td>
         </tr>
       `;
     }
+  }
+
+  async function loadAndRenderAbsorptionRate() {
+    const ctx = document.getElementById('chart-fin-absorption');
+    const tbody = document.getElementById('fin-absorption-tbody');
+    const yearSel = document.getElementById('fin-abs-year-select');
+    if (!ctx && !tbody) return;
+
+    const MONTH_NAME_MAP = {
+      JANUARI: 0, FEBRUARI: 1, MARET: 2, APRIL: 3, MEI: 4, JUNI: 5,
+      JULI: 6, AGUSTUS: 7, SEPTEMBER: 8, OKTOBER: 9, NOVEMBER: 10, DESEMBER: 11
+    };
+
+    try {
+      const url = 'https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/export?format=csv&gid=1397177280&t=' + Date.now();
+      const res = await fetch(url);
+      if (res.ok) {
+        const text = await res.text();
+        if (text && !/^\s*<!doctype|^\s*<html/i.test(text)) {
+          const rows = parseAbsCsvRows(text);
+          const byYear = {};
+          let curYear = null;
+          let curCols = []; // [{ idx, monthIdx, isGrand }]
+
+          for (let i = 0; i < rows.length; i++) {
+            const r = rows[i];
+            const c0 = String(r[0] || '').trim();
+            const c1 = String(r[1] || '').trim();
+
+            const yrMatch = c0.match(/^ABSORPTION\s+RATE\s+(\d{4})/i);
+            if (yrMatch) {
+              curYear = yrMatch[1];
+              byYear[curYear] = { months: new Array(12).fill(null), grandTotal: null };
+              curCols = [];
+              continue;
+            }
+
+            if (curYear && curCols.length === 0 && r.some(c => MONTH_NAME_MAP[String(c || '').trim().toUpperCase()] !== undefined)) {
+              for (let col = 2; col < r.length; col++) {
+                const hdr = String(r[col] || '').trim().toUpperCase();
+                if (MONTH_NAME_MAP[hdr] !== undefined) {
+                  curCols.push({ col, monthIdx: MONTH_NAME_MAP[hdr], isGrand: false });
+                } else if (hdr === 'GRAND TOTAL') {
+                  curCols.push({ col, monthIdx: -1, isGrand: true });
+                }
+              }
+              continue;
+            }
+
+            if (curYear && curCols.length > 0 && /^TOTAL$/i.test(c1)) {
+              curCols.forEach(mc => {
+                const fc = parseAbsNumId(r[mc.col]);
+                const gp = parseAbsNumId(r[mc.col + 1]);
+                const pctRaw = parseAbsNumId(r[mc.col + 2]);
+                let pct = pctRaw !== null ? +Math.abs(pctRaw).toFixed(1) : null;
+                if (pct === null && fc && gp) {
+                  pct = +((Math.abs(gp) / Math.abs(fc)) * 100).toFixed(1);
+                }
+                const entry = {
+                  fixedCost: fc !== null ? Math.abs(fc) : null,
+                  gpBengkel: gp,
+                  pct
+                };
+                if (mc.isGrand) {
+                  byYear[curYear].grandTotal = entry;
+                } else if (mc.monthIdx >= 0 && mc.monthIdx < 12) {
+                  byYear[curYear].months[mc.monthIdx] = entry;
+                }
+              });
+              curYear = null;
+              curCols = [];
+            }
+          }
+
+          if (Object.keys(byYear).length > 0) {
+            finAbsorptionByYear = byYear;
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('Absorption sheet fetch failed:', err);
+    }
+
+    if (!finAbsorptionByYear) {
+      finAbsorptionByYear = {
+        '2026': {
+          months: [0.719, 0.596, 0.562, 0.655, 0.594, 0.752, 0.74, 0.538, 0.547, 0.575, 0, 0].map(v => v > 0 ? { fixedCost: null, gpBengkel: null, pct: +(v * 100).toFixed(1) } : null),
+          grandTotal: { fixedCost: null, gpBengkel: null, pct: 62.5 }
+        }
+      };
+    }
+
+    const yearsSorted = Object.keys(finAbsorptionByYear).sort((a, b) => Number(b) - Number(a));
+    if (yearSel) {
+      const prev = yearSel.value;
+      yearSel.innerHTML = yearsSorted.map(y => `<option value="${y}">Tahun ${y}</option>`).join('');
+      yearSel.value = yearsSorted.includes(prev) ? prev : yearsSorted[0];
+      yearSel.onchange = () => renderAbsorptionYear(yearSel.value);
+    }
+
+    const activeYear = (yearSel && yearsSorted.includes(yearSel.value)) ? yearSel.value : yearsSorted[0];
+    renderAbsorptionYear(activeYear);
   }
 
   let finWsNominalChart = null;
