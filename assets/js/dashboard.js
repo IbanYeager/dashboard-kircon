@@ -6075,10 +6075,6 @@
       monthThs.forEach(th => {
         th.style.display = (monthFilterVal === 'all' || th.dataset.month === monthFilterVal) ? '' : 'none';
       });
-      const qtrThs = document.querySelectorAll('#table-salesmen-ranking thead th[data-qtr]');
-      qtrThs.forEach(th => {
-        th.style.display = (monthFilterVal === 'all') ? '' : 'none';
-      });
 
       const filtered = list.filter(sp => {
         if (spvFilterVal !== 'ALL' && !sp.spv.toUpperCase().includes(spvFilterVal)) return false;
@@ -6125,66 +6121,25 @@
 
         const spvBadgeColor = sp.spv === 'FERYANTO' ? 'blue' : sp.spv === 'ALVIN' ? 'green' : 'amber';
 
-        // Monthly TDs (hanya bulan terpilih atau semua Jan–Des) + Evaluasi Per Bulan (GAP & %) + Qtr 1/2/3 (per 4 bulan)
-        const buildQtrTd = (qMonths) => {
-          let qTgt = 0, qAct = 0;
-          qMonths.forEach(qm => {
-            qAct += (sp.months[qm] || 0);
-            if (sp.sheetTargets && sp.sheetTargets[qm] !== null && sp.sheetTargets[qm] !== undefined) {
-              qTgt += sp.sheetTargets[qm];
-            }
-          });
-          if (qTgt === 0 && qAct === 0) {
-            return '<td style="text-align: center; background: #ecfeff; color: #94a3b8; font-size: 10.5px;">-</td>';
-          }
-          const qGap = qAct - qTgt;
-          const qPct = qTgt > 0 ? Math.round((qAct / qTgt) * 100) : 0;
-          const gapClr = qGap >= 0 ? '#15803d' : '#dc2626';
-          const pctClr = qPct >= 100 ? '#15803d' : (qPct >= 80 ? '#b45309' : '#dc2626');
-          return '<td style="text-align: center; background: #ecfeff; white-space: nowrap; padding: 6px 8px;">' +
-            '<div style="font-size: 11px; font-weight: 800; color: ' + gapClr + ';">' + (qGap >= 0 ? '+' : '') + qGap + '</div>' +
-            '<div style="font-size: 10px; font-weight: 800; color: ' + pctClr + ';">' + qPct + '%</div>' +
-          '</td>';
-        };
-
+        // Monthly TDs (ringkas: Akt/Tgt saja, detail GAP & % ada di tooltip hover)
         const monthTds = visibleMonths.map(m => {
           const mIdx = LEADERBOARD_MONTHS.indexOf(m);
           const val = sp.months[m] || 0;
           const tgt = (sp.sheetTargets && sp.sheetTargets[m] !== null && sp.sheetTargets[m] !== undefined) ? sp.sheetTargets[m] : null;
-          let tdHtml = '';
           if (val === 0 && (tgt === null || tgt === 0)) {
             if (sp.joinMonthIdx > 0 && mIdx < sp.joinMonthIdx) {
               const joinLbl = MONTH_NAMES_FULL[MONTHS[sp.joinMonthIdx]] || MONTHS[sp.joinMonthIdx];
-              tdHtml = '<td class="col-month" title="Belum bekerja (masuk ' + joinLbl + ')" style="text-align: center; background: #0f172a; color: #64748b; font-size: 10px;">&mdash;</td>';
-            } else {
-              tdHtml = '<td class="col-month" style="text-align: center; color: #cbd5e1; font-size: 11px;">-</td>';
+              return '<td class="col-month" title="Belum bekerja (masuk ' + joinLbl + ')" style="text-align: center; background: #0f172a; color: #64748b; font-size: 10px;">&mdash;</td>';
             }
-          } else {
-            const hitTgt = tgt !== null && tgt > 0 ? val >= tgt : val >= 5;
-            const valColor = tgt !== null && tgt > 0 ? (hitTgt ? '#15803d' : '#1d4ed8') : (val >= 5 ? '#1d4ed8' : '#334155');
-            const tgtHtml = (tgt !== null && tgt > 0) ? '<span style="font-size:9.5px; color:#94a3b8; font-weight:500;">/' + tgt + '</span>' : '';
-            let evalSubHtml = '';
-            if (tgt !== null && tgt > 0) {
-              const mGap = val - tgt;
-              const mPct = Math.round((val / tgt) * 100);
-              const mGapClr = mGap >= 0 ? '#15803d' : '#dc2626';
-              const mPctClr = mPct >= 100 ? '#15803d' : (mPct >= 80 ? '#b45309' : '#dc2626');
-              evalSubHtml = '<div style="font-size:9px; line-height:1.15; margin-top:2px;">' +
-                '<span style="font-weight:700; color:' + mGapClr + ';">' + (mGap >= 0 ? '+' : '') + mGap + '</span> ' +
-                '<span style="font-weight:800; color:' + mPctClr + ';">' + mPct + '%</span>' +
-              '</div>';
-            }
-            tdHtml = '<td class="col-month" style="text-align: center; font-weight: 700; color: ' + valColor + '; white-space: nowrap; padding: 5px 6px;">' +
-              '<div>' + (val > 0 ? val : '0') + tgtHtml + '</div>' +
-              evalSubHtml +
-            '</td>';
+            return '<td class="col-month" style="text-align: center; color: #cbd5e1; font-size: 11px;">-</td>';
           }
-          if (monthFilterVal === 'all') {
-            if (m === 'Apr') tdHtml += buildQtrTd(['Jan', 'Feb', 'Mar', 'Apr']);
-            else if (m === 'Aug') tdHtml += buildQtrTd(['May', 'Jun', 'Jul', 'Aug']);
-            else if (m === 'Dec') tdHtml += buildQtrTd(['Sep', 'Oct', 'Nov', 'Dec']);
-          }
-          return tdHtml;
+          const hitTgt = tgt !== null && tgt > 0 ? val >= tgt : val >= 5;
+          const valColor = tgt !== null && tgt > 0 ? (hitTgt ? '#15803d' : '#1d4ed8') : (val >= 5 ? '#1d4ed8' : '#334155');
+          const tgtHtml = (tgt !== null && tgt > 0) ? '<span style="font-size:9.5px; color:#94a3b8; font-weight:500;">/' + tgt + '</span>' : '';
+          const tip = (tgt !== null && tgt > 0)
+            ? `${m}: Aktual ${val} / Target ${tgt} (GAP ${(val - tgt) >= 0 ? '+' : ''}${val - tgt}, ${Math.round((val / tgt) * 100)}%)`
+            : `${m}: Aktual ${val} Unit`;
+          return '<td class="col-month" title="' + tip + '" style="text-align: center; font-weight: 700; color: ' + valColor + '; white-space: nowrap;">' + (val > 0 ? val : '0') + tgtHtml + '</td>';
         }).join('');
 
         const metaBadges = [];
@@ -6251,41 +6206,11 @@
           : filtered.reduce((s, item) => s + item.credit, 0);
         const sumCreditPct = sumUnits > 0 ? ((sumCredit / sumUnits) * 100).toFixed(1) : '0';
 
-        const buildSumQtrTd = (qMonths) => {
-          let qTgt = 0, qAct = 0;
-          qMonths.forEach(qm => {
-            filtered.forEach(item => {
-              qAct += (item.months[qm] || 0);
-              if (item.sheetTargets && item.sheetTargets[qm] !== null && item.sheetTargets[qm] !== undefined) {
-                qTgt += item.sheetTargets[qm];
-              }
-            });
-          });
-          const qGap = qAct - qTgt;
-          const qPct = qTgt > 0 ? Math.round((qAct / qTgt) * 100) : 0;
-          return '<td style="text-align: center; background: #cffafe; font-weight: 800; color: ' + (qGap >= 0 ? '#15803d' : '#dc2626') + ';">' +
-            '<div>' + (qGap >= 0 ? '+' : '') + qGap + '</div>' +
-            '<div style="font-size:10px;">' + qPct + '%</div>' +
-          '</td>';
-        };
-
         const sumMonthsTds = visibleMonths.map(m => {
           const totMonth = useTeamTotals
             ? sourceTxs.filter(t => t.month === m).length
             : filtered.reduce((s, item) => s + (item.months[m] || 0), 0);
-          const totMonthTgt = filtered.reduce((s, item) => s + ((item.sheetTargets && item.sheetTargets[m] !== null && item.sheetTargets[m] !== undefined) ? item.sheetTargets[m] : 0), 0);
-          const mGap = totMonth - totMonthTgt;
-          const mPct = totMonthTgt > 0 ? Math.round((totMonth / totMonthTgt) * 100) : 0;
-          let td = '<td class="col-month" style="text-align: center; font-weight: 800; color: #1e293b;">' +
-            '<div>' + totMonth + (totMonthTgt > 0 ? '<span style="font-size:9.5px;color:#64748b;">/' + totMonthTgt + '</span>' : '') + '</div>' +
-            (totMonthTgt > 0 ? '<div style="font-size:9px;color:' + (mGap >= 0 ? '#15803d' : '#dc2626') + ';">' + (mGap >= 0 ? '+' : '') + mGap + ' &bull; ' + mPct + '%</div>' : '') +
-          '</td>';
-          if (monthFilterVal === 'all') {
-            if (m === 'Apr') td += buildSumQtrTd(['Jan', 'Feb', 'Mar', 'Apr']);
-            else if (m === 'Aug') td += buildSumQtrTd(['May', 'Jun', 'Jul', 'Aug']);
-            else if (m === 'Dec') td += buildSumQtrTd(['Sep', 'Oct', 'Nov', 'Dec']);
-          }
-          return td;
+          return '<td class="col-month" style="text-align: center; font-weight: 800; color: #1e293b;">' + totMonth + '</td>';
         }).join('');
 
         const sumTargets = filtered.reduce((s, item) => s + (item.targetUnits || 0), 0);
@@ -6318,7 +6243,90 @@
       renderQuadEvalSection(filtered);
     }
 
+    const QUAD_NOTES_LS_KEY = 'sales_quad_notes_v1';
+    if (!window.__salesQuadNotes) {
+      try {
+        window.__salesQuadNotes = JSON.parse(localStorage.getItem(QUAD_NOTES_LS_KEY) || '{}') || {};
+      } catch (e) {
+        window.__salesQuadNotes = {};
+      }
+    }
+    if (!window.__salesQuadNotesFetched) {
+      window.__salesQuadNotesFetched = true;
+      fetch('/api/market-issues')
+        .then(r => r.ok ? r.json() : null)
+        .then(json => {
+          const remote = json && json.data && json.data.__chart_targets__ && json.data.__chart_targets__.sales_quad_notes;
+          if (remote && typeof remote === 'object') {
+            window.__salesQuadNotes = { ...window.__salesQuadNotes, ...remote };
+            try { localStorage.setItem(QUAD_NOTES_LS_KEY, JSON.stringify(window.__salesQuadNotes)); } catch (e) {}
+            renderTableRows();
+          }
+        })
+        .catch(() => {});
+    }
+
+    function persistQuadNotes() {
+      try { localStorage.setItem(QUAD_NOTES_LS_KEY, JSON.stringify(window.__salesQuadNotes)); } catch (e) {}
+      fetch('/api/market-issues', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'chart_target_update',
+          key: 'sales_quad_notes',
+          value: window.__salesQuadNotes
+        })
+      }).catch(() => {});
+    }
+
+    window.editQuadNote = function (salesName, periodKey) {
+      const nKey = `${salesName}__${periodKey}`;
+      const cell = document.querySelector(`[data-quad-note-key="${CSS.escape(nKey)}"]`);
+      if (!cell) return;
+      const curVal = cell.dataset.curNote || '';
+      cell.innerHTML = `
+        <div style="display:flex; align-items:center; gap:4px;">
+          <input type="text" class="quad-note-input" value="${escapeHtml(curVal)}" placeholder="Ketik keterangan..."
+            style="flex:1; min-width:110px; font-size:11px; padding:4px 6px; border:1px solid #93c5fd; border-radius:6px; outline:none;">
+          <button type="button" title="Simpan" onclick="saveQuadNote('${escapeHtml(salesName).replace(/'/g, "\\'")}', '${periodKey}')"
+            style="background:#16a34a; color:#fff; border:none; border-radius:5px; padding:4px 7px; font-size:10px; cursor:pointer;">✓</button>
+          <button type="button" title="Batal" onclick="window.__refreshQuadEvalTable && window.__refreshQuadEvalTable()"
+            style="background:#e2e8f0; color:#475569; border:none; border-radius:5px; padding:4px 7px; font-size:10px; cursor:pointer;">✕</button>
+        </div>
+      `;
+      const inp = cell.querySelector('input');
+      if (inp) {
+        inp.focus();
+        inp.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            window.saveQuadNote(salesName, periodKey);
+          } else if (ev.key === 'Escape') {
+            window.__refreshQuadEvalTable && window.__refreshQuadEvalTable();
+          }
+        });
+      }
+    };
+
+    window.saveQuadNote = function (salesName, periodKey) {
+      const nKey = `${salesName}__${periodKey}`;
+      const cell = document.querySelector(`[data-quad-note-key="${CSS.escape(nKey)}"]`);
+      const inp = cell ? cell.querySelector('input') : null;
+      if (!inp) return;
+      window.__salesQuadNotes[nKey] = inp.value.trim();
+      persistQuadNotes();
+      window.__refreshQuadEvalTable && window.__refreshQuadEvalTable();
+    };
+
+    window.deleteQuadNote = function (salesName, periodKey) {
+      const nKey = `${salesName}__${periodKey}`;
+      window.__salesQuadNotes[nKey] = '';
+      persistQuadNotes();
+      window.__refreshQuadEvalTable && window.__refreshQuadEvalTable();
+    };
+
     function renderQuadEvalSection(filteredList) {
+      window.__refreshQuadEvalTable = () => renderQuadEvalSection(filteredList);
       const quadTbody = document.getElementById('salesmen-quad-tbody');
       const quadTfoot = document.getElementById('salesmen-quad-tfoot');
       const quadSummary = document.getElementById('salesmen-quad-summary');
@@ -6332,7 +6340,6 @@
         { key: 'p3', label: 'Periode 3 (Sep–Des)', months: ['Sep', 'Oct', 'Nov', 'Dec'] }
       ];
 
-      // Show/hide period header columns if filtered to single 4-month period
       document.querySelectorAll('#table-salesmen-quad-eval thead th[data-quad]').forEach(th => {
         th.style.display = (quadVal === 'all' || th.dataset.quad === quadVal) ? '' : 'none';
       });
@@ -6352,7 +6359,38 @@
         return { tgt, act, gap, pct };
       };
 
-      // Summary KPI Cards for P1, P2, P3
+      const getAutoNote = (st) => {
+        if (st.tgt === 0 && st.act === 0) return '';
+        if (st.tgt === 0) return `Aktual ${st.act} unit`;
+        if (st.pct >= 100) return `Tercapai (+${st.gap} unit, ${st.pct}%)`;
+        if (st.pct >= 80) return `Mendekati (kurang ${Math.abs(st.gap)} unit)`;
+        return `Kurang ${Math.abs(st.gap)} unit, perlu push`;
+      };
+
+      const renderNoteTd = (salesName, periodKey, st, isTotal = false) => {
+        const nKey = `${salesName}__${periodKey}`;
+        const hasCustom = Object.prototype.hasOwnProperty.call(window.__salesQuadNotes, nKey);
+        const noteText = hasCustom ? window.__salesQuadNotes[nKey] : getAutoNote(st);
+        const safeNameAttr = escapeHtml(salesName).replace(/'/g, "\\'");
+        const bg = isTotal ? 'background:#f8fafc;' : '';
+        return `
+          <td data-quad-note-key="${escapeHtml(nKey)}" data-cur-note="${escapeHtml(noteText)}" style="${bg} padding:7px 8px; vertical-align:middle; min-width:165px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <span onclick="editQuadNote('${safeNameAttr}', '${periodKey}')" title="Klik untuk edit keterangan"
+                style="font-size:11px; color:${noteText ? '#334155' : '#94a3b8'}; cursor:pointer; flex:1; line-height:1.3;">
+                ${noteText ? escapeHtml(noteText) : '<em>+ Tambah keterangan</em>'}
+              </span>
+              <span style="display:inline-flex; gap:3px; flex-shrink:0;">
+                <button type="button" title="Edit" onclick="editQuadNote('${safeNameAttr}', '${periodKey}')"
+                  style="background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; border-radius:4px; padding:2px 5px; font-size:10px; cursor:pointer;">✎</button>
+                ${noteText ? `<button type="button" title="Hapus" onclick="deleteQuadNote('${safeNameAttr}', '${periodKey}')"
+                  style="background:#fef2f2; color:#dc2626; border:1px solid #fecaca; border-radius:4px; padding:2px 5px; font-size:10px; cursor:pointer;">✕</button>` : ''}
+              </span>
+            </div>
+          </td>
+        `;
+      };
+
       if (quadSummary) {
         quadSummary.innerHTML = periods.map(p => {
           let totTgt = 0;
@@ -6401,7 +6439,6 @@
         `;
       };
 
-      // Sort by selected 4-month period actuals (or YTD)
       const sortedQuad = [...filteredList].sort((a, b) => {
         if (quadVal === 'all') return b.units - a.units;
         const pObj = periods.find(p => p.key === quadVal);
@@ -6410,16 +6447,16 @@
 
       quadTbody.innerHTML = sortedQuad.map((sp, idx) => {
         const spvBadgeColor = sp.spv === 'FERYANTO' ? 'blue' : sp.spv === 'ALVIN' ? 'green' : 'amber';
-        const periodTds = visiblePeriods.map(p => renderQuadCell(calcPeriod(sp, p.months))).join('');
-        const focusMonths = quadVal === 'all' ? MONTHS.slice(0, 11) : periods.find(p => p.key === quadVal).months;
-        const ytd = calcPeriod(sp, focusMonths);
-        const evalBadge = ytd.tgt === 0
-          ? '<span style="font-size:10.5px; color:#94a3b8;">-</span>'
-          : (ytd.pct >= 100
-            ? '<span style="background:#dcfce7; color:#15803d; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">On Target</span>'
-            : (ytd.pct >= 80
-              ? '<span style="background:#fef3c7; color:#b45309; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Mendekati</span>'
-              : '<span style="background:#fee2e2; color:#dc2626; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Perlu Perhatian</span>'));
+        const periodTds = visiblePeriods.map(p => {
+          const st = calcPeriod(sp, p.months);
+          return renderQuadCell(st) + renderNoteTd(sp.name, p.key, st, false);
+        }).join('');
+
+        const ytdTgt = sp.targetUnits || 0;
+        const ytdAct = sp.units || 0;
+        const ytdGap = ytdAct - ytdTgt;
+        const ytdPct = ytdTgt > 0 ? Math.round((ytdAct / ytdTgt) * 100) : null;
+        const totalSt = { tgt: ytdTgt, act: ytdAct, gap: ytdGap, pct: ytdPct };
 
         return `
           <tr>
@@ -6428,10 +6465,10 @@
             <td style="text-align:center; white-space:nowrap;"><span class="tag-badge ${spvBadgeColor}">Tim ${sp.spv}</span></td>
             ${periodTds}
             <td style="text-align:center; background:#eff6ff; font-weight:800; color:#1d4ed8; white-space:nowrap;">
-              ${sp.units} <span style="color:#64748b; font-weight:600;">/ ${sp.targetUnits || 0}</span>
-              <div style="font-size:10px; color:${(sp.units - (sp.targetUnits || 0)) >= 0 ? '#15803d' : '#dc2626'};">(${(sp.units - (sp.targetUnits || 0)) >= 0 ? '+' : ''}${sp.units - (sp.targetUnits || 0)})</div>
+              ${ytdAct} <span style="color:#64748b; font-weight:600;">/ ${ytdTgt}</span>
+              <div style="font-size:10px; color:${ytdGap >= 0 ? '#15803d' : '#dc2626'};">${ytdPct !== null ? ytdPct + '% ' : ''}(${ytdGap >= 0 ? '+' : ''}${ytdGap})</div>
             </td>
-            <td style="text-align:center;">${evalBadge}</td>
+            ${renderNoteTd(sp.name, 'total', totalSt, true)}
           </tr>
         `;
       }).join('');
@@ -6445,7 +6482,7 @@
           });
           const g = a - t;
           const pct = t > 0 ? ((a / t) * 100).toFixed(1) + '%' : '-';
-          return `<td style="text-align:center; font-weight:800; color:#0f172a;">${a} / ${t}<div style="font-size:10px; color:${g >= 0 ? '#15803d' : '#dc2626'};">${pct} (${g >= 0 ? '+' : ''}${g})</div></td>`;
+          return `<td style="text-align:center; font-weight:800; color:#0f172a;">${a} / ${t}<div style="font-size:10px; color:${g >= 0 ? '#15803d' : '#dc2626'};">${pct} (${g >= 0 ? '+' : ''}${g})</div></td><td style="background:#f8fafc;"></td>`;
         }).join('');
         const totActYtd = sortedQuad.reduce((acc, s) => acc + (s.units || 0), 0);
         const totTgtYtd = sortedQuad.reduce((acc, s) => acc + (s.targetUnits || 0), 0);
@@ -6455,7 +6492,7 @@
             <td colspan="3" style="text-align:right; padding-right:12px;">TOTAL (${sortedQuad.length} WIRANIAGA):</td>
             ${totPeriodTds}
             <td style="text-align:center; background:#eff6ff; color:#1d4ed8;">${totActYtd} / ${totTgtYtd} (${totGapYtd >= 0 ? '+' : ''}${totGapYtd})</td>
-            <td style="text-align:center; color:${totGapYtd >= 0 ? '#15803d' : '#dc2626'};">${totTgtYtd > 0 ? ((totActYtd / totTgtYtd) * 100).toFixed(1) + '%' : '-'}</td>
+            <td style="text-align:left; padding:8px; color:${totGapYtd >= 0 ? '#15803d' : '#dc2626'};">${totTgtYtd > 0 ? ((totActYtd / totTgtYtd) * 100).toFixed(1) + '% YTD' : '-'}</td>
           </tr>
         `;
       }
