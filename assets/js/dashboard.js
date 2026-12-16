@@ -6125,12 +6125,12 @@
 
         const metaBadges = [];
         if (sp.isResigned) {
-          metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 6px; margin-left: 5px; background: #fee2e2; color: #b91c1c; font-weight: 700;">Sudah Resign</span>');
+          metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 6px; background: #fee2e2; color: #b91c1c; font-weight: 700;">Sudah Resign</span>');
         } else if (sp.category) {
-          metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 5px; margin-left: 5px; background: #f1f5f9; color: #475569;">' + escapeHtml(sp.category) + '</span>');
+          metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 5px; background: #f1f5f9; color: #475569;">' + escapeHtml(sp.category) + '</span>');
         }
         if (!sp.isResigned && sp.joinMonthIdx > 0) {
-          metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 5px; margin-left: 4px; background: #fef3c7; color: #92400e;">Mulai ' + MONTHS[sp.joinMonthIdx] + '</span>');
+          metaBadges.push('<span class="tag-badge" style="font-size: 9px; padding: 1px 5px; background: #fef3c7; color: #92400e;">Mulai ' + MONTHS[sp.joinMonthIdx] + '</span>');
         }
 
         const spTarget = sp.targetUnits || 0;
@@ -6143,14 +6143,16 @@
           '<td class="col-rank" style="text-align: center;">' +
             '<span class="rank-medal-pill ' + rankBadgeClass + '">' + rankLabel + '</span>' +
           '</td>' +
-          '<td class="col-salesman">' +
-            '<div class="salesman-avatar-pill">' +
-              '<span class="salesman-avatar-xs">' + sp.initials + '</span>' +
-              '<span style="font-weight: 700; color: #0f172a;">' + escapeHtml(sp.name) + '</span>' +
-              metaBadges.join('') +
+          '<td class="col-salesman" style="padding-right: 12px;">' +
+            '<div class="salesman-avatar-pill" style="align-items: center; gap: 8px;">' +
+              '<span class="salesman-avatar-xs" style="flex-shrink: 0;">' + sp.initials + '</span>' +
+              '<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">' +
+                '<span style="font-weight: 700; color: #0f172a; line-height: 1.25;">' + escapeHtml(sp.name) + '</span>' +
+                (metaBadges.length > 0 ? '<div style="display: flex; flex-wrap: wrap; gap: 4px;">' + metaBadges.join('') + '</div>' : '') +
+              '</div>' +
             '</div>' +
           '</td>' +
-          '<td class="col-spv" style="text-align: center;">' +
+          '<td class="col-spv" style="text-align: center; white-space: nowrap;">' +
             '<span class="tag-badge ' + spvBadgeColor + '">Tim ' + sp.spv + '</span>' +
           '</td>' +
           monthTds +
