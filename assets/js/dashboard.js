@@ -6053,6 +6053,12 @@
       const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
       const spvFilterVal = (spvFilterEl ? spvFilterEl.value : 'all').toUpperCase();
       const monthFilterVal = monthFilterEl ? monthFilterEl.value : 'all';
+      const visibleMonths = monthFilterVal === 'all' ? LEADERBOARD_MONTHS : [monthFilterVal];
+
+      const monthThs = document.querySelectorAll('#table-salesmen-ranking thead th[data-month]');
+      monthThs.forEach(th => {
+        th.style.display = (monthFilterVal === 'all' || th.dataset.month === monthFilterVal) ? '' : 'none';
+      });
 
       const filtered = list.filter(sp => {
         if (spvFilterVal !== 'ALL' && !sp.spv.toUpperCase().includes(spvFilterVal)) return false;
@@ -6099,8 +6105,9 @@
 
         const spvBadgeColor = sp.spv === 'FERYANTO' ? 'blue' : sp.spv === 'ALVIN' ? 'green' : 'amber';
 
-        // Monthly TDs (Jan s/d Des = 12 kolom) - tampilkan aktual / target dari spreadsheet
-        const monthTds = LEADERBOARD_MONTHS.map((m, mIdx) => {
+        // Monthly TDs (hanya bulan terpilih atau semua Jan–Des)
+        const monthTds = visibleMonths.map(m => {
+          const mIdx = LEADERBOARD_MONTHS.indexOf(m);
           const val = sp.months[m] || 0;
           const tgt = (sp.sheetTargets && sp.sheetTargets[m] !== null && sp.sheetTargets[m] !== undefined) ? sp.sheetTargets[m] : null;
           if (val === 0 && (tgt === null || tgt === 0)) {
@@ -6178,7 +6185,7 @@
           : filtered.reduce((s, item) => s + item.credit, 0);
         const sumCreditPct = sumUnits > 0 ? ((sumCredit / sumUnits) * 100).toFixed(1) : '0';
 
-        const sumMonthsTds = LEADERBOARD_MONTHS.map(m => {
+        const sumMonthsTds = visibleMonths.map(m => {
           const totMonth = useTeamTotals
             ? sourceTxs.filter(t => t.month === m).length
             : filtered.reduce((s, item) => s + (item.months[m] || 0), 0);
