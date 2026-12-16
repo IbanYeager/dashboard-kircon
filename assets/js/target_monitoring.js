@@ -1092,6 +1092,11 @@
       const spvIdx = isShifted ? 0 : -1;
       const catIdx = isShifted ? 2 : -1;
       const janTgtIdx = isShifted ? 3 : 1;
+      const headerSlice = rows.slice(0, startIdx);
+      const isEvalLayout = headerSlice.some(hr =>
+        hr.some(c => /^QTR\s*1$/i.test(String(c || '').trim())) ||
+        hr.filter(c => /^%$/i.test(String(c || '').trim())).length >= 4
+      );
 
       const out = {};
       for (let i = startIdx; i < rows.length; i++) {
@@ -1105,8 +1110,11 @@
         let firstTgtIdx = -1;
         let firstActIdx = -1;
         MONTHS.forEach((m, mi) => {
-          const rawT = String(r[janTgtIdx + mi * 2] ?? '').trim();
-          const rawA = String(r[janTgtIdx + 1 + mi * 2] ?? '').trim();
+          const offset = isEvalLayout
+            ? (mi * 4 + (mi >= 8 ? 4 : (mi >= 4 ? 2 : 0)))
+            : (mi * 2);
+          const rawT = String(r[janTgtIdx + offset] ?? '').trim();
+          const rawA = String(r[janTgtIdx + offset + 1] ?? '').trim();
           const tVal = rawT === '' ? null : (parseInt(rawT.replace(/[^\d-]/g, ''), 10) || 0);
           const aVal = rawA === '' ? 0 : (parseInt(rawA.replace(/[^\d-]/g, ''), 10) || 0);
           targets[m] = tVal;
@@ -1118,8 +1126,8 @@
           if (aVal > 0 && firstActIdx === -1) firstActIdx = mi;
           ttlAct += aVal;
         });
-        const ttlTargetCol = parseInt(String(r[janTgtIdx + 24] ?? '').replace(/[^\d-]/g, ''), 10);
-        const ttlActualCol = parseInt(String(r[janTgtIdx + 25] ?? '').replace(/[^\d-]/g, ''), 10);
+        const ttlTargetCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 52 : 24)] ?? '').replace(/[^\d-]/g, ''), 10);
+        const ttlActualCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 53 : 25)] ?? '').replace(/[^\d-]/g, ''), 10);
         out[name] = {
           name,
           spv: spvIdx >= 0 ? normSpv(r[spvIdx] || '') : '',

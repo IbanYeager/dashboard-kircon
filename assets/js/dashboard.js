@@ -318,6 +318,11 @@
         const spvIdx = isShifted ? 0 : -1;
         const catIdx = isShifted ? 2 : -1;
         const janTgtIdx = isShifted ? 3 : 1;
+        const headerSlice = rows.slice(0, startIdx);
+        const isEvalLayout = headerSlice.some(hr =>
+          hr.some(c => /^QTR\s*1$/i.test(String(c || '').trim())) ||
+          hr.filter(c => /^%$/i.test(String(c || '').trim())).length >= 4
+        );
 
         const list = [];
         const map = {};
@@ -330,18 +335,28 @@
 
           const targets = {};
           const actuals = {};
+          const monthlyEval = {};
           let ttlTgt = 0;
           let ttlAct = 0;
           let firstTgtIdx = -1;
           let firstActIdx = -1;
 
           MONTHS.forEach((m, mi) => {
-            const rawT = String(r[janTgtIdx + mi * 2] ?? '').trim();
-            const rawA = String(r[janTgtIdx + 1 + mi * 2] ?? '').trim();
+            const offset = isEvalLayout
+              ? (mi * 4 + (mi >= 8 ? 4 : (mi >= 4 ? 2 : 0)))
+              : (mi * 2);
+            const rawT = String(r[janTgtIdx + offset] ?? '').trim();
+            const rawA = String(r[janTgtIdx + offset + 1] ?? '').trim();
             const tVal = rawT === '' ? null : (parseInt(rawT.replace(/[^\d-]/g, ''), 10) || 0);
             const aVal = rawA === '' ? 0 : (parseInt(rawA.replace(/[^\d-]/g, ''), 10) || 0);
             targets[m] = tVal;
             actuals[m] = aVal;
+            if (isEvalLayout) {
+              const rawGap = String(r[janTgtIdx + offset + 2] ?? '').trim();
+              const rawPct = String(r[janTgtIdx + offset + 3] ?? '').trim();
+              const gapVal = rawGap === '' ? (aVal - (tVal || 0)) : (parseInt(rawGap.replace(/[^\d-]/g, ''), 10) || 0);
+              monthlyEval[m] = { target: tVal, actual: aVal, gap: gapVal, pct: rawPct };
+            }
             if (tVal !== null) {
               ttlTgt += tVal;
               if (firstTgtIdx === -1) firstTgtIdx = mi;
@@ -351,8 +366,8 @@
           });
 
           const joinMonthIdx = firstTgtIdx !== -1 ? firstTgtIdx : (firstActIdx !== -1 ? firstActIdx : 0);
-          const ttlTargetCol = parseInt(String(r[janTgtIdx + 24] ?? '').replace(/[^\d-]/g, ''), 10);
-          const ttlActualCol = parseInt(String(r[janTgtIdx + 25] ?? '').replace(/[^\d-]/g, ''), 10);
+          const ttlTargetCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 52 : 24)] ?? '').replace(/[^\d-]/g, ''), 10);
+          const ttlActualCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 53 : 25)] ?? '').replace(/[^\d-]/g, ''), 10);
 
           const isResigned = /resign|keluar|nonaktif|alumni/i.test(category);
           const item = {
@@ -362,6 +377,7 @@
             isResigned,
             targets,
             actuals,
+            monthlyEval,
             joinMonthIdx,
             ttlTarget: !isNaN(ttlTargetCol) ? ttlTargetCol : ttlTgt,
             ttlActual: !isNaN(ttlActualCol) ? ttlActualCol : ttlAct
@@ -6220,6 +6236,151 @@
           '</td>' +
         '</tr>';
       }
+
+      renderQuadEvalSection(filtered);
+    }
+
+    function renderQuadEvalSection(filteredList) {
+      const quadTbody = document.getElementById('salesmen-quad-tbody');
+      const quadTfoot = document.getElementById('salesmen-quad-tfoot');
+      const quadSummary = document.getElementById('salesmen-quad-summary');
+      const quadFilterEl = document.getElementById('salesmen-quad-filter');
+      if (!quadTbody) return;
+
+      const quadVal = quadFilterEl ? quadFilterEl.value : 'all';
+      const periods = [
+        { key: 'p1', label: 'Periode 1 (Jan–Apr)', months: ['Jan', 'Feb', 'Mar', 'Apr'] },
+        { key: 'p2', label: 'Periode 2 (Mei–Ags)', months: ['May', 'Jun', 'Jul', 'Aug'] },
+        { key: 'p3', label: 'Periode 3 (Sep–Des)', months: ['Sep', 'Oct', 'Nov', 'Dec'] }
+      ];
+
+      // Show/hide period header columns if filtered to single 4-month period
+      document.querySelectorAll('#table-salesmen-quad-eval thead th[data-quad]').forEach(th => {
+        th.style.display = (quadVal === 'all' || th.dataset.quad === quadVal) ? '' : 'none';
+      });
+      const visiblePeriods = quadVal === 'all' ? periods : periods.filter(p => p.key === quadVal);
+
+      const calcPeriod = (sp, mList) => {
+        let tgt = 0;
+        let act = 0;
+        mList.forEach(m => {
+          act += (sp.months && sp.months[m]) ? sp.months[m] : (sp.sheetActuals && sp.sheetActuals[m] ? sp.sheetActuals[m] : 0);
+          if (sp.sheetTargets && sp.sheetTargets[m] !== null && sp.sheetTargets[m] !== undefined) {
+            tgt += sp.sheetTargets[m];
+          }
+        });
+        const gap = act - tgt;
+        const pct = tgt > 0 ? Math.round((act / tgt) * 100) : null;
+        return { tgt, act, gap, pct };
+      };
+
+      // Summary KPI Cards for P1, P2, P3
+      if (quadSummary) {
+        quadSummary.innerHTML = periods.map(p => {
+          let totTgt = 0;
+          let totAct = 0;
+          filteredList.forEach(sp => {
+            const st = calcPeriod(sp, p.months);
+            totTgt += st.tgt;
+            totAct += st.act;
+          });
+          const totGap = totAct - totTgt;
+          const totPct = totTgt > 0 ? ((totAct / totTgt) * 100).toFixed(1) : '0.0';
+          const isOk = totGap >= 0;
+          const isActive = (quadVal === 'all' || quadVal === p.key);
+          return `
+            <div style="background:${isOk ? '#f0fdf4' : '#fffbeb'}; border:1px solid ${isOk ? '#bbf7d0' : '#fde68a'}; border-radius:10px; padding:12px 14px; opacity:${isActive ? '1' : '0.55'};">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <span style="font-size:11.5px; font-weight:800; color:#1e293b;">${p.label}</span>
+                <span style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:${isOk ? '#dcfce7' : '#fef3c7'}; color:${isOk ? '#15803d' : '#b45309'};">${totPct}%</span>
+              </div>
+              <div style="font-size:13px; font-weight:800; color:#0f172a;">
+                ${formatNum(totAct)} <span style="font-weight:600; color:#64748b; font-size:11.5px;">/ ${formatNum(totTgt)} Target</span>
+              </div>
+              <div style="font-size:11px; font-weight:700; color:${isOk ? '#15803d' : '#dc2626'}; margin-top:2px;">
+                GAP: ${totGap >= 0 ? '+' + totGap : totGap} Unit
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const renderQuadCell = (st) => {
+        if (st.tgt === 0 && st.act === 0) {
+          return '<td style="text-align:center; color:#cbd5e1; font-size:11px;">-</td>';
+        }
+        const pctColor = st.pct === null ? '#64748b' : (st.pct >= 100 ? '#15803d' : (st.pct >= 80 ? '#b45309' : '#dc2626'));
+        const pctBg = st.pct === null ? '#f1f5f9' : (st.pct >= 100 ? '#dcfce7' : (st.pct >= 80 ? '#fef3c7' : '#fee2e2'));
+        const gapTxt = (st.gap >= 0 ? '+' : '') + st.gap;
+        return `
+          <td style="text-align:center; white-space:nowrap; padding:8px 10px;">
+            <div style="font-weight:800; color:#0f172a; font-size:12px;">${st.act} <span style="color:#94a3b8; font-weight:600;">/ ${st.tgt}</span></div>
+            <div style="display:flex; align-items:center; justify-content:center; gap:5px; margin-top:3px;">
+              <span style="font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; background:${pctBg}; color:${pctColor};">${st.pct !== null ? st.pct + '%' : '-'}</span>
+              <span style="font-size:10px; font-weight:700; color:${st.gap >= 0 ? '#15803d' : '#dc2626'};">(${gapTxt})</span>
+            </div>
+          </td>
+        `;
+      };
+
+      // Sort by selected 4-month period actuals (or YTD)
+      const sortedQuad = [...filteredList].sort((a, b) => {
+        if (quadVal === 'all') return b.units - a.units;
+        const pObj = periods.find(p => p.key === quadVal);
+        return calcPeriod(b, pObj.months).act - calcPeriod(a, pObj.months).act;
+      });
+
+      quadTbody.innerHTML = sortedQuad.map((sp, idx) => {
+        const spvBadgeColor = sp.spv === 'FERYANTO' ? 'blue' : sp.spv === 'ALVIN' ? 'green' : 'amber';
+        const periodTds = visiblePeriods.map(p => renderQuadCell(calcPeriod(sp, p.months))).join('');
+        const focusMonths = quadVal === 'all' ? MONTHS.slice(0, 11) : periods.find(p => p.key === quadVal).months;
+        const ytd = calcPeriod(sp, focusMonths);
+        const evalBadge = ytd.tgt === 0
+          ? '<span style="font-size:10.5px; color:#94a3b8;">-</span>'
+          : (ytd.pct >= 100
+            ? '<span style="background:#dcfce7; color:#15803d; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">On Target</span>'
+            : (ytd.pct >= 80
+              ? '<span style="background:#fef3c7; color:#b45309; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Mendekati</span>'
+              : '<span style="background:#fee2e2; color:#dc2626; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Perlu Perhatian</span>'));
+
+        return `
+          <tr>
+            <td style="text-align:center; font-weight:800; color:#475569;">#${idx + 1}</td>
+            <td style="font-weight:700; color:#0f172a;">${escapeHtml(sp.name)}</td>
+            <td style="text-align:center; white-space:nowrap;"><span class="tag-badge ${spvBadgeColor}">Tim ${sp.spv}</span></td>
+            ${periodTds}
+            <td style="text-align:center; background:#eff6ff; font-weight:800; color:#1d4ed8; white-space:nowrap;">
+              ${sp.units} <span style="color:#64748b; font-weight:600;">/ ${sp.targetUnits || 0}</span>
+              <div style="font-size:10px; color:${(sp.units - (sp.targetUnits || 0)) >= 0 ? '#15803d' : '#dc2626'};">(${(sp.units - (sp.targetUnits || 0)) >= 0 ? '+' : ''}${sp.units - (sp.targetUnits || 0)})</div>
+            </td>
+            <td style="text-align:center;">${evalBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      if (quadTfoot) {
+        const totPeriodTds = visiblePeriods.map(p => {
+          let t = 0, a = 0;
+          sortedQuad.forEach(sp => {
+            const st = calcPeriod(sp, p.months);
+            t += st.tgt; a += st.act;
+          });
+          const g = a - t;
+          const pct = t > 0 ? ((a / t) * 100).toFixed(1) + '%' : '-';
+          return `<td style="text-align:center; font-weight:800; color:#0f172a;">${a} / ${t}<div style="font-size:10px; color:${g >= 0 ? '#15803d' : '#dc2626'};">${pct} (${g >= 0 ? '+' : ''}${g})</div></td>`;
+        }).join('');
+        const totActYtd = sortedQuad.reduce((acc, s) => acc + (s.units || 0), 0);
+        const totTgtYtd = sortedQuad.reduce((acc, s) => acc + (s.targetUnits || 0), 0);
+        const totGapYtd = totActYtd - totTgtYtd;
+        quadTfoot.innerHTML = `
+          <tr style="background:#f8fafc; font-weight:800; border-top:2px solid #cbd5e1;">
+            <td colspan="3" style="text-align:right; padding-right:12px;">TOTAL (${sortedQuad.length} WIRANIAGA):</td>
+            ${totPeriodTds}
+            <td style="text-align:center; background:#eff6ff; color:#1d4ed8;">${totActYtd} / ${totTgtYtd} (${totGapYtd >= 0 ? '+' : ''}${totGapYtd})</td>
+            <td style="text-align:center; color:${totGapYtd >= 0 ? '#15803d' : '#dc2626'};">${totTgtYtd > 0 ? ((totActYtd / totTgtYtd) * 100).toFixed(1) + '%' : '-'}</td>
+          </tr>
+        `;
+      }
     }
 
     renderTableRows();
@@ -6232,6 +6393,10 @@
     }
     if (monthFilterEl) {
       monthFilterEl.onchange = () => renderTableRows();
+    }
+    const quadFilterEl = document.getElementById('salesmen-quad-filter');
+    if (quadFilterEl) {
+      quadFilterEl.onchange = () => renderTableRows();
     }
   }
 
