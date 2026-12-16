@@ -6333,11 +6333,14 @@
       const quadFilterEl = document.getElementById('salesmen-quad-filter');
       if (!quadTbody) return;
 
+      const hasDecQuad = sheetSalesData
+        ? sheetSalesData.list.some(s => (s.actuals && s.actuals.Dec > 0))
+        : filteredList.some(s => (s.months && s.months.Dec > 0));
       const quadVal = quadFilterEl ? quadFilterEl.value : 'all';
       const periods = [
         { key: 'p1', label: 'Periode 1 (Jan–Apr)', months: ['Jan', 'Feb', 'Mar', 'Apr'] },
         { key: 'p2', label: 'Periode 2 (Mei–Ags)', months: ['May', 'Jun', 'Jul', 'Aug'] },
-        { key: 'p3', label: 'Periode 3 (Sep–Des)', months: ['Sep', 'Oct', 'Nov', 'Dec'] }
+        { key: 'p3', label: hasDecQuad ? 'Periode 3 (Sep–Des)' : 'Periode 3 (Sep–Nov)', months: hasDecQuad ? ['Sep', 'Oct', 'Nov', 'Dec'] : ['Sep', 'Oct', 'Nov'] }
       ];
 
       document.querySelectorAll('#table-salesmen-quad-eval thead th[data-quad]').forEach(th => {

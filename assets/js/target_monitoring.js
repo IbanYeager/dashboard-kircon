@@ -585,15 +585,21 @@
                 const pct = qT > 0 ? Math.round((qA / qT) * 100) : 0;
                 return { target: qT, actual: qA, gap: g, pct };
               };
-              const annualTgt = parseInt(String(r[56] || '').replace(/[^\d-]/g, ''), 10) || MONTHS.reduce((s, m) => s + months[m].target, 0);
-              const annualAct = parseInt(String(r[57] || '').replace(/[^\d-]/g, ''), 10) || MONTHS.reduce((s, m) => s + months[m].actual, 0);
+              const hasDecSpv = (months['Dec'] && months['Dec'].actual > 0);
+              const ytdSpvMonths = hasDecSpv ? MONTHS : MONTHS.slice(0, 11);
+              const q3SpvMonths = hasDecSpv ? ['Sep', 'Oct', 'Nov', 'Dec'] : ['Sep', 'Oct', 'Nov'];
+              const annualTgt = hasDecSpv
+                ? (parseInt(String(r[56] || '').replace(/[^\d-]/g, ''), 10) || MONTHS.reduce((s, m) => s + months[m].target, 0))
+                : ytdSpvMonths.reduce((s, m) => s + months[m].target, 0);
+              const annualAct = ytdSpvMonths.reduce((s, m) => s + months[m].actual, 0);
               spvMap[spvCode] = {
                 code: spvCode,
                 name: rawSpv || spvLabel(spvCode),
                 months,
+                hasDec: hasDecSpv,
                 q1: parseQ(['Jan', 'Feb', 'Mar', 'Apr']),
                 q2: parseQ(['May', 'Jun', 'Jul', 'Aug']),
-                q3: parseQ(['Sep', 'Oct', 'Nov', 'Dec']),
+                q3: parseQ(q3SpvMonths),
                 annual: { target: annualTgt, actual: annualAct, gap: annualAct - annualTgt, pct: annualTgt > 0 ? ((annualAct / annualTgt) * 100).toFixed(1) : '0.0' }
               };
             });
@@ -615,13 +621,17 @@
       const spvDataList = spvCodes.map(code => {
         if (sheetSpvMap && sheetSpvMap[code]) return sheetSpvMap[code];
         const rows = getRowsForYear('2026');
+        const hasDecFb = rows.some(r => normMonth(r.Month || r.month) === 'Dec');
+        const ytdFbMonths = hasDecFb ? MONTHS : MONTHS.slice(0, 11);
         const months = {};
         let annT = 0, annA = 0;
         MONTHS.forEach(m => {
           const tgt = (SPV_TARGETS_MONTHLY_2026[code] && SPV_TARGETS_MONTHLY_2026[code][m]) || 0;
           const act = rows.filter(r => normSpv(r.spv || r.Supervisor) === code && normMonth(r.Month || r.month) === m).length;
           months[m] = { target: tgt, actual: act, gap: act - tgt };
-          annT += tgt; annA += act;
+          if (ytdFbMonths.includes(m)) {
+            annT += tgt; annA += act;
+          }
         });
         const mkQ = (ms) => {
           let t = 0, a = 0;
@@ -632,9 +642,10 @@
           code,
           name: spvLabel(code),
           months,
+          hasDec: hasDecFb,
           q1: mkQ(['Jan', 'Feb', 'Mar', 'Apr']),
           q2: mkQ(['May', 'Jun', 'Jul', 'Aug']),
-          q3: mkQ(['Sep', 'Oct', 'Nov', 'Dec']),
+          q3: mkQ(hasDecFb ? ['Sep', 'Oct', 'Nov', 'Dec'] : ['Sep', 'Oct', 'Nov']),
           annual: { target: annT, actual: annA, gap: annA - annT, pct: annT > 0 ? ((annA / annT) * 100).toFixed(1) : '0.0' }
         };
       });
@@ -1060,7 +1071,7 @@
       ...Object.keys(actualByModel)
     ]);
 
-    const yearScale = targetYear === '2024' ? (500 / 863) : (targetYear === '2025' ? (610 / 863) : 1);
+    const yearScale = targetYear === '2024' ? (500 / 863) : (targetYear === '2025' ? (610 / 863) : (hasDec ? 1 : (11 / 12)));
     const foaRatio = getFoaTargetRatio(targetYear);
     const pmaRatio = getPmaTargetRatio(targetYear);
     let modelRows = [...allModelKeys].map(k => {
