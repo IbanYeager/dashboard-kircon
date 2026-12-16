@@ -2,7 +2,7 @@
   "source": "Google Spreadsheet Live (Trade-In OLX)",
   "sheet_id": "1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4",
   "gid": "1623989443",
-  "updated_at": "2026-12-12T02:48:30.703Z",
+  "updated_at": "2026-12-16T08:29:34.813Z",
   "kpi": {
     "total_deal_ytd": 49,
     "total_deal_alvin": 22,
@@ -21,9 +21,9 @@
     "cabang_met_count": 4,
     "cabang_target_period": 47,
     "cabang_total_target": 60,
-    "total_appraisals_sheet": 172,
+    "total_appraisals_sheet": 174,
     "deals_in_sheet": 49,
-    "win_rate_sheet": 28.5,
+    "win_rate_sheet": 28.2,
     "total_deal_value_sheet": 9915000000,
     "avg_deal_value_sheet": 202346939
   },
@@ -211,7 +211,7 @@
       "riva": 0,
       "other": 0,
       "total": 1,
-      "appraisals": 9,
+      "appraisals": 11,
       "target_spv": 2,
       "target_cabang": 6,
       "score_alvin": -1,
@@ -222,10 +222,10 @@
     }
   ],
   "brand_counts": {
-    "TOYOTA": 88,
+    "TOYOTA": 89,
     "HYUNDAI": 7,
     "DAIHATSU": 18,
-    "NISSAN": 9,
+    "NISSAN": 10,
     "HONDA": 31,
     "MITSUBISHI": 10,
     "MAZDA": 2,
@@ -240,7 +240,7 @@
     "Tidak Deal": 1,
     "Cek Unit": 14,
     "Done Inpeksi (Nego Harga)": 1,
-    "Masih nego": 30,
+    "Masih nego": 22,
     "Cek unit": 12,
     "Cek": 1,
     "Nego Harga": 1,
@@ -248,7 +248,9 @@
     "Masih belum masuk": 4,
     "Masih nego harga": 3,
     "Selisih tidak masuk": 5,
-    "masih nego harga": 3
+    "masih nego harga": 3,
+    "Harge Tidak Masuk": 7,
+    "Harga Tidak Masuk": 3
   },
   "items": [
     {
@@ -265,9 +267,9 @@
       "harga_formatted": "Rp 450.000.000",
       "km": "85 RB",
       "pajak": "Apr 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -284,9 +286,9 @@
       "harga_formatted": "Rp 285.000.000",
       "km": "25 RB",
       "pajak": "Mei 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Cancel",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -303,9 +305,9 @@
       "harga_formatted": "Rp 190.000.000",
       "km": "90 RB",
       "pajak": "Mar 2026",
-      "status": "Tidak",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -322,9 +324,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "70 RB",
       "pajak": "Agustus 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -341,9 +343,9 @@
       "harga_formatted": "Rp 110.000.000",
       "km": "85 RB",
       "pajak": "Jun 2026",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -360,9 +362,9 @@
       "harga_formatted": "Rp 95.000.000",
       "km": "125 RB",
       "pajak": "Nov 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -379,9 +381,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "70 RB",
       "pajak": "Panjang 2026",
-      "status": "Tidak",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -398,9 +400,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "85 RB",
       "pajak": "Juni 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -417,9 +419,9 @@
       "harga_formatted": "Rp 170.000.000",
       "km": "30 RB",
       "pajak": "Jul 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -436,9 +438,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "40 RB",
       "pajak": "Sept 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -455,9 +457,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "45 RB",
       "pajak": "Okt 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -474,9 +476,9 @@
       "harga_formatted": "Rp 240.000.000",
       "km": "50 RB",
       "pajak": "Jun 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -493,9 +495,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "89 RB",
       "pajak": "Apr 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -512,9 +514,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "82 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -531,9 +533,9 @@
       "harga_formatted": "Rp 350.000.000",
       "km": "80 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -550,9 +552,9 @@
       "harga_formatted": "Rp 285.000.000",
       "km": "15 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -569,9 +571,9 @@
       "harga_formatted": "Rp 120.000.000",
       "km": "124 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -588,9 +590,9 @@
       "harga_formatted": "Rp 180.000.000",
       "km": "80 RB",
       "pajak": "Mei 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -607,9 +609,9 @@
       "harga_formatted": "Rp 425.000.000",
       "km": "89 RB",
       "pajak": "Mei 2026",
-      "status": "Tidak",
-      "hasil": "Tidak deal",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Tidak deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -626,9 +628,9 @@
       "harga_formatted": "Rp 370.000.000",
       "km": "110 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -645,9 +647,9 @@
       "harga_formatted": "Rp 140.000.000",
       "km": "60 RB",
       "pajak": "Jan 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -664,9 +666,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "85 RB",
       "pajak": "Juni 2026",
-      "status": "Sudah",
-      "hasil": "Tidak deal",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Tidak deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -683,9 +685,9 @@
       "harga_formatted": "Rp 235.000.000",
       "km": "7 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -702,9 +704,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "45 RB",
       "pajak": "Feb 2027",
-      "status": "Tidak",
-      "hasil": "Tidak Deal",
-      "keterangan": "Cancel",
+      "status": "Tidak Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -721,9 +723,9 @@
       "harga_formatted": "Rp 130.000.000",
       "km": "180 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -740,9 +742,9 @@
       "harga_formatted": "Rp 550.000.000",
       "km": "49 RB",
       "pajak": "Jan 2027",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -759,9 +761,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "29 RB",
       "pajak": "Mar 2027",
-      "status": "Sudah",
-      "hasil": "Done Inpeksi (Nego Harga)",
-      "keterangan": "Deal",
+      "status": "Done Inpeksi (Nego Harga)",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -778,9 +780,9 @@
       "harga_formatted": "Rp 170.000.000",
       "km": "75 RB",
       "pajak": "Apr 2027",
-      "status": "Tidak",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -797,9 +799,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "45 RB",
       "pajak": "Agt 2026",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -816,9 +818,9 @@
       "harga_formatted": "Rp 130.000.000",
       "km": "80 rb",
       "pajak": "Des 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -835,9 +837,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "28 RB",
       "pajak": "Nov 2026",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Deal",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -854,9 +856,9 @@
       "harga_formatted": "Rp 420.000.000",
       "km": "87 RB",
       "pajak": "Mei 2026",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -873,9 +875,9 @@
       "harga_formatted": "Rp 100.000.000",
       "km": "146 RB",
       "pajak": "Feb 2027",
-      "status": "Tidak",
-      "hasil": "Masih Nego",
-      "keterangan": "Cancel",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -892,9 +894,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "95 RB",
       "pajak": "Jan 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -911,9 +913,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "108 RB",
       "pajak": "Jul 2026",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -930,9 +932,9 @@
       "harga_formatted": "Rp 190.000.000",
       "km": "95 RB",
       "pajak": "Jun 2026",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -949,9 +951,9 @@
       "harga_formatted": "Rp 370.000.000",
       "km": "74 RB",
       "pajak": "Mar 2027",
-      "status": "Tidak",
-      "hasil": "Masih Nego",
-      "keterangan": "Cancel",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -968,9 +970,9 @@
       "harga_formatted": "Rp 240.000.000",
       "km": "85 RB",
       "pajak": "Des 2026",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Cancel",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -987,9 +989,9 @@
       "harga_formatted": "Rp 350.000.000",
       "km": "45 RB",
       "pajak": "AGT 2026",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1006,9 +1008,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "87 RB",
       "pajak": "Juni 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1025,9 +1027,9 @@
       "harga_formatted": "Rp 475.000.000",
       "km": "55 RB",
       "pajak": "Des 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1044,9 +1046,9 @@
       "harga_formatted": "Rp 195.000.000",
       "km": "125 RB",
       "pajak": "Maret 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1063,9 +1065,9 @@
       "harga_formatted": "Rp 165.000.000",
       "km": "90 rb",
       "pajak": "Jul 2026",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1082,9 +1084,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "35 RB",
       "pajak": "April 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1101,9 +1103,9 @@
       "harga_formatted": "Rp 165.000.000",
       "km": "105 rb",
       "pajak": "Mar 2026",
-      "status": "Tidak",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1120,9 +1122,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "45 RB",
       "pajak": "Apr 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1139,9 +1141,9 @@
       "harga_formatted": "Rp 130.000.000",
       "km": "76 RB",
       "pajak": "Mei 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1158,9 +1160,9 @@
       "harga_formatted": "Rp 180.000.000",
       "km": "45 RB",
       "pajak": "Mei 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1177,9 +1179,9 @@
       "harga_formatted": "Rp 220.000.000",
       "km": "65 RB",
       "pajak": "Jun 2026",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1196,9 +1198,9 @@
       "harga_formatted": "Rp 240.000.000",
       "km": "105 RB",
       "pajak": "Agt 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1215,9 +1217,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "78 RB",
       "pajak": "Mei 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1234,9 +1236,9 @@
       "harga_formatted": "Rp 390.000.000",
       "km": "80 RB",
       "pajak": "Jan2027",
-      "status": "Tidak",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1253,9 +1255,9 @@
       "harga_formatted": "Rp 225.000.000",
       "km": "42 RB",
       "pajak": "Agt 2027",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1272,9 +1274,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "108 RB",
       "pajak": "Mei 2027",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1291,9 +1293,9 @@
       "harga_formatted": "Rp 380.000.000",
       "km": "85 RB",
       "pajak": "Mar 2027",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1310,9 +1312,9 @@
       "harga_formatted": "Rp 170.000.000",
       "km": "25 RB",
       "pajak": "Des 2026",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1329,9 +1331,9 @@
       "harga_formatted": "Rp 215.000.000",
       "km": "45 RB",
       "pajak": "Okt 2026",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1348,9 +1350,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "75 RB",
       "pajak": "Jun 27",
-      "status": "Tidak",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1367,9 +1369,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "84 RB",
       "pajak": "Mei 2027",
-      "status": "Tidak",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1386,9 +1388,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "48 RB",
       "pajak": "Sept 2026",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1405,9 +1407,9 @@
       "harga_formatted": "Rp 240.000.000",
       "km": "35 RB",
       "pajak": "Des 2026",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1424,9 +1426,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "23 RB",
       "pajak": "Feb 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1443,9 +1445,9 @@
       "harga_formatted": "Rp 185.000.000",
       "km": "48 RB",
       "pajak": "Jan 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1462,9 +1464,9 @@
       "harga_formatted": "Rp 400.000.000",
       "km": "65 RB",
       "pajak": "Feb 2027",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1481,9 +1483,9 @@
       "harga_formatted": "Rp 330.000.000",
       "km": "50 RB",
       "pajak": "Nov 2026",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1500,9 +1502,9 @@
       "harga_formatted": "Rp 475.000.000",
       "km": "84 RB",
       "pajak": "Okt 2026",
-      "status": "Sudah",
-      "hasil": "Cek",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Cek",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1519,9 +1521,9 @@
       "harga_formatted": "Rp 250.000.000",
       "km": "110 RB",
       "pajak": "Sept 2026",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1538,9 +1540,9 @@
       "harga_formatted": "Rp 225.000.000",
       "km": "70 RB",
       "pajak": "Des 2026",
-      "status": "Tidak",
-      "hasil": "Cek unit",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1557,9 +1559,9 @@
       "harga_formatted": "Rp 165.000.000",
       "km": "40 RB",
       "pajak": "Mar 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1576,9 +1578,9 @@
       "harga_formatted": "Rp 350.000.000",
       "km": "51 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1595,9 +1597,9 @@
       "harga_formatted": "Rp 255.000.000",
       "km": "11,757",
       "pajak": "Panjang 2027",
-      "status": "Tidak",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1614,9 +1616,9 @@
       "harga_formatted": "Rp 190.000.000",
       "km": "65 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1633,9 +1635,9 @@
       "harga_formatted": "Rp 180.000.000",
       "km": "80 RB",
       "pajak": "Mei 2026",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1652,9 +1654,9 @@
       "harga_formatted": "Rp 410.000.000",
       "km": "77 RB",
       "pajak": "Mei 2026",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1671,9 +1673,9 @@
       "harga_formatted": "Rp 320.000.000",
       "km": "140 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1690,9 +1692,9 @@
       "harga_formatted": "Rp 125.000.000",
       "km": "17 RB",
       "pajak": "Panjang 2026",
-      "status": "Tidak",
-      "hasil": "Masih Nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1709,9 +1711,9 @@
       "harga_formatted": "Rp 235.000.000",
       "km": "75 RB",
       "pajak": "Juni 2026",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1728,9 +1730,9 @@
       "harga_formatted": "Rp 225.000.000",
       "km": "27 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1747,9 +1749,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "20 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Masih Nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih Nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1766,9 +1768,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "90 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1785,9 +1787,9 @@
       "harga_formatted": "Rp 175.000.000",
       "km": "29 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1804,9 +1806,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "42 RB",
       "pajak": "Mei 2027",
-      "status": "Tidak",
-      "hasil": "Nego Harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Nego Harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1823,9 +1825,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "82 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1842,9 +1844,9 @@
       "harga_formatted": "Rp 410.000.000",
       "km": "56 rb",
       "pajak": "Jan 2027",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1861,9 +1863,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "40 RB",
       "pajak": "Panjang 2027",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1880,9 +1882,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "36 RB",
       "pajak": "Feb 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1899,9 +1901,9 @@
       "harga_formatted": "Rp 120.000.000",
       "km": "18 RB",
       "pajak": "Mar 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1918,9 +1920,9 @@
       "harga_formatted": "Rp 100.000.000",
       "km": "146 RB",
       "pajak": "ON",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1937,9 +1939,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "108",
       "pajak": "Jun 2027",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1956,9 +1958,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "64 RB",
       "pajak": "Apr 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -1975,9 +1977,9 @@
       "harga_formatted": "Rp 146.000.000",
       "km": "25 RB",
       "pajak": "Mei 2027",
-      "status": "Sudah",
-      "hasil": "Cek Unit",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Cek Unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -1994,9 +1996,9 @@
       "harga_formatted": "Rp 310.000.000",
       "km": "6O RB",
       "pajak": "Jun 2027",
-      "status": "Sudah",
-      "hasil": "Nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2013,9 +2015,9 @@
       "harga_formatted": "Rp 425.500.000",
       "km": "30 RB",
       "pajak": "Des 2026",
-      "status": "Sudah",
-      "hasil": "Masih belum masuk",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih belum masuk",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2032,9 +2034,9 @@
       "harga_formatted": "Rp 350.000.000",
       "km": "10 RB",
       "pajak": "AGT 2026",
-      "status": "Tidak",
-      "hasil": "Nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2051,9 +2053,9 @@
       "harga_formatted": "Rp 215.000.000",
       "km": "125 RB",
       "pajak": "Juni 2027",
-      "status": "Tidak",
-      "hasil": "Nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2070,9 +2072,9 @@
       "harga_formatted": "Rp 225.000.000",
       "km": "65 RB",
       "pajak": "Des 2026",
-      "status": "Sudah",
-      "hasil": "Masih belum masuk",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih belum masuk",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2089,9 +2091,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "120 RB",
       "pajak": "Maret 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2108,9 +2110,9 @@
       "harga_formatted": "Rp 220.000.000",
       "km": "125 RB",
       "pajak": "Juni 2027",
-      "status": "Tidak",
-      "hasil": "Masih belum masuk",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih belum masuk",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2127,9 +2129,9 @@
       "harga_formatted": "Rp 140.000.000",
       "km": "30 RB",
       "pajak": "April 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2146,9 +2148,9 @@
       "harga_formatted": "Rp 85.000.000",
       "km": "120 RB",
       "pajak": "Mar 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2165,9 +2167,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "50 RB",
       "pajak": "Apr 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2184,9 +2186,9 @@
       "harga_formatted": "Rp 110.000.000",
       "km": "68 RB",
       "pajak": "Jul 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2203,9 +2205,9 @@
       "harga_formatted": "Rp 220.000.000",
       "km": "120 RB",
       "pajak": "Jul 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2222,9 +2224,9 @@
       "harga_formatted": "Rp 125.000.000",
       "km": "25 RB",
       "pajak": "Mei 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2241,9 +2243,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "45 RB",
       "pajak": "Jun 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2260,9 +2262,9 @@
       "harga_formatted": "Rp 195.000.000",
       "km": "55 RB",
       "pajak": "Jul 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2279,9 +2281,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "42 RB",
       "pajak": "Sept 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2298,9 +2300,9 @@
       "harga_formatted": "Rp 210.000.000",
       "km": "31 Rb",
       "pajak": "Juli 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2317,9 +2319,9 @@
       "harga_formatted": "Rp 125.000.000",
       "km": "115 Rb",
       "pajak": "Apr 2027",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2336,9 +2338,9 @@
       "harga_formatted": "Rp 480.000.000",
       "km": "126 Rb",
       "pajak": "Des 26",
-      "status": "Tidak",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2355,9 +2357,9 @@
       "harga_formatted": "Rp 145.000.000",
       "km": "8 Rb",
       "pajak": "Okt 26",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2374,9 +2376,9 @@
       "harga_formatted": "Rp 205.000.000",
       "km": "40 Rb",
       "pajak": "Okt 26",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2393,9 +2395,9 @@
       "harga_formatted": "Rp 245.000.000",
       "km": "28 Rb",
       "pajak": "Jun 27",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2412,9 +2414,9 @@
       "harga_formatted": "Rp 110.000.000",
       "km": "90 Rb",
       "pajak": "Sept 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2431,9 +2433,9 @@
       "harga_formatted": "Rp 140.000.000",
       "km": "40 Rb",
       "pajak": "Sept 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2450,9 +2452,9 @@
       "harga_formatted": "Rp 170.000.000",
       "km": "30 Rb",
       "pajak": "Des 2026",
-      "status": "Tidak",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2469,9 +2471,9 @@
       "harga_formatted": "Rp 230.000.000",
       "km": "18 Rb",
       "pajak": "Agt 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2488,9 +2490,9 @@
       "harga_formatted": "Rp 190.000.000",
       "km": "40 Rb",
       "pajak": "Jul 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2507,9 +2509,9 @@
       "harga_formatted": "Rp 100.000.000",
       "km": "150 Rb",
       "pajak": "Mei 2027",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2526,9 +2528,9 @@
       "harga_formatted": "Rp 195.000.000",
       "km": "43 Rb",
       "pajak": "Nov 2026",
-      "status": "Sudah",
-      "hasil": "Nego harga",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2545,9 +2547,9 @@
       "harga_formatted": "Rp 500.000.000",
       "km": "55 RB",
       "pajak": "Okt 2026",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2564,9 +2566,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "155 Rb",
       "pajak": "Sept 2027",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2583,9 +2585,9 @@
       "harga_formatted": "Rp 180.000.000",
       "km": "170 Rb",
       "pajak": "Okt 26",
-      "status": "Tidak",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2602,9 +2604,9 @@
       "harga_formatted": "Rp 135.000.000",
       "km": "54 Rb",
       "pajak": "Jan 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2621,9 +2623,9 @@
       "harga_formatted": "Rp 140.000.000",
       "km": "40 Rb",
       "pajak": "Sept",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2640,9 +2642,9 @@
       "harga_formatted": "Rp 115.000.000",
       "km": "57 Rb",
       "pajak": "Agustus",
-      "status": "Sudah",
-      "hasil": "Masih nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2659,9 +2661,9 @@
       "harga_formatted": "Rp 105.000.000",
       "km": "125 RB",
       "pajak": "Mei",
-      "status": "Sudah",
-      "hasil": "Masih nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2678,9 +2680,9 @@
       "harga_formatted": "Rp 800.000.000",
       "km": "29 Rb",
       "pajak": "April",
-      "status": "Sudah",
-      "hasil": "Masih nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2697,9 +2699,9 @@
       "harga_formatted": "Rp 178.000.000",
       "km": "40 Rb",
       "pajak": "Agustus",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2716,9 +2718,9 @@
       "harga_formatted": "Rp 170.000.000",
       "km": "14 Rb",
       "pajak": "July",
-      "status": "Tidak",
-      "hasil": "Selisih tidak masuk",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Selisih tidak masuk",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2735,9 +2737,9 @@
       "harga_formatted": "Rp 115.000.000",
       "km": "70 Rb",
       "pajak": "Jun",
-      "status": "Sudah",
-      "hasil": "masih nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "masih nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2754,9 +2756,9 @@
       "harga_formatted": "Rp 400.000.000",
       "km": "16 Rb",
       "pajak": "Maret",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2773,9 +2775,9 @@
       "harga_formatted": "Rp 70.000.000",
       "km": "200 Rb",
       "pajak": "Mei",
-      "status": "Tidak",
-      "hasil": "Selisih tidak masuk",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Selisih tidak masuk",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2792,9 +2794,9 @@
       "harga_formatted": "Rp 100.000.000",
       "km": "170 Rb",
       "pajak": "Aprl",
-      "status": "Sudah",
-      "hasil": "Selisih tidak masuk",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Selisih tidak masuk",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2811,9 +2813,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "147 Rb",
       "pajak": "Mei",
-      "status": "Sudah",
-      "hasil": "masih nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "masih nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2830,9 +2832,9 @@
       "harga_formatted": "Rp 110.000.000",
       "km": "116 Rb",
       "pajak": "Mei",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2849,9 +2851,9 @@
       "harga_formatted": "Rp 120.000.000",
       "km": "9 Rb",
       "pajak": "Jun",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2868,9 +2870,9 @@
       "harga_formatted": "Rp 360.000.000",
       "km": "6 Rb",
       "pajak": "July",
-      "status": "Tidak",
-      "hasil": "Selisih tidak masuk",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Selisih tidak masuk",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2887,9 +2889,9 @@
       "harga_formatted": "Rp 750.000.000",
       "km": "50 Rb",
       "pajak": "July",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -2906,9 +2908,9 @@
       "harga_formatted": "Rp 160.000.000",
       "km": "45 Rb",
       "pajak": "Jun",
-      "status": "Tidak",
-      "hasil": "Selisih tidak masuk",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Selisih tidak masuk",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2925,9 +2927,9 @@
       "harga_formatted": "Rp 250.000.000",
       "km": "65 RB",
       "pajak": "Jun 2027",
-      "status": "Sudah",
-      "hasil": "masih nego harga",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "masih nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2944,9 +2946,9 @@
       "harga_formatted": "Rp 165.000.000",
       "km": "85 rb",
       "pajak": "Mar 2027",
-      "status": "Sudah",
-      "hasil": "Nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2963,9 +2965,9 @@
       "harga_formatted": "Rp 115.000.000",
       "km": "65 RB",
       "pajak": "Des 2026",
-      "status": "Sudah",
-      "hasil": "Nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -2982,9 +2984,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "34 RB",
       "pajak": "Nov 2027",
-      "status": "Tidak",
-      "hasil": "Nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3001,9 +3003,9 @@
       "harga_formatted": "Rp 175.000.000",
       "km": "36 RB",
       "pajak": "Jul 2027",
-      "status": "Sudah",
-      "hasil": "Nego harga",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Nego harga",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3020,9 +3022,9 @@
       "harga_formatted": "Rp 235.000.000",
       "km": "55 RB",
       "pajak": "Okt 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -3039,9 +3041,9 @@
       "harga_formatted": "Rp 285.000.000",
       "km": "75 RB",
       "pajak": "Apr 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -3058,9 +3060,9 @@
       "harga_formatted": "Rp 150.000.000",
       "km": "95 RB",
       "pajak": "Mar 2027",
-      "status": "Sudah",
-      "hasil": "Masih belum masuk",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih belum masuk",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3077,9 +3079,9 @@
       "harga_formatted": "Rp 195.000.000",
       "km": "38 RB",
       "pajak": "Mei 2027",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3096,9 +3098,9 @@
       "harga_formatted": "Rp 80.000.000",
       "km": "125 rb",
       "pajak": "Jun 2027",
-      "status": "Sudah",
-      "hasil": "Cek unit",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Cek unit",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3115,9 +3117,9 @@
       "harga_formatted": "Rp 250.000.000",
       "km": "60 RB",
       "pajak": "Apr 2027",
-      "status": "Tidak",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3134,9 +3136,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "45 RB",
       "pajak": "Jul 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -3153,9 +3155,9 @@
       "harga_formatted": "Rp 180.000.000",
       "km": "99 RB",
       "pajak": "Jun 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3172,9 +3174,9 @@
       "harga_formatted": "Rp 175.000.000",
       "km": "47 rb",
       "pajak": "Feb 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3191,9 +3193,9 @@
       "harga_formatted": "Rp 90.000.000",
       "km": "55 rb",
       "pajak": "Sept 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -3210,9 +3212,9 @@
       "harga_formatted": "Rp 235.000.000",
       "km": "82 RB",
       "pajak": "Jul 2027",
-      "status": "Tidak",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3229,9 +3231,9 @@
       "harga_formatted": "Rp 155.000.000",
       "km": "42 RB",
       "pajak": "Sept 2027",
-      "status": "Tidak",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3248,9 +3250,9 @@
       "harga_formatted": "Rp 219.000.000",
       "km": "50 RB",
       "pajak": "Agt 2027",
-      "status": "Sudah",
-      "hasil": "Deal",
-      "keterangan": "Deal",
+      "status": "Deal",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -3267,9 +3269,9 @@
       "harga_formatted": "Rp 80.000.000",
       "km": "120 RB",
       "pajak": "Jul 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -3286,9 +3288,9 @@
       "harga_formatted": "Rp 130.000.000",
       "km": "75 RB",
       "pajak": "Agt 2027",
-      "status": "Tidak",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": false
     },
     {
@@ -3305,9 +3307,9 @@
       "harga_formatted": "Rp 163.000.000",
       "km": "65 RB",
       "pajak": "Mar 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -3324,9 +3326,9 @@
       "harga_formatted": "Rp 125.000.000",
       "km": "90 RB",
       "pajak": "Jul 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -3343,9 +3345,9 @@
       "harga_formatted": "Rp 350.000.000",
       "km": "55 rb",
       "pajak": "Feb 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "",
+      "keterangan": "",
       "is_deal": true
     },
     {
@@ -3362,9 +3364,9 @@
       "harga_formatted": "Rp 200.000.000",
       "km": "50 RB",
       "pajak": "Sept 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "Harge Tidak Masuk",
+      "keterangan": "Mau jual sendiri",
       "is_deal": false
     },
     {
@@ -3381,9 +3383,9 @@
       "harga_formatted": "Rp 135.000.000",
       "km": "80 RB",
       "pajak": "Agt 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "Harge Tidak Masuk",
+      "keterangan": "Jual ke saudara",
       "is_deal": false
     },
     {
@@ -3400,9 +3402,9 @@
       "harga_formatted": "Rp 140.000.000",
       "km": "100 RB",
       "pajak": "Jan 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "Harge Tidak Masuk",
+      "keterangan": "Cust lg tggu sodaranya mau beli",
       "is_deal": false
     },
     {
@@ -3419,9 +3421,9 @@
       "harga_formatted": "Rp 75.000.000",
       "km": "115 rb",
       "pajak": "Des 2026",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "Harge Tidak Masuk",
+      "keterangan": "Coba jual sendiri",
       "is_deal": false
     },
     {
@@ -3438,15 +3440,15 @@
       "harga_formatted": "Rp 125.000.000",
       "km": "90 RB",
       "pajak": "Mei 2027",
-      "status": "Sudah",
-      "hasil": "DEAL",
-      "keterangan": "Deal",
+      "status": "DEAL",
+      "hasil": "Deal",
+      "keterangan": "TT VELOZ QHV MOD",
       "is_deal": true
     },
     {
       "id": 169,
       "bulan": "Desember",
-      "sales": "Robi",
+      "sales": "Topik",
       "spv": "ALVIN",
       "spv_display": "Pak Alvin",
       "merk": "TOYOTA",
@@ -3457,9 +3459,9 @@
       "harga_formatted": "Rp 110.000.000",
       "km": "140 RB",
       "pajak": "Mar 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "Harge Tidak Masuk",
+      "keterangan": "Jual sendiri aja",
       "is_deal": false
     },
     {
@@ -3476,9 +3478,9 @@
       "harga_formatted": "Rp 100.000.000",
       "km": "300 RB",
       "pajak": "Jul 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "Harge Tidak Masuk",
+      "keterangan": "Harga jauh blm cocok tidak jadi",
       "is_deal": false
     },
     {
@@ -3495,9 +3497,9 @@
       "harga_formatted": "Rp 120.000.000",
       "km": "80 RB",
       "pajak": "Des 2026",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harge Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "Harge Tidak Masuk",
+      "keterangan": "Mau jual sendiri",
       "is_deal": false
     },
     {
@@ -3514,9 +3516,47 @@
       "harga_formatted": "Rp 140.000.000",
       "km": "80 RB",
       "pajak": "Sept 2027",
-      "status": "Sudah",
-      "hasil": "Masih nego",
-      "keterangan": "Harga Tidak Masuk",
+      "status": "Masih nego",
+      "hasil": "Harga Tidak Masuk",
+      "keterangan": "Temen nya mau beli",
+      "is_deal": false
+    },
+    {
+      "id": 173,
+      "bulan": "Desember",
+      "sales": "Topik",
+      "spv": "ALVIN",
+      "spv_display": "Pak Alvin",
+      "merk": "TOYOTA",
+      "type": "Rush TRD",
+      "tahun": "2021",
+      "warna": "Putih",
+      "harga": 190000000,
+      "harga_formatted": "Rp 190.000.000",
+      "km": "77 RB",
+      "pajak": "Mar 2027",
+      "status": "Masih nego",
+      "hasil": "Harga Tidak Masuk",
+      "keterangan": "Ga jadi jual",
+      "is_deal": false
+    },
+    {
+      "id": 174,
+      "bulan": "Desember",
+      "sales": "Fadil",
+      "spv": "ALVIN",
+      "spv_display": "Pak Alvin",
+      "merk": "NISSAN",
+      "type": "Juke EX",
+      "tahun": "2011",
+      "warna": "Gray",
+      "harga": 100000000,
+      "harga_formatted": "Rp 100.000.000",
+      "km": "198 RB",
+      "pajak": "Apr 2027",
+      "status": "Masih nego",
+      "hasil": "Harga Tidak Masuk",
+      "keterangan": "Belum deal nanti mau dicoba sendiri",
       "is_deal": false
     }
   ]

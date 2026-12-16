@@ -4,6 +4,8 @@ const path = require('path');
 
 const SHEET_ID = '1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4';
 const GID_OLX = '1623989443';
+const SHEET_ID_DES = '1mYMEPVXSJidgDAf7no-k5Nm-yMwhDtLwiWCgKIk88UA';
+const GID_OLX_DES = '945597631';
 
 let memoryCache = null;
 let lastCacheTime = 0;
@@ -57,120 +59,153 @@ const MONTH_NAMES_ID = [
   'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
 ];
 
-function parseOlxCsv(csvText) {
-  const lines = csvText.split(/\r?\n/);
-  let currentMonth = null;
+function parseOlxCsv(csvText, csvDesText = '') {
   const monthMap = {};
   const items = [];
   const brandCounts = {};
   const statusCounts = {};
 
-  lines.forEach((line) => {
-    if (!line.trim()) return;
-    const cols = parseCSVLine(line);
-    const rowText = cols.join(' ');
-    const monthMatch = rowText.match(/(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s*(\d{4})?/i);
+  function processCsv(text, options = {}) {
+    if (!text) return;
+    const { skipDesember = false, defaultMonth = null } = options;
+    const lines = text.split(/\r?\n/);
+    let currentMonth = defaultMonth;
+    let colOffset = 0;
 
-    const isMonthHeader = monthMatch && (cols.filter(c => c).length <= 4 || /Hasil/i.test(rowText)) && !/^(Toyota|Daihatsu|Honda|Mitsubishi|Nissan|Hyundai|Wuling|Suzuki|Kia|Mazda)/i.test(cols[4] || '');
-
-    if (isMonthHeader) {
-      const rawM = monthMatch[1];
-      const normMonth = rawM.charAt(0).toUpperCase() + rawM.slice(1).toLowerCase();
-      currentMonth = normMonth;
-      if (!monthMap[currentMonth]) {
-        monthMap[currentMonth] = {
-          bulan: currentMonth,
-          year: monthMatch[2] ? parseInt(monthMatch[2]) : 2026,
-          alvin: 0,
-          ryan: 0,
-          riva: 0,
-          other: 0,
-          total: 0,
-          appraisals: 0
-        };
-      }
-      return;
-    }
-
-    if (/Sales/i.test(cols[2] || '') && /Spv/i.test(cols[3] || '')) return;
-
-    const sales = (cols[2] || '').trim();
-    const spv = (cols[3] || '').trim();
-    const merk = (cols[4] || '').trim();
-    const type = (cols[5] || '').trim();
-
-    if (currentMonth && sales && spv && (merk || type)) {
-      const tahun = (cols[6] || '').trim();
-      const warna = (cols[7] || '').trim();
-      const rawPrice = cols[8] || '0';
-      const cleanPrice = parseFloat(rawPrice.replace(/\./g, '').replace(/[^0-9]/g, '')) || 0;
-      const km = (cols[9] || '').trim();
-      const pajak = (cols[10] || '').trim();
-      const ket = (cols[11] || '').trim();
-      const hasil = (cols[12] || '').trim();
-      const note = (cols[13] || '').trim();
-
-      // Normalize SPV
-      let normSpv = 'OTHER';
-      const uSpv = spv.toUpperCase();
-      if (uSpv.includes('RYAN') || uSpv.includes('FERY')) normSpv = 'RYAN';
-      else if (uSpv.includes('ALVIN')) normSpv = 'ALVIN';
-      else if (uSpv.includes('RIVA') || uSpv.includes('CAISARIVA')) normSpv = 'RIVA';
-
-      // Deal Detection
-      const statusLower = ket.toLowerCase();
-      const hasilLower = hasil.toLowerCase();
-      const hasDeal = statusLower.includes('deal') || hasilLower.includes('deal');
-      const isNegated = statusLower.includes('tidak') || hasilLower.includes('tidak') || statusLower.includes('cancel') || hasilLower.includes('cancel');
-      const isDeal = hasDeal && !isNegated;
-
-      // Normalize Brand
-      let normMerk = merk.toUpperCase();
-      if (normMerk.includes('TOYOTA')) normMerk = 'TOYOTA';
-      else if (normMerk.includes('DAIHATSU') || normMerk.includes('DHAIHATSU')) normMerk = 'DAIHATSU';
-      else if (normMerk.includes('HONDA')) normMerk = 'HONDA';
-      else if (normMerk.includes('MITSUBISHI') || normMerk.includes('MITSUBSHI')) normMerk = 'MITSUBISHI';
-      else if (normMerk.includes('HYUNDAI')) normMerk = 'HYUNDAI';
-      else if (normMerk.includes('NISSAN')) normMerk = 'NISSAN';
-      else if (normMerk.includes('SUZUKI') || normMerk.includes('SUZUKLI')) normMerk = 'SUZUKI';
-      else if (normMerk.includes('WULING')) normMerk = 'WULING';
-      else if (normMerk.includes('KIA')) normMerk = 'KIA';
-      else if (normMerk.includes('MAZDA')) normMerk = 'MAZDA';
-
-      brandCounts[normMerk] = (brandCounts[normMerk] || 0) + 1;
-      const st = isDeal ? 'Deal' : (hasil || ket || 'Appraisal');
-      statusCounts[st] = (statusCounts[st] || 0) + 1;
-
-      monthMap[currentMonth].appraisals++;
-      if (isDeal) {
-        monthMap[currentMonth].total++;
-        if (normSpv === 'ALVIN') monthMap[currentMonth].alvin++;
-        else if (normSpv === 'RYAN') monthMap[currentMonth].ryan++;
-        else if (normSpv === 'RIVA') monthMap[currentMonth].riva++;
-        else monthMap[currentMonth].other++;
-      }
-
-      items.push({
-        id: items.length + 1,
+    if (currentMonth && !monthMap[currentMonth]) {
+      monthMap[currentMonth] = {
         bulan: currentMonth,
-        sales,
-        spv: normSpv,
-        spv_display: normSpv === 'RYAN' ? 'Pak Ryan' : normSpv === 'ALVIN' ? 'Pak Alvin' : normSpv === 'RIVA' ? 'Pak Riva' : spv,
-        merk: normMerk,
-        type,
-        tahun,
-        warna,
-        harga: cleanPrice,
-        harga_formatted: cleanPrice > 0 ? 'Rp ' + cleanPrice.toLocaleString('id-ID') : '-',
-        km,
-        pajak,
-        status: ket,
-        hasil,
-        keterangan: note,
-        is_deal: isDeal
-      });
+        year: 2026,
+        alvin: 0,
+        ryan: 0,
+        riva: 0,
+        other: 0,
+        total: 0,
+        appraisals: 0
+      };
     }
-  });
+
+    lines.forEach((line) => {
+      if (!line.trim()) return;
+      const cols = parseCSVLine(line);
+      const rowText = cols.join(' ');
+      const monthMatch = rowText.match(/(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s*(\d{4})?/i);
+
+      const isMonthHeader = monthMatch && (cols.filter(c => c).length <= 4 || /Hasil/i.test(rowText)) && !/^(Toyota|Daihatsu|Honda|Mitsubishi|Nissan|Hyundai|Wuling|Suzuki|Kia|Mazda)/i.test(cols[colOffset + 2] || '');
+
+      if (isMonthHeader) {
+        const rawM = monthMatch[1];
+        const normMonth = rawM.charAt(0).toUpperCase() + rawM.slice(1).toLowerCase();
+        currentMonth = normMonth;
+        if (skipDesember && currentMonth === 'Desember') return;
+        if (!monthMap[currentMonth]) {
+          monthMap[currentMonth] = {
+            bulan: currentMonth,
+            year: monthMatch[2] ? parseInt(monthMatch[2]) : 2026,
+            alvin: 0,
+            ryan: 0,
+            riva: 0,
+            other: 0,
+            total: 0,
+            appraisals: 0
+          };
+        }
+        return;
+      }
+
+      if (skipDesember && currentMonth === 'Desember') return;
+
+      // Auto-detect column offset from header row ("Sales", "Spv")
+      const salesIdx = cols.findIndex(c => /^Sales$/i.test((c || '').trim()));
+      if (salesIdx >= 0 && /^Spv$/i.test((cols[salesIdx + 1] || '').trim())) {
+        colOffset = salesIdx;
+        return;
+      }
+
+      const sales = (cols[colOffset] || '').trim();
+      const spv = (cols[colOffset + 1] || '').trim();
+      const merk = (cols[colOffset + 2] || '').trim();
+      const type = (cols[colOffset + 3] || '').trim();
+
+      if (currentMonth && sales && spv && (merk || type)) {
+        const tahun = (cols[colOffset + 4] || '').trim();
+        const warna = (cols[colOffset + 5] || '').trim();
+        const rawPrice = cols[colOffset + 6] || '0';
+        const cleanPrice = parseFloat(rawPrice.replace(/\./g, '').replace(/[^0-9]/g, '')) || 0;
+        const km = (cols[colOffset + 7] || '').trim();
+        const pajak = (cols[colOffset + 8] || '').trim();
+        const ket = (cols[colOffset + 10] || '').trim();
+        const hasil = (cols[colOffset + 11] || '').trim();
+        const note = (cols[colOffset + 12] || '').trim();
+
+        // Normalize SPV
+        let normSpv = 'OTHER';
+        const uSpv = spv.toUpperCase();
+        if (uSpv.includes('RYAN') || uSpv.includes('FERY')) normSpv = 'RYAN';
+        else if (uSpv.includes('ALVIN')) normSpv = 'ALVIN';
+        else if (uSpv.includes('RIVA') || uSpv.includes('CAISARIVA')) normSpv = 'RIVA';
+
+        // Deal Detection
+        const statusLower = ket.toLowerCase();
+        const hasilLower = hasil.toLowerCase();
+        const hasDeal = statusLower.includes('deal') || hasilLower.includes('deal');
+        const isNegated = statusLower.includes('tidak') || hasilLower.includes('tidak') || statusLower.includes('cancel') || hasilLower.includes('cancel');
+        const isDeal = hasDeal && !isNegated;
+
+        // Normalize Brand
+        let normMerk = merk.toUpperCase();
+        if (normMerk.includes('TOYOTA')) normMerk = 'TOYOTA';
+        else if (normMerk.includes('DAIHATSU') || normMerk.includes('DHAIHATSU')) normMerk = 'DAIHATSU';
+        else if (normMerk.includes('HONDA')) normMerk = 'HONDA';
+        else if (normMerk.includes('MITSUBISHI') || normMerk.includes('MITSUBSHI')) normMerk = 'MITSUBISHI';
+        else if (normMerk.includes('HYUNDAI')) normMerk = 'HYUNDAI';
+        else if (normMerk.includes('NISSAN')) normMerk = 'NISSAN';
+        else if (normMerk.includes('SUZUKI') || normMerk.includes('SUZUKLI')) normMerk = 'SUZUKI';
+        else if (normMerk.includes('WULING')) normMerk = 'WULING';
+        else if (normMerk.includes('KIA')) normMerk = 'KIA';
+        else if (normMerk.includes('MAZDA')) normMerk = 'MAZDA';
+
+        brandCounts[normMerk] = (brandCounts[normMerk] || 0) + 1;
+        const st = isDeal ? 'Deal' : (hasil || ket || 'Appraisal');
+        statusCounts[st] = (statusCounts[st] || 0) + 1;
+
+        monthMap[currentMonth].appraisals++;
+        if (isDeal) {
+          monthMap[currentMonth].total++;
+          if (normSpv === 'ALVIN') monthMap[currentMonth].alvin++;
+          else if (normSpv === 'RYAN') monthMap[currentMonth].ryan++;
+          else if (normSpv === 'RIVA') monthMap[currentMonth].riva++;
+          else monthMap[currentMonth].other++;
+        }
+
+        items.push({
+          id: items.length + 1,
+          bulan: currentMonth,
+          sales,
+          spv: normSpv,
+          spv_display: normSpv === 'RYAN' ? 'Pak Ryan' : normSpv === 'ALVIN' ? 'Pak Alvin' : normSpv === 'RIVA' ? 'Pak Riva' : spv,
+          merk: normMerk,
+          type,
+          tahun,
+          warna,
+          harga: cleanPrice,
+          harga_formatted: cleanPrice > 0 ? 'Rp ' + cleanPrice.toLocaleString('id-ID') : '-',
+          km,
+          pajak,
+          status: ket,
+          hasil,
+          keterangan: note,
+          is_deal: isDeal
+        });
+      }
+    });
+  }
+
+  const hasDesOverride = Boolean(csvDesText && csvDesText.length > 50);
+  processCsv(csvText, { skipDesember: hasDesOverride });
+  if (hasDesOverride) {
+    processCsv(csvDesText, { skipDesember: false, defaultMonth: 'Desember' });
+  }
 
   const TARGET_SPV = 2;
   const TARGET_CABANG = 6;
@@ -297,13 +332,19 @@ module.exports = async function handler(req, res) {
     return res.status(200).json(memoryCache);
   }
 
-  // 1. Try Live Google Sheets Export first
+  // 1. Try Live Google Sheets Export first (Jan-Nov from main sheet, Desember from Controlling sheet)
   try {
     const csvUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID_OLX}`;
-    const csvData = await fetchUrl(csvUrl, 5, 8000);
+    const csvDesUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID_DES}/export?format=csv&gid=${GID_OLX_DES}`;
+    const [resMain, resDes] = await Promise.allSettled([
+      fetchUrl(csvUrl, 5, 8000),
+      fetchUrl(csvDesUrl, 5, 8000)
+    ]);
+    const csvData = resMain.status === 'fulfilled' ? resMain.value : '';
+    const csvDesData = resDes.status === 'fulfilled' ? resDes.value : '';
 
     if (csvData && csvData.length > 100) {
-      const parsedPayload = parseOlxCsv(csvData);
+      const parsedPayload = parseOlxCsv(csvData, csvDesData);
       memoryCache = parsedPayload;
       lastCacheTime = now;
 
