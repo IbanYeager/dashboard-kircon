@@ -18,6 +18,122 @@
   let foaSearchTerm = '';
   let foaViewMode = 'grid'; // 'grid', 'table'
 
+  const FOA_EVAL_STORAGE_KEY = 'sft_foa_eval_notes';
+  let foaEvalNotes = {};
+  try {
+    foaEvalNotes = JSON.parse(localStorage.getItem(FOA_EVAL_STORAGE_KEY) || '{}');
+  } catch (e) {
+    foaEvalNotes = {};
+  }
+
+  function escapeEvalAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function getFoaEvalNote(year, kec) {
+    const k = String(kec || '').trim().toUpperCase();
+    return (foaEvalNotes[year] && foaEvalNotes[year][k]) || '';
+  }
+
+  async function saveFoaEvalNote(year, kec, val, inputEl) {
+    const k = String(kec || '').trim().toUpperCase();
+    const cleanVal = String(val || '').trim();
+    if (!foaEvalNotes[year]) foaEvalNotes[year] = {};
+    if (cleanVal) {
+      foaEvalNotes[year][k] = cleanVal;
+    } else {
+      delete foaEvalNotes[year][k];
+    }
+    try {
+      localStorage.setItem(FOA_EVAL_STORAGE_KEY, JSON.stringify(foaEvalNotes));
+    } catch (e) {}
+
+    try {
+      await fetch('/api/market-issues', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: cleanVal ? 'save' : 'delete',
+          year: String(year),
+          kind: 'foa_eval',
+          key: k,
+          title: cleanVal,
+          desc: ''
+        })
+      });
+      if (inputEl) {
+        inputEl.style.borderColor = '#10b981';
+        setTimeout(() => { inputEl.style.borderColor = '#cbd5e1'; }, 1200);
+      }
+    } catch (e) {}
+  }
+
+  function renderFoaEvalCell(year, kec) {
+    const k = String(kec || '').trim().toUpperCase();
+    const val = getFoaEvalNote(year, k);
+    return `
+      <td>
+        <input
+          type="text"
+          class="foa-eval-input"
+          data-eval-year="${escapeEvalAttr(year)}"
+          data-eval-kec="${escapeEvalAttr(k)}"
+          value="${escapeEvalAttr(val)}"
+          placeholder="Ketik evaluasi..."
+          style="width: 100%; min-width: 185px; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; font-weight: 600; color: #0f172a; background: #ffffff; outline: none; box-sizing: border-box;"
+        />
+      </td>
+    `;
+  }
+
+  function bindFoaEvalInputs(tbodyEl) {
+    if (!tbodyEl) return;
+    tbodyEl.querySelectorAll('.foa-eval-input').forEach(inp => {
+      let debounceTimer = null;
+      const persist = () => {
+        clearTimeout(debounceTimer);
+        saveFoaEvalNote(inp.dataset.evalYear, inp.dataset.evalKec, inp.value, inp);
+      };
+      inp.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(persist, 700);
+      });
+      inp.addEventListener('change', persist);
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          persist();
+          inp.blur();
+        }
+      });
+    });
+  }
+
+  async function syncFoaEvalFromServer() {
+    try {
+      const res = await fetch('/api/market-issues?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json && json.success && json.data && typeof json.data === 'object') {
+        ['2025', '2026'].forEach(yr => {
+          const srvEval = json.data[yr] && json.data[yr].foa_eval;
+          if (srvEval && typeof srvEval === 'object') {
+            if (!foaEvalNotes[yr]) foaEvalNotes[yr] = {};
+            Object.keys(srvEval).forEach(k => {
+              const item = srvEval[k];
+              const txt = typeof item === 'string' ? item : (item && item.title) || '';
+              if (txt) foaEvalNotes[yr][k.toUpperCase()] = txt;
+            });
+          }
+        });
+        try {
+          localStorage.setItem(FOA_EVAL_STORAGE_KEY, JSON.stringify(foaEvalNotes));
+        } catch (e) {}
+        if (summaryData) renderSummaryDistrictsTable(summaryData);
+      }
+    } catch (e) {}
+  }
+
   async function loadSummaryData() {
     try {
       const [resSummary, resModels] = await Promise.all([
@@ -33,6 +149,7 @@
       }
 
       renderSummaryView();
+      syncFoaEvalFromServer();
       renderFoaModelsExplorer();
 
       // Sync live 2025 Summary & FOA from gid=2082103758
@@ -316,7 +433,7 @@
             <th class="numeric" style="color: #64748b; min-width: 100px;">MS Non-Toyota</th>
             <th class="numeric" style="color: #0369a1; font-weight: 700; min-width: 100px;">Cont. Tunas KC</th>
             <th class="numeric" style="background: #faf5ff; color: #7e22ce; font-weight: 700; min-width: 110px;">Retention (1st-7th)</th>
-            <th style="min-width: 140px;">Sumber Prospek</th>
+            <th style="min-width: 210px;">Evaluasi</th>
           </tr>
         `;
       }
@@ -372,10 +489,11 @@
                 <td class="numeric" style="color: #64748b; font-weight: 600;">${d.msNonToyota}</td>
                 <td class="numeric" style="color: #0369a1; font-weight: 700;">${d.contTunas}</td>
                 <td class="numeric" style="text-align: center;"><span style="${retBadgeStyle}">${d.retention}</span></td>
-                <td style="font-weight: 700; color: #334155;">${d.sourceName || '-'}</td>
+                ${renderFoaEvalCell('2025', d.kecamatan)}
               </tr>
             `;
           }).join('');
+          bindFoaEvalInputs(tbody);
         }
       }
 
@@ -416,7 +534,7 @@
             <th class="numeric" style="background: #f0fdf4; color: #166534; font-weight: 800; min-width: 115px; text-align: center;">Target FOA (1/bln)</th>
             <th class="numeric" style="min-width: 110px;">Pertumbuhan</th>
             <th style="text-align: center; min-width: 120px;">Status</th>
-            <th style="min-width: 130px;">Sumber Prospek</th>
+            <th style="min-width: 210px;">Evaluasi</th>
           </tr>
         `;
       }
@@ -483,10 +601,11 @@
                 ${targetCell}
                 <td class="numeric" style="${diffStyle}">${diffText} Unit${diffPctText}</td>
                 <td style="text-align: center;">${growthBadge}</td>
-                <td style="font-weight: 700; color: #334155;">${d.sourceName || '-'}</td>
+                ${renderFoaEvalCell('2026', d.kecamatan)}
               </tr>
             `;
           }).join('');
+          bindFoaEvalInputs(tbody);
         }
       }
 
