@@ -18,7 +18,8 @@
     { id: 'agu', label: 'Agustus',   fullName: 'Agustus 2026',   short: 'AGU', file: 'AO TUNAS TOYOTA AGUSTUS 2026.xlsx', dateStr: '25 Agu 2026', size: '857 KB' },
     { id: 'sep', label: 'September', fullName: 'September 2026', short: 'SEP', file: 'AO TUNAS TOYOTA SEPT 2026.xlsx',    dateStr: '25 Sep 2026', size: '862 KB' },
     { id: 'okt', label: 'Oktober',   fullName: 'Oktober 2026',   short: 'OKT', file: 'AO TUNAS TOYOTA OKT 2026.xlsx',     dateStr: '25 Okt 2026', size: '856 KB' },
-    { id: 'nov', label: 'November',  fullName: 'November 2026',  short: 'NOV', file: 'AO TUNAS TOYOTA NOV 2026.xlsx',     dateStr: '25 Nov 2026', size: '825 KB' }
+    { id: 'nov', label: 'November',  fullName: 'November 2026',  short: 'NOV', file: 'AO TUNAS TOYOTA NOV 2026.xlsx',     dateStr: '25 Nov 2026', size: '825 KB' },
+    { id: 'des', label: 'Desember',  fullName: 'Desember 2026',  short: 'DES', file: 'AO TUNAS TOYOTA DES 2026.xlsx',     dateStr: '16 Des 2026', size: '830 KB' }
   ];
 
   const AO_SHEETS = [
@@ -34,7 +35,7 @@
     { file: 'sheet001.htm', name: 'How To',           icon: 'fa-circle-info',        badge: '' }
   ];
 
-  let currentMonthId = 'nov'; // Default to latest month (November)
+  let currentMonthId = 'des'; // Default to latest month (Desember)
   let currentSheetFile = 'sheet002.htm'; // Default to AO Report(0)
   let currentZoom = 100;
   let isFullscreen = false;
