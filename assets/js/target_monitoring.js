@@ -291,7 +291,8 @@
 
     const monthlyActual = {};
     const monthlyFoaActual = {};
-    MONTHS.forEach(m => { monthlyActual[m] = 0; monthlyFoaActual[m] = 0; });
+    const monthlyPmaActual = {};
+    MONTHS.forEach(m => { monthlyActual[m] = 0; monthlyFoaActual[m] = 0; monthlyPmaActual[m] = 0; });
 
     filteredRows.forEach(r => {
       const m = normMonth(r.Month || r.month);
@@ -299,11 +300,14 @@
       monthlyActual[m] += 1;
       const city = r.CITY || r.city;
       const ownerCity = r['Owner City'] || r.owner_city || r.ownerCity;
+      const cUpper = String(ownerCity || city || '').toUpperCase();
       if (year === '2026') {
         if (isFoaCity(city, ownerCity)) monthlyFoaActual[m] += 1;
+        if (cUpper.includes('BANDUNG') || cUpper.includes('CIMAHI')) monthlyPmaActual[m] += 1;
       } else {
-        if (String(ownerCity || city || '').toUpperCase().includes('BANDUNG') || String(ownerCity || city || '').toUpperCase().includes('CIMAHI')) {
+        if (cUpper.includes('BANDUNG') || cUpper.includes('CIMAHI')) {
           monthlyFoaActual[m] += 1;
+          monthlyPmaActual[m] += 1;
         }
       }
     });
@@ -346,8 +350,12 @@
       }
 
       const mAct = monthlyActual[m] || 0;
+      const mFoaAct = monthlyFoaActual[m] || 0;
+      const mPmaAct = monthlyPmaActual[m] || 0;
+      const mFoaTgt = Math.round(mTgt * 0.714);
+      const mPmaTgt = Math.round(mTgt * 0.87);
       const isPending = (year === '2026' && m === 'Dec' && mAct === 0);
-      return { year, month: m, fullMonth: FULL_MONTHS[idx], target: mTgt, actual: mAct, isPending };
+      return { year, month: m, fullMonth: FULL_MONTHS[idx], target: mTgt, actual: mAct, foaActual: mFoaAct, foaTarget: mFoaTgt, pmaActual: mPmaAct, pmaTarget: mPmaTgt, isPending };
     });
 
     // If 2026 ALL SPV and Nov is missing from static JSON, ensure Nov reflects difference so sum matches 868
@@ -515,6 +523,8 @@
             <td style="font-weight:700; color:#0f172a;">${r.fullMonth}</td>
             <td class="numeric" style="font-weight:700; color:#475569;">${r.target.toLocaleString('id-ID')}</td>
             <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.isPending ? '-' : r.actual.toLocaleString('id-ID')}</td>
+            <td class="numeric" style="font-weight:700; color:#0891b2;">${r.isPending ? '-' : `${(r.foaActual || 0)} / ${(r.foaTarget || 0)}`}</td>
+            <td class="numeric" style="font-weight:700; color:#0284c7;">${r.isPending ? '-' : `${(r.pmaActual || 0)} / ${(r.pmaTarget || 0)}`}</td>
             <td class="numeric" style="font-weight:700; color:${r.isPending ? '#94a3b8' : (gap >= 0 ? '#15803d' : '#dc2626')};">${r.isPending ? '-' : (gap >= 0 ? '+' : '') + gap}</td>
             <td class="numeric" style="font-weight:800;">${r.isPending ? '-' : pct + '%'}</td>
             <td style="text-align:center;">${statusBadge(r.actual, r.target, r.isPending)}</td>
