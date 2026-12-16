@@ -639,6 +639,7 @@
         };
       });
 
+      const escHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const buildSpvRowHtml = (item, isTotal = false) => {
         let sumTgt = 0, sumAct = 0;
         const mTds = visibleMonths.map(m => {
@@ -661,7 +662,7 @@
         const pctClr = useGap >= 0 ? '#15803d' : (Number(usePct) >= 80 ? '#b45309' : '#dc2626');
         return `
           <tr style="${bg}">
-            <td style="font-weight:800; color:#0f172a; white-space:nowrap;">${escapeHtml(item.name)}</td>
+            <td style="font-weight:800; color:#0f172a; white-space:nowrap;">${escHtml(item.name)}</td>
             ${mTds}
             <td style="text-align:center; background:#fffbeb; font-weight:800; color:#b45309;">${useTgt.toLocaleString('id-ID')}</td>
             <td style="text-align:center; background:#eff6ff; font-weight:800; color:#1d4ed8;">${useAct.toLocaleString('id-ID')}</td>
@@ -723,7 +724,7 @@
               : '<span style="background:#fee2e2; color:#dc2626; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Under Target</span>');
           return `
             <tr style="${isTotal ? 'background:#f8fafc; font-weight:800; border-top:2px solid #cbd5e1;' : ''}">
-              <td style="font-weight:800; color:#0f172a; white-space:nowrap;">${escapeHtml(item.name)}</td>
+              <td style="font-weight:800; color:#0f172a; white-space:nowrap;">${escHtml(item.name)}</td>
               ${fmtQCell(item.q1)}
               ${fmtQCell(item.q2)}
               ${fmtQCell(item.q3)}
