@@ -634,6 +634,7 @@
 
       if (useSheet26) {
         Object.values(sheetTargetSalesMap).forEach(shRow => {
+          if (shRow.isResigned || /resign|keluar|nonaktif|alumni/i.test(shRow.category || '')) return;
           const spvCode = normSpv(shRow.spv || SALES_DESEMBER_ROSTER[shRow.name] || '');
           if (spvFilter !== 'ALL' && spvCode !== spvFilter) return;
           let tgt = 0;

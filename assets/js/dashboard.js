@@ -5808,6 +5808,7 @@
     // Gunakan roster live dari Google Sheet "Target  Sales" (fallback ke DECEMBER_SALES_SPV_MAP)
     if (sheetSalesData) {
       sheetSalesData.list.forEach(s => {
+        if (s.isResigned) return; // Sales yang sudah resign tidak ditampilkan di dashboard
         if (STATE.spv !== 'all' && !s.spv.includes(STATE.spv.toUpperCase())) return;
         spMap[s.name] = {
           name: s.name,
@@ -6034,23 +6035,47 @@
 
     // 3. Render 18-Column Table (Jan - Des 2026, 12 Months Aligned with Header)
     const LEADERBOARD_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const spvFilterEl = document.getElementById('salesmen-filter-spv');
+    const monthFilterEl = document.getElementById('salesmen-filter-month');
+    const datalistEl = document.getElementById('salesman-filter-datalist');
 
-    function renderTableRows(filterQuery = '') {
-      const q = filterQuery.toLowerCase().trim();
+    if (datalistEl) {
+      datalistEl.innerHTML = list.map(sp => '<option value="' + escapeHtml(sp.name) + '">').join('');
+    }
+    if (spvFilterEl && STATE.spv !== 'all') {
+      spvFilterEl.value = STATE.spv.toUpperCase();
+    }
+    if (monthFilterEl && STATE.month !== 'all') {
+      monthFilterEl.value = STATE.month;
+    }
+
+    function renderTableRows() {
+      const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
+      const spvFilterVal = (spvFilterEl ? spvFilterEl.value : 'all').toUpperCase();
+      const monthFilterVal = monthFilterEl ? monthFilterEl.value : 'all';
+
       const filtered = list.filter(sp => {
+        if (spvFilterVal !== 'ALL' && !sp.spv.toUpperCase().includes(spvFilterVal)) return false;
         if (!q) return true;
         return sp.name.toLowerCase().includes(q) || sp.spv.toLowerCase().includes(q);
-      });
+      }).map(sp => {
+        if (monthFilterVal === 'all') return sp;
+        const mUnits = sp.months[monthFilterVal] || 0;
+        const mTgt = (sp.sheetTargets && sp.sheetTargets[monthFilterVal] !== null && sp.sheetTargets[monthFilterVal] !== undefined)
+          ? sp.sheetTargets[monthFilterVal]
+          : 0;
+        return {
+          ...sp,
+          units: mUnits,
+          targetUnits: mTgt
+        };
+      }).sort((a, b) => b.units - a.units);
 
       if (counterEl) {
-        const activeList = list.filter(sp => !sp.isResigned);
-        const resignedList = list.filter(sp => sp.isResigned);
-        const activeRosterUnits = activeList.reduce((a, sp) => a + sp.units, 0);
-        const totalRosterUnits = list.reduce((a, sp) => a + sp.units, 0);
-        counterEl.innerHTML = 'Menampilkan ' + filtered.length + ' Wiraniaga (' + activeList.length + ' Aktif' +
-          (resignedList.length > 0 ? ', ' + resignedList.length + ' Sudah Resign' : '') +
-          ') &bull; Total <strong>' + formatNum(totalRosterUnits) + ' Unit</strong>' +
-          (resignedList.length > 0 ? ' <span style="color:#64748b;">(' + formatNum(activeRosterUnits) + ' Unit aktif + ' + formatNum(totalRosterUnits - activeRosterUnits) + ' Unit sudah resign)</span>' : '');
+        const totalFilteredUnits = filtered.reduce((a, sp) => a + sp.units, 0);
+        const scopeText = monthFilterVal !== 'all' ? (' &bull; Bulan ' + (MONTH_NAMES_FULL[monthFilterVal] || monthFilterVal)) : '';
+        counterEl.innerHTML = 'Menampilkan ' + filtered.length + ' dari ' + list.length + ' Wiraniaga Aktif' +
+          scopeText + ' &bull; Total <strong>' + formatNum(totalFilteredUnits) + ' Unit</strong>';
       }
 
       tbody.innerHTML = filtered.map((sp, idx) => {
@@ -6146,7 +6171,7 @@
 
       // 4. Update Summary Tfoot (16 Columns Total)
       if (tfoot) {
-        const useTeamTotals = !sheetSalesData && isFeryantoLeaderboard && !q;
+        const useTeamTotals = !sheetSalesData && isFeryantoLeaderboard && !q && spvFilterVal === 'ALL' && monthFilterVal === 'all';
         const sumUnits = useTeamTotals ? sourceTxs.length : filtered.reduce((s, item) => s + item.units, 0);
         const sumCredit = useTeamTotals
           ? sourceTxs.filter(t => t.mop === 'KREDIT').length
@@ -6191,7 +6216,13 @@
     renderTableRows();
 
     if (searchInput) {
-      searchInput.oninput = (e) => renderTableRows(e.target.value);
+      searchInput.oninput = () => renderTableRows();
+    }
+    if (spvFilterEl) {
+      spvFilterEl.onchange = () => renderTableRows();
+    }
+    if (monthFilterEl) {
+      monthFilterEl.onchange = () => renderTableRows();
     }
   }
 

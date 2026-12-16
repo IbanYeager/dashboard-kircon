@@ -2968,8 +2968,33 @@
           </div>
 
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <input type="text" id="search-salesman" placeholder="Cari nama wiraniaga atau SPV..."
-              style="padding: 6px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; min-width: 240px;">
+            <input type="text" id="search-salesman" list="salesman-filter-datalist"
+              placeholder="Filter / ketik nama sales..."
+              style="padding: 6px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; min-width: 210px; background: #fff;">
+            <datalist id="salesman-filter-datalist"></datalist>
+            <select id="salesmen-filter-spv"
+              style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #1e293b; font-weight: 600;">
+              <option value="all">Semua SPV</option>
+              <option value="FERYANTO">Tim Feryanto</option>
+              <option value="ALVIN">Tim Alvin</option>
+              <option value="RIVA">Tim Riva</option>
+            </select>
+            <select id="salesmen-filter-month"
+              style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #1e293b; font-weight: 600;">
+              <option value="all">Semua Bulan (YTD)</option>
+              <option value="Jan">Januari</option>
+              <option value="Feb">Februari</option>
+              <option value="Mar">Maret</option>
+              <option value="Apr">April</option>
+              <option value="May">Mei</option>
+              <option value="Jun">Juni</option>
+              <option value="Jul">Juli</option>
+              <option value="Aug">Agustus</option>
+              <option value="Sep">September</option>
+              <option value="Oct">Oktober</option>
+              <option value="Nov">November</option>
+              <option value="Dec">Desember</option>
+            </select>
           </div>
         </div>
 
