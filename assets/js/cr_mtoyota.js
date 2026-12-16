@@ -238,7 +238,8 @@
 
     document.getElementById('cr-oa-modal-month').addEventListener('change', () => {
       const mKey = document.getElementById('cr-oa-modal-month').value;
-      const existing = (crOaIssuesCache || loadLocalCrOaIssues())[mKey];
+      const raw = (crOaIssuesCache || loadLocalCrOaIssues())[mKey];
+      const existing = raw && !raw._dismissed ? raw : null;
       document.getElementById('cr-oa-modal-title').value = existing ? (existing.title || '') : '';
       document.getElementById('cr-oa-modal-desc').value = existing ? (existing.desc || '') : '';
       document.getElementById('cr-oa-modal-delete').style.display = existing ? 'inline-flex' : 'none';
@@ -276,7 +277,8 @@
     ensureCrOaIssueModal();
     if (!crOaIssuesCache) crOaIssuesCache = loadLocalCrOaIssues();
     const mKey = normCrOaMonth(monthKey) || 'Jan';
-    const existing = crOaIssuesCache[mKey];
+    const raw = crOaIssuesCache[mKey];
+    const existing = raw && !raw._dismissed ? raw : null;
     document.getElementById('cr-oa-modal-month').value = mKey;
     document.getElementById('cr-oa-modal-title').value = existing ? (existing.title || '') : '';
     document.getElementById('cr-oa-modal-desc').value = existing ? (existing.desc || '') : '';
@@ -287,16 +289,15 @@
   async function deleteCrOaIssue(monthKey) {
     if (!crOaIssuesCache) crOaIssuesCache = loadLocalCrOaIssues();
     const mKey = normCrOaMonth(monthKey);
-    if (crOaIssuesCache[mKey]) {
-      delete crOaIssuesCache[mKey];
-      saveLocalCrOaIssues(crOaIssuesCache);
-      if (crOaLastArgs) renderCrOaPendingIssues(...crOaLastArgs);
-    }
+    const dismissPayload = { _dismissed: true, updatedAt: new Date().toISOString() };
+    crOaIssuesCache[mKey] = dismissPayload;
+    saveLocalCrOaIssues(crOaIssuesCache);
+    if (crOaLastArgs) renderCrOaPendingIssues(...crOaLastArgs);
     try {
       await fetch('/api/market-issues', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'chart_issue_update', chartId: 'oa_pending_issues', monthKey: mKey, value: null })
+        body: JSON.stringify({ action: 'chart_issue_update', chartId: 'oa_pending_issues', monthKey: mKey, value: dismissPayload })
       });
     } catch (err) {}
   }
@@ -331,8 +332,10 @@
       const pend = mPendData[idx] || 0;
       const tot = reg + pend;
       const rate = tot > 0 ? Number(((reg / tot) * 100).toFixed(1)) : null;
-      const savedIssue = crOaIssuesCache[mKey] || null;
-      const isHighPending = pend >= 10 || (tot > 0 && (pend / tot) > 0.15);
+      const rawEntry = crOaIssuesCache[mKey] || null;
+      const isDismissed = Boolean(rawEntry && rawEntry._dismissed);
+      const savedIssue = rawEntry && !rawEntry._dismissed ? rawEntry : null;
+      const isHighPending = !isDismissed && (pend >= 10 || (tot > 0 && (pend / tot) > 0.15));
       return { mKey, label: OA_MONTH_FULL_LABELS[mKey] || rawMonth, reg, pend, tot, rate, savedIssue, isHighPending };
     }).filter(r => r.savedIssue || r.isHighPending);
 
@@ -379,6 +382,9 @@
             ` : `
               <button type="button" class="btn-cr-oa-edit-issue" data-month="${r.mKey}" style="padding:6px 11px; border-radius:7px; border:none; background:#dc2626; color:#ffffff; font-size:11.5px; font-weight:700; cursor:pointer;">
                 <i class="fa-solid fa-plus"></i> Tambah Issue
+              </button>
+              <button type="button" class="btn-cr-oa-del-issue" data-month="${r.mKey}" style="padding:6px 10px; border-radius:7px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-size:11.5px; font-weight:700; cursor:pointer;" title="Hapus dari daftar issue">
+                <i class="fa-solid fa-trash"></i> Hapus
               </button>
             `}
           </div>

@@ -7502,7 +7502,8 @@
 
     document.getElementById('oa-modal-month').addEventListener('change', () => {
       const mKey = document.getElementById('oa-modal-month').value;
-      const existing = (oaIssuesCache || loadLocalOaIssues())[mKey];
+      const raw = (oaIssuesCache || loadLocalOaIssues())[mKey];
+      const existing = raw && !raw._dismissed ? raw : null;
       document.getElementById('oa-modal-title').value = existing ? (existing.title || '') : '';
       document.getElementById('oa-modal-desc').value = existing ? (existing.desc || '') : '';
       document.getElementById('oa-modal-delete').style.display = existing ? 'inline-flex' : 'none';
@@ -7540,7 +7541,8 @@
     ensureOaIssueModal();
     if (!oaIssuesCache) oaIssuesCache = loadLocalOaIssues();
     const mKey = monthKey || 'Jan';
-    const existing = oaIssuesCache[mKey];
+    const raw = oaIssuesCache[mKey];
+    const existing = raw && !raw._dismissed ? raw : null;
     document.getElementById('oa-modal-month').value = mKey;
     document.getElementById('oa-modal-title').value = existing ? (existing.title || '') : '';
     document.getElementById('oa-modal-desc').value = existing ? (existing.desc || '') : '';
@@ -7550,16 +7552,15 @@
 
   async function deleteOaIssue(monthKey) {
     if (!oaIssuesCache) oaIssuesCache = loadLocalOaIssues();
-    if (oaIssuesCache[monthKey]) {
-      delete oaIssuesCache[monthKey];
-      saveLocalOaIssues(oaIssuesCache);
-      if (oaLastMonthlyArgs) renderOaPendingIssues(...oaLastMonthlyArgs);
-    }
+    const dismissPayload = { _dismissed: true, updatedAt: new Date().toISOString() };
+    oaIssuesCache[monthKey] = dismissPayload;
+    saveLocalOaIssues(oaIssuesCache);
+    if (oaLastMonthlyArgs) renderOaPendingIssues(...oaLastMonthlyArgs);
     try {
       await fetch('/api/market-issues', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'chart_issue_update', chartId: 'oa_pending_issues', monthKey, value: null })
+        body: JSON.stringify({ action: 'chart_issue_update', chartId: 'oa_pending_issues', monthKey, value: dismissPayload })
       });
     } catch (err) {}
   }
@@ -7593,8 +7594,10 @@
       const pend = pendingData[idx] || 0;
       const tot = reg + pend;
       const rate = ratesData[idx];
-      const savedIssue = oaIssuesCache[mKey] || null;
-      const isHighPending = pend >= 10 || (tot > 0 && (pend / tot) > 0.15);
+      const rawEntry = oaIssuesCache[mKey] || null;
+      const isDismissed = Boolean(rawEntry && rawEntry._dismissed);
+      const savedIssue = rawEntry && !rawEntry._dismissed ? rawEntry : null;
+      const isHighPending = !isDismissed && (pend >= 10 || (tot > 0 && (pend / tot) > 0.15));
       return { mKey, label: labels[idx] || mKey, reg, pend, tot, rate, savedIssue, isHighPending };
     }).filter(r => r.savedIssue || r.isHighPending);
 
@@ -7643,6 +7646,9 @@
             ` : `
               <button type="button" class="btn-oa-edit-issue" data-month="${r.mKey}" style="padding:6px 11px; border-radius:7px; border:none; background:#dc2626; color:#ffffff; font-size:11.5px; font-weight:700; cursor:pointer;">
                 <i class="fa-solid fa-plus"></i> Tambah Issue
+              </button>
+              <button type="button" class="btn-oa-del-issue" data-month="${r.mKey}" style="padding:6px 10px; border-radius:7px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-size:11.5px; font-weight:700; cursor:pointer;" title="Hapus dari daftar issue">
+                <i class="fa-solid fa-trash"></i> Hapus
               </button>
             `}
           </div>
