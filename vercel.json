@@ -70,6 +70,10 @@
     {
       "source": "/bengkel/api/snapshot",
       "destination": "/api/market-issues?__snapshot=1"
+    },
+    {
+      "source": "/api/carex-rekap",
+      "destination": "/api/market-issues?__carex=1"
     }
   ]
 }
