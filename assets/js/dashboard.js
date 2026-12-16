@@ -6129,7 +6129,7 @@
           if (val === 0 && (tgt === null || tgt === 0)) {
             if (sp.joinMonthIdx > 0 && mIdx < sp.joinMonthIdx) {
               const joinLbl = MONTH_NAMES_FULL[MONTHS[sp.joinMonthIdx]] || MONTHS[sp.joinMonthIdx];
-              return '<td class="col-month" title="Belum bekerja (masuk ' + joinLbl + ')" style="text-align: center; background: #0f172a; color: #64748b; font-size: 10px;">&mdash;</td>';
+              return '<td class="col-month" title="Belum bekerja (masuk ' + joinLbl + ')" style="text-align: center; background: #f1f5f9; color: #94a3b8; font-size: 10px;">&mdash;</td>';
             }
             return '<td class="col-month" style="text-align: center; color: #cbd5e1; font-size: 11px;">-</td>';
           }
