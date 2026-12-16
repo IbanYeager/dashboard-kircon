@@ -6554,39 +6554,48 @@
 
     const leasingList = Object.values(leasingMap).sort((a, b) => b.units - a.units);
 
-    // Chart: Trend
+    // Chart: Penjualan Retail dan Fleet Bulanan
+    const isRetailTx = (t) => {
+      const cc = String(t.cust_class || 'INDIVIDU').trim().toUpperCase();
+      return cc === '' || cc === 'INDIVIDU' || cc === 'RETAIL';
+    };
+
+    const badgeTrendEl = document.getElementById('badge-leasing-trend-ratio');
+    if (badgeTrendEl) {
+      const retailTotal = filteredTransactions.filter(isRetailTx).length;
+      const fleetTotal = filteredTransactions.length - retailTotal;
+      const retailPct = filteredTransactions.length > 0 ? ((retailTotal / filteredTransactions.length) * 100).toFixed(1) : '0.0';
+      badgeTrendEl.textContent = `${formatNum(retailTotal)} Retail (${retailPct}%) · ${formatNum(fleetTotal)} Fleet`;
+    }
+
     const ctxTrend = document.getElementById('chart-leasing-monthly-trend');
     if (ctxTrend) {
       if (charts.leasingTrend) charts.leasingTrend.destroy();
 
-      const top3Names = ['MSCP', 'MTF', 'OTHERS'];
-      const colors = ['#2563eb', '#10b981', '#f59e0b'];
-
-      const datasets = top3Names.map((name, idx) => ({
-        label: name,
-        data: MONTHS.map(m => {
-          return creditTxs.filter(t => {
-            if (t.month !== m) return false;
-            return getLeasingCat(t.leasing) === name;
-          }).length;
-        }),
-        borderColor: colors[idx],
-        backgroundColor: colors[idx],
-        tension: 0.2,
-        fill: false,
-        borderWidth: 2.2
-      }));
-
-      // Add Cash comparison line
-      datasets.push({
-        label: 'CASH (Tunai)',
-        data: MONTHS.map(m => filteredTransactions.filter(t => t.month === m && t.mop === 'CASH').length),
-        borderColor: '#94a3b8',
-        borderDash: [4, 4],
-        tension: 0.2,
-        fill: false,
-        borderWidth: 1.8
-      });
+      const datasets = [
+        {
+          label: 'Retail (Individu)',
+          data: MONTHS.map(m => filteredTransactions.filter(t => t.month === m && isRetailTx(t)).length),
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37, 99, 235, 0.10)',
+          tension: 0.25,
+          fill: true,
+          borderWidth: 2.4,
+          pointRadius: 3.5,
+          pointHoverRadius: 5.5
+        },
+        {
+          label: 'Fleet (PT / Corporate)',
+          data: MONTHS.map(m => filteredTransactions.filter(t => t.month === m && !isRetailTx(t)).length),
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16, 185, 129, 0.12)',
+          tension: 0.25,
+          fill: true,
+          borderWidth: 2.4,
+          pointRadius: 3.5,
+          pointHoverRadius: 5.5
+        }
+      ];
 
       charts.leasingTrend = new Chart(ctxTrend, {
         type: 'line',
