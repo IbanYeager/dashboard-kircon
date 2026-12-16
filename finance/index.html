@@ -637,33 +637,6 @@
     
       </div>
 
-      <!-- Perbandingan OPEX Bulan ke Bulan (MoM) -->
-      <div class="table-viewport-card" style="margin-bottom: 24px;">
-        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
-          <div class="panel-title-block" style="margin-bottom: 0;">
-            <h3 style="margin-bottom: 2px;">Perbandingan OPEX Bulan ke Bulan (MoM)</h3>
-            <p style="margin: 0;">Selisih beban operasional tiap bulan terhadap bulan sebelumnya &amp; budget</p>
-          </div>
-          <span class="tag-badge blue" style="font-weight: 700;">Month-over-Month</span>
-        </div>
-        <div class="table-scroller" style="max-height: 360px; overflow-y: auto;">
-          <table class="corporate-data-table" id="fin-opex-monthly-table">
-            <thead>
-              <tr>
-                <th style="padding: 8px 10px; text-align: left;">Bulan</th>
-                <th style="padding: 8px 10px; text-align: right;">Aktual OPEX</th>
-                <th style="padding: 8px 10px; text-align: right;">Budget</th>
-                <th style="padding: 8px 10px; text-align: right;">Selisih MoM</th>
-                <th style="padding: 8px 10px; text-align: center;">MoM %</th>
-              </tr>
-            </thead>
-            <tbody id="fin-opex-monthly-tbody">
-              <!-- Populated via assets/js/finance.js -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
       <!-- Absorbtion Rate (Aftersales GP vs Fixed Expense / OPEX) -->
       <div class="table-viewport-card" style="margin-bottom: 24px;">
         <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
@@ -671,11 +644,9 @@
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <h3 style="margin-bottom: 0;">Absorbtion Rate Cabang (Aftersales GP vs OPEX)</h3>
               <span class="tag-badge blue" id="fin-abs-ytd-badge" style="font-weight: 800;">Total YTD: 62.5%</span>
-              <span class="tag-badge green" id="fin-abs-bench-badge" style="font-weight: 800;">Nas. Tunas (Benchmark): 100.0%</span>
             </div>
             <p style="margin: 3px 0 0 0;">Rasio kemampuan Gross Profit Bengkel &amp; Sparepart menutup biaya operasional tetap cabang</p>
           </div>
-          <span class="tag-badge amber" id="fin-abs-gap-badge" style="font-weight: 700;">Gap: -37.5%</span>
         </div>
         <div style="padding: 16px 20px;">
           <div style="height: 250px; position: relative; margin-bottom: 14px;">
@@ -690,7 +661,6 @@
                   <th class="numeric">Mei</th><th class="numeric">Jun</th><th class="numeric">Jul</th><th class="numeric">Agu</th>
                   <th class="numeric">Sep</th><th class="numeric">Okt</th><th class="numeric">Nov</th><th class="numeric">Des</th>
                   <th class="numeric" style="background: #eff6ff; color: #1d4ed8;">Total YTD</th>
-                  <th class="numeric" style="background: #f0fdf4; color: #15803d;">Nas. Tunas</th>
                 </tr>
               </thead>
               <tbody id="fin-absorption-tbody"></tbody>

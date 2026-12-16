@@ -784,20 +784,8 @@
     const ytdPct = (absRow && typeof absRow.total === 'number')
       ? +(absRow.total * 100).toFixed(1)
       : (validVals.length > 0 ? +(validVals.reduce((a, b) => a + b, 0) / validVals.length).toFixed(1) : 0);
-    const benchPct = (absRow && typeof absRow.nas_tunas === 'number')
-      ? +(absRow.nas_tunas * 100).toFixed(1)
-      : 100.0;
-    const gapPct = +(ytdPct - benchPct).toFixed(1);
-
     const elYtd = document.getElementById('fin-abs-ytd-badge');
-    const elBench = document.getElementById('fin-abs-bench-badge');
-    const elGap = document.getElementById('fin-abs-gap-badge');
     if (elYtd) elYtd.textContent = `Total YTD: ${ytdPct.toFixed(1)}%`;
-    if (elBench) elBench.textContent = `Nas. Tunas (Benchmark): ${benchPct.toFixed(1)}%`;
-    if (elGap) {
-      elGap.textContent = `Gap: ${gapPct >= 0 ? '+' : ''}${gapPct.toFixed(1)}%`;
-      elGap.className = 'tag-badge ' + (gapPct >= 0 ? 'green' : 'amber');
-    }
 
     if (ctx && typeof Chart !== 'undefined') {
       if (finAbsorptionChart) finAbsorptionChart.destroy();
@@ -810,19 +798,9 @@
             {
               label: 'Absorbtion Rate Aktual (%)',
               data: pctArr,
-              backgroundColor: pctArr.map(v => (v !== null && v >= benchPct) ? '#10b981' : '#2563eb'),
+              backgroundColor: '#2563eb',
               borderRadius: 5,
               maxBarThickness: 28
-            },
-            {
-              type: 'line',
-              label: `Nas. Tunas Benchmark (${benchPct.toFixed(1)}%)`,
-              data: labels.map(() => benchPct),
-              borderColor: '#dc2626',
-              borderWidth: 2,
-              borderDash: [5, 4],
-              pointRadius: 0,
-              fill: false
             }
           ]
         },
@@ -857,14 +835,13 @@
     if (tbody) {
       const mCells = pctArr.map(v => v === null
         ? '<td class="numeric" style="color:#cbd5e1;">-</td>'
-        : `<td class="numeric" style="font-weight:700;color:${v >= benchPct ? '#15803d' : '#1e293b'};">${v.toFixed(1)}%</td>`
+        : `<td class="numeric" style="font-weight:700;color:#1e293b;">${v.toFixed(1)}%</td>`
       ).join('');
       tbody.innerHTML = `
         <tr>
           <td style="font-weight:700;color:#0f172a;white-space:nowrap;">Absorbtion Rate (%)</td>
           ${mCells}
           <td class="numeric" style="background:#eff6ff;font-weight:800;color:#1d4ed8;">${ytdPct.toFixed(1)}%</td>
-          <td class="numeric" style="background:#f0fdf4;font-weight:800;color:#15803d;">${benchPct.toFixed(1)}%</td>
         </tr>
       `;
     }
