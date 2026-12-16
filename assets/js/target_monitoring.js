@@ -532,92 +532,208 @@
       });
     }
 
-    // Table 3: Per-SPV Target vs Actual (Monthly + Total YTD)
+    // Table 3: Per-SPV Target vs Actual (Monthly Matrix + Quarter 1/2/3 from Sheet Target SPV gid=191887309)
     const tbodySpv = document.getElementById('tbody-tgt-spv');
+    const tbodySpvQtr = document.getElementById('tbody-tgt-spv-quarter');
     if (tbodySpv) {
-      const spvRows = [];
-      yearsToShow.forEach(yr => {
-        const rows = getRowsForYear(yr);
-        const spvList = yr === '2024' ? ['FERYANTO', 'ALVIN', 'RIVA', 'ADRIAN'] : ['FERYANTO', 'ALVIN', 'RIVA'];
-
-        // Total YTD rows per SPV (exact sum of active monthly SPV targets)
-        if (monthFilter === 'ALL') {
-          const hasDec = yr === '2026' && rows.some(r => normMonth(r.Month || r.month) === 'Dec');
-          const activeCount26 = hasDec ? 12 : 11;
-          spvList.forEach(spvCode => {
-            if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
-            const spvMatchedRows = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode);
-            let actual = spvMatchedRows.length;
-            const foaActual = spvMatchedRows.filter(r => isFoaCity(r.CITY || r.city || r.City, r['Owner City'] || r.owner_city)).length;
-            const pmaActual = spvMatchedRows.filter(r => isPmaCity(r.CITY || r.city || r.City, r['Owner City'] || r.owner_city)).length;
-            if (yr === '2026') {
-              const s26Val = get2026SummarySpvActual(spvCode);
-              if (s26Val !== null && s26Val > actual) actual = s26Val;
+      if (!window.__TARGET_SPV_SHEET_2026 && !window.__TARGET_SPV_SHEET_LOADING) {
+        window.__TARGET_SPV_SHEET_LOADING = true;
+        fetch('https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/export?format=csv&gid=191887309')
+          .then(res => res.ok ? res.text() : '')
+          .then(text => {
+            window.__TARGET_SPV_SHEET_LOADING = false;
+            if (!text || /^\s*<!doctype|^\s*<html/i.test(text)) return;
+            const rows = [];
+            let row = [], cur = '', inQ = false;
+            for (let i = 0; i < text.length; i++) {
+              const c = text[i];
+              if (c === '"') {
+                if (inQ && text[i + 1] === '"') { cur += '"'; i++; }
+                else inQ = !inQ;
+              } else if (c === ',' && !inQ) {
+                row.push(cur.trim()); cur = '';
+              } else if ((c === '\n' || c === '\r') && !inQ) {
+                if (c === '\r' && text[i + 1] === '\n') i++;
+                row.push(cur.trim());
+                if (row.some(x => x !== '')) rows.push(row);
+                row = []; cur = '';
+              } else { cur += c; }
             }
-            const tgt = (yr === '2026' && SPV_TARGETS_MONTHLY_2026[spvCode])
-              ? MONTHS.slice(0, activeCount26).reduce((a, m) => a + (SPV_TARGETS_MONTHLY_2026[spvCode][m] || 0), 0)
-              : Math.round(ANNUAL_TARGETS[yr].rs * (SPV_SHARES[spvCode] || 0.3));
-            spvRows.push({ year: yr, month: 'Total YTD', spv: spvLabel(spvCode), target: tgt, actual, foa: foaActual, pma: pmaActual, isSummary: true, isPending: false });
-          });
-        }
+            row.push(cur.trim());
+            if (row.some(x => x !== '')) rows.push(row);
 
-        // Monthly rows per SPV
-        MONTHS.forEach((m, idx) => {
-          if (monthFilter !== 'ALL' && monthFilter !== m) return;
-          spvList.forEach(spvCode => {
-            if (spvFilter !== 'ALL' && spvFilter !== spvCode) return;
-            // SPV Riva keluar di bulan Desember, jadi data Riva stop sampai November
-            if (yr === '2026' && m === 'Dec' && spvCode === 'RIVA') return;
-            const share = SPV_SHARES[spvCode] || 0.3;
-            let tgt = 0;
-            if (yr === '2024') tgt = Math.max(1, Math.round(MONTHLY_TARGETS_2024[idx] * share));
-            else if (yr === '2025') tgt = Math.max(1, Math.round(MONTHLY_TARGETS_2025[idx] * share));
-            else {
-              tgt = (SPV_TARGETS_MONTHLY_2026[spvCode] && SPV_TARGETS_MONTHLY_2026[spvCode][m])
-                ? SPV_TARGETS_MONTHLY_2026[spvCode][m]
-                : Math.max(1, Math.round(get2026MonthlyTarget(m) * share));
+            const spvMap = {};
+            rows.forEach(r => {
+              const labelCol = String(r[1] || '').toUpperCase();
+              if (!labelCol.startsWith('TOTAL SPV')) return;
+              const rawSpv = String(r[0] || '').trim();
+              const spvCode = normSpv(rawSpv);
+              if (!spvCode) return;
+              const months = {};
+              MONTHS.forEach((m, mi) => {
+                const base = 2 + mi * 4;
+                const tgt = parseInt(String(r[base] || '').replace(/[^\d-]/g, ''), 10) || 0;
+                const act = parseInt(String(r[base + 1] || '').replace(/[^\d-]/g, ''), 10) || 0;
+                const gapRaw = String(r[base + 2] || '').trim();
+                const gap = gapRaw !== '' ? (parseInt(gapRaw.replace(/[^\d-]/g, ''), 10) || 0) : (act - tgt);
+                months[m] = { target: tgt, actual: act, gap };
+              });
+              const parseQ = (mSlice) => {
+                let qT = 0, qA = 0;
+                mSlice.forEach(m => { qT += months[m].target; qA += months[m].actual; });
+                const g = qA - qT;
+                const pct = qT > 0 ? Math.round((qA / qT) * 100) : 0;
+                return { target: qT, actual: qA, gap: g, pct };
+              };
+              const annualTgt = parseInt(String(r[56] || '').replace(/[^\d-]/g, ''), 10) || MONTHS.reduce((s, m) => s + months[m].target, 0);
+              const annualAct = parseInt(String(r[57] || '').replace(/[^\d-]/g, ''), 10) || MONTHS.reduce((s, m) => s + months[m].actual, 0);
+              spvMap[spvCode] = {
+                code: spvCode,
+                name: rawSpv || spvLabel(spvCode),
+                months,
+                q1: parseQ(['Jan', 'Feb', 'Mar', 'Apr']),
+                q2: parseQ(['May', 'Jun', 'Jul', 'Aug']),
+                q3: parseQ(['Sep', 'Oct', 'Nov', 'Dec']),
+                annual: { target: annualTgt, actual: annualAct, gap: annualAct - annualTgt, pct: annualTgt > 0 ? ((annualAct / annualTgt) * 100).toFixed(1) : '0.0' }
+              };
+            });
+            if (Object.keys(spvMap).length > 0) {
+              window.__TARGET_SPV_SHEET_2026 = spvMap;
+              if (typeof renderAllTarget === 'function') renderAllTarget();
             }
+          })
+          .catch(() => { window.__TARGET_SPV_SHEET_LOADING = false; });
+      }
 
-            const spvMonthRows = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode && normMonth(r.Month || r.month) === m);
-            let actual = spvMonthRows.length;
-            const foaActual = spvMonthRows.filter(r => isFoaCity(r.CITY || r.city || r.City, r['Owner City'] || r.owner_city)).length;
-            const pmaActual = spvMonthRows.filter(r => isPmaCity(r.CITY || r.city || r.City, r['Owner City'] || r.owner_city)).length;
-            if (yr === '2026' && m === 'Nov') {
-              const s26Val = get2026SummarySpvActual(spvCode);
-              const janOctSum = rows.filter(r => normSpv(r.spv || r.Supervisor) === spvCode && normMonth(r.Month || r.month) !== 'Nov' && normMonth(r.Month || r.month) !== 'Dec').length;
-              if (s26Val !== null && s26Val > janOctSum && actual < (s26Val - janOctSum)) {
-                actual = s26Val - janOctSum;
-              }
-            }
-            const isPending = (yr === '2026' && m === 'Dec' && actual === 0);
-            spvRows.push({ year: yr, month: FULL_MONTHS[idx], spv: spvLabel(spvCode), target: tgt, actual, foa: foaActual, pma: pmaActual, isSummary: false, isPending });
-          });
-        });
+      const sheetSpvMap = window.__TARGET_SPV_SHEET_2026 || null;
+      const visibleMonths = monthFilter === 'ALL' ? MONTHS : [monthFilter];
+      document.querySelectorAll('#table-tgt-spv-monthly thead th[data-spv-month]').forEach(th => {
+        th.style.display = (monthFilter === 'ALL' || th.dataset.spvMonth === monthFilter) ? '' : 'none';
       });
 
-      tbodySpv.innerHTML = spvRows.map((r, i) => {
-        const gap = r.actual - r.target;
-        const pct = r.target > 0 ? ((r.actual / r.target) * 100).toFixed(1) : '0.0';
-        const foaTgt = Math.round(r.target * getFoaTargetRatio(r.year));
-        const pmaTgt = Math.round(r.target * getPmaTargetRatio(r.year));
-        const foaOk = (r.foa || 0) >= foaTgt;
-        const pmaOk = (r.pma || 0) >= pmaTgt;
-        const rowBg = r.isSummary ? 'background:#eff6ff; font-weight:800;' : (i % 2 === 1 ? 'background:#f8fafc;' : '');
+      const spvCodes = ['FERYANTO', 'ALVIN', 'RIVA'].filter(c => spvFilter === 'ALL' || spvFilter === c);
+      const spvDataList = spvCodes.map(code => {
+        if (sheetSpvMap && sheetSpvMap[code]) return sheetSpvMap[code];
+        const rows = getRowsForYear('2026');
+        const months = {};
+        let annT = 0, annA = 0;
+        MONTHS.forEach(m => {
+          const tgt = (SPV_TARGETS_MONTHLY_2026[code] && SPV_TARGETS_MONTHLY_2026[code][m]) || 0;
+          const act = rows.filter(r => normSpv(r.spv || r.Supervisor) === code && normMonth(r.Month || r.month) === m).length;
+          months[m] = { target: tgt, actual: act, gap: act - tgt };
+          annT += tgt; annA += act;
+        });
+        const mkQ = (ms) => {
+          let t = 0, a = 0;
+          ms.forEach(m => { t += months[m].target; a += months[m].actual; });
+          return { target: t, actual: a, gap: a - t, pct: t > 0 ? Math.round((a / t) * 100) : 0 };
+        };
+        return {
+          code,
+          name: spvLabel(code),
+          months,
+          q1: mkQ(['Jan', 'Feb', 'Mar', 'Apr']),
+          q2: mkQ(['May', 'Jun', 'Jul', 'Aug']),
+          q3: mkQ(['Sep', 'Oct', 'Nov', 'Dec']),
+          annual: { target: annT, actual: annA, gap: annA - annT, pct: annT > 0 ? ((annA / annT) * 100).toFixed(1) : '0.0' }
+        };
+      });
+
+      const buildSpvRowHtml = (item, isTotal = false) => {
+        let sumTgt = 0, sumAct = 0;
+        const mTds = visibleMonths.map(m => {
+          const cell = item.months[m] || { target: 0, actual: 0, gap: 0 };
+          sumTgt += cell.target;
+          sumAct += cell.actual;
+          if (cell.target === 0 && cell.actual === 0) {
+            return '<td style="text-align:center; color:#cbd5e1;">-</td>';
+          }
+          const ok = cell.actual >= cell.target && cell.target > 0;
+          const tip = `${m}: Aktual ${cell.actual} / Target ${cell.target} (GAP ${(cell.actual - cell.target) >= 0 ? '+' : ''}${cell.actual - cell.target})`;
+          return `<td title="${tip}" style="text-align:center; font-weight:700; color:${ok ? '#15803d' : '#1d4ed8'}; white-space:nowrap;">${cell.actual}<span style="font-size:9.5px; color:#94a3b8; font-weight:500;">/${cell.target}</span></td>`;
+        }).join('');
+        const useTgt = monthFilter === 'ALL' ? item.annual.target : sumTgt;
+        const useAct = monthFilter === 'ALL' ? item.annual.actual : sumAct;
+        const useGap = useAct - useTgt;
+        const usePct = useTgt > 0 ? ((useAct / useTgt) * 100).toFixed(1) : '0.0';
+        const bg = isTotal ? 'background:#f8fafc; font-weight:800; border-top:2px solid #cbd5e1;' : '';
+        const pctBg = useGap >= 0 ? '#dcfce7' : (Number(usePct) >= 80 ? '#fef3c7' : '#fee2e2');
+        const pctClr = useGap >= 0 ? '#15803d' : (Number(usePct) >= 80 ? '#b45309' : '#dc2626');
         return `
-          <tr style="${rowBg}">
-            <td style="text-align:center; font-weight:700; color:#475569;">${r.year}</td>
-            <td style="font-weight:700; color:${r.isSummary ? '#1d4ed8' : '#334155'};">${r.month}</td>
-            <td style="font-weight:800; color:#0f172a;">${r.spv}</td>
-            <td class="numeric" style="font-weight:700; color:#475569;">${r.target.toLocaleString('id-ID')} Unit</td>
-            <td class="numeric" style="font-weight:800; color:#1d4ed8;">${r.isPending ? '-' : r.actual.toLocaleString('id-ID') + ' Unit'}</td>
-            <td class="numeric" style="font-weight:700; color:${r.isPending ? '#94a3b8' : (foaOk ? '#15803d' : '#0891b2')};">${r.isPending ? '-' : (r.foa || 0).toLocaleString('id-ID') + ' / ' + foaTgt.toLocaleString('id-ID')}</td>
-            <td class="numeric" style="font-weight:700; color:${r.isPending ? '#94a3b8' : (pmaOk ? '#15803d' : '#0284c7')};">${r.isPending ? '-' : (r.pma || 0).toLocaleString('id-ID') + ' / ' + pmaTgt.toLocaleString('id-ID')}</td>
-            <td class="numeric" style="font-weight:700; color:${r.isPending ? '#94a3b8' : (gap >= 0 ? '#15803d' : '#dc2626')};">${r.isPending ? '-' : (gap >= 0 ? '+' : '') + gap}</td>
-            <td class="numeric" style="font-weight:800;">${r.isPending ? '-' : pct + '%'}</td>
-            <td style="text-align:center;">${statusBadge(r.actual, r.target, r.isPending)}</td>
+          <tr style="${bg}">
+            <td style="font-weight:800; color:#0f172a; white-space:nowrap;">${escapeHtml(item.name)}</td>
+            ${mTds}
+            <td style="text-align:center; background:#fffbeb; font-weight:800; color:#b45309;">${useTgt.toLocaleString('id-ID')}</td>
+            <td style="text-align:center; background:#eff6ff; font-weight:800; color:#1d4ed8;">${useAct.toLocaleString('id-ID')}</td>
+            <td style="text-align:center; white-space:nowrap;">
+              <span style="background:${pctBg}; color:${pctClr}; padding:2px 7px; border-radius:999px; font-size:10.5px; font-weight:800;">${usePct}%</span>
+              <span style="font-size:10.5px; font-weight:700; color:${useGap >= 0 ? '#15803d' : '#dc2626'};">(${useGap >= 0 ? '+' : ''}${useGap})</span>
+            </td>
           </tr>
         `;
-      }).join('');
+      };
+
+      const totalSpvItem = (() => {
+        const months = {};
+        let annT = 0, annA = 0;
+        MONTHS.forEach(m => {
+          let t = 0, a = 0;
+          spvDataList.forEach(s => { t += s.months[m].target; a += s.months[m].actual; });
+          months[m] = { target: t, actual: a, gap: a - t };
+        });
+        spvDataList.forEach(s => { annT += s.annual.target; annA += s.annual.actual; });
+        const mkQ = (ms) => {
+          let t = 0, a = 0;
+          ms.forEach(m => { t += months[m].target; a += months[m].actual; });
+          return { target: t, actual: a, gap: a - t, pct: t > 0 ? Math.round((a / t) * 100) : 0 };
+        };
+        return {
+          name: 'TOTAL CABANG',
+          months,
+          q1: mkQ(['Jan', 'Feb', 'Mar', 'Apr']),
+          q2: mkQ(['May', 'Jun', 'Jul', 'Aug']),
+          q3: mkQ(['Sep', 'Oct', 'Nov', 'Dec']),
+          annual: { target: annT, actual: annA, gap: annA - annT, pct: annT > 0 ? ((annA / annT) * 100).toFixed(1) : '0.0' }
+        };
+      })();
+
+      tbodySpv.innerHTML = spvDataList.map(s => buildSpvRowHtml(s, false)).join('') + (spvDataList.length > 1 ? buildSpvRowHtml(totalSpvItem, true) : '');
+
+      if (tbodySpvQtr) {
+        const fmtQCell = (q, isAnn = false) => {
+          const pct = Number(q.pct || 0);
+          const bg = q.gap >= 0 ? '#dcfce7' : (pct >= 80 ? '#fef3c7' : '#fee2e2');
+          const clr = q.gap >= 0 ? '#15803d' : (pct >= 80 ? '#b45309' : '#dc2626');
+          return `
+            <td style="text-align:center; ${isAnn ? 'background:#eff6ff;' : ''} white-space:nowrap; padding:8px;">
+              <div style="font-weight:800; color:#0f172a; font-size:12px;">${q.actual} <span style="color:#64748b; font-weight:600;">/ ${q.target}</span></div>
+              <div style="margin-top:3px; display:flex; justify-content:center; align-items:center; gap:5px;">
+                <span style="background:${bg}; color:${clr}; padding:1px 7px; border-radius:999px; font-size:10px; font-weight:800;">${q.pct}%</span>
+                <span style="font-size:10px; font-weight:700; color:${q.gap >= 0 ? '#15803d' : '#dc2626'};">(${q.gap >= 0 ? '+' : ''}${q.gap})</span>
+              </div>
+            </td>
+          `;
+        };
+        const buildQRow = (item, isTotal = false) => {
+          const annPct = Number(item.annual.pct || 0);
+          const stBadge = item.annual.gap >= 0
+            ? '<span style="background:#dcfce7; color:#15803d; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Tercapai</span>'
+            : (annPct >= 80
+              ? '<span style="background:#fef3c7; color:#b45309; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Mendekati</span>'
+              : '<span style="background:#fee2e2; color:#dc2626; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">Under Target</span>');
+          return `
+            <tr style="${isTotal ? 'background:#f8fafc; font-weight:800; border-top:2px solid #cbd5e1;' : ''}">
+              <td style="font-weight:800; color:#0f172a; white-space:nowrap;">${escapeHtml(item.name)}</td>
+              ${fmtQCell(item.q1)}
+              ${fmtQCell(item.q2)}
+              ${fmtQCell(item.q3)}
+              ${fmtQCell(item.annual, true)}
+              <td style="text-align:center;">${stBadge}</td>
+            </tr>
+          `;
+        };
+        tbodySpvQtr.innerHTML = spvDataList.map(s => buildQRow(s, false)).join('') + (spvDataList.length > 1 ? buildQRow(totalSpvItem, true) : '');
+      }
     }
 
     // Table 4: Per-Sales Person Monthly / YTD Target vs Actual (using sales desember.xlsx roster & SPV)

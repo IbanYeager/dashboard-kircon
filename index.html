@@ -2497,64 +2497,66 @@
         </div>
       </div>
 
-      <!-- 2-Column Grid: Per-SPV & Per-Sales Person (Bulanan) -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
-          <h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
-            <i class="fa-solid fa-users" style="color: #6d28d9; margin-right: 6px;"></i>
-            Pencapaian Target per Tim Supervisor
-          </h3>
-          <div class="table-scroller" style="overflow-x: auto; max-height: 480px;">
-            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
-              <thead>
-                <tr>
-                  <th style="text-align: center;">Tahun</th>
-                  <th>Bulan</th>
-                  <th>Supervisor</th>
-                  <th class="numeric">Target</th>
-                  <th class="numeric">Aktual</th>
-                  <th class="numeric" style="color:#0891b2;">FOA (Akt / Tgt)</th>
-                  <th class="numeric" style="color:#0284c7;">PMA (Akt / Tgt)</th>
-                  <th class="numeric">Gap</th>
-                  <th class="numeric">% Achv</th>
-                  <th style="text-align: center;">Status</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-tgt-spv"></tbody>
-            </table>
+      <!-- Per-SPV Target vs Actual (Monthly + Quarter 1/2/3 Evaluation from Sheet Target SPV) -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+              <i class="fa-solid fa-users" style="color: #6d28d9; margin-right: 6px;"></i>
+              Pencapaian Target per Tim Supervisor (2026)
+            </h3>
+            <p style="margin: 2px 0 0; font-size: 11.5px; color: #64748b;">Sinkron langsung dari Sheet Target SPV 2026 (Bulanan, GAP, &amp; Evaluasi Per 4 Bulan / Quarter)</p>
           </div>
+          <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit?gid=191887309#gid=191887309"
+            target="_blank" class="btn-sheet-link" style="font-size: 11.5px; padding: 5px 10px;">
+            <i class="fa-solid fa-table"></i> Sheet Target SPV
+          </a>
         </div>
 
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-            <div>
-              <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
-                <i class="fa-solid fa-user-tie" style="color: #2563eb; margin-right: 6px;"></i>
-                Target vs Aktual per Sales Person (Bulanan)
-              </h3>
-              <p id="tgt-sales-scope-lbl" style="margin: 2px 0 0; font-size: 11.5px; color: #64748b;"></p>
-            </div>
-            <input type="text" id="tgt-sales-search" placeholder="Cari nama sales..."
-              style="padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; width: 170px;">
-          </div>
-          <div class="table-scroller" style="overflow-x: auto; max-height: 440px;">
-            <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
-              <thead>
-                <tr>
-                  <th style="width: 40px; text-align: center;">No</th>
-                  <th>Sales Person</th>
-                  <th>SPV</th>
-                  <th class="numeric">Target</th>
-                  <th class="numeric">Aktual</th>
-                  <th class="numeric" style="color:#0891b2;">FOA (Akt / Tgt)</th>
-                  <th class="numeric" style="color:#0284c7;">PMA (Akt / Tgt)</th>
-                  <th class="numeric">Gap</th>
-                  <th style="text-align: center;">Status &amp; %</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-tgt-sales"></tbody>
-            </table>
-          </div>
+        <div class="table-scroller" style="overflow-x: auto; margin-bottom: 18px;">
+          <table class="corporate-data-table" id="table-tgt-spv-monthly" style="width: 100%; font-size: 12px;">
+            <thead>
+              <tr>
+                <th style="min-width: 140px;">Supervisor</th>
+                <th data-spv-month="Jan" style="width: 50px; text-align: center;">Jan</th>
+                <th data-spv-month="Feb" style="width: 50px; text-align: center;">Feb</th>
+                <th data-spv-month="Mar" style="width: 50px; text-align: center;">Mar</th>
+                <th data-spv-month="Apr" style="width: 50px; text-align: center;">Apr</th>
+                <th data-spv-month="May" style="width: 50px; text-align: center;">Mei</th>
+                <th data-spv-month="Jun" style="width: 50px; text-align: center;">Jun</th>
+                <th data-spv-month="Jul" style="width: 50px; text-align: center;">Jul</th>
+                <th data-spv-month="Aug" style="width: 50px; text-align: center;">Ags</th>
+                <th data-spv-month="Sep" style="width: 50px; text-align: center;">Sep</th>
+                <th data-spv-month="Oct" style="width: 50px; text-align: center;">Okt</th>
+                <th data-spv-month="Nov" style="width: 50px; text-align: center;">Nov</th>
+                <th data-spv-month="Dec" style="width: 50px; text-align: center;">Des</th>
+                <th style="width: 85px; background: #fffbeb; font-weight: 800; text-align: center; color: #b45309;">Target</th>
+                <th style="width: 85px; background: #eff6ff; font-weight: 800; text-align: center; color: #1d4ed8;">Aktual</th>
+                <th style="width: 105px; text-align: center;">Achv &amp; Gap</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-tgt-spv"></tbody>
+          </table>
+        </div>
+
+        <div style="font-size: 12.5px; font-weight: 800; color: #1e293b; margin-bottom: 8px;">
+          <i class="fa-solid fa-chart-pie" style="color: #0891b2; margin-right: 6px;"></i>
+          Evaluasi Target SPV Per 4 Bulan / Quarter (2026)
+        </div>
+        <div class="table-scroller" style="overflow-x: auto;">
+          <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+            <thead>
+              <tr>
+                <th style="min-width: 150px;">Supervisor</th>
+                <th style="min-width: 145px; text-align: center;">Quarter 1 (Jan&ndash;Apr)</th>
+                <th style="min-width: 145px; text-align: center;">Quarter 2 (Mei&ndash;Ags)</th>
+                <th style="min-width: 145px; text-align: center;">Quarter 3 (Sep&ndash;Des)</th>
+                <th style="min-width: 145px; background: #eff6ff; font-weight: 800; text-align: center; color: #1d4ed8;">Annual (Setahun 2026)</th>
+                <th style="width: 110px; text-align: center;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-tgt-spv-quarter"></tbody>
+          </table>
         </div>
       </div>
 
@@ -6642,7 +6644,7 @@
   <script src="assets/js/summary_foa.js?v=20261211_clean_labels"></script>
   <script src="assets/js/sumber_prospek.js?v=20261210_v1"></script>
   <script src="assets/js/segmentasi_model.js?v=20261214_v1"></script>
-  <script src="assets/js/target_monitoring.js?v=20261216_quad_eval_v1"></script>
+  <script src="assets/js/target_monitoring.js?v=20261216_spv_quarter_v2"></script>
   <script src="assets/js/districts_monthly_chart.js?v=20261210_target_v2"></script>
   <script src="assets/js/tbp_kontes.js?v=20261210_polreg_comp"></script>
   <script src="assets/js/tiktok.js?v=20261211_v3"></script>
