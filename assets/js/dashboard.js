@@ -366,8 +366,8 @@
           });
 
           const joinMonthIdx = firstTgtIdx !== -1 ? firstTgtIdx : (firstActIdx !== -1 ? firstActIdx : 0);
-          const ttlTargetCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 52 : 24)] ?? '').replace(/[^\d-]/g, ''), 10);
-          const ttlActualCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 53 : 25)] ?? '').replace(/[^\d-]/g, ''), 10);
+          const ttlTargetCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 54 : 24)] ?? '').replace(/[^\d-]/g, ''), 10);
+          const ttlActualCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 55 : 25)] ?? '').replace(/[^\d-]/g, ''), 10);
 
           const isResigned = /resign|keluar|nonaktif|alumni/i.test(category);
           const item = {

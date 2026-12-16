@@ -1126,8 +1126,8 @@
           if (aVal > 0 && firstActIdx === -1) firstActIdx = mi;
           ttlAct += aVal;
         });
-        const ttlTargetCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 52 : 24)] ?? '').replace(/[^\d-]/g, ''), 10);
-        const ttlActualCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 53 : 25)] ?? '').replace(/[^\d-]/g, ''), 10);
+        const ttlTargetCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 54 : 24)] ?? '').replace(/[^\d-]/g, ''), 10);
+        const ttlActualCol = parseInt(String(r[janTgtIdx + (isEvalLayout ? 55 : 25)] ?? '').replace(/[^\d-]/g, ''), 10);
         out[name] = {
           name,
           spv: spvIdx >= 0 ? normSpv(r[spvIdx] || '') : '',
