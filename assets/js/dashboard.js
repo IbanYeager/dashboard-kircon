@@ -5776,7 +5776,129 @@
   // -------------------------------------------------------------
   // 10. TAB 5: SALES PERSON LEADERBOARD (OLYMPIC PODIUM & 16-COL TABLE)
   // -------------------------------------------------------------
+  function renderSalesFoaPmaLeaderboard() {
+    const containers = [
+      document.getElementById('exec-sales-foa-pma-section'),
+      document.getElementById('salesmen-foa-pma-section')
+    ].filter(Boolean);
+    if (containers.length === 0) return;
+
+    const pmaCities = ['KOTA BANDUNG', 'KAB. BANDUNG', 'KAB. BANDUNG BARAT', 'KOTA CIMAHI'];
+    const salesAgg = {};
+    let totalPma = 0;
+    let totalFoa = 0;
+
+    filteredTransactions.forEach(t => {
+      const spRaw = (t.sales_person || '').trim().toUpperCase();
+      const spvRaw = (t.spv || '').trim().toUpperCase();
+      if (!spRaw || spRaw.includes('OTHER') || spvRaw.includes('OTHER')) return;
+
+      const qty = t.qty !== undefined ? Number(t.qty) || 1 : 1;
+      const oc = (t.owner_city || '').trim().toUpperCase();
+      const cityStr = oc || (t.city || '').trim().toUpperCase();
+      const isFoa = cityStr === 'KOTA BANDUNG';
+      const isPma = pmaCities.some(c => cityStr.includes(c));
+      if (!isFoa && !isPma) return;
+
+      if (!salesAgg[spRaw]) {
+        salesAgg[spRaw] = {
+          name: spRaw,
+          spv: normalizeSpvCode(t.spv) || '-',
+          pma: 0,
+          foa: 0
+        };
+      }
+      if (isPma) {
+        salesAgg[spRaw].pma += qty;
+        totalPma += qty;
+      }
+      if (isFoa) {
+        salesAgg[spRaw].foa += qty;
+        totalFoa += qty;
+      }
+    });
+
+    const allList = Object.values(salesAgg);
+    const topPmaList = [...allList].filter(s => s.pma > 0).sort((a, b) => b.pma - a.pma).slice(0, 5);
+    const topFoaList = [...allList].filter(s => s.foa > 0).sort((a, b) => b.foa - a.foa).slice(0, 5);
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const buildBoard = (title, subtitle, badgeColor, badgeBg, badgeBorder, totalAreaUnits, list, field) => {
+      const top1 = list[0] || null;
+      const top1Pct = top1 && totalAreaUnits > 0 ? ((top1[field] / totalAreaUnits) * 100).toFixed(1) : '0.0';
+      const rowsHtml = list.length === 0
+        ? `<div style="padding:14px; text-align:center; color:#64748b; font-size:12px;">Belum ada data transaksi pada filter ini.</div>`
+        : list.map((s, idx) => {
+            const pct = totalAreaUnits > 0 ? ((s[field] / totalAreaUnits) * 100).toFixed(1) : '0.0';
+            const rankBadge = idx === 0
+              ? `<span style="background:#fef3c7; color:#b45309; border:1px solid #fcd34d; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:800;">#1 Terbanyak</span>`
+              : `<span style="color:#64748b; font-weight:800; font-size:12px;">#${idx + 1}</span>`;
+            return `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border-radius:9px; background:${idx === 0 ? badgeBg : '#f8fafc'}; border:1px solid ${idx === 0 ? badgeBorder : '#e2e8f0'};">
+                <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                  ${rankBadge}
+                  <div style="min-width:0;">
+                    <div style="font-size:12.5px; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(s.name)}</div>
+                    <div style="font-size:10.5px; color:#64748b; font-weight:600;">Tim ${esc(s.spv)}</div>
+                  </div>
+                </div>
+                <div style="text-align:right; flex-shrink:0;">
+                  <div style="font-size:14px; font-weight:900; color:${badgeColor};">${s[field].toLocaleString('id-ID')} Unit</div>
+                  <div style="font-size:10.5px; color:#64748b; font-weight:600;">${pct}% dari ${title}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; background:#ffffff;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <div>
+              <h4 style="margin:0; font-size:14px; font-weight:800; color:#0f172a;">Penjualan Sales Terbanyak &mdash; ${title}</h4>
+              <p style="margin:2px 0 0; font-size:11.5px; color:#64748b;">${subtitle}</p>
+            </div>
+            <span style="font-size:11.5px; font-weight:800; color:${badgeColor}; background:${badgeBg}; border:1px solid ${badgeBorder}; padding:4px 10px; border-radius:999px;">
+              Total ${title}: ${totalAreaUnits.toLocaleString('id-ID')} Unit
+            </span>
+          </div>
+          ${top1 ? `
+            <div style="margin-bottom:10px; padding:10px 12px; border-radius:9px; background:linear-gradient(135deg, ${badgeBg} 0%, #ffffff 100%); border:1.5px solid ${badgeBorder}; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:${badgeColor}; letter-spacing:0.4px;">🏆 Sales Terbanyak ${title}</div>
+                <div style="font-size:15px; font-weight:900; color:#0f172a; margin-top:2px;">${esc(top1.name)} <span style="font-size:11.5px; font-weight:700; color:#64748b;">(Tim ${esc(top1.spv)})</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:18px; font-weight:900; color:${badgeColor};">${top1[field].toLocaleString('id-ID')} Unit</div>
+                <div style="font-size:11px; color:#475569; font-weight:700;">Kontribusi ${top1Pct}%</div>
+              </div>
+            </div>
+          ` : ''}
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            ${rowsHtml}
+          </div>
+        </div>
+      `;
+    };
+
+    const html = `
+      <div class="panel-title-block flex-between" style="flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <div>
+          <h3 style="margin:0; font-size:15px; font-weight:800; color:#0f172a;">Top Penjualan Sales di Wilayah PMA &amp; FOA</h3>
+          <p style="margin:3px 0 0; font-size:12px; color:#64748b;">Peringkat wiraniaga dengan pengiriman (DO) terbanyak di area PMA (4 Wilayah) dan FOA (Kota Bandung) sesuai filter aktif</p>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
+        ${buildBoard('PMA', 'Kota Bandung, Kab. Bandung, KBB & Kota Cimahi', '#059669', '#ecfdf5', '#a7f3d0', totalPma, topPmaList, 'pma')}
+        ${buildBoard('FOA', 'Fokus Area Kota Bandung', '#2563eb', '#eff6ff', '#bfdbfe', totalFoa, topFoaList, 'foa')}
+      </div>
+    `;
+
+    containers.forEach(el => { el.innerHTML = html; });
+  }
+
   function renderSalesmenLeaderboard() {
+    renderSalesFoaPmaLeaderboard();
     const tbody = document.getElementById('salesmen-ranking-tbody');
     const tfoot = document.getElementById('salesmen-ranking-tfoot');
     const searchInput = document.getElementById('search-salesman');
