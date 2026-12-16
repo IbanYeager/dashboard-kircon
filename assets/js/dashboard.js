@@ -973,7 +973,7 @@
       }
     }
     if (savedTab && document.getElementById(savedTab)) {
-      setTimeout(() => activateTab(savedTab, false), 60);
+      activateTab(savedTab, !currentHash && savedTab !== 'pane-executive');
     }
 
     window.addEventListener('hashchange', () => {

@@ -2023,14 +2023,32 @@
       recommendation: 'all'
     };
 
-    function switchCrTab(targetId) {
+    function switchCrTab(targetId, updateUrl = true, shouldScroll = true) {
+      const targetBtn = document.querySelector(`.tab-nav-link[data-target="${targetId}"]`);
+      const targetPane = document.getElementById(targetId);
+      if (!targetPane) return;
+
       document.querySelectorAll('.tab-nav-link').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-target') === targetId);
       });
       document.querySelectorAll('.tab-pane-container').forEach(pane => {
         pane.classList.toggle('active', pane.id === targetId);
       });
-      window.scrollTo({ top: 380, behavior: 'smooth' });
+
+      if (targetBtn && typeof targetBtn.scrollIntoView === 'function') {
+        try { targetBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+      }
+
+      try {
+        localStorage.setItem('tunas_cr_active_tab', targetId);
+        if (updateUrl) {
+          history.replaceState(null, null, '#' + targetId);
+        }
+      } catch (e) {}
+
+      if (shouldScroll) {
+        window.scrollTo({ top: 380, behavior: 'smooth' });
+      }
       if (targetId === 'pane-cr-customer-profiling' && typeof window.initCrCustomerProfiling === 'function') {
         window.initCrCustomerProfiling();
       }
@@ -2072,17 +2090,24 @@
 
       tabs.forEach(btn => {
         btn.addEventListener('click', () => {
-          tabs.forEach(b => b.classList.remove('active'));
-          document.querySelectorAll('.tab-pane-container').forEach(p => p.classList.remove('active'));
-
-          btn.classList.add('active');
           const targetId = btn.getAttribute('data-target');
-          const targetPane = document.getElementById(targetId);
-          if (targetPane) targetPane.classList.add('active');
-          if (targetId === 'pane-cr-customer-profiling' && typeof window.initCrCustomerProfiling === 'function') {
-            window.initCrCustomerProfiling();
-          }
+          if (targetId) switchCrTab(targetId, true, false);
         });
+      });
+
+      const rawHash = window.location.hash.replace('#', '').trim();
+      const savedCrTab = (rawHash && document.getElementById(rawHash))
+        ? rawHash
+        : localStorage.getItem('tunas_cr_active_tab');
+      if (savedCrTab && document.getElementById(savedCrTab)) {
+        switchCrTab(savedCrTab, !rawHash, false);
+      }
+
+      window.addEventListener('hashchange', () => {
+        const hashTab = window.location.hash.replace('#', '').trim();
+        if (hashTab && document.getElementById(hashTab)) {
+          switchCrTab(hashTab, false, false);
+        }
       });
     }
 
