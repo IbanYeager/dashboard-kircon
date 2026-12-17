@@ -1332,6 +1332,14 @@
             </div>
           </div>
         </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px; margin-top:14px;">
+          <div style="font-size:12.5px; font-weight:800; color:#1e293b; margin-bottom:2px;">Grafik Unit Terjual (SPK &amp; DO) per Model</div>
+          <div style="font-size:11px; color:#64748b; margin-bottom:10px;">Rincian model unit Toyota yang terjual (SPK &amp; DO) dari hasil follow-up database beserta jumlahnya</div>
+          <div style="height:360px; position:relative;">
+            <canvas id="chart-sft-sold-units"></canvas>
+          </div>
+        </div>
       </div>
     `;
 
@@ -1425,6 +1433,50 @@
           scales: {
             y: { beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { font: { size: 10 } } },
             x: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' }, color: '#334155' } }
+          }
+        }
+      });
+    }
+
+    const ctxSold = document.getElementById('chart-sft-sold-units');
+    if (ctxSold) {
+      if (charts.sftSoldUnits) charts.sftSoldUnits.destroy();
+      const soldRows = (summary.soldModels || []).filter(m => (m.spk || 0) > 0 || (m.do || 0) > 0);
+      charts.sftSoldUnits = new Chart(ctxSold, {
+        type: 'bar',
+        data: {
+          labels: soldRows.map(r => r.model),
+          datasets: [
+            {
+              label: 'SPK (Unit)',
+              data: soldRows.map(r => r.spk || 0),
+              backgroundColor: '#2563eb',
+              borderRadius: 4
+            },
+            {
+              label: 'DO / Terkirim (Unit)',
+              data: soldRows.map(r => r.do || 0),
+              backgroundColor: '#16a34a',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 28 } },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, boxHeight: 10, font: { size: 10.5, weight: '700' } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${fmt(ctx.parsed.x)} Unit`
+              }
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { stepSize: 1, font: { size: 10 } } },
+            y: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' }, color: '#1e293b' } }
           }
         }
       });

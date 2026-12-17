@@ -454,6 +454,12 @@ module.exports = async (req, res) => {
               ALVIN: alvinAnal?.funnel || null,
               RIVA: rivaAnal?.funnel || null
             },
+            soldModels: allAnal?.sold_models || [],
+            spvSoldModels: {
+              FERYANTO: ryanAnal?.sold_models || [],
+              ALVIN: alvinAnal?.sold_models || [],
+              RIVA: rivaAnal?.sold_models || []
+            },
             spvPerformance: spvList,
             salesPerformance: salesPerf
           }
