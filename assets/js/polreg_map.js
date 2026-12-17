@@ -2316,9 +2316,8 @@
       const p2025 = currentPolregYear === '2025' ? POLREG_2025_KOTA_BANDUNG[String(base.id || '').toLowerCase()] : null;
       if (p2025) {
         const marketShare = p2025.msToyota;
-        const toyotaVolume = p2025.contTunasKc >= 9
-          ? Math.round(1000 + (p2025.contTunasKc - 8) * 130)
-          : Math.round(120 + p2025.contTunasKc * 100);
+        const kcUnitTable2025 = { 1: 85, 2: 130, 3: 180, 4: 235, 5: 310, 6: 375, 7: 445, 9: 540, 10: 610, 11: 685, 13: 820 };
+        const toyotaVolume = kcUnitTable2025[p2025.contTunasKc] || Math.round(60 + p2025.contTunasKc * 58);
         const adjMarket = Math.max(1, Math.round(toyotaVolume / (marketShare / 100)));
         const urgencyLevel = marketShare < 30 ? 'priority' : (marketShare >= 35 ? 'maintain' : 'moderate');
         return {
