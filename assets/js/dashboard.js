@@ -29,18 +29,20 @@
     }
   }
 
+  const FORCED_SPV = (typeof window !== 'undefined' && window.FORCED_SPV) ? String(window.FORCED_SPV).toUpperCase() : '';
+
   const STATE = {
     year: '2026',
     quarter: 'all',
     month: 'all',
-    spv: 'all',
+    spv: FORCED_SPV || 'all',
     payment: 'all'
   };
 
   const OA_STATE = {
     month: 'all',
     status: 'all',
-    spv: 'all',
+    spv: FORCED_SPV || 'all',
     search: '',
     page: 1,
     pageSize: 50
@@ -592,16 +594,23 @@
     }
 
     if (filterYear) filterYear.value = STATE.year;
+    if (FORCED_SPV) STATE.spv = FORCED_SPV;
     if (filterQuarter) filterQuarter.value = STATE.quarter;
     if (filterMonth) filterMonth.value = STATE.month;
-    if (filterSpv) filterSpv.value = STATE.spv;
+    if (filterSpv) {
+      filterSpv.value = STATE.spv;
+      if (FORCED_SPV) filterSpv.disabled = true;
+    }
     if (filterPayment) filterPayment.value = STATE.payment;
 
     if (typeof OA_STATE !== 'undefined') {
       OA_STATE.spv = STATE.spv;
       OA_STATE.month = STATE.month;
       const filterSpvOaElInit = document.getElementById('oa-filter-spv');
-      if (filterSpvOaElInit) filterSpvOaElInit.value = STATE.spv;
+      if (filterSpvOaElInit) {
+        filterSpvOaElInit.value = STATE.spv;
+        if (FORCED_SPV) filterSpvOaElInit.disabled = true;
+      }
       const filterMonthOaElInit = document.getElementById('oa-filter-month');
       if (filterMonthOaElInit) filterMonthOaElInit.value = STATE.month;
     }
@@ -738,7 +747,7 @@
 
     if (filterSpv) {
       filterSpv.addEventListener('change', (e) => {
-        STATE.spv = e.target.value;
+        STATE.spv = FORCED_SPV || e.target.value;
         syncFilterControls();
         applyFilters();
       });
@@ -755,7 +764,7 @@
     // SPV Quick Pills
     document.querySelectorAll('.btn-seg-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        const targetSpv = btn.getAttribute('data-spv') || 'all';
+        const targetSpv = FORCED_SPV || btn.getAttribute('data-spv') || 'all';
         STATE.spv = targetSpv;
         syncFilterControls();
         applyFilters();
@@ -769,7 +778,7 @@
         STATE.year = '2026';
         STATE.quarter = 'all';
         STATE.month = 'all';
-        STATE.spv = 'all';
+        STATE.spv = FORCED_SPV || 'all';
         STATE.payment = 'all';
         syncFilterControls();
         applyFilters();
