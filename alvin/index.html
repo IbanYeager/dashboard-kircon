@@ -408,50 +408,14 @@
         <span class="portal-subnav-title">Pilih Unit Dashboard:</span>
       </div>
       <div class="portal-subnav-actions">
-        <a href="../" class="portal-pill-tab active dealer"
-          title="Dashboard Sales (Penjualan Unit, SPK, Leasing, &amp; Follow Up)">
+        <a href="./" class="portal-pill-tab active dealer" title="Dashboard Sales SPV">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
           </svg>
           <span>SALES</span>
         </a>
-        <a href="../bengkel/" class="portal-pill-tab bengkel" title="Pindah ke Dashboard Bengkel (Aftersales)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <path
-              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
-            </path>
-          </svg>
-          <span>AFTERSALES</span>
-        </a>
-        <a href="../finance/" class="portal-pill-tab finance"
-          title="Pindah ke Dashboard Finance (Profit Loss Epicor KC 2026)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <line x1="12" y1="1" x2="12" y2="23"></line>
-            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-          </svg>
-          <span>FINANCE</span>
-        </a>
-        <a href="../cr/" class="portal-pill-tab cr"
-          title="Pindah ke Dashboard Customer Relations (NPS &amp; Kepuasan Pelanggan)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-          <span>CR</span>
-        </a>
-        <a href="./oc/" class="portal-pill-tab oc"
-          title="Pindah ke Dashboard Outlet Classification (OC Sales &amp; GR)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <circle cx="12" cy="8" r="7"></circle>
-            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-          </svg>
-          <span>OC</span>
-        </a>
-        <a href="./controlling/" class="portal-pill-tab controlling"
-          title="Pindah ke Dashboard Controlling Harian &amp; Mingguan">
+        <a href="../controlling/" class="portal-pill-tab controlling" title="Pindah ke Dashboard Controlling Harian &amp; Mingguan">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -459,13 +423,6 @@
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
           <span>CONTROLLING</span>
-        </a>
-        <a href="./action-plan/" class="portal-pill-tab action-plan" title="Pindah ke Dashboard Action Plan 2027 &amp; Forecast Market">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-          <span>ACTION PLAN 2027</span>
         </a>
       </div>
     </div>
@@ -798,6 +755,12 @@
           </button>
           <button type="button" class="tab-nav-link" data-target="pane-one-account">
             M-Toyota
+          </button>
+          <button type="button" class="tab-nav-link" data-target="pane-spv-sbi">
+            <i class="fa-solid fa-screwdriver-wrench" style="margin-right: 4px; color: #0ea5e9;"></i> SBI
+          </button>
+          <button type="button" class="tab-nav-link" data-target="pane-spv-ar">
+            <i class="fa-solid fa-file-invoice-dollar" style="margin-right: 4px; color: #2563eb;"></i> AR Showroom
           </button>
         </nav>
       </div>
@@ -6628,6 +6591,165 @@
 
     <div id="pane-forecast-action" class="tab-pane-container"></div>
 
+
+    <!-- TAB: SBI (SERVICE BOOKING & RETENTION T-CARE TIM SPV) -->
+    <div id="pane-spv-sbi" class="tab-pane-container">
+      <div style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-radius: 14px; padding: 20px 24px; color: #ffffff; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #ffffff;">Monitoring SBI &amp; Retention T-Care Tim SPV</h2>
+          <p style="margin: 4px 0 0; font-size: 12px; color: #cbd5e1;">Data otomatis terfilter khusus untuk tim supervisor ini.</p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL DATA SBI</div>
+          <div id="spv-sbi-kpi-total" style="font-size: 24px; font-weight: 800; color: #0f172a; margin-top: 4px;">0 Unit</div>
+        </div>
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="font-size: 11px; font-weight: 700; color: #059669; text-transform: uppercase;">SUDAH FOLLOW-UP</div>
+          <div id="spv-sbi-kpi-sudah" style="font-size: 24px; font-weight: 800; color: #059669; margin-top: 4px;">0</div>
+        </div>
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="font-size: 11px; font-weight: 700; color: #dc2626; text-transform: uppercase;">BELUM FOLLOW-UP</div>
+          <div id="spv-sbi-kpi-belum" style="font-size: 24px; font-weight: 800; color: #dc2626; margin-top: 4px;">0 Unit</div>
+        </div>
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="font-size: 11px; font-weight: 700; color: #2563eb; text-transform: uppercase;">SUDAH DATANG</div>
+          <div id="spv-sbi-kpi-datang" style="font-size: 24px; font-weight: 800; color: #2563eb; margin-top: 4px;">0 Unit</div>
+        </div>
+      </div>
+
+      <div class="table-viewport-card">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px; padding: 14px 18px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <select id="spv-sbi-filter-year" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;"><option value="all">Semua Tahun</option></select>
+            <select id="spv-sbi-filter-fu" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;"><option value="all">Semua Status FU</option><option value="SUDAH">Sudah FU</option><option value="BELUM">Belum FU</option></select>
+            <select id="spv-sbi-filter-sales" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;"><option value="all">Semua Sales</option></select>
+          </div>
+          <input type="text" id="spv-sbi-search" placeholder="Cari customer, VIN, model, sales..." style="padding: 7px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; min-width: 220px;">
+        </div>
+        <div class="table-scroller">
+          <table class="corporate-data-table">
+            <thead>
+              <tr>
+                <th style="width: 45px; text-align: center;">No</th>
+                <th>Customer &amp; VIN</th>
+                <th>Model &amp; Periode</th>
+                <th>Sales Person</th>
+                <th>No WA</th>
+                <th style="text-align: center;">Status FU</th>
+                <th>Potensi / Kedatangan</th>
+                <th>Catatan / MRS</th>
+              </tr>
+            </thead>
+            <tbody id="spv-sbi-tbody"></tbody>
+          </table>
+        </div>
+        <div style="padding: 12px 18px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #f8fafc;">
+          <span id="spv-sbi-page-info" style="font-size: 12px; color: #64748b;">Menampilkan 0 data</span>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" id="spv-sbi-prev" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">&larr; Sebelumnya</button>
+            <button type="button" id="spv-sbi-next" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- TAB: AR SHOWROOM (TERFILTER OTOMATIS SESUAI SPV) -->
+    <div id="pane-spv-ar" class="tab-pane-container">
+      <div id="sec-ar-showroom" style="display: block; margin-bottom: 30px;">
+        <div style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); border-radius: 14px; padding: 20px 24px; color: #ffffff; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 22px;">
+              <i class="fa-solid fa-car-side"></i>
+            </div>
+            <div>
+              <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #ffffff;">AR Showroom &bull; Piutang Penjualan Unit Tim SPV</h2>
+              <p style="margin: 4px 0 0; font-size: 12px; color: #bfdbfe;">Otomatis terfilter sesuai tim supervisor masing-masing.</p>
+            </div>
+          </div>
+          <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=266801233" target="_blank" rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; color: #1e3a8a; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Sheet AR Showroom
+          </a>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL TRANSAKSI AR</div>
+            <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-sr-kpi-count">0 Unit</div>
+            <div style="font-size: 11px; color: #64748b;">Jumlah invoice unit outstanding</div>
+          </div>
+          <div style="background: #ffffff; border: 1px solid #fecaca; border-radius: 12px; padding: 16px 18px;">
+            <div style="font-size: 11px; font-weight: 700; color: #dc2626; text-transform: uppercase;">SUDAH JATUH TEMPO (OVERDUE)</div>
+            <div style="font-size: 22px; font-weight: 800; color: #dc2626; margin: 6px 0 2px;" id="ar-sr-kpi-inv">0 Unit</div>
+            <div style="font-size: 11px; color: #ef4444; font-weight: 600;">Invoice melewati tanggal jatuh tempo</div>
+          </div>
+          <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 12px; padding: 16px 18px;">
+            <div style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;">BELUM JATUH TEMPO (CURRENT)</div>
+            <div style="font-size: 22px; font-weight: 800; color: #047857; margin: 6px 0 2px;" id="ar-sr-kpi-bal">0 Unit</div>
+            <div style="font-size: 11px; color: #059669; font-weight: 600;">Invoice masih dalam masa tempo</div>
+          </div>
+          <div style="background: #ffffff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px 18px;">
+            <div style="font-size: 11px; font-weight: 700; color: #1d4ed8; text-transform: uppercase;">LEASING VS TUNAI &amp; PROGRES</div>
+            <div style="font-size: 20px; font-weight: 800; color: #1d4ed8; margin: 6px 0 2px;" id="ar-sr-kpi-leasing">-</div>
+            <div style="font-size: 11px; color: #2563eb; font-weight: 600;" id="ar-sr-kpi-leasing-sub">Komposisi pembiayaan &amp; keterangan tagih</div>
+          </div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+          <div style="padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; max-width: 650px;">
+              <input type="text" id="ar-sr-filter-search" placeholder="Cari No Invoice, Customer, Sales, DO, Keterangan..." style="padding: 7px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; min-width: 200px;">
+              <select id="ar-sr-filter-spv" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+                <option value="all">Semua Supervisor</option>
+                <option value="FERYANTO">Tim Ryan (Feryanto)</option>
+                <option value="ALVIN">Tim Alvin</option>
+                <option value="RIVA">Tim Riva</option>
+              </select>
+              <select id="ar-sr-filter-leasing" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+                <option value="all">Semua Leasing</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 11.5px; color: #64748b;">Tampilkan:</span>
+              <select id="ar-sr-page-size" style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+                <option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="all">Semua</option>
+              </select>
+            </div>
+          </div>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
+              <thead>
+                <tr style="background: #f1f5f9; border-bottom: 1.5px solid #cbd5e1; color: #475569; font-size: 11.5px; text-transform: uppercase;">
+                  <th style="padding: 10px 12px; text-align: center; width: 40px;">No</th>
+                  <th style="padding: 10px 12px;">No Invoice</th>
+                  <th style="padding: 10px 12px;">Tgl Transaksi</th>
+                  <th style="padding: 10px 12px;">Jatuh Tempo</th>
+                  <th style="padding: 10px 12px;">No DO</th>
+                  <th style="padding: 10px 12px;">Customer</th>
+                  <th style="padding: 10px 12px;">Wiraniaga (SPV)</th>
+                  <th style="padding: 10px 12px;">Financing Company</th>
+                  <th style="padding: 10px 12px;">Keterangan</th>
+                  <th style="padding: 10px 12px;">Monitoring Kacab</th>
+                </tr>
+              </thead>
+              <tbody id="ar-sr-table-tbody"></tbody>
+            </table>
+          </div>
+          <div style="padding: 12px 18px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+            <div style="font-size: 12px; color: #64748b;" id="ar-sr-pagination-info">Menampilkan 0 data</div>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" id="ar-sr-btn-prev" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">&larr; Sebelumnya</button>
+              <button type="button" id="ar-sr-btn-next" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">Berikutnya &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- Modal Detail Transaksi AFI Master Popup -->
@@ -6670,6 +6792,8 @@
   <script src="../assets/js/tbp_kontes.js?v=20261210_polreg_comp"></script>
   <script src="../assets/js/tiktok.js?v=20261211_v3"></script>
   <script src="../assets/js/pin_lock.js?v=20261202_pin_fast_v2"></script>
+  <script src="../assets/js/ar_finance.js?v=20261217_spv_v1"></script>
+  <script src="../assets/js/spv_sbi.js?v=20261217_spv_v1"></script>
 </body>
 
 </html>

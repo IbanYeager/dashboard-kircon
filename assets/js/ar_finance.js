@@ -10,13 +10,15 @@
   let rawArData = null;
   let currentArTab = 'showroom'; // 'showroom' or 'bengkel'
 
+  const FORCED_AR_SPV = (typeof window !== 'undefined' && window.FORCED_SPV) ? String(window.FORCED_SPV).toUpperCase() : '';
+
   // Showroom State
   let showroomRecords = [];
   let filteredShowroom = [];
   let srPage = 1;
   let srPageSize = 25;
   let srSearch = '';
-  let srSpv = 'all';
+  let srSpv = FORCED_AR_SPV || 'all';
   let srLeasing = 'all';
 
   // Bengkel State
@@ -336,6 +338,7 @@
   }
 
   function applyShowroomFilters() {
+    if (FORCED_AR_SPV) srSpv = FORCED_AR_SPV;
     filteredShowroom = showroomRecords.filter(r => {
       if (srSpv !== 'all' && r.spv !== srSpv) return false;
       if (srLeasing !== 'all' && (r.leasing || '').trim() !== srLeasing) return false;
@@ -580,13 +583,19 @@
     }
 
     const elSrSpv = document.getElementById('ar-sr-filter-spv');
-    if (elSrSpv && !elSrSpv._hasListener) {
-      elSrSpv._hasListener = true;
-      elSrSpv.addEventListener('change', (e) => {
-        srSpv = e.target.value;
-        srPage = 1;
-        applyShowroomFilters();
-      });
+    if (elSrSpv) {
+      if (FORCED_AR_SPV) {
+        elSrSpv.value = FORCED_AR_SPV;
+        elSrSpv.disabled = true;
+      }
+      if (!elSrSpv._hasListener) {
+        elSrSpv._hasListener = true;
+        elSrSpv.addEventListener('change', (e) => {
+          srSpv = FORCED_AR_SPV || e.target.value;
+          srPage = 1;
+          applyShowroomFilters();
+        });
+      }
     }
 
     const elSrLeasing = document.getElementById('ar-sr-filter-leasing');

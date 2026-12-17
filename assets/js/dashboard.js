@@ -1089,6 +1089,10 @@
         if (charts.oaMonthly) charts.oaMonthly.resize();
         if (charts.oaStatus) charts.oaStatus.resize();
       }, 100);
+    } else if (targetId === 'pane-spv-sbi') {
+      if (typeof window.initSpvSbiTab === 'function') window.initSpvSbiTab();
+    } else if (targetId === 'pane-spv-ar') {
+      if (typeof window.initArFinanceModule === 'function') window.initArFinanceModule(false);
     } else if (targetId === 'pane-area-mapping') {
       if (typeof window.initMarketShare === 'function') window.initMarketShare();
     } else if (targetId === 'pane-polreg') {
