@@ -11143,7 +11143,7 @@ window.selectAreaFilter = function (areaKey) {
       const p = (r.potency_sales || '').toUpperCase();
       if (p.includes('WAJIB')) cntWajib++;
       const ct = (r.car_type || '').toUpperCase();
-      if (ct.includes('HYBRID')) cntHybrid++;
+      if (String(r.fu_sales || '').toUpperCase().includes('MTOYOTA')) cntHybrid++;
       if ((r.type_cust || '').toUpperCase() === 'FLEET') cntFleet++;
     });
 
@@ -11167,7 +11167,7 @@ window.selectAreaFilter = function (areaKey) {
 
     records.forEach(r => {
       if ((r.cai || '').toUpperCase() === 'CAI') caiCount++;
-      if ((r.car_type || '').toUpperCase().includes('HYBRID')) hybridCount++;
+      if ((r.fu_sales || '').toUpperCase().includes('MTOYOTA')) hybridCount++;
       if ((r.judgement_cust || '').toUpperCase().includes('HOT')) hotCount++;
     });
 
@@ -11635,7 +11635,7 @@ _Generated automatically via Tunas Toyota Kiaracondong Aftersales Dashboard_`;
                 afterLabel: (ctx) => {
                   if (ctx.datasetIndex === 1) {
                     const s = yearlyStats[ctx.dataIndex];
-                    return `Pangsa Hybrid: ${s.pctHybrid}%`;
+                    return `Booking M-Toyota: ${s.pctHybrid}%`;
                   }
                   return '';
                 }
@@ -12743,7 +12743,7 @@ _Generated automatically via Tunas Toyota Kiaracondong Aftersales Dashboard_`;
       if (c === 'CAI') cai++;
 
       const car = String(r.car_type || '').toUpperCase();
-      if (car.includes('HYBRID')) hybrid++;
+      if (String(r.fu_sales || '').toUpperCase().includes('MTOYOTA')) hybrid++;
       if (car.includes('NON LCGC')) nonLcgc++;
       else if (car === 'LCGC') lcgc++;
 
@@ -13130,16 +13130,16 @@ _Generated automatically via Tunas Toyota Kiaracondong Aftersales Dashboard_`;
       {
         category: 'ELEKTRIFIKASI & KATEGORI KENDARAAN',
         icon: '⚡',
-        name: 'Unit Hybrid Electric (HEV)',
+        name: 'Booking via M-Toyota',
         base: mBase.hybrid,
         target: mTarget.hybrid,
         isRate: false,
         unit: 'Unit',
-        note: 'Kendaraan elektrifikasi Toyota (Innova Zenix, Yaris Cross HEV, dll)'
+        note: 'Booking servis melalui aplikasi M-Toyota (kolom FU Sales)'
       },
       {
-        icon: '🔋',
-        name: 'Pangsa Hybrid (% dari Total Potensi)',
+        icon: '📱',
+        name: 'Rasio M-Toyota (% dari Total Potensi)',
         base: mBase.hybPct,
         target: mTarget.hybPct,
         isRate: true,
