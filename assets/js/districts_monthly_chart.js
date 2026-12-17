@@ -60,6 +60,7 @@
   }
 
   // State
+  let activeYear = '2026';
   let dataset = null;
   let hasSyncedLive = false;
   let currentMode = 'trend'; // 'trend', 'rank', 'matrix'
@@ -309,6 +310,20 @@
   }
 
   async function loadData(forceLive = false) {
+    if (activeYear === '2025') {
+      try {
+        const res25 = await fetch('data/districts_monthly_sales_30_2025.json?v=' + Date.now());
+        if (res25.ok) {
+          dataset = applyTargetMetadata(await res25.json());
+          hasSyncedLive = true;
+          renderAll();
+          return dataset;
+        }
+      } catch (e) {
+        console.warn('Loading districts_monthly_sales_30_2025.json failed:', e);
+      }
+    }
+
     if (!forceLive && !dataset) {
       const cached = loadDistrictCache();
       if (cached) {
@@ -1154,6 +1169,21 @@
   window.DistrictsMonthlyChart = {
     init: function () {
       setupEventListeners();
+      loadData(false);
+    },
+    setYear: function (yr) {
+      const next = String(yr) === '2025' ? '2025' : '2026';
+      if (activeYear === next) return;
+      activeYear = next;
+      dataset = null;
+      hasSyncedLive = false;
+      const pane = document.getElementById('pane-summary-foa');
+      if (pane) {
+        const h3 = pane.querySelector('h3');
+        if (h3 && h3.textContent.includes('30 KECAMATAN')) {
+          h3.textContent = `GRAFIK PENJUALAN TIAP BULAN DI 30 KECAMATAN (KOTA BANDUNG ${activeYear})`;
+        }
+      }
       loadData(false);
     },
     sync: function () {

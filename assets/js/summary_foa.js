@@ -200,6 +200,10 @@
       badgeYearSync.innerHTML = `<i class="fa-solid fa-filter"></i> Periode Terpilih: Tahun ${currentYear}`;
     }
 
+    if (window.DistrictsMonthlyChart && typeof window.DistrictsMonthlyChart.setYear === 'function') {
+      window.DistrictsMonthlyChart.setYear(currentYear);
+    }
+
     // Update KPI Cards
     const kpis = data.kpis;
     const elRsTotal = document.getElementById('sum-kpi-rs-total');
