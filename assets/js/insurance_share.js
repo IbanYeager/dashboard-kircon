@@ -44,9 +44,10 @@
     return Number.isFinite(num) ? num : 0;
   }
 
-  async function loadOfficialTbpInsurance() {
+  async function loadOfficialTbpInsurance(forceRefresh = false) {
     try {
-      const rAs = await fetch('/api/market-issues?__asuransi=1&year=all');
+      const qs = forceRefresh ? `&refresh=1&t=${Date.now()}` : '';
+      const rAs = await fetch(`/api/market-issues?__asuransi=1&year=all${qs}`, { cache: 'no-store' });
       if (rAs.ok) {
         const asJson = await rAs.json();
         if (asJson && asJson.ok && asJson.byYear) {
@@ -542,6 +543,15 @@
     renderTable();
     fetchServerPartners();
   }
+
+  window.syncInsuranceShare = async function () {
+    await loadOfficialTbpInsurance(true);
+    if (initialized) {
+      renderKpis();
+      renderCharts();
+      renderTable();
+    }
+  };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initInsuranceShare);

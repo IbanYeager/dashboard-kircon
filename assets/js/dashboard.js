@@ -3431,10 +3431,6 @@
       if (pmaCity) pmaMap[pmaCity] += q;
     });
 
-    if (currentYear === '2025' && !spvCode && (!STATE.payment || STATE.payment === 'all') && !isMonthlyFilter && !isQuarterlyFilter) {
-      pmaMap['KOTA BANDUNG'] = 411;
-    }
-
     const spvShareNon2026 = spvCode === 'FERYANTO' ? (299 / 711) :
                             (spvCode === 'ALVIN' ? (213 / 711) :
                             (spvCode === 'RIVA' ? (199 / 711) : 1));
@@ -3449,7 +3445,7 @@
     if (currentYear === '2025') {
       baseFoaTargets = [426, 64, 30, 13].map(v => Math.max(1, Math.round(v * spvShareNon2026)));
     } else if (currentYear === '2024') {
-      baseFoaTargets = [350, 74, 34, 15].map(v => Math.max(1, Math.round(v * spvShareNon2026)));
+      baseFoaTargets = [0, 0, 0, 0];
     } else if (currentYear === 'all') {
       baseFoaTargets = [1332, 213, 99, 43].map(v => Math.max(1, Math.round(v * spvShareNon2026)));
     } else {
@@ -3462,7 +3458,9 @@
       }
     }
 
-    const foaTarget = baseFoaTargets.map(v => Math.max(1, Math.round(v * pmaPeriodScale)));
+    const foaTarget = currentYear === '2024'
+      ? [0, 0, 0, 0]
+      : baseFoaTargets.map(v => Math.max(1, Math.round(v * pmaPeriodScale)));
     const pmaActual = pmaLabels.map(l => pmaMap[l]);
     const bandungAct = pmaMap['KOTA BANDUNG'];
     const pmaCoreAct = pmaActual.reduce((a, b) => a + b, 0);
@@ -4024,15 +4022,27 @@
         ALVIN: new Array(12).fill(0),
         RIVA: new Array(12).fill(0)
       };
-      spvScopedTxs.forEach(t => {
-        const mi = getTxMonthIdx(t);
-        if (mi < 0) return;
-        const qty = (t.qty !== undefined ? t.qty : 1);
-        const spv = getEffectiveSpv(t);
-        if (spv.includes('FERYANTO') || spv.includes('RYAN')) spvMonthly.FERYANTO[mi] += qty;
-        else if (spv.includes('ALVIN')) spvMonthly.ALVIN[mi] += qty;
-        else if ((spv.includes('RIVA') || spv.includes('CAISARIVA')) && mi !== 11) spvMonthly.RIVA[mi] += qty;
-      });
+      const useTargetSales2026 = (currentYear === '2026' && (!STATE.payMethod || STATE.payMethod === 'all') && window.SHEET_TARGET_SALES_DATA && Array.isArray(window.SHEET_TARGET_SALES_DATA.list) && window.SHEET_TARGET_SALES_DATA.list.length > 0);
+      if (useTargetSales2026) {
+        window.SHEET_TARGET_SALES_DATA.list.forEach(item => {
+          const spvKey = normalizeSpvCode(item.spv || '');
+          if (!spvMonthly[spvKey]) return;
+          MONTHS.forEach((m, mi) => {
+            if (spvKey === 'RIVA' && mi === 11) return;
+            spvMonthly[spvKey][mi] += Number((item.actuals && item.actuals[m]) || 0);
+          });
+        });
+      } else {
+        spvScopedTxs.forEach(t => {
+          const mi = getTxMonthIdx(t);
+          if (mi < 0) return;
+          const qty = (t.qty !== undefined ? t.qty : 1);
+          const spv = getEffectiveSpv(t);
+          if (spv.includes('FERYANTO') || spv.includes('RYAN')) spvMonthly.FERYANTO[mi] += qty;
+          else if (spv.includes('ALVIN')) spvMonthly.ALVIN[mi] += qty;
+          else if ((spv.includes('RIVA') || spv.includes('CAISARIVA')) && mi !== 11) spvMonthly.RIVA[mi] += qty;
+        });
+      }
 
       const spvKeys = isDecOnly
         ? [
@@ -4079,11 +4089,21 @@
       if (subheadingSpvEl) subheadingSpvEl.textContent = 'Aktual penjualan per bulan Tim ' + spvDisplayName + ' vs Target Tim / Bulan';
 
       const teamMonthly = new Array(12).fill(0);
-      spvScopedTxs.forEach(t => {
-        const mi = getTxMonthIdx(t);
-        if (mi < 0) return;
-        teamMonthly[mi] += (t.qty !== undefined ? t.qty : 1);
-      });
+      const useTargetSalesTeam2026 = (currentYear === '2026' && (!STATE.payMethod || STATE.payMethod === 'all') && window.SHEET_TARGET_SALES_DATA && Array.isArray(window.SHEET_TARGET_SALES_DATA.list) && window.SHEET_TARGET_SALES_DATA.list.length > 0);
+      if (useTargetSalesTeam2026) {
+        window.SHEET_TARGET_SALES_DATA.list.forEach(item => {
+          if (normalizeSpvCode(item.spv || '') !== effectiveSpvCode) return;
+          MONTHS.forEach((m, mi) => {
+            teamMonthly[mi] += Number((item.actuals && item.actuals[m]) || 0);
+          });
+        });
+      } else {
+        spvScopedTxs.forEach(t => {
+          const mi = getTxMonthIdx(t);
+          if (mi < 0) return;
+          teamMonthly[mi] += (t.qty !== undefined ? t.qty : 1);
+        });
+      }
 
       const targetPerMonthArr = activeMonthIdxs.map(mi => {
         const mKey = MONTHS[mi];
@@ -8947,7 +8967,7 @@
     const statusLabel = document.getElementById('source-status-label');
 
     // Always query /api/sales-data: reads Neon DB on normal load, or syncs Google Sheets -> Neon DB when forceRefresh=true
-    const liveOrDb = await fetchLiveSpreadsheetData(forceRefresh, forceRefresh ? 15000 : 10000);
+    const liveOrDb = await fetchLiveSpreadsheetData(forceRefresh, forceRefresh ? 35000 : 12000);
     if (liveOrDb) return liveOrDb;
 
     const cachedSales = loadSyncedCache('sales_tx');
@@ -9537,7 +9557,8 @@
           safeExec(() => (typeof window.initArFinanceModule === 'function' ? window.initArFinanceModule(true) : null), 'FinanceAR'),
           safeExec(() => (window.BengkelService && typeof window.BengkelService.sync === 'function' ? window.BengkelService.sync() : null), 'BengkelAftersales'),
           safeExec(() => (window.DistrictsMonthlyChart && typeof window.DistrictsMonthlyChart.sync === 'function' ? window.DistrictsMonthlyChart.sync() : null), 'DistrictsMonthly'),
-          safeExec(() => (window.TiktokModule && typeof window.TiktokModule.sync === 'function' ? window.TiktokModule.sync() : null), 'LiveTikTok')
+          safeExec(() => (window.TiktokModule && typeof window.TiktokModule.sync === 'function' ? window.TiktokModule.sync() : null), 'LiveTikTok'),
+          safeExec(() => (typeof window.syncInsuranceShare === 'function' ? window.syncInsuranceShare() : null), 'Asuransi')
         ]);
       } else {
         await Promise.all([
