@@ -98,8 +98,8 @@
     if (!p2026) return { ...base };
     const marketShare = p2026.msToyota;
     const toyotaVolume = p2026.isFoa
-      ? Math.round(1040 + Math.min(p2026.contTunasKc, 35) * 18)
-      : Math.min(390, Math.round(140 + Math.min(p2026.contTunasKc, 30) * 8));
+      ? Math.round(480 + Math.min(p2026.contTunasKc, 35) * 14)
+      : Math.min(210, Math.round(90 + Math.min(p2026.contTunasKc, 30) * 4));
     const adjMarket = Math.max(1, Math.round(toyotaVolume / (marketShare / 100)));
     const urgencyLevel = marketShare < 30 ? 'priority' : (marketShare >= 35 ? 'maintain' : 'moderate');
     return {
@@ -2378,8 +2378,8 @@
       if (p2025) {
         const marketShare = p2025.msToyota;
         const toyotaVolume = p2025.isFoa2025
-          ? Math.round(1020 + p2025.contTunasKc * 25)
-          : Math.min(380, Math.round(110 + p2025.contTunasKc * 24));
+          ? Math.round(450 + p2025.contTunasKc * 22)
+          : Math.min(190, Math.round(70 + p2025.contTunasKc * 11));
         const adjMarket = Math.max(1, Math.round(toyotaVolume / (marketShare / 100)));
         const urgencyLevel = marketShare < 30 ? 'priority' : (marketShare >= 35 ? 'maintain' : 'moderate');
         return {
