@@ -336,21 +336,6 @@
           </div>
         </div>
 
-        <!-- Stream Filter -->
-        <div class="filter-input-unit">
-          <span class="filter-caption">Unit Bisnis</span>
-          <div class="select-box-wrap">
-            <select id="filter-fin-stream-select" class="corporate-select" onchange="window.setFinanceStream(this.value)">
-              <option value="total" selected>Total Cabang (Gabungan)</option>
-              <option value="showroom">Showroom (Vehicle)</option>
-              <option value="workshop">Bengkel (Workshop)</option>
-            </select>
-            <svg class="select-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </div>
-        </div>
-
         <!-- Month Filter -->
         <div class="filter-input-unit">
           <span class="filter-caption">Bulan Buku</span>
@@ -376,26 +361,11 @@
 
       </div>
 
-      <!-- Scope Badge & Quick Stream Switcher (Identik dengan SPV Pills) -->
+      <!-- Scope Badge -->
       <div class="period-status-box">
         <div style="display: flex; align-items: center; gap: 8px;">
           <div class="scope-pill" id="fin-active-period-badge">Total Cabang • Jan - Okt 2026 (YTD)</div>
           <span class="tag-badge blue" id="fin-epicor-year-badge" style="font-weight: 700;">EPICOR KC 2026</span>
-        </div>
-
-        <!-- Stream Quick Selector Buttons -->
-        <div class="segment-pills-cluster" id="fin-stream-pills-group">
-          <button type="button" class="btn-seg-pill active fin-stream-btn" data-stream="total" onclick="window.setFinanceStream('total')">
-            🏢 Total Cabang
-          </button>
-          <button type="button" class="btn-seg-pill fin-stream-btn" data-stream="showroom" onclick="window.setFinanceStream('showroom')">
-            <span class="seg-dot" style="background: #2563eb;"></span>
-            🚗 Showroom
-          </button>
-          <button type="button" class="btn-seg-pill fin-stream-btn" data-stream="workshop" onclick="window.setFinanceStream('workshop')">
-            <span class="seg-dot" style="background: #10b981;"></span>
-            🔧 Bengkel
-          </button>
         </div>
       </div>
     </section>
