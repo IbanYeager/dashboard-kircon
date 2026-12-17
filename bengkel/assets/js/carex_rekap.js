@@ -50,12 +50,12 @@
     return `<span style="display:inline-block; min-width:34px; text-align:center; padding:1px 5px; border-radius:6px; background:${bg}; color:${fg}; font-weight:800; font-size:10.5px;">${pct}%</span>`;
   }
 
-  function renderCharts(prog) {
+  function renderCharts(prog, isLeadsOnly) {
     if (typeof Chart === 'undefined') return;
     const months = prog.months || [];
     const grand = prog.grandTotalRow || { months: {} };
 
-    // 1. Monthly Trend Chart (Potensi vs CAI + %)
+    // 1. Monthly Trend Chart
     const ctxM = document.getElementById('chart-carex-monthly');
     if (ctxM) {
       if (monthlyChart) monthlyChart.destroy();
@@ -63,11 +63,16 @@
       const caiArr = months.map(m => grand.months[m]?.cai || 0);
       const pctArr = months.map(m => grand.months[m]?.pct || 0);
 
-      monthlyChart = new Chart(ctxM, {
-        type: 'bar',
-        data: {
-          labels: months,
-          datasets: [
+      const datasets = isLeadsOnly
+        ? [
+            {
+              label: prog.valueLabel || 'Leads',
+              data: potArr,
+              backgroundColor: '#2563eb',
+              borderRadius: 6
+            }
+          ]
+        : [
             {
               label: prog.valueLabel || 'Potensi',
               data: potArr,
@@ -96,15 +101,11 @@
               pointRadius: 4,
               order: 1
             }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: '700' } } }
-          },
-          scales: {
+          ];
+
+      const scales = isLeadsOnly
+        ? { y: { beginAtZero: true, title: { display: true, text: 'Unit', font: { size: 10.5 } } } }
+        : {
             y: { beginAtZero: true, title: { display: true, text: 'Unit', font: { size: 10.5 } } },
             yPct: {
               position: 'right',
@@ -113,7 +114,18 @@
               grid: { drawOnChartArea: false },
               ticks: { callback: v => v + '%', font: { size: 10 } }
             }
-          }
+          };
+
+      monthlyChart = new Chart(ctxM, {
+        type: 'bar',
+        data: { labels: months, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: '700' } } }
+          },
+          scales
         }
       });
     }
@@ -123,11 +135,16 @@
     if (ctxF) {
       if (foaChart) foaChart.destroy();
       const foaList = (prog.rows || []).filter(r => r.isFoa);
-      foaChart = new Chart(ctxF, {
-        type: 'bar',
-        data: {
-          labels: foaList.map(r => r.kecamatan),
-          datasets: [
+      const foaDatasets = isLeadsOnly
+        ? [
+            {
+              label: prog.valueLabel || 'Leads',
+              data: foaList.map(r => r.totalPotensi),
+              backgroundColor: '#ea580c',
+              borderRadius: 5
+            }
+          ]
+        : [
             {
               label: prog.valueLabel || 'Potensi',
               data: foaList.map(r => r.totalPotensi),
@@ -142,7 +159,13 @@
               backgroundColor: '#ea580c',
               borderRadius: 5
             }
-          ]
+          ];
+
+      foaChart = new Chart(ctxF, {
+        type: 'bar',
+        data: {
+          labels: foaList.map(r => r.kecamatan),
+          datasets: foaDatasets
         },
         options: {
           indexAxis: 'y',
@@ -164,6 +187,7 @@
     if (!rekapData || !rekapData.programs) return;
     const prog = rekapData.programs[activeProgram] || rekapData.programs.carex;
     if (!prog) return;
+    const isLeadsOnly = activeProgram === 'leadsolx';
 
     // Update program pills with conversion summary badge
     document.querySelectorAll('.carex-prog-btn').forEach(btn => {
@@ -178,7 +202,11 @@
       if (pInfo && pInfo.grandTotalRow) {
         const g = pInfo.grandTotalRow;
         const pctSpan = btn.querySelector('.carex-pill-pct');
-        if (pctSpan) pctSpan.textContent = `${g.totalCai}/${g.totalPotensi} (${g.totalPct}%)`;
+        if (pctSpan) {
+          pctSpan.textContent = k === 'leadsolx'
+            ? `${g.totalPotensi} Leads`
+            : `${g.totalCai}/${g.totalPotensi} (${g.totalPct}%)`;
+        }
       }
     });
 
@@ -192,24 +220,39 @@
     const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     const setBar = (id, pct) => { const el = document.getElementById(id); if (el) el.style.width = `${Math.min(100, Math.max(0, pct))}%`; };
 
+    const caiCardEl = document.getElementById('carex-kpi-cai-val')?.closest('.executive-panel');
+    if (caiCardEl) caiCardEl.style.display = isLeadsOnly ? 'none' : '';
+
     setTxt('carex-kpi-pot-label', `Total ${prog.valueLabel} (30 Kec)`);
     setTxt('carex-kpi-pot-val', (grand.totalPotensi || 0).toLocaleString('id-ID'));
     setTxt('carex-kpi-cai-val', (grand.totalCai || 0).toLocaleString('id-ID'));
     setTxt('carex-kpi-cai-pct', `${grand.totalPct || 0}% Conversion`);
     setBar('carex-kpi-cai-bar', grand.totalPct || 0);
 
-    setTxt('carex-kpi-foa-val', `${foa.totalCai || 0} / ${foa.totalPotensi || 0}`);
-    setTxt('carex-kpi-foa-pct', `${foa.totalPct || 0}% CAI vs ${prog.valueLabel}`);
-    setBar('carex-kpi-foa-bar', foa.totalPct || 0);
+    if (isLeadsOnly) {
+      const foaShare = grand.totalPotensi > 0 ? Math.round(((foa.totalPotensi || 0) / grand.totalPotensi) * 100) : 0;
+      const otherShare = grand.totalPotensi > 0 ? Math.round((otherPot / grand.totalPotensi) * 100) : 0;
+      setTxt('carex-kpi-foa-val', `${foa.totalPotensi || 0} Leads`);
+      setTxt('carex-kpi-foa-pct', `${foaShare}% dari Total Leads`);
+      setBar('carex-kpi-foa-bar', foaShare);
 
-    setTxt('carex-kpi-other-val', `${otherCai} / ${otherPot}`);
-    setTxt('carex-kpi-other-pct', `${otherPct}% CAI vs ${prog.valueLabel}`);
-    setBar('carex-kpi-other-bar', otherPct);
+      setTxt('carex-kpi-other-val', `${otherPot} Leads`);
+      setTxt('carex-kpi-other-pct', `${otherShare}% dari Total Leads`);
+      setBar('carex-kpi-other-bar', otherShare);
+    } else {
+      setTxt('carex-kpi-foa-val', `${foa.totalCai || 0} / ${foa.totalPotensi || 0}`);
+      setTxt('carex-kpi-foa-pct', `${foa.totalPct || 0}% CAI vs ${prog.valueLabel}`);
+      setBar('carex-kpi-foa-bar', foa.totalPct || 0);
+
+      setTxt('carex-kpi-other-val', `${otherCai} / ${otherPot}`);
+      setTxt('carex-kpi-other-pct', `${otherPct}% CAI vs ${prog.valueLabel}`);
+      setBar('carex-kpi-other-bar', otherPct);
+    }
 
     const titleEl = document.getElementById('carex-table-title');
     if (titleEl) titleEl.textContent = `REKAP ${prog.label.toUpperCase()} — KECAMATAN KOTA BANDUNG (JULI – DESEMBER)`;
 
-    renderCharts(prog);
+    renderCharts(prog, isLeadsOnly);
 
     // Build Compact Executive Table
     const thead = document.getElementById('carex-rekap-thead');
@@ -219,25 +262,36 @@
 
     const months = prog.months || [];
     const thBase = 'padding:6px 5px; font-size:10px; white-space:nowrap;';
-    thead.innerHTML = `
-      <tr>
-        <th rowspan="2" style="width:32px; text-align:center; padding:6px 4px;">No</th>
-        <th rowspan="2" style="min-width:138px; position:sticky; left:0; background:#f8fafc; z-index:2; padding:6px 8px;">Kec Bandung</th>
-        ${months.map(m => `<th colspan="3" style="text-align:center; background:#fffbeb; color:#92400e; border-left:2px solid #e2e8f0; padding:6px 4px; font-size:10.5px;">${m}</th>`).join('')}
-        <th colspan="3" style="text-align:center; background:#dbeafe; color:#1e3a8a; border-left:2px solid #93c5fd; padding:6px 4px; font-size:10.5px;">Total (Jul–Des)</th>
-        <th rowspan="2" style="min-width:225px; text-align:left; background:#fff7ed; color:#9a3412; border-left:2px solid #fdba74; padding:6px 8px; font-size:10.5px;">Reason Not CAI (8 FOA)</th>
-      </tr>
-      <tr>
-        ${months.map(() => `
-          <th class="numeric" style="${thBase} border-left:2px solid #e2e8f0;">${prog.valueLabel === 'Leads' ? 'Lds' : 'Pot'}</th>
-          <th class="numeric" style="${thBase}">CAI</th>
-          <th class="numeric" style="${thBase}">%</th>
-        `).join('')}
-        <th class="numeric" style="${thBase} background:#eff6ff; border-left:2px solid #93c5fd;">${prog.valueLabel === 'Leads' ? 'Lds' : 'Pot'}</th>
-        <th class="numeric" style="${thBase} background:#eff6ff;">CAI</th>
-        <th class="numeric" style="${thBase} background:#eff6ff;">%</th>
-      </tr>
-    `;
+    if (isLeadsOnly) {
+      thead.innerHTML = `
+        <tr>
+          <th style="width:32px; text-align:center; padding:6px 4px;">No</th>
+          <th style="min-width:138px; position:sticky; left:0; background:#f8fafc; z-index:2; padding:6px 8px;">Kec Bandung</th>
+          ${months.map(m => `<th class="numeric" style="text-align:center; background:#fffbeb; color:#92400e; border-left:2px solid #e2e8f0; padding:6px 8px; font-size:10.5px;">${m} (Leads)</th>`).join('')}
+          <th class="numeric" style="text-align:center; background:#dbeafe; color:#1e3a8a; border-left:2px solid #93c5fd; padding:6px 8px; font-size:10.5px;">Total (Jul–Des)</th>
+        </tr>
+      `;
+    } else {
+      thead.innerHTML = `
+        <tr>
+          <th rowspan="2" style="width:32px; text-align:center; padding:6px 4px;">No</th>
+          <th rowspan="2" style="min-width:138px; position:sticky; left:0; background:#f8fafc; z-index:2; padding:6px 8px;">Kec Bandung</th>
+          ${months.map(m => `<th colspan="3" style="text-align:center; background:#fffbeb; color:#92400e; border-left:2px solid #e2e8f0; padding:6px 4px; font-size:10.5px;">${m}</th>`).join('')}
+          <th colspan="3" style="text-align:center; background:#dbeafe; color:#1e3a8a; border-left:2px solid #93c5fd; padding:6px 4px; font-size:10.5px;">Total (Jul–Des)</th>
+          <th rowspan="2" style="min-width:225px; text-align:left; background:#fff7ed; color:#9a3412; border-left:2px solid #fdba74; padding:6px 8px; font-size:10.5px;">Reason Not CAI (8 FOA)</th>
+        </tr>
+        <tr>
+          ${months.map(() => `
+            <th class="numeric" style="${thBase} border-left:2px solid #e2e8f0;">${prog.valueLabel === 'Leads' ? 'Lds' : 'Pot'}</th>
+            <th class="numeric" style="${thBase}">CAI</th>
+            <th class="numeric" style="${thBase}">%</th>
+          `).join('')}
+          <th class="numeric" style="${thBase} background:#eff6ff; border-left:2px solid #93c5fd;">${prog.valueLabel === 'Leads' ? 'Lds' : 'Pot'}</th>
+          <th class="numeric" style="${thBase} background:#eff6ff;">CAI</th>
+          <th class="numeric" style="${thBase} background:#eff6ff;">%</th>
+        </tr>
+      `;
+    }
 
     const q = searchQuery.trim().toLowerCase();
     const filtered = (prog.rows || []).filter(r => {
@@ -290,6 +344,20 @@
       const kecBadge = r.isFoa
         ? `<span style="display:inline-flex; align-items:center; gap:4px;"><span style="background:#ea580c; color:#fff; font-size:9px; padding:1px 4px; border-radius:4px; font-weight:800;">FOA</span>${r.kecamatan}</span>`
         : r.kecamatan;
+      if (isLeadsOnly) {
+        return `
+          <tr style="${rowBg}">
+            <td style="text-align:center; font-weight:700; color:#64748b; padding:5px 4px; font-size:11px;">${r.no || '-'}</td>
+            <td style="position:sticky; left:0; z-index:1; padding:5px 8px; font-size:11.5px; white-space:nowrap; ${kecBg}">${kecBadge}</td>
+            ${months.map(m => {
+              const cell = r.months[m] || { potensi: 0 };
+              return `<td class="numeric" style="${tdBase} border-left:2px solid #e2e8f0; color:#0f172a; font-weight:700; text-align:center;">${cell.potensi}</td>`;
+            }).join('')}
+            <td class="numeric" style="${tdBase} font-weight:800; background:#eff6ff; border-left:2px solid #93c5fd; color:#1d4ed8; text-align:center;">${r.totalPotensi}</td>
+          </tr>
+        `;
+      }
+
       const reasonTd = r.isFoa
         ? buildNotCaiCell(r.notCaiTopReasons, r.notCaiCount || 0, r.kecamatan, false)
         : `<td style="text-align:center; color:#cbd5e1; border-left:2px solid #e2e8f0; padding:5px 8px; font-size:11px;">-</td>`;
@@ -318,46 +386,74 @@
     if (prog.foaTotalRow && activeFoaFilter !== 'other22' && !q) {
       const f = prog.foaTotalRow;
       const tdFoa = 'padding:6px 5px; font-size:11px; white-space:nowrap;';
-      html += `
-        <tr style="background:#fef3c7; font-weight:800; color:#78350f; border-top:2px solid #f59e0b; border-bottom:2px solid #f59e0b;">
-          <td style="text-align:center; padding:6px 4px;">★</td>
-          <td style="position:sticky; left:0; background:#fef3c7; z-index:1; font-weight:900; padding:6px 8px; font-size:11px; border-left:3px solid #d97706;">TOTAL 8 TARGET FOA</td>
+      if (isLeadsOnly) {
+        html += `
+          <tr style="background:#fef3c7; font-weight:800; color:#78350f; border-top:2px solid #f59e0b; border-bottom:2px solid #f59e0b;">
+            <td style="text-align:center; padding:6px 4px;">★</td>
+            <td style="position:sticky; left:0; background:#fef3c7; z-index:1; font-weight:900; padding:6px 8px; font-size:11px; border-left:3px solid #d97706;">TOTAL 8 TARGET FOA</td>
+            ${months.map(m => {
+              const cell = f.months[m] || { potensi: 0 };
+              return `<td class="numeric" style="${tdFoa} border-left:2px solid #fcd34d; text-align:center;">${cell.potensi}</td>`;
+            }).join('')}
+            <td class="numeric" style="${tdFoa} border-left:2px solid #f59e0b; text-align:center;">${f.totalPotensi}</td>
+          </tr>
+        `;
+      } else {
+        html += `
+          <tr style="background:#fef3c7; font-weight:800; color:#78350f; border-top:2px solid #f59e0b; border-bottom:2px solid #f59e0b;">
+            <td style="text-align:center; padding:6px 4px;">★</td>
+            <td style="position:sticky; left:0; background:#fef3c7; z-index:1; font-weight:900; padding:6px 8px; font-size:11px; border-left:3px solid #d97706;">TOTAL 8 TARGET FOA</td>
+            ${months.map(m => {
+              const cell = f.months[m] || { potensi: 0, cai: 0, pct: 0 };
+              return `
+                <td class="numeric" style="${tdFoa} border-left:2px solid #fcd34d;">${cell.potensi}</td>
+                <td class="numeric" style="${tdFoa}">${cell.cai}</td>
+                <td class="numeric" style="${tdFoa}">${pctBadgeHtml(cell.pct)}</td>
+              `;
+            }).join('')}
+            <td class="numeric" style="${tdFoa} border-left:2px solid #f59e0b;">${f.totalPotensi}</td>
+            <td class="numeric" style="${tdFoa}">${f.totalCai}</td>
+            <td class="numeric" style="${tdFoa}">${pctBadgeHtml(f.totalPct)}</td>
+            ${buildNotCaiCell(f.notCaiTopReasons, f.notCaiCount || 0, 'ALL_FOA', true)}
+          </tr>
+        `;
+      }
+    }
+    html += otherRows.map((r, i) => buildDistrictRow(r, i)).join('');
+    const emptyColspan = isLeadsOnly ? (2 + months.length + 1) : (3 + months.length * 3 + 3);
+    tbody.innerHTML = html || `<tr><td colspan="${emptyColspan}" style="text-align:center; padding:24px; color:#94a3b8;">Tidak ada kecamatan yang cocok.</td></tr>`;
+
+    const tdFoot = 'padding:8px 5px; font-size:11px; white-space:nowrap; background:#0f172a !important; color:#ffffff !important;';
+    if (isLeadsOnly) {
+      tfoot.innerHTML = `
+        <tr style="background:#0f172a !important; color:#ffffff !important; font-weight:800;">
+          <td colspan="2" style="position:sticky; left:0; background:#0f172a !important; color:#ffffff !important; z-index:1; padding:8px; font-weight:900;">TOTAL 30 KECAMATAN</td>
           ${months.map(m => {
-            const cell = f.months[m] || { potensi: 0, cai: 0, pct: 0 };
+            const cell = (grand.months && grand.months[m]) || { potensi: 0 };
+            return `<td class="numeric" style="${tdFoot} border-left:2px solid #334155; text-align:center;">${cell.potensi}</td>`;
+          }).join('')}
+          <td class="numeric" style="${tdFoot} border-left:2px solid #475569; color:#60a5fa !important; text-align:center;">${grand.totalPotensi}</td>
+        </tr>
+      `;
+    } else {
+      tfoot.innerHTML = `
+        <tr style="background:#0f172a !important; color:#ffffff !important; font-weight:800;">
+          <td colspan="2" style="position:sticky; left:0; background:#0f172a !important; color:#ffffff !important; z-index:1; padding:8px; font-weight:900;">TOTAL 30 KECAMATAN</td>
+          ${months.map(m => {
+            const cell = (grand.months && grand.months[m]) || { potensi: 0, cai: 0, pct: 0 };
             return `
-              <td class="numeric" style="${tdFoa} border-left:2px solid #fcd34d;">${cell.potensi}</td>
-              <td class="numeric" style="${tdFoa}">${cell.cai}</td>
-              <td class="numeric" style="${tdFoa}">${pctBadgeHtml(cell.pct)}</td>
+              <td class="numeric" style="${tdFoot} border-left:2px solid #334155;">${cell.potensi}</td>
+              <td class="numeric" style="${tdFoot} color:#60a5fa !important;">${cell.cai}</td>
+              <td class="numeric" style="${tdFoot} color:#4ade80 !important;">${cell.pct}%</td>
             `;
           }).join('')}
-          <td class="numeric" style="${tdFoa} border-left:2px solid #f59e0b;">${f.totalPotensi}</td>
-          <td class="numeric" style="${tdFoa}">${f.totalCai}</td>
-          <td class="numeric" style="${tdFoa}">${pctBadgeHtml(f.totalPct)}</td>
-          ${buildNotCaiCell(f.notCaiTopReasons, f.notCaiCount || 0, 'ALL_FOA', true)}
+          <td class="numeric" style="${tdFoot} border-left:2px solid #475569;">${grand.totalPotensi}</td>
+          <td class="numeric" style="${tdFoot} color:#60a5fa !important;">${grand.totalCai}</td>
+          <td class="numeric" style="${tdFoot} color:#4ade80 !important;">${grand.totalPct}%</td>
+          <td style="${tdFoot} text-align:center; border-left:2px solid #475569; color:#94a3b8 !important;">Khusus 8 FOA</td>
         </tr>
       `;
     }
-    html += otherRows.map((r, i) => buildDistrictRow(r, i)).join('');
-    tbody.innerHTML = html || `<tr><td colspan="${3 + months.length * 3 + 3}" style="text-align:center; padding:24px; color:#94a3b8;">Tidak ada kecamatan yang cocok.</td></tr>`;
-
-    const tdFoot = 'padding:8px 5px; font-size:11px; white-space:nowrap; background:#0f172a !important; color:#ffffff !important;';
-    tfoot.innerHTML = `
-      <tr style="background:#0f172a !important; color:#ffffff !important; font-weight:800;">
-        <td colspan="2" style="position:sticky; left:0; background:#0f172a !important; color:#ffffff !important; z-index:1; padding:8px; font-weight:900;">TOTAL 30 KECAMATAN</td>
-        ${months.map(m => {
-          const cell = (grand.months && grand.months[m]) || { potensi: 0, cai: 0, pct: 0 };
-          return `
-            <td class="numeric" style="${tdFoot} border-left:2px solid #334155;">${cell.potensi}</td>
-            <td class="numeric" style="${tdFoot} color:#60a5fa !important;">${cell.cai}</td>
-            <td class="numeric" style="${tdFoot} color:#4ade80 !important;">${cell.pct}%</td>
-          `;
-        }).join('')}
-        <td class="numeric" style="${tdFoot} border-left:2px solid #475569;">${grand.totalPotensi}</td>
-        <td class="numeric" style="${tdFoot} color:#60a5fa !important;">${grand.totalCai}</td>
-        <td class="numeric" style="${tdFoot} color:#4ade80 !important;">${grand.totalPct}%</td>
-        <td style="${tdFoot} text-align:center; border-left:2px solid #475569; color:#94a3b8 !important;">Khusus 8 FOA</td>
-      </tr>
-    `;
 
     tbody.querySelectorAll('.carex-notcai-btn').forEach(btn => {
       btn.addEventListener('click', () => openNotCaiModal(prog, btn.dataset.kec));
