@@ -25,38 +25,38 @@
   let currentLabelMode = 'smart'; // 'smart', 'dots', 'alltext'
   const KEC8_FOA_IDS = new Set(['andir', 'antapani', 'arcamanik', 'bojongloa_kidul', 'cidadap', 'buahbatu', 'ujungberung', 'kiaracondong']);
 
-  // Data Polreg 2025 & Aftersales Same Outlet 2025 (30 Kec. Kota Bandung)
+  // Data Polreg 2025 & Aftersales Same Outlet 2025 (Market Volume.xlsx — 30 Kec. Kota Bandung)
   const POLREG_2025_KOTA_BANDUNG = {
-    cidadap:         { msToyota: 23, msNonToyota: 77, contTunasKc: 3,  retention2025: 51, isFoa2025: true },
-    arcamanik:       { msToyota: 26, msNonToyota: 74, contTunasKc: 9,  retention2025: 49, isFoa2025: true },
-    andir:           { msToyota: 27, msNonToyota: 73, contTunasKc: 4,  retention2025: 41, isFoa2025: true },
-    buahbatu:        { msToyota: 28, msNonToyota: 72, contTunasKc: 11, retention2025: 57, isFoa2025: true },
-    antapani:        { msToyota: 29, msNonToyota: 71, contTunasKc: 9,  retention2025: 54, isFoa2025: true },
-    ujungberung:     { msToyota: 29, msNonToyota: 67, contTunasKc: 10, retention2025: 56, isFoa2025: true },
-    kiaracondong:    { msToyota: 30, msNonToyota: 70, contTunasKc: 13, retention2025: 75, isFoa2025: true },
-    bojongloa_kidul: { msToyota: 30, msNonToyota: 67, contTunasKc: 9,  retention2025: 59, isFoa2025: true },
-    bandung_wetan:   { msToyota: 31, msNonToyota: 69, contTunasKc: 6,  retention2025: 81, isFoa2025: false },
-    batununggal:     { msToyota: 31, msNonToyota: 69, contTunasKc: 11, retention2025: 68, isFoa2025: false },
-    gedebage:        { msToyota: 31, msNonToyota: 69, contTunasKc: 9,  retention2025: 71, isFoa2025: false },
-    cicendo:         { msToyota: 32, msNonToyota: 68, contTunasKc: 5,  retention2025: 86, isFoa2025: false },
-    panyileukan:     { msToyota: 32, msNonToyota: 68, contTunasKc: 6,  retention2025: 75, isFoa2025: false },
-    sukajadi:        { msToyota: 32, msNonToyota: 68, contTunasKc: 2,  retention2025: 86, isFoa2025: false },
-    bandung_kidul:   { msToyota: 33, msNonToyota: 67, contTunasKc: 2,  retention2025: 83, isFoa2025: false },
-    bandung_kulon:   { msToyota: 33, msNonToyota: 67, contTunasKc: 3,  retention2025: 67, isFoa2025: false },
-    cibiru:          { msToyota: 33, msNonToyota: 67, contTunasKc: 6,  retention2025: 92, isFoa2025: false },
-    coblong:         { msToyota: 33, msNonToyota: 67, contTunasKc: 7,  retention2025: 81, isFoa2025: false },
-    lengkong:        { msToyota: 33, msNonToyota: 67, contTunasKc: 4,  retention2025: 77, isFoa2025: false },
-    rancasari:       { msToyota: 33, msNonToyota: 67, contTunasKc: 6,  retention2025: 64, isFoa2025: false },
-    sukasari:        { msToyota: 33, msNonToyota: 67, contTunasKc: 7,  retention2025: 70, isFoa2025: false },
-    sumur_bandung:   { msToyota: 33, msNonToyota: 67, contTunasKc: 1,  retention2025: 43, isFoa2025: false },
-    astana_anyar:    { msToyota: 34, msNonToyota: 66, contTunasKc: 3,  retention2025: 44, isFoa2025: false },
-    bojongloa_kaler: { msToyota: 34, msNonToyota: 66, contTunasKc: 4,  retention2025: 47, isFoa2025: false },
-    cibeunying_kaler:{ msToyota: 34, msNonToyota: 66, contTunasKc: 5,  retention2025: 73, isFoa2025: false },
-    mandalajati:     { msToyota: 34, msNonToyota: 66, contTunasKc: 4,  retention2025: 69, isFoa2025: false },
-    babakan_ciparay: { msToyota: 35, msNonToyota: 65, contTunasKc: 4,  retention2025: 64, isFoa2025: false },
-    cibeunying_kidul:{ msToyota: 35, msNonToyota: 65, contTunasKc: 7,  retention2025: 73, isFoa2025: false },
-    cinambo:         { msToyota: 35, msNonToyota: 65, contTunasKc: 6,  retention2025: 89, isFoa2025: false },
-    regol:           { msToyota: 35, msNonToyota: 65, contTunasKc: 6,  retention2025: 68, isFoa2025: false }
+    cidadap:         { allMarket: 1823, toyota: 419, msToyota: 23, msNonToyota: 77, contTunasKc: 3,  retention2025: 51, isFoa2025: true },
+    arcamanik:       { allMarket: 1256, toyota: 327, msToyota: 26, msNonToyota: 74, contTunasKc: 9,  retention2025: 49, isFoa2025: true },
+    andir:           { allMarket: 1704, toyota: 460, msToyota: 27, msNonToyota: 73, contTunasKc: 4,  retention2025: 41, isFoa2025: true },
+    buahbatu:        { allMarket: 1370, toyota: 384, msToyota: 28, msNonToyota: 72, contTunasKc: 11, retention2025: 57, isFoa2025: true },
+    antapani:        { allMarket: 1611, toyota: 467, msToyota: 29, msNonToyota: 71, contTunasKc: 9,  retention2025: 54, isFoa2025: true },
+    ujungberung:     { allMarket: 1088, toyota: 316, msToyota: 29, msNonToyota: 67, contTunasKc: 10, retention2025: 56, isFoa2025: true },
+    kiaracondong:    { allMarket: 1542, toyota: 463, msToyota: 30, msNonToyota: 70, contTunasKc: 13, retention2025: 75, isFoa2025: true },
+    bojongloa_kidul: { allMarket: 1079, toyota: 324, msToyota: 30, msNonToyota: 67, contTunasKc: 9,  retention2025: 59, isFoa2025: true },
+    bandung_wetan:   { allMarket: 721,  toyota: 224, msToyota: 31, msNonToyota: 69, contTunasKc: 6,  retention2025: 81, isFoa2025: false },
+    batununggal:     { allMarket: 698,  toyota: 216, msToyota: 31, msNonToyota: 69, contTunasKc: 11, retention2025: 68, isFoa2025: false },
+    gedebage:        { allMarket: 801,  toyota: 248, msToyota: 31, msNonToyota: 69, contTunasKc: 9,  retention2025: 71, isFoa2025: false },
+    cicendo:         { allMarket: 771,  toyota: 247, msToyota: 32, msNonToyota: 68, contTunasKc: 5,  retention2025: 86, isFoa2025: false },
+    panyileukan:     { allMarket: 845,  toyota: 270, msToyota: 32, msNonToyota: 68, contTunasKc: 6,  retention2025: 75, isFoa2025: false },
+    sukajadi:        { allMarket: 765,  toyota: 245, msToyota: 32, msNonToyota: 68, contTunasKc: 2,  retention2025: 86, isFoa2025: false },
+    bandung_kidul:   { allMarket: 776,  toyota: 256, msToyota: 33, msNonToyota: 67, contTunasKc: 2,  retention2025: 83, isFoa2025: false },
+    bandung_kulon:   { allMarket: 881,  toyota: 291, msToyota: 33, msNonToyota: 67, contTunasKc: 3,  retention2025: 67, isFoa2025: false },
+    cibiru:          { allMarket: 981,  toyota: 324, msToyota: 33, msNonToyota: 67, contTunasKc: 6,  retention2025: 92, isFoa2025: false },
+    coblong:         { allMarket: 671,  toyota: 221, msToyota: 33, msNonToyota: 67, contTunasKc: 7,  retention2025: 81, isFoa2025: false },
+    lengkong:        { allMarket: 755,  toyota: 249, msToyota: 33, msNonToyota: 67, contTunasKc: 4,  retention2025: 77, isFoa2025: false },
+    rancasari:       { allMarket: 863,  toyota: 285, msToyota: 33, msNonToyota: 67, contTunasKc: 6,  retention2025: 64, isFoa2025: false },
+    sukasari:        { allMarket: 901,  toyota: 297, msToyota: 33, msNonToyota: 67, contTunasKc: 7,  retention2025: 70, isFoa2025: false },
+    sumur_bandung:   { allMarket: 632,  toyota: 209, msToyota: 33, msNonToyota: 67, contTunasKc: 1,  retention2025: 43, isFoa2025: false },
+    astana_anyar:    { allMarket: 790,  toyota: 269, msToyota: 34, msNonToyota: 66, contTunasKc: 3,  retention2025: 44, isFoa2025: false },
+    bojongloa_kaler: { allMarket: 689,  toyota: 234, msToyota: 34, msNonToyota: 66, contTunasKc: 4,  retention2025: 47, isFoa2025: false },
+    cibeunying_kaler:{ allMarket: 814,  toyota: 277, msToyota: 34, msNonToyota: 66, contTunasKc: 5,  retention2025: 73, isFoa2025: false },
+    mandalajati:     { allMarket: 739,  toyota: 251, msToyota: 34, msNonToyota: 66, contTunasKc: 4,  retention2025: 69, isFoa2025: false },
+    babakan_ciparay: { allMarket: 875,  toyota: 306, msToyota: 35, msNonToyota: 65, contTunasKc: 4,  retention2025: 64, isFoa2025: false },
+    cibeunying_kidul:{ allMarket: 971,  toyota: 340, msToyota: 35, msNonToyota: 65, contTunasKc: 7,  retention2025: 73, isFoa2025: false },
+    cinambo:         { allMarket: 865,  toyota: 303, msToyota: 35, msNonToyota: 65, contTunasKc: 6,  retention2025: 89, isFoa2025: false },
+    regol:           { allMarket: 732,  toyota: 256, msToyota: 35, msNonToyota: 65, contTunasKc: 6,  retention2025: 68, isFoa2025: false }
   };
 
   // Data Polreg 2026 (30 Kec. Kota Bandung — Market Share FOA 2026 & Contribution RS Kircon % 2026)
@@ -2377,10 +2377,8 @@
       const p2025 = currentPolregYear === '2025' ? POLREG_2025_KOTA_BANDUNG[String(base.id || '').toLowerCase()] : null;
       if (p2025) {
         const marketShare = p2025.msToyota;
-        const toyotaVolume = p2025.isFoa2025
-          ? Math.round(450 + p2025.contTunasKc * 22)
-          : Math.min(190, Math.round(70 + p2025.contTunasKc * 11));
-        const adjMarket = Math.max(1, Math.round(toyotaVolume / (marketShare / 100)));
+        const toyotaVolume = p2025.toyota;
+        const adjMarket = p2025.allMarket;
         const urgencyLevel = marketShare < 30 ? 'priority' : (marketShare >= 35 ? 'maintain' : 'moderate');
         return {
           ...base,
