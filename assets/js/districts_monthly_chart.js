@@ -280,14 +280,30 @@
     const tgtPerKec = FOA_MONTHLY_TARGET_PER_DISTRICT * activeMonths;
     const tgtAllFoa = 8 * tgtPerKec;
     ds.activeMonths = activeMonths;
+    let foa8Sum = 0;
+    let other22Sum = 0;
+    let grandSum = 0;
     ds.districts.forEach(d => {
+      if (!Number.isFinite(d.total)) {
+        d.total = MONTHS.reduce((s, m) => s + (Number(d.monthly && d.monthly[m]) || 0), 0);
+      }
+      grandSum += d.total;
       if (d.isFoa) {
+        foa8Sum += d.total;
         d.targetMonthly = FOA_MONTHLY_TARGET_PER_DISTRICT;
         d.targetYtd = tgtPerKec;
         d.achvPct = tgtPerKec > 0 ? ((d.total / tgtPerKec) * 100).toFixed(1) : '0.0';
         d.surplus = d.total - tgtPerKec;
+      } else {
+        other22Sum += d.total;
       }
     });
+    if (!Number.isFinite(ds.grandTotal)) ds.grandTotal = grandSum;
+    if (!Number.isFinite(ds.foa8Total)) ds.foa8Total = foa8Sum;
+    if (!Number.isFinite(ds.other22Total)) ds.other22Total = other22Sum;
+    if (!ds.districts.every(d => Number.isFinite(d.rank))) {
+      [...ds.districts].sort((a, b) => b.total - a.total).forEach((d, idx) => { d.rank = idx + 1; });
+    }
     ds.foa8TargetYtd = tgtAllFoa;
     ds.foa8AchvPct = tgtAllFoa > 0 ? ((ds.foa8Total / tgtAllFoa) * 100).toFixed(1) : '0.0';
     ds.foa8Surplus = ds.foa8Total - tgtAllFoa;

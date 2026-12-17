@@ -1202,13 +1202,15 @@
       if (e.key === 'Escape') closeDistrictModal();
     });
 
-    // Global filter sync (Tahun & SPV)
+    // Global filter sync (Tahun & SPV) - only switch year if #filter-year actually changed
+    let lastGlobalYear = (document.getElementById('filter-year')?.value) || '2026';
     window.addEventListener('filterChanged', () => {
       const globalYearEl = document.getElementById('filter-year');
       if (globalYearEl) {
         const yr = globalYearEl.value;
-        if (yr === '2025' || yr === '2026') {
-          if (currentYear !== yr) {
+        if (yr !== lastGlobalYear) {
+          lastGlobalYear = yr;
+          if (yr === '2025' || yr === '2026') {
             currentYear = yr;
           }
         }
