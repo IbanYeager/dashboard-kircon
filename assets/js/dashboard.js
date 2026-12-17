@@ -298,6 +298,29 @@
     return rows;
   }
 
+  window.loadSummary2025Targets = function (forceRefresh = false) {
+    if (!forceRefresh && window.SUMMARY_2025_LOADED) {
+      return Promise.resolve(window.SUMMARY_2025_FOA_TARGET || 425);
+    }
+    const url = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/export?format=csv&gid=2082103758' + (forceRefresh ? '&t=' + Date.now() : '');
+    return fetch(url)
+      .then(res => (res.ok ? res.text() : ''))
+      .then(text => {
+        if (!text || /^\s*<!doctype|^\s*<html/i.test(text)) return null;
+        const rows = parseCsvRowsFull(text);
+        rows.forEach(r => {
+          const k = String(r[0] || '').toLowerCase();
+          const v = parseInt(String(r[1] || '').replace(/[^\d-]/g, ''), 10);
+          if (!Number.isFinite(v) || v <= 0) return;
+          if (k.includes('target foa oc (unit)')) window.SUMMARY_2025_FOA_TARGET = v;
+          if (k.includes('target pma (unit')) window.SUMMARY_2025_PMA_TARGET = v;
+        });
+        window.SUMMARY_2025_LOADED = true;
+        return window.SUMMARY_2025_FOA_TARGET || 425;
+      })
+      .catch(() => null);
+  };
+
   let _targetSalesPromise = null;
   window.loadTargetSalesSheetData = function (forceRefresh = false) {
     if (!forceRefresh && window.SHEET_TARGET_SALES_DATA) {
@@ -1464,7 +1487,8 @@
 
     if (STATE.year === '2025') {
       retailTarget = target;
-      foaTarget = Math.round((426 / (STATE.month !== 'all' ? 12 : (STATE.quarter !== 'all' ? 4 : 1))) * spvShare2024_2025);
+      const foaTgt25 = window.SUMMARY_2025_FOA_TARGET || 425;
+      foaTarget = Math.round((foaTgt25 / (STATE.month !== 'all' ? 12 : (STATE.quarter !== 'all' ? 4 : 1))) * spvShare2024_2025);
       foaActual = (STATE.spv !== 'all' || STATE.month !== 'all' || STATE.quarter !== 'all') ? foaActualFiltered : 411;
     } else if (STATE.year === '2024') {
       retailTarget = target;
@@ -2823,7 +2847,7 @@
     if (badgeEl) {
       const foaMap = (OPERATIONAL_TARGETS_2026 && OPERATIONAL_TARGETS_2026.foa) || {};
       let pmaCoreTarget = (foaMap['KOTA BANDUNG'] || 0) + (foaMap['KAB. BANDUNG'] || 0) + (foaMap['KAB. BANDUNG BARAT'] || 0) + (foaMap['KOTA CIMAHI'] || 0);
-      if (curYrStr === '2025') pmaCoreTarget = 426 + 64 + 30 + 13; // 533 (gid=2082103758)
+      if (curYrStr === '2025') pmaCoreTarget = window.SUMMARY_2025_PMA_TARGET || 533; // gid=2082103758
       else if (curYrStr === '2024') pmaCoreTarget = 350 + 74 + 34 + 15;
       else if (curYrStr === 'all') pmaCoreTarget = 1332 + 213 + 99 + 43;
       const pctPma = pmaCoreTarget > 0 ? ((grandTotalPma / pmaCoreTarget) * 100).toFixed(1) : '100.0';
@@ -3033,7 +3057,8 @@
     const activeM = ds.activeMonths || 11;
     const tgtPerKecYtd = activeM * 1; // Target: 1 unit per bulan per kecamatan
     const target8Ytd = yr === '2026' ? 100 : (yr === '2025' ? 100 : (yr === 'all' ? 200 : activeM * 8));
-    const target30Ytd = yr === '2026' ? 556 : (yr === '2025' ? 426 : (yr === 'all' ? 982 : activeM * 30));
+    const foaTgt25Val = window.SUMMARY_2025_FOA_TARGET || 425;
+    const target30Ytd = yr === '2026' ? 556 : (yr === '2025' ? foaTgt25Val : (yr === 'all' ? (556 + foaTgt25Val) : activeM * 30));
     const foa8Pct = target8Ytd > 0 ? ((foa8Sum / target8Ytd) * 100).toFixed(1) : '0.0';
     const foa30Pct = target30Ytd > 0 ? ((total30Sum / target30Ytd) * 100).toFixed(1) : '0.0';
 
@@ -3443,7 +3468,10 @@
       75, 35, 15
     ];
     if (currentYear === '2025') {
-      baseFoaTargets = [426, 64, 30, 13].map(v => Math.max(1, Math.round(v * spvShareNon2026)));
+      const foaTgt25Val = window.SUMMARY_2025_FOA_TARGET || 425;
+      const pmaTgt25Val = window.SUMMARY_2025_PMA_TARGET || 533;
+      const kabBdg25 = Math.max(1, pmaTgt25Val - foaTgt25Val - 30 - 13);
+      baseFoaTargets = [foaTgt25Val, kabBdg25, 30, 13].map(v => Math.max(1, Math.round(v * spvShareNon2026)));
     } else if (currentYear === '2024') {
       baseFoaTargets = [0, 0, 0, 0];
     } else if (currentYear === 'all') {
@@ -9558,7 +9586,8 @@
           safeExec(() => (window.BengkelService && typeof window.BengkelService.sync === 'function' ? window.BengkelService.sync() : null), 'BengkelAftersales'),
           safeExec(() => (window.DistrictsMonthlyChart && typeof window.DistrictsMonthlyChart.sync === 'function' ? window.DistrictsMonthlyChart.sync() : null), 'DistrictsMonthly'),
           safeExec(() => (window.TiktokModule && typeof window.TiktokModule.sync === 'function' ? window.TiktokModule.sync() : null), 'LiveTikTok'),
-          safeExec(() => (typeof window.syncInsuranceShare === 'function' ? window.syncInsuranceShare() : null), 'Asuransi')
+          safeExec(() => (typeof window.syncInsuranceShare === 'function' ? window.syncInsuranceShare() : null), 'Asuransi'),
+          safeExec(() => (typeof window.loadSummary2025Targets === 'function' ? window.loadSummary2025Targets(true) : null), 'Summary2025')
         ]);
       } else {
         await Promise.all([
@@ -9651,7 +9680,8 @@
         loadTargetModelData().catch(() => null),
         loadOneAccountData().catch(() => null),
         loadFokusModelData().catch(() => null),
-        (typeof window.loadTargetSalesSheetData === 'function' ? window.loadTargetSalesSheetData(false).catch(() => null) : Promise.resolve(null))
+        (typeof window.loadTargetSalesSheetData === 'function' ? window.loadTargetSalesSheetData(false).catch(() => null) : Promise.resolve(null)),
+        (typeof window.loadSummary2025Targets === 'function' ? window.loadSummary2025Targets(false).catch(() => null) : Promise.resolve(null))
       ]);
 
       if (resSales && resSales.ok) {
