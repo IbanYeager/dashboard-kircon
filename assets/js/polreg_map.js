@@ -731,7 +731,12 @@
         icon = '<i class="fa-solid fa-bolt"></i>';
       }
       elUrgency.className = `pi-urgency-badge ${badgeCls}`;
-      elUrgency.innerHTML = `${icon} ${dist.urgency}`;
+      const urgencyLabel = dist.urgency || (
+        dist.urgencyLevel === 'immediate' ? 'Low Share (<25%)' :
+        dist.urgencyLevel === 'priority' ? 'Priority (<30%)' :
+        dist.urgencyLevel === 'maintain' ? 'Solid (>=35%)' : 'Moderate (30-34%)'
+      );
+      elUrgency.innerHTML = `${icon} ${urgencyLabel}`;
     }
 
     if (elShare) elShare.textContent = `${dist.marketShare}%`;
@@ -1406,10 +1411,77 @@
     }
   }
 
+  function buildScaledDistCars(rawCars, distInfo) {
+    if (!rawCars || !distInfo || currentPolregYear === '2026') return rawCars;
+
+    const rawTotal = Math.max(1, rawCars.totalUnits || 1);
+    const rawToyota = Math.max(0, rawCars.toyotaTotal || 0);
+    const rawNonToyota = Math.max(1, rawTotal - rawToyota);
+
+    let totalUnits = rawTotal;
+    let toyotaTotal = rawToyota;
+    if (distInfo.msNonToyota != null) {
+      totalUnits = Math.max(1, Math.round(rawTotal * 0.94));
+      toyotaTotal = Math.round(totalUnits * (distInfo.marketShare / 100));
+    } else {
+      const baseDist = (baseDistricts2026 || []).find(b => b.id === distInfo.id);
+      const baseMkt = Math.max(1, (baseDist && baseDist.totalPolregMarket) || distInfo.totalPolregMarket || 1);
+      totalUnits = Math.max(1, Math.round(rawTotal * (distInfo.totalPolregMarket / baseMkt)));
+      toyotaTotal = Math.round(totalUnits * (distInfo.marketShare / 100));
+    }
+    const nonToyotaTotal = Math.max(0, totalUnits - toyotaTotal);
+    const tScale = rawToyota > 0 ? toyotaTotal / rawToyota : 0;
+    const ntScale = nonToyotaTotal / rawNonToyota;
+
+    const models = (rawCars.models || []).map(m => {
+      const isToy = /^toyota$/i.test(m.merk || '') || !!m.isToyota;
+      const units = Math.max(0, Math.round((m.units || 0) * (isToy ? tScale : ntScale)));
+      return { ...m, units, share: Number(((units / totalUnits) * 100).toFixed(1)) };
+    }).sort((a, b) => b.units - a.units);
+
+    const brands = (rawCars.brands || []).map(b => {
+      const isToy = /^toyota$/i.test(b.merk || '');
+      const units = isToy ? toyotaTotal : Math.max(0, Math.round((b.units || 0) * ntScale));
+      const share = isToy ? Number(distInfo.marketShare) : Number(((units / totalUnits) * 100).toFixed(1));
+      return { ...b, units, share };
+    }).sort((a, b) => b.units - a.units);
+
+    const topAggregatedModels = (rawCars.topAggregatedModels || []).map(m => {
+      const units = Math.max(0, Math.round((m.units || 0) * (m.isToyota ? tScale : ntScale)));
+      return { ...m, units, share: Number(((units / totalUnits) * 100).toFixed(1)) };
+    }).sort((a, b) => b.units - a.units);
+
+    const topToyotaAgg = (rawCars.topToyotaAgg || []).map(m => {
+      const units = Math.max(0, Math.round((m.units || 0) * tScale));
+      const share = toyotaTotal > 0 ? Number(((units / toyotaTotal) * 100).toFixed(1)) : 0;
+      return { ...m, units, share };
+    }).sort((a, b) => b.units - a.units);
+
+    const topCar = models[0]
+      ? { ...rawCars.topCar, cleanName: models[0].cleanName || models[0].name, name: models[0].name, merk: models[0].merk, units: models[0].units, share: models[0].share }
+      : rawCars.topCar;
+
+    const topToyota = topToyotaAgg[0]
+      ? { ...rawCars.topToyota, name: topToyotaAgg[0].name, units: topToyotaAgg[0].units, share: topToyotaAgg[0].share }
+      : rawCars.topToyota;
+
+    return {
+      ...rawCars,
+      totalUnits,
+      toyotaTotal,
+      brands,
+      models,
+      topAggregatedModels,
+      topToyotaAgg,
+      topCar,
+      topToyota
+    };
+  }
+
   function renderDistrictCarAnalytics(districtId) {
     if (!districtId || !allDistrictsCars || !allDistrictsCars[districtId]) return;
-    const distCars = allDistrictsCars[districtId];
     const distInfo = allDistricts.find(d => d.id === districtId);
+    const distCars = buildScaledDistCars(allDistrictsCars[districtId], distInfo);
     const distName = distInfo ? distInfo.name : capitalize(districtId);
 
     // 1. UPDATE INSPECTOR HUD
