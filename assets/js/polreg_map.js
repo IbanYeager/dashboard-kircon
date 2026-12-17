@@ -58,6 +58,59 @@
     cinambo:         { msToyota: 35, msNonToyota: 65, contTunasKc: 6,  retention2025: 89, isFoa2025: false },
     regol:           { msToyota: 35, msNonToyota: 65, contTunasKc: 6,  retention2025: 68, isFoa2025: false }
   };
+
+  // Data Polreg 2026 (30 Kec. Kota Bandung — Market Share FOA 2026 & Contribution RS Kircon % 2026)
+  const POLREG_2026_KOTA_BANDUNG = {
+    andir:            { msToyota: 32, msNonToyota: 68, contTunasKc: 11, rsKircon2026: 8,  isFoa: true },
+    antapani:         { msToyota: 29, msNonToyota: 71, contTunasKc: 21, rsKircon2026: 19, isFoa: true },
+    arcamanik:        { msToyota: 27, msNonToyota: 73, contTunasKc: 19, rsKircon2026: 22, isFoa: true },
+    bojongloa_kidul:  { msToyota: 33, msNonToyota: 67, contTunasKc: 19, rsKircon2026: 23, isFoa: true },
+    buahbatu:         { msToyota: 29, msNonToyota: 71, contTunasKc: 22, rsKircon2026: 23, isFoa: true },
+    cidadap:          { msToyota: 33, msNonToyota: 67, contTunasKc: 13, rsKircon2026: 9,  isFoa: true },
+    kiaracondong:     { msToyota: 33, msNonToyota: 67, contTunasKc: 25, rsKircon2026: 20, isFoa: true },
+    ujungberung:      { msToyota: 33, msNonToyota: 67, contTunasKc: 15, rsKircon2026: 15, isFoa: true },
+    astana_anyar:     { msToyota: 25, msNonToyota: 75, contTunasKc: 21, rsKircon2026: 11, isFoa: false },
+    babakan_ciparay:  { msToyota: 24, msNonToyota: 76, contTunasKc: 21, rsKircon2026: 23, isFoa: false },
+    bandung_kidul:    { msToyota: 35, msNonToyota: 65, contTunasKc: 24, rsKircon2026: 22, isFoa: false },
+    bandung_kulon:    { msToyota: 32, msNonToyota: 68, contTunasKc: 12, rsKircon2026: 9,  isFoa: false },
+    bandung_wetan:    { msToyota: 37, msNonToyota: 63, contTunasKc: 8,  rsKircon2026: 6,  isFoa: false },
+    batununggal:      { msToyota: 33, msNonToyota: 67, contTunasKc: 22, rsKircon2026: 13, isFoa: false },
+    bojongloa_kaler:  { msToyota: 40, msNonToyota: 60, contTunasKc: 14, rsKircon2026: 20, isFoa: false },
+    cibeunying_kaler: { msToyota: 23, msNonToyota: 77, contTunasKc: 91, rsKircon2026: 10, isFoa: false },
+    cibeunying_kidul: { msToyota: 23, msNonToyota: 77, contTunasKc: 11, rsKircon2026: 21, isFoa: false },
+    cibiru:           { msToyota: 30, msNonToyota: 70, contTunasKc: 6,  rsKircon2026: 12, isFoa: false },
+    cicendo:          { msToyota: 30, msNonToyota: 70, contTunasKc: 13, rsKircon2026: 15, isFoa: false },
+    cinambo:          { msToyota: 38, msNonToyota: 62, contTunasKc: 27, rsKircon2026: 17, isFoa: false },
+    coblong:          { msToyota: 34, msNonToyota: 66, contTunasKc: 9,  rsKircon2026: 21, isFoa: false },
+    gedebage:         { msToyota: 26, msNonToyota: 74, contTunasKc: 21, rsKircon2026: 21, isFoa: false },
+    lengkong:         { msToyota: 36, msNonToyota: 64, contTunasKc: 19, rsKircon2026: 22, isFoa: false },
+    mandalajati:      { msToyota: 32, msNonToyota: 68, contTunasKc: 14, rsKircon2026: 17, isFoa: false },
+    panyileukan:      { msToyota: 36, msNonToyota: 64, contTunasKc: 7,  rsKircon2026: 15, isFoa: false },
+    rancasari:        { msToyota: 30, msNonToyota: 70, contTunasKc: 26, rsKircon2026: 57, isFoa: false },
+    regol:            { msToyota: 37, msNonToyota: 63, contTunasKc: 16, rsKircon2026: 19, isFoa: false },
+    sukajadi:         { msToyota: 37, msNonToyota: 63, contTunasKc: 6,  rsKircon2026: 14, isFoa: false },
+    sukasari:         { msToyota: 31, msNonToyota: 69, contTunasKc: 13, rsKircon2026: 18, isFoa: false },
+    sumur_bandung:    { msToyota: 38, msNonToyota: 62, contTunasKc: 10, rsKircon2026: 13, isFoa: false }
+  };
+
+  function applyPolreg2026Entry(base) {
+    const p2026 = POLREG_2026_KOTA_BANDUNG[String(base.id || '').toLowerCase()];
+    if (!p2026) return { ...base };
+    const marketShare = p2026.msToyota;
+    const toyotaVolume = Math.round(90 + Math.min(p2026.contTunasKc, 35) * 16);
+    const adjMarket = Math.max(1, Math.round(toyotaVolume / (marketShare / 100)));
+    const urgencyLevel = marketShare < 30 ? 'priority' : (marketShare >= 35 ? 'maintain' : 'moderate');
+    return {
+      ...base,
+      totalPolregMarket: adjMarket,
+      toyotaVolume,
+      marketShare,
+      urgencyLevel,
+      msNonToyota: p2026.msNonToyota,
+      contTunasKc: p2026.contTunasKc,
+      rsKircon2026: p2026.rsKircon2026
+    };
+  }
   function getDistRegencyId(d) {
     if (!d) return '';
     if (d.regencyId) return d.regencyId;
@@ -178,6 +231,7 @@
         recommendedModel: d.recommendedModel || d.modelRekomendasiTAM || d.modelToyotaTerbanyakNo1 || '-'
       }));
       baseDistricts2026 = allDistricts.map(d => ({ ...d }));
+      allDistricts = allDistricts.map(applyPolreg2026Entry);
       window.PolregData = allDistricts;
 
       allDistrictsCars = await resCars.json();
@@ -438,10 +492,15 @@
             <span>MS Non Toyota / Cont. KC:</span>
             <b>${dist.msNonToyota}% / <span style="color:#b45309;">${dist.contTunasKc}%</span></b>
           </div>
+          ${dist.retention2025 != null ? `
           <div class="tooltip-row">
             <span>Retention 1st-7th (2025):</span>
             <b style="color:#047857;">${dist.retention2025}%</b>
-          </div>` : ''}
+          </div>` : (dist.rsKircon2026 != null ? `
+          <div class="tooltip-row">
+            <span>RS Kircon (2026):</span>
+            <b style="color:#047857;">${dist.rsKircon2026} Unit</b>
+          </div>` : '')}` : ''}
           <div class="tooltip-row">
             <span>Customer Aktif KC:</span>
             <b style="color:#2563eb;"><i class="fa-solid fa-users" style="margin-right:3px;"></i>${custCount} Customer</b>
@@ -1412,7 +1471,7 @@
   }
 
   function buildScaledDistCars(rawCars, distInfo) {
-    if (!rawCars || !distInfo || currentPolregYear === '2026') return rawCars;
+    if (!rawCars || !distInfo || (currentPolregYear === '2026' && distInfo.msNonToyota == null)) return rawCars;
 
     const rawTotal = Math.max(1, rawCars.totalUnits || 1);
     const rawToyota = Math.max(0, rawCars.toyotaTotal || 0);
@@ -2090,7 +2149,7 @@
           </td>
           <td class="numeric" style="font-weight:900;">
             <span class="dist-card-share-val ${shareCls}" style="font-size:14px;">${dist.marketShare}%</span>
-            ${dist.msNonToyota != null ? `<div style="font-size:10px; color:#475569; font-weight:700; margin-top:2px;">Non: ${dist.msNonToyota}% · KC: ${dist.contTunasKc}% · Ret: ${dist.retention2025}%</div>` : ''}
+            ${dist.msNonToyota != null ? `<div style="font-size:10px; color:#475569; font-weight:700; margin-top:2px;">Non: ${dist.msNonToyota}% · KC: ${dist.contTunasKc}%${dist.retention2025 != null ? ` · Ret: ${dist.retention2025}%` : (dist.rsKircon2026 != null ? ` · RS: ${dist.rsKircon2026}` : '')}</div>` : ''}
           </td>
           <td class="numeric" style="color:#64748b;">${dist.targetShare ?? dist.targetEvolve ?? 35}%</td>
           <td>${urgencyPill}</td>
@@ -2310,7 +2369,7 @@
 
     allDistricts = baseDistricts2026.map(base => {
       if (currentPolregYear === '2026') {
-        return { ...base };
+        return applyPolreg2026Entry(base);
       }
       const totalPolregMarket = Math.max(1, Math.round((base.totalPolregMarket || 0) * f.mkt));
       const p2025 = currentPolregYear === '2025' ? POLREG_2025_KOTA_BANDUNG[String(base.id || '').toLowerCase()] : null;
