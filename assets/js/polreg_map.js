@@ -24,6 +24,40 @@
   let baseDistricts2026 = [];
   let currentLabelMode = 'smart'; // 'smart', 'dots', 'alltext'
   const KEC8_FOA_IDS = new Set(['andir', 'antapani', 'arcamanik', 'bojongloa_kidul', 'cidadap', 'buahbatu', 'ujungberung', 'kiaracondong']);
+
+  // Data Polreg 2025 & Aftersales Same Outlet 2025 (30 Kec. Kota Bandung)
+  const POLREG_2025_KOTA_BANDUNG = {
+    cidadap:         { msToyota: 23, msNonToyota: 77, contTunasKc: 3,  retention2025: 51, isFoa2025: true },
+    arcamanik:       { msToyota: 26, msNonToyota: 74, contTunasKc: 9,  retention2025: 49, isFoa2025: true },
+    andir:           { msToyota: 27, msNonToyota: 73, contTunasKc: 4,  retention2025: 41, isFoa2025: true },
+    buahbatu:        { msToyota: 28, msNonToyota: 72, contTunasKc: 11, retention2025: 57, isFoa2025: true },
+    antapani:        { msToyota: 29, msNonToyota: 71, contTunasKc: 9,  retention2025: 54, isFoa2025: true },
+    ujungberung:     { msToyota: 29, msNonToyota: 67, contTunasKc: 10, retention2025: 56, isFoa2025: true },
+    kiaracondong:    { msToyota: 30, msNonToyota: 70, contTunasKc: 13, retention2025: 75, isFoa2025: true },
+    bojongloa_kidul: { msToyota: 30, msNonToyota: 67, contTunasKc: 9,  retention2025: 59, isFoa2025: true },
+    bandung_wetan:   { msToyota: 31, msNonToyota: 69, contTunasKc: 6,  retention2025: 81, isFoa2025: false },
+    batununggal:     { msToyota: 31, msNonToyota: 69, contTunasKc: 11, retention2025: 68, isFoa2025: false },
+    gedebage:        { msToyota: 31, msNonToyota: 69, contTunasKc: 9,  retention2025: 71, isFoa2025: false },
+    cicendo:         { msToyota: 32, msNonToyota: 68, contTunasKc: 5,  retention2025: 86, isFoa2025: false },
+    panyileukan:     { msToyota: 32, msNonToyota: 68, contTunasKc: 6,  retention2025: 75, isFoa2025: false },
+    sukajadi:        { msToyota: 32, msNonToyota: 68, contTunasKc: 2,  retention2025: 86, isFoa2025: false },
+    bandung_kidul:   { msToyota: 33, msNonToyota: 67, contTunasKc: 2,  retention2025: 83, isFoa2025: false },
+    bandung_kulon:   { msToyota: 33, msNonToyota: 67, contTunasKc: 3,  retention2025: 67, isFoa2025: false },
+    cibiru:          { msToyota: 33, msNonToyota: 67, contTunasKc: 6,  retention2025: 92, isFoa2025: false },
+    coblong:         { msToyota: 33, msNonToyota: 67, contTunasKc: 7,  retention2025: 81, isFoa2025: false },
+    lengkong:        { msToyota: 33, msNonToyota: 67, contTunasKc: 4,  retention2025: 77, isFoa2025: false },
+    rancasari:       { msToyota: 33, msNonToyota: 67, contTunasKc: 6,  retention2025: 64, isFoa2025: false },
+    sukasari:        { msToyota: 33, msNonToyota: 67, contTunasKc: 7,  retention2025: 70, isFoa2025: false },
+    sumur_bandung:   { msToyota: 33, msNonToyota: 67, contTunasKc: 1,  retention2025: 43, isFoa2025: false },
+    astana_anyar:    { msToyota: 34, msNonToyota: 66, contTunasKc: 3,  retention2025: 44, isFoa2025: false },
+    bojongloa_kaler: { msToyota: 34, msNonToyota: 66, contTunasKc: 4,  retention2025: 47, isFoa2025: false },
+    cibeunying_kaler:{ msToyota: 34, msNonToyota: 66, contTunasKc: 5,  retention2025: 73, isFoa2025: false },
+    mandalajati:     { msToyota: 34, msNonToyota: 66, contTunasKc: 4,  retention2025: 69, isFoa2025: false },
+    babakan_ciparay: { msToyota: 35, msNonToyota: 65, contTunasKc: 4,  retention2025: 64, isFoa2025: false },
+    cibeunying_kidul:{ msToyota: 35, msNonToyota: 65, contTunasKc: 7,  retention2025: 73, isFoa2025: false },
+    cinambo:         { msToyota: 35, msNonToyota: 65, contTunasKc: 6,  retention2025: 89, isFoa2025: false },
+    regol:           { msToyota: 35, msNonToyota: 65, contTunasKc: 6,  retention2025: 68, isFoa2025: false }
+  };
   function getDistRegencyId(d) {
     if (!d) return '';
     if (d.regencyId) return d.regencyId;
@@ -399,6 +433,15 @@
             <span>Volume Toyota:</span>
             <b style="color:#cc1426;">${dist.toyotaVolume} Unit (${dist.marketShare}%)</b>
           </div>
+          ${dist.msNonToyota != null ? `
+          <div class="tooltip-row">
+            <span>MS Non Toyota / Cont. KC:</span>
+            <b>${dist.msNonToyota}% / <span style="color:#b45309;">${dist.contTunasKc}%</span></b>
+          </div>
+          <div class="tooltip-row">
+            <span>Retention 1st-7th (2025):</span>
+            <b style="color:#047857;">${dist.retention2025}%</b>
+          </div>` : ''}
           <div class="tooltip-row">
             <span>Customer Aktif KC:</span>
             <b style="color:#2563eb;"><i class="fa-solid fa-users" style="margin-right:3px;"></i>${custCount} Customer</b>
@@ -1967,6 +2010,7 @@
           </td>
           <td class="numeric" style="font-weight:900;">
             <span class="dist-card-share-val ${shareCls}" style="font-size:14px;">${dist.marketShare}%</span>
+            ${dist.msNonToyota != null ? `<div style="font-size:10px; color:#475569; font-weight:700; margin-top:2px;">Non: ${dist.msNonToyota}% · KC: ${dist.contTunasKc}% · Ret: ${dist.retention2025}%</div>` : ''}
           </td>
           <td class="numeric" style="color:#64748b;">${dist.targetShare ?? dist.targetEvolve ?? 35}%</td>
           <td>${urgencyPill}</td>
@@ -2189,6 +2233,23 @@
         return { ...base };
       }
       const totalPolregMarket = Math.max(1, Math.round((base.totalPolregMarket || 0) * f.mkt));
+      const p2025 = currentPolregYear === '2025' ? POLREG_2025_KOTA_BANDUNG[String(base.id || '').toLowerCase()] : null;
+      if (p2025) {
+        const marketShare = p2025.msToyota;
+        const toyotaVolume = Math.round(totalPolregMarket * (marketShare / 100));
+        const urgencyLevel = marketShare < 30 ? 'priority' : (marketShare >= 35 ? 'maintain' : 'moderate');
+        return {
+          ...base,
+          totalPolregMarket,
+          toyotaVolume,
+          marketShare,
+          urgencyLevel,
+          msNonToyota: p2025.msNonToyota,
+          contTunasKc: p2025.contTunasKc,
+          retention2025: p2025.retention2025,
+          isFoa2025: p2025.isFoa2025
+        };
+      }
       const toyotaVolume = Math.min(totalPolregMarket, Math.round((base.toyotaVolume || 0) * f.toy));
       const marketShare = Number(((toyotaVolume / totalPolregMarket) * 100).toFixed(1));
       const urgencyLevel = marketShare < 30 ? 'priority' : (marketShare >= 35 ? 'maintain' : 'moderate');
