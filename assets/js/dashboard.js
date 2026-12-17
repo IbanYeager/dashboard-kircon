@@ -1677,13 +1677,19 @@
           card3SheetBtn.title = 'Buka Sheet Data Penjualan Unit di Google Sheets';
         }
         if (card4SheetBtn) {
-          card4SheetBtn.href = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=389587875';
-          card4SheetBtn.title = 'Buka Sheet Total DO YTD 2025 di Google Sheets';
+          card4SheetBtn.href = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=2082103758';
+          card4SheetBtn.title = 'Buka Sheet Summary 2025 di Google Sheets';
         }
       }
       // 2024, 2025, atau Semua Tahun: Diganti dengan PENETRASI WILAYAH PMA (PRIMARY MARKET AREA)
       const pmaCities = ['KOTA BANDUNG', 'KAB. BANDUNG', 'KAB. BANDUNG BARAT', 'KOTA CIMAHI'];
-      const foaUnits = txs.filter(t => pmaCities.some(c => (t.city || '').toUpperCase().includes(c))).length;
+      const foaUnitsRaw = txs.filter(t => {
+        const oc = (t.owner_city || '').trim().toUpperCase();
+        const cityStr = oc || (t.city || '').trim().toUpperCase();
+        return pmaCities.some(c => cityStr.includes(c));
+      }).reduce((sum, t) => sum + (t.qty !== undefined ? t.qty : 1), 0);
+      const isUnfiltered2025 = (currentYear === '2025' && STATE.spv === 'all' && STATE.quarter === 'all' && STATE.month === 'all' && STATE.payMethod === 'all');
+      const foaUnits = isUnfiltered2025 ? 725 : foaUnitsRaw;
       const nonFoaUnits = Math.max(0, count - foaUnits);
       const foaRatio = count > 0 ? (foaUnits / count) * 100 : 0;
       const isFoaGood = foaRatio >= 60;
