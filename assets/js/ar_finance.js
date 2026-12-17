@@ -337,10 +337,16 @@
     }
   }
 
+  function normalizeArSpv(val) {
+    const up = String(val || '').trim().toUpperCase();
+    if (up === 'RYAN') return 'FERYANTO';
+    return up;
+  }
+
   function applyShowroomFilters() {
-    if (FORCED_AR_SPV) srSpv = FORCED_AR_SPV;
+    if (FORCED_AR_SPV) srSpv = normalizeArSpv(FORCED_AR_SPV);
     filteredShowroom = showroomRecords.filter(r => {
-      if (srSpv !== 'all' && r.spv !== srSpv) return false;
+      if (srSpv !== 'all' && normalizeArSpv(r.spv) !== srSpv) return false;
       if (srLeasing !== 'all' && (r.leasing || '').trim() !== srLeasing) return false;
       if (srSearch) {
         const q = srSearch.toLowerCase();
@@ -747,10 +753,10 @@
       });
     }
 
-    renderShowroomKpis();
-    renderShowroomKpis();
-    renderShowroomTable();
-    renderShowroomPagination();
+    if (FORCED_AR_SPV) {
+      srSpv = normalizeArSpv(FORCED_AR_SPV);
+    }
+    applyShowroomFilters();
 
     renderBengkelKpis();
     renderBengkelKpis();
