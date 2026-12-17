@@ -11,6 +11,9 @@
   let searchQuery = '';
   let monthlyChart = null;
   let foaChart = null;
+  let retensiVisitsChart = null;
+  let retensiFoaChart = null;
+  let retensiTier = 'total';
 
   async function fetchCarexRekap(forceRefresh = false) {
     const statusEl = document.getElementById('carex-sync-status');
@@ -177,6 +180,125 @@
           scales: {
             x: { beginAtZero: true },
             y: { ticks: { font: { size: 10.5, weight: '700' } } }
+          }
+        }
+      });
+    }
+
+    renderRetensiCharts();
+  }
+
+  function renderRetensiCharts() {
+    if (typeof Chart === 'undefined' || !rekapData || !rekapData.retensiTcare) return;
+    const ret = rekapData.retensiTcare;
+
+    // 1. Retensi per kunjungan (1st - 8th)
+    const ctxV = document.getElementById('chart-retensi-visits');
+    if (ctxV && ret.visits) {
+      if (retensiVisitsChart) retensiVisitsChart.destroy();
+      const labels = ret.visits.labels || [];
+      const sameArr = ret.visits.sameOutlet || [];
+      const ownArr = ret.visits.ownSales || [];
+
+      const badgeEl = document.getElementById('retensi-visit-badges');
+      if (badgeEl) {
+        const s1 = sameArr[0] != null ? `${sameArr[0]}%` : '-';
+        const o1 = ownArr[0] != null ? `${ownArr[0]}%` : '-';
+        badgeEl.innerHTML = `
+          <span style="background:#eff6ff; color:#1d4ed8; padding:2px 8px; border-radius:999px; font-weight:800;">1st Same Outlet: ${s1}</span>
+          <span style="background:#ecfdf5; color:#047857; padding:2px 8px; border-radius:999px; font-weight:800;">1st Own Sales: ${o1}</span>
+        `;
+      }
+
+      retensiVisitsChart = new Chart(ctxV, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Same Outlet (%)',
+              data: sameArr,
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37, 99, 235, 0.14)',
+              borderWidth: 2.5,
+              tension: 0.3,
+              fill: true,
+              pointRadius: 4,
+              spanGaps: false
+            },
+            {
+              label: 'Own Sales (%)',
+              data: ownArr,
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16, 185, 129, 0.14)',
+              borderWidth: 2.5,
+              tension: 0.3,
+              fill: true,
+              pointRadius: 4,
+              spanGaps: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: '700' } } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y ?? '-'}%` } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%', font: { size: 10 } } },
+            x: { ticks: { font: { size: 10.5, weight: '700' } } }
+          }
+        }
+      });
+    }
+
+    // 2. Retensi 8 Kecamatan FOA (Same Outlet vs Own Sales)
+    const ctxRF = document.getElementById('chart-retensi-foa');
+    if (ctxRF && Array.isArray(ret.districts)) {
+      if (retensiFoaChart) retensiFoaChart.destroy();
+      const tier = retensiTier || 'total';
+      const labels = ret.districts.map(d => d.kecamatan);
+      const sameVals = ret.districts.map(d => d.sameOutlet?.[tier] ?? 0);
+      const ownVals = ret.districts.map(d => d.ownSales?.[tier] ?? 0);
+
+      const sumEl = document.getElementById('retensi-foa-summary');
+      if (sumEl && ret.totalFoa) {
+        const sTot = ret.totalFoa.sameOutlet?.[tier] ?? '-';
+        const oTot = ret.totalFoa.ownSales?.[tier] ?? '-';
+        sumEl.textContent = `Total 8 FOA — Same Outlet: ${sTot}% | Own Sales: ${oTot}%`;
+      }
+
+      retensiFoaChart = new Chart(ctxRF, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Same Outlet (%)',
+              data: sameVals,
+              backgroundColor: '#f59e0b',
+              borderRadius: 5
+            },
+            {
+              label: 'Own Sales (%)',
+              data: ownVals,
+              backgroundColor: '#10b981',
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: '700' } } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y ?? 0}%` } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%', font: { size: 10 } } },
+            x: { ticks: { font: { size: 10, weight: '700' } } }
           }
         }
       });
@@ -605,6 +727,14 @@
     const syncBtn = document.getElementById('btn-sync-carex');
     if (syncBtn) {
       syncBtn.addEventListener('click', () => fetchCarexRekap(true));
+    }
+
+    const tierSel = document.getElementById('retensi-tier-select');
+    if (tierSel) {
+      tierSel.addEventListener('change', (e) => {
+        retensiTier = e.target.value || 'total';
+        renderRetensiCharts();
+      });
     }
 
     fetchCarexRekap(false);

@@ -4404,6 +4404,35 @@
         </div>
       </div>
 
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div style="font-size: 13px; font-weight: 800; color: #0f172a;">Retensi T-Care per Kunjungan (1st – 8th)</div>
+            <div id="retensi-visit-badges" style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px;"></div>
+          </div>
+          <div style="height: 240px; position: relative;">
+            <canvas id="chart-retensi-visits"></canvas>
+          </div>
+        </div>
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 800; color: #9a3412;">Retensi T-Care 8 Kecamatan FOA (Same Outlet vs Own Sales)</div>
+              <div id="retensi-foa-summary" style="font-size: 11px; color: #64748b; font-weight: 700; margin-top: 2px;"></div>
+            </div>
+            <select id="retensi-tier-select" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 11px; font-weight: 700;">
+              <option value="total">Total Retensi</option>
+              <option value="tcare">T-Care</option>
+              <option value="lite">T-Care Lite</option>
+              <option value="litePlus">T-Care Lite+</option>
+            </select>
+          </div>
+          <div style="height: 240px; position: relative;">
+            <canvas id="chart-retensi-foa"></canvas>
+          </div>
+        </div>
+      </div>
+
       <div class="executive-panel">
         <div class="panel-title-block" style="margin-bottom: 12px;">
           <h3 id="carex-table-title" style="margin: 0; font-size: 14.5px; color: #0f172a;">REKAP CARE-X — KECAMATAN KOTA BANDUNG (JULI – DESEMBER)</h3>
@@ -5341,7 +5370,7 @@
   </a>
 
   <script src="assets/js/expense_dealer.js?v=20261215_v2"></script>
-  <script src="assets/js/carex_rekap.js?v=20261217_v3"></script>
+  <script src="assets/js/carex_rekap.js?v=20261217_v4"></script>
   <script src="../assets/js/pin_lock.js?v=20261214_global"></script>
 </body>
 </html>
