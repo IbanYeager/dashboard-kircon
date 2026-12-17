@@ -11,9 +11,6 @@
   let searchQuery = '';
   let monthlyChart = null;
   let foaChart = null;
-  let retensiVisitsChart = null;
-  let retensiFoaChart = null;
-  let retensiTier = 'total';
 
   async function fetchCarexRekap(forceRefresh = false) {
     const statusEl = document.getElementById('carex-sync-status');
@@ -185,123 +182,107 @@
       });
     }
 
-    renderRetensiCharts();
+    renderRetensiTables();
   }
 
-  function renderRetensiCharts() {
-    if (typeof Chart === 'undefined' || !rekapData || !rekapData.retensiTcare) return;
+  function renderRetensiTables() {
+    if (!rekapData || !rekapData.retensiTcare) return;
     const ret = rekapData.retensiTcare;
 
-    // 1. Retensi per kunjungan (1st - 8th)
-    const ctxV = document.getElementById('chart-retensi-visits');
-    if (ctxV && ret.visits) {
-      if (retensiVisitsChart) retensiVisitsChart.destroy();
+    const fmtDecPct = (v) => {
+      if (v === null || v === undefined || Number.isNaN(v)) return '-';
+      return String(v.toFixed(1)).replace('.', ',') + '%';
+    };
+    const fmtIntPct = (v) => {
+      if (v === null || v === undefined || Number.isNaN(v)) return '-';
+      return Math.round(v) + '%';
+    };
+
+    // 1. Tabel Retensi 1st - 8th
+    const vHead = document.getElementById('retensi-visits-thead');
+    const vBody = document.getElementById('retensi-visits-tbody');
+    if (vHead && vBody && ret.visits) {
       const labels = ret.visits.labels || [];
       const sameArr = ret.visits.sameOutlet || [];
       const ownArr = ret.visits.ownSales || [];
-
-      const badgeEl = document.getElementById('retensi-visit-badges');
-      if (badgeEl) {
-        const s1 = sameArr[0] != null ? `${sameArr[0]}%` : '-';
-        const o1 = ownArr[0] != null ? `${ownArr[0]}%` : '-';
-        badgeEl.innerHTML = `
-          <span style="background:#eff6ff; color:#1d4ed8; padding:2px 8px; border-radius:999px; font-weight:800;">1st Same Outlet: ${s1}</span>
-          <span style="background:#ecfdf5; color:#047857; padding:2px 8px; border-radius:999px; font-weight:800;">1st Own Sales: ${o1}</span>
-        `;
-      }
-
-      retensiVisitsChart = new Chart(ctxV, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'Same Outlet (%)',
-              data: sameArr,
-              borderColor: '#2563eb',
-              backgroundColor: 'rgba(37, 99, 235, 0.14)',
-              borderWidth: 2.5,
-              tension: 0.3,
-              fill: true,
-              pointRadius: 4,
-              spanGaps: false
-            },
-            {
-              label: 'Own Sales (%)',
-              data: ownArr,
-              borderColor: '#10b981',
-              backgroundColor: 'rgba(16, 185, 129, 0.14)',
-              borderWidth: 2.5,
-              tension: 0.3,
-              fill: true,
-              pointRadius: 4,
-              spanGaps: false
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: '700' } } },
-            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y ?? '-'}%` } }
-          },
-          scales: {
-            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%', font: { size: 10 } } },
-            x: { ticks: { font: { size: 10.5, weight: '700' } } }
-          }
-        }
-      });
+      vHead.innerHTML = `
+        <tr>
+          <th style="min-width:140px; text-align:left; background:#fef3c7; color:#78350f; padding:7px 10px; font-size:11px;">KATEGORI</th>
+          ${labels.map(l => `<th class="numeric" style="text-align:center; background:#fef3c7; color:#78350f; padding:7px 8px; font-size:11px; border-left:1px solid #fde68a;">${l}</th>`).join('')}
+        </tr>
+      `;
+      vBody.innerHTML = `
+        <tr style="background:#ffffff; border-bottom:1px solid #e2e8f0;">
+          <td style="padding:7px 10px; font-weight:800; color:#1e3a8a; background:#eff6ff;">SAME OUTLET</td>
+          ${labels.map((_, i) => `<td class="numeric" style="text-align:center; padding:7px 8px; font-weight:700; color:#0f172a; border-left:1px solid #e2e8f0;">${fmtDecPct(sameArr[i])}</td>`).join('')}
+        </tr>
+        <tr style="background:#f8fafc;">
+          <td style="padding:7px 10px; font-weight:800; color:#047857; background:#ecfdf5;">OWN SALES</td>
+          ${labels.map((_, i) => `<td class="numeric" style="text-align:center; padding:7px 8px; font-weight:700; color:#0f172a; border-left:1px solid #e2e8f0;">${fmtDecPct(ownArr[i])}</td>`).join('')}
+        </tr>
+      `;
     }
 
-    // 2. Retensi 8 Kecamatan FOA (Same Outlet vs Own Sales)
-    const ctxRF = document.getElementById('chart-retensi-foa');
-    if (ctxRF && Array.isArray(ret.districts)) {
-      if (retensiFoaChart) retensiFoaChart.destroy();
-      const tier = retensiTier || 'total';
-      const labels = ret.districts.map(d => d.kecamatan);
-      const sameVals = ret.districts.map(d => d.sameOutlet?.[tier] ?? 0);
-      const ownVals = ret.districts.map(d => d.ownSales?.[tier] ?? 0);
+    // 2. Tabel Retensi 8 Kecamatan FOA
+    const fHead = document.getElementById('retensi-foa-thead');
+    const fBody = document.getElementById('retensi-foa-tbody');
+    const fFoot = document.getElementById('retensi-foa-tfoot');
+    if (fHead && fBody && fFoot && Array.isArray(ret.districts)) {
+      const thSub = 'padding:6px 8px; font-size:10.5px; text-align:center; white-space:nowrap;';
+      fHead.innerHTML = `
+        <tr>
+          <th rowspan="2" style="width:36px; text-align:center; padding:6px 6px; background:#f8fafc;">No</th>
+          <th rowspan="2" style="min-width:140px; text-align:left; padding:6px 10px; background:#f8fafc;">Kec Bandung</th>
+          <th colspan="4" style="text-align:center; background:#fef08a; color:#713f12; border-left:2px solid #cbd5e1; padding:6px 8px; font-size:11px;">SAME OUTLET</th>
+          <th colspan="4" style="text-align:center; background:#fde047; color:#713f12; border-left:2px solid #cbd5e1; padding:6px 8px; font-size:11px;">OWN SALES</th>
+        </tr>
+        <tr>
+          <th class="numeric" style="${thSub} background:#fefce8; border-left:2px solid #cbd5e1;">T-CARE</th>
+          <th class="numeric" style="${thSub} background:#fefce8;">T-CARE LITE</th>
+          <th class="numeric" style="${thSub} background:#fefce8;">T-CARE LITE+</th>
+          <th class="numeric" style="${thSub} background:#fef9c3; font-weight:800;">TOTAL</th>
+          <th class="numeric" style="${thSub} background:#fefce8; border-left:2px solid #cbd5e1;">T-CARE</th>
+          <th class="numeric" style="${thSub} background:#fefce8;">T-CARE LITE</th>
+          <th class="numeric" style="${thSub} background:#fefce8;">T-CARE LITE+</th>
+          <th class="numeric" style="${thSub} background:#fef9c3; font-weight:800;">TOTAL</th>
+        </tr>
+      `;
 
-      const sumEl = document.getElementById('retensi-foa-summary');
-      if (sumEl && ret.totalFoa) {
-        const sTot = ret.totalFoa.sameOutlet?.[tier] ?? '-';
-        const oTot = ret.totalFoa.ownSales?.[tier] ?? '-';
-        sumEl.textContent = `Total 8 FOA — Same Outlet: ${sTot}% | Own Sales: ${oTot}%`;
+      fBody.innerHTML = ret.districts.map((d, idx) => {
+        const bg = idx % 2 === 1 ? 'background:#f8fafc;' : 'background:#ffffff;';
+        return `
+          <tr style="${bg} border-bottom:1px solid #e2e8f0;">
+            <td style="text-align:center; padding:6px; font-weight:700; color:#64748b;">${d.no}</td>
+            <td style="padding:6px 10px; font-weight:800; color:#9a3412; background:#fff7ed;">${d.kecamatan}</td>
+            <td class="numeric" style="text-align:center; padding:6px 8px; border-left:2px solid #cbd5e1;">${fmtIntPct(d.sameOutlet?.tcare)}</td>
+            <td class="numeric" style="text-align:center; padding:6px 8px;">${fmtIntPct(d.sameOutlet?.lite)}</td>
+            <td class="numeric" style="text-align:center; padding:6px 8px;">${fmtIntPct(d.sameOutlet?.litePlus)}</td>
+            <td class="numeric" style="text-align:center; padding:6px 8px; font-weight:800; background:#eff6ff; color:#1e3a8a;">${fmtIntPct(d.sameOutlet?.total)}</td>
+            <td class="numeric" style="text-align:center; padding:6px 8px; border-left:2px solid #cbd5e1;">${fmtIntPct(d.ownSales?.tcare)}</td>
+            <td class="numeric" style="text-align:center; padding:6px 8px;">${fmtIntPct(d.ownSales?.lite)}</td>
+            <td class="numeric" style="text-align:center; padding:6px 8px;">${fmtIntPct(d.ownSales?.litePlus)}</td>
+            <td class="numeric" style="text-align:center; padding:6px 8px; font-weight:800; background:#ecfdf5; color:#047857;">${fmtIntPct(d.ownSales?.total)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      if (ret.totalFoa) {
+        const t = ret.totalFoa;
+        const tdTot = 'padding:7px 8px; text-align:center; font-weight:800; background:#0f172a !important; color:#ffffff !important;';
+        fFoot.innerHTML = `
+          <tr>
+            <td colspan="2" style="padding:7px 10px; font-weight:900; background:#0f172a !important; color:#ffffff !important;">TOTAL 8 TARGET FOA</td>
+            <td class="numeric" style="${tdTot} border-left:2px solid #334155;">${fmtIntPct(t.sameOutlet?.tcare)}</td>
+            <td class="numeric" style="${tdTot}">${fmtIntPct(t.sameOutlet?.lite)}</td>
+            <td class="numeric" style="${tdTot}">${fmtIntPct(t.sameOutlet?.litePlus)}</td>
+            <td class="numeric" style="${tdTot} color:#60a5fa !important;">${fmtIntPct(t.sameOutlet?.total)}</td>
+            <td class="numeric" style="${tdTot} border-left:2px solid #334155;">${fmtIntPct(t.ownSales?.tcare)}</td>
+            <td class="numeric" style="${tdTot}">${fmtIntPct(t.ownSales?.lite)}</td>
+            <td class="numeric" style="${tdTot}">${fmtIntPct(t.ownSales?.litePlus)}</td>
+            <td class="numeric" style="${tdTot} color:#4ade80 !important;">${fmtIntPct(t.ownSales?.total)}</td>
+          </tr>
+        `;
       }
-
-      retensiFoaChart = new Chart(ctxRF, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'Same Outlet (%)',
-              data: sameVals,
-              backgroundColor: '#f59e0b',
-              borderRadius: 5
-            },
-            {
-              label: 'Own Sales (%)',
-              data: ownVals,
-              backgroundColor: '#10b981',
-              borderRadius: 5
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: '700' } } },
-            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y ?? 0}%` } }
-          },
-          scales: {
-            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%', font: { size: 10 } } },
-            x: { ticks: { font: { size: 10, weight: '700' } } }
-          }
-        }
-      });
     }
   }
 
@@ -727,14 +708,6 @@
     const syncBtn = document.getElementById('btn-sync-carex');
     if (syncBtn) {
       syncBtn.addEventListener('click', () => fetchCarexRekap(true));
-    }
-
-    const tierSel = document.getElementById('retensi-tier-select');
-    if (tierSel) {
-      tierSel.addEventListener('change', (e) => {
-        retensiTier = e.target.value || 'total';
-        renderRetensiCharts();
-      });
     }
 
     fetchCarexRekap(false);
