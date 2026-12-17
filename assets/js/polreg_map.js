@@ -1460,10 +1460,15 @@
       }
     } else {
       if (elTopLabel) elTopLabel.textContent = 'Mobil #1 Terbanyak di Wilayah:';
-      if (distCars.topCar) {
-        if (elTopName) elTopName.textContent = distCars.topCar.cleanName || `${distCars.topCar.merk} ${distCars.topCar.rawType}`;
+      const topAgg = distCars.topAggregatedModels && distCars.topAggregatedModels[0];
+      const topM = distCars.topCar || topAgg;
+      if (topM) {
+        const displayName = (topAgg && topAgg.name) || topM.cleanName || `${topM.merk} ${topM.rawType}`;
+        const displayUnits = (topAgg && topAgg.units != null) ? topAgg.units : topM.units;
+        const displayShare = (topAgg && topAgg.share != null) ? topAgg.share : topM.share;
+        if (elTopName) elTopName.textContent = displayName;
         if (elTopSub) {
-          elTopSub.textContent = `${distCars.topCar.units} Unit (${distCars.topCar.share}% dari total ${distCars.totalUnits.toLocaleString('id-ID')} unit)`;
+          elTopSub.textContent = `${displayUnits} Unit (${displayShare}% dari total ${distCars.totalUnits.toLocaleString('id-ID')} unit)`;
         }
       } else {
         if (elTopName) elTopName.textContent = '-';
@@ -2876,6 +2881,7 @@
           allDistrictsCars = json.carsByDistrict;
           window.PolregCarsData = allDistrictsCars;
         }
+        applyPolregYear(currentPolregYear);
         if (json.customers) {
           allCustomersData = json.customers;
           window.PolregCustomersData = allCustomersData;
