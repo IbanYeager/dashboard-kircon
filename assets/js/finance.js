@@ -309,98 +309,66 @@
     return FIN_MONTH_ORDER.map(name => map[name.toLowerCase()] || { monthName: name, _isEmpty: true, total: null, showroom: null, workshop: null });
   }
 
-  function renderPlTable() {
+  let rekapPl2026Cache = null;
+
+  async function renderPlTable() {
     const tbody = document.getElementById('fin-pl-table-tbody');
-    if (!tbody || !financeData) return;
+    if (!tbody) return;
 
-    const stream = currentStream;
-    const months = getPaddedFinanceMonthly(financeData.monthly);
-    const ytdData = financeData.ytd[stream];
+    if (!rekapPl2026Cache) {
+      try {
+        const res = await fetch('../data/rekap_pl_2026.json?v=20261217');
+        if (res.ok) rekapPl2026Cache = await res.json();
+      } catch (e) {
+        console.warn('Gagal memuat rekap_pl_2026.json:', e);
+      }
+    }
 
-    // NOTE: Sesuai instruksi manajemen, Diskon TIDAK DITAMPILKAN di tabel P&L
-    const rowsDef = [
-      { key: 'sales', label: '1. Gross Sales (Penjualan Bruto)', isHeader: true, isBold: true, isMoney: true },
-      { key: 'revenue', label: '2. Nett Sales (Revenue Bersih)', isHeader: true, isBold: true, isMoney: true, bg: '#f0fdf4' },
-      { key: 'cogs', label: '3. COGS / HPP (Modal Unit/Material)', isBold: false, isMoney: true, isRed: true },
-      { key: 'gp', label: '4. Gross Profit (GP) [2 - 3]', isHeader: true, isBold: true, isMoney: true, bg: '#eff6ff' },
-      { key: 'opex', label: '5. Beban Operasional (OPEX)', isBold: false, isMoney: true, isRed: true },
-      { key: 'oi', label: '6. Other Income (Pendapatan Lain-lain)', isBold: false, isMoney: true, isGreen: true },
-      { key: 'oe', label: '7. Other Expense (Beban Lain-lain)', isBold: false, isMoney: true, isRed: true },
-      { key: 'pbt', label: '8. Laba Sebelum Pajak (PBT - Profit Before Tax) [4+6-5-7]', isHeader: true, isBold: true, isMoney: true, bg: '#fef3c7' },
-      { key: 'divider', isDivider: true },
-      { key: 'ratioGp', label: 'Rasio GP (GP : Revenue)', isRatio: true, isBold: true },
-      { key: 'ratioOpex', label: 'Rasio OPEX (Opex : Revenue)', isRatio: true },
-      { key: 'ratioPbt', label: 'Rasio PBT (PBT : Revenue)', isRatio: true, isBold: true },
-      { key: 'ratioOi', label: 'Rasio Other Income (OI : Revenue)', isRatio: true },
-      { key: 'divider2', isDivider: true },
-      { key: 'units_vol', label: stream === 'workshop' ? 'Total Entry Bengkel' : 'Total Unit Penjualan', isVol: true, isBold: true }
-    ];
+    if (!rekapPl2026Cache || !Array.isArray(rekapPl2026Cache.rows)) {
+      tbody.innerHTML = '<tr><td colspan="12" style="padding:16px; text-align:center; color:#64748b;">Data Rekap P&amp;L 2026 belum tersedia.</td></tr>';
+      return;
+    }
+
+    const cols = rekapPl2026Cache.months || ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'TOTAL'];
+    const fmtRpExcel = (val) => {
+      const n = Math.round(Number(val) || 0);
+      return n.toLocaleString('id-ID');
+    };
+    const fmtPctExcel = (val) => ((Number(val) || 0) * 100).toFixed(2).replace('.', ',') + '%';
+
+    const dividerBeforeRows = new Set([7, 11, 16, 19, 23, 27, 30]);
+    const getRowStyle = (r) => {
+      const lbl = r.label.toUpperCase();
+      if (lbl === 'TOTAL REVENUE') return { bg: '#f0fdf4', labelColor: '#166534', valColor: '#15803d', bold: true };
+      if (lbl === 'TOTAL GROSS PROFIT') return { bg: '#eff6ff', labelColor: '#1e40af', valColor: '#1d4ed8', bold: true };
+      if (lbl === 'TOTAL OPEX' || lbl.startsWith('FIXED COST')) return { bg: '#fef2f2', labelColor: '#991b1b', valColor: '#b91c1c', bold: true };
+      if (lbl.startsWith('PBT ')) return { bg: '#fefce8', labelColor: '#854d0e', valColor: '#a16207', bold: true };
+      if (lbl === 'ABSORTION RATE') return { bg: '#eef2ff', labelColor: '#3730a3', valColor: '#4338ca', bold: true };
+      if (lbl === 'TOTAL GP' || lbl === 'TOTAL RASIO OPEX') return { bg: '#f8fafc', labelColor: '#0f172a', valColor: '#0f172a', bold: true };
+      return { bg: '#ffffff', labelColor: '#334155', valColor: '#1e293b', bold: false };
+    };
 
     let html = '';
-    rowsDef.forEach(r => {
-      if (r.isDivider) {
-        html += `<tr style="background: #f1f5f9; height: 4px;"><td colspan="16" style="padding: 0;"></td></tr>`;
-        return;
+    rekapPl2026Cache.rows.forEach((r) => {
+      if (dividerBeforeRows.has(r.row)) {
+        html += `<tr style="background:#e2e8f0; height:3px;"><td colspan="12" style="padding:0;"></td></tr>`;
       }
+      const st = getRowStyle(r);
+      const fw = st.bold ? '800' : '500';
+      const displayLabel = r.label === 'TOTAL GP' ? 'TOTAL RASIO GP' : r.label;
 
-      const rowBg = r.bg ? `background-color: ${r.bg};` : '';
-      const fontWeight = r.isBold ? 'font-weight: 700;' : 'font-weight: 500;';
-      const color = r.isRed ? 'color: #dc2626;' : (r.isGreen ? 'color: #16a34a;' : 'color: #1e293b;');
+      html += `<tr style="background:${st.bg}; border-bottom:1px solid #e2e8f0; font-weight:${fw};">`;
+      html += `<td style="padding:9px 14px; white-space:nowrap; position:sticky; left:0; z-index:1; background:${st.bg}; color:${st.labelColor}; font-weight:${fw}; border-right:2px solid #cbd5e1;">${displayLabel}</td>`;
 
-      html += `<tr style="${rowBg} ${fontWeight}">`;
-      html += `<td style="padding: 9px 12px; white-space: nowrap; ${fontWeight} color: #0f172a; border-right: 1px solid #e2e8f0;">${r.label}</td>`;
-
-      // 12 Months (Jan s/d Des)
-      months.forEach(m => {
-        const item = m[stream];
-        let valStr = '-';
-        if (item) {
-          if (r.isMoney) {
-            const v = item[r.key];
-            valStr = formatRp(v, true).replace('Rp ', '');
-          } else if (r.isRatio) {
-            valStr = formatPct(item[r.key]);
-          } else if (r.isVol) {
-            valStr = stream === 'workshop' ? (item.entries || 0).toLocaleString('id-ID') : (item.units || 0).toLocaleString('id-ID');
-          }
-        }
-        html += `<td style="text-align: right; padding: 9px 8px; ${item ? color : 'color: #cbd5e1;'}">${valStr}</td>`;
+      cols.forEach((c) => {
+        const val = r.values ? r.values[c] : 0;
+        const formatted = r.isRatio ? fmtPctExcel(val) : fmtRpExcel(val);
+        const isTotalCol = c === 'TOTAL';
+        const tdBg = isTotalCol ? 'background:rgba(239,246,255,0.75); border-left:2px solid #93c5fd; font-weight:800;' : '';
+        const tdColor = isTotalCol ? '#1d4ed8' : st.valColor;
+        html += `<td style="padding:9px 10px; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; color:${tdColor}; ${tdBg}">${formatted}</td>`;
       });
 
-      // YTD Actual
-      let ytdStr = '-';
-      if (r.isMoney) {
-        ytdStr = formatRp(ytdData[r.key], true).replace('Rp ', '');
-      } else if (r.isRatio) {
-        ytdStr = formatPct(ytdData[r.key]);
-      } else if (r.isVol) {
-        ytdStr = stream === 'workshop' ? (ytdData.entries || 0).toLocaleString('id-ID') : (ytdData.units || 0).toLocaleString('id-ID');
-      }
-      html += `<td style="text-align: right; padding: 9px 12px; background: #f8fafc; font-weight: 800; border-left: 2px solid #cbd5e1; ${color}">${ytdStr}</td>`;
-
-      // Budget & Achv
-      let budStr = '-';
-      let achvStr = '-';
-      const budKey = r.key + 'Budget';
-      if (ytdData && ytdData[budKey] !== undefined && ytdData[budKey] !== 0) {
-        budStr = formatRp(ytdData[budKey], true).replace('Rp ', '');
-        const actVal = Math.abs(ytdData[r.key] || 0);
-        const budVal = Math.abs(ytdData[budKey] || 1);
-        const achv = (actVal / budVal) * 100;
-        const achvColor = achv >= 100 ? '#16a34a' : '#d97706';
-        achvStr = `<span style="color: ${achvColor}; font-weight: 700;">${achv.toFixed(1)}%</span>`;
-      } else if (r.isVol) {
-        const budVol = stream === 'workshop' ? (ytdData.entriesBudget || 0) : (ytdData.unitsBudget || 0);
-        if (budVol > 0) {
-          budStr = budVol.toLocaleString('id-ID');
-          const actVol = stream === 'workshop' ? ytdData.entries : ytdData.units;
-          const achv = (actVol / budVol) * 100;
-          achvStr = `<span style="color: ${achv >= 100 ? '#16a34a' : '#d97706'}; font-weight: 700;">${achv.toFixed(1)}%</span>`;
-        }
-      }
-
-      html += `<td style="text-align: right; padding: 9px 10px; background: #f8fafc; color: #64748b;">${budStr}</td>`;
-      html += `<td style="text-align: center; padding: 9px 10px; background: #f8fafc;">${achvStr}</td>`;
       html += `</tr>`;
     });
 
