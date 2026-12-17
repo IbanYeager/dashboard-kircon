@@ -225,6 +225,7 @@
         <th rowspan="2" style="min-width:138px; position:sticky; left:0; background:#f8fafc; z-index:2; padding:6px 8px;">Kec Bandung</th>
         ${months.map(m => `<th colspan="3" style="text-align:center; background:#fffbeb; color:#92400e; border-left:2px solid #e2e8f0; padding:6px 4px; font-size:10.5px;">${m}</th>`).join('')}
         <th colspan="3" style="text-align:center; background:#dbeafe; color:#1e3a8a; border-left:2px solid #93c5fd; padding:6px 4px; font-size:10.5px;">Total (Jul–Des)</th>
+        <th rowspan="2" style="min-width:225px; text-align:left; background:#fff7ed; color:#9a3412; border-left:2px solid #fdba74; padding:6px 8px; font-size:10.5px;">Reason Not CAI (8 FOA)</th>
       </tr>
       <tr>
         ${months.map(() => `
@@ -249,6 +250,37 @@
     const foaRows = filtered.filter(r => r.isFoa);
     const otherRows = filtered.filter(r => !r.isFoa);
 
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildNotCaiCell(topReasons, totalCount, kecTarget, isTotalRow) {
+      const borderCol = isTotalRow ? '#f59e0b' : '#fdba74';
+      const bgStyle = isTotalRow ? 'background:#fef3c7;' : '';
+      if (!totalCount) {
+        return `<td style="padding:5px 8px; border-left:2px solid ${borderCol}; ${bgStyle} color:#94a3b8; font-size:10.5px;">0 Not CAI</td>`;
+      }
+      const chips = (topReasons || []).slice(0, 3).map(item =>
+        `<span style="display:inline-flex; align-items:center; gap:3px; background:#fff; border:1px solid #fed7aa; color:#9a3412; border-radius:6px; padding:1px 6px; font-size:10px; font-weight:700;">${escapeHtml(item.label)} <strong style="color:#c2410c;">(${item.count})</strong></span>`
+      ).join('');
+      const extraCount = (topReasons || []).length > 3 ? `<span style="font-size:10px; color:#9a3412; font-weight:700;">+${topReasons.length - 3} lainnya</span>` : '';
+      return `
+        <td style="padding:5px 8px; border-left:2px solid ${borderCol}; ${bgStyle} vertical-align:middle; min-width:225px;">
+          <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+            ${chips}
+            ${extraCount}
+            <button type="button" class="carex-notcai-btn" data-kec="${escapeHtml(kecTarget)}" style="background:#ea580c; color:#ffffff; border:none; border-radius:6px; padding:2px 8px; font-size:10px; font-weight:800; cursor:pointer; white-space:nowrap;">
+              Lihat ${totalCount} Detail
+            </button>
+          </div>
+        </td>
+      `;
+    }
+
     function buildDistrictRow(r, idx) {
       const tdBase = 'padding:5px 5px; font-size:11px; white-space:nowrap;';
       const rowBg = r.isFoa ? 'background:#fffaf0;' : (idx % 2 === 1 ? 'background:#f8fafc;' : 'background:#ffffff;');
@@ -258,6 +290,9 @@
       const kecBadge = r.isFoa
         ? `<span style="display:inline-flex; align-items:center; gap:4px;"><span style="background:#ea580c; color:#fff; font-size:9px; padding:1px 4px; border-radius:4px; font-weight:800;">FOA</span>${r.kecamatan}</span>`
         : r.kecamatan;
+      const reasonTd = r.isFoa
+        ? buildNotCaiCell(r.notCaiTopReasons, r.notCaiCount || 0, r.kecamatan, false)
+        : `<td style="text-align:center; color:#cbd5e1; border-left:2px solid #e2e8f0; padding:5px 8px; font-size:11px;">-</td>`;
 
       return `
         <tr style="${rowBg}">
@@ -274,6 +309,7 @@
           <td class="numeric" style="${tdBase} font-weight:800; background:#eff6ff; border-left:2px solid #93c5fd;">${r.totalPotensi}</td>
           <td class="numeric" style="${tdBase} font-weight:800; background:#eff6ff; color:#1d4ed8;">${r.totalCai}</td>
           <td class="numeric" style="${tdBase} background:#eff6ff;">${pctBadgeHtml(r.totalPct)}</td>
+          ${reasonTd}
         </tr>
       `;
     }
@@ -297,11 +333,12 @@
           <td class="numeric" style="${tdFoa} border-left:2px solid #f59e0b;">${f.totalPotensi}</td>
           <td class="numeric" style="${tdFoa}">${f.totalCai}</td>
           <td class="numeric" style="${tdFoa}">${pctBadgeHtml(f.totalPct)}</td>
+          ${buildNotCaiCell(f.notCaiTopReasons, f.notCaiCount || 0, 'ALL_FOA', true)}
         </tr>
       `;
     }
     html += otherRows.map((r, i) => buildDistrictRow(r, i)).join('');
-    tbody.innerHTML = html || `<tr><td colspan="${2 + months.length * 3 + 3}" style="text-align:center; padding:24px; color:#94a3b8;">Tidak ada kecamatan yang cocok.</td></tr>`;
+    tbody.innerHTML = html || `<tr><td colspan="${3 + months.length * 3 + 3}" style="text-align:center; padding:24px; color:#94a3b8;">Tidak ada kecamatan yang cocok.</td></tr>`;
 
     const tdFoot = 'padding:8px 5px; font-size:11px; white-space:nowrap; background:#0f172a !important; color:#ffffff !important;';
     tfoot.innerHTML = `
@@ -318,8 +355,131 @@
         <td class="numeric" style="${tdFoot} border-left:2px solid #475569;">${grand.totalPotensi}</td>
         <td class="numeric" style="${tdFoot} color:#60a5fa !important;">${grand.totalCai}</td>
         <td class="numeric" style="${tdFoot} color:#4ade80 !important;">${grand.totalPct}%</td>
+        <td style="${tdFoot} text-align:center; border-left:2px solid #475569; color:#94a3b8 !important;">Khusus 8 FOA</td>
       </tr>
     `;
+
+    tbody.querySelectorAll('.carex-notcai-btn').forEach(btn => {
+      btn.addEventListener('click', () => openNotCaiModal(prog, btn.dataset.kec));
+    });
+  }
+
+  function ensureNotCaiModal() {
+    let modal = document.getElementById('carex-notcai-modal');
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.id = 'carex-notcai-modal';
+    modal.style.cssText = 'display:none; position:fixed; inset:0; z-index:99999; background:rgba(15,23,42,0.65); backdrop-filter:blur(3px); align-items:center; justify-content:center; padding:16px;';
+    modal.innerHTML = `
+      <div style="background:#ffffff; width:100%; max-width:960px; max-height:88vh; border-radius:16px; box-shadow:0 24px 60px rgba(15,23,42,0.35); display:flex; flex-direction:column; overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#ffffff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <div id="carex-modal-subtitle" style="font-size:11px; font-weight:800; color:#fdba74; text-transform:uppercase; letter-spacing:0.5px;">NOT CAI — 8 TARGET FOA</div>
+            <h3 id="carex-modal-title" style="margin:2px 0 0 0; font-size:16px; color:#ffffff;">Detail Reason Not CAI</h3>
+          </div>
+          <button type="button" id="carex-modal-close" style="background:rgba(255,255,255,0.14); color:#ffffff; border:none; width:32px; height:32px; border-radius:8px; font-size:18px; font-weight:800; cursor:pointer;">&times;</button>
+        </div>
+        <div style="padding:12px 18px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="carex-modal-bulan" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px; font-weight:700;">
+            <option value="all">Semua Bulan</option>
+          </select>
+          <select id="carex-modal-hasil" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px; font-weight:700;">
+            <option value="all">Semua Hasil FU</option>
+          </select>
+          <input type="text" id="carex-modal-search" placeholder="Cari VIN / Reason FU..." style="flex:1; min-width:180px; padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px;" />
+        </div>
+        <div id="carex-modal-chips" style="padding:10px 18px; background:#fffaf0; border-bottom:1px solid #fed7aa; display:flex; flex-wrap:wrap; gap:6px;"></div>
+        <div style="flex:1; overflow:auto; padding:0 18px 16px 18px;">
+          <table class="corporate-data-table" style="width:100%; border-collapse:collapse; font-size:12px; margin-top:10px;">
+            <thead>
+              <tr style="background:#f1f5f9; position:sticky; top:0; z-index:1;">
+                <th style="padding:8px 6px; text-align:center; width:40px;">No</th>
+                <th style="padding:8px 8px; text-align:left;">VIN</th>
+                <th style="padding:8px 8px; text-align:left;">Kecamatan</th>
+                <th style="padding:8px 8px; text-align:left;">Bulan</th>
+                <th style="padding:8px 8px; text-align:left;">Hasil FU</th>
+                <th style="padding:8px 8px; text-align:left;">Reason FU</th>
+              </tr>
+            </thead>
+            <tbody id="carex-modal-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    const close = () => { modal.style.display = 'none'; };
+    modal.querySelector('#carex-modal-close').addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.style.display === 'flex') close(); });
+    return modal;
+  }
+
+  function openNotCaiModal(prog, kecTarget) {
+    const modal = ensureNotCaiModal();
+    const esc = (s) => String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const foaRows = (prog.rows || []).filter(r => r.isFoa);
+    const allRecords = kecTarget === 'ALL_FOA'
+      ? foaRows.flatMap(r => r.notCaiRecords || [])
+      : ((foaRows.find(r => r.kecamatan === kecTarget) || {}).notCaiRecords || []);
+
+    const titleEl = modal.querySelector('#carex-modal-title');
+    const subEl = modal.querySelector('#carex-modal-subtitle');
+    const bulanSel = modal.querySelector('#carex-modal-bulan');
+    const hasilSel = modal.querySelector('#carex-modal-hasil');
+    const searchEl = modal.querySelector('#carex-modal-search');
+    const chipsEl = modal.querySelector('#carex-modal-chips');
+    const tbodyEl = modal.querySelector('#carex-modal-tbody');
+
+    const labelKec = kecTarget === 'ALL_FOA' ? 'Semua 8 Kecamatan Target FOA' : `Kecamatan ${kecTarget}`;
+    if (subEl) subEl.textContent = `${prog.label.toUpperCase()} — NOT CAI`;
+    if (titleEl) titleEl.textContent = `${labelKec} (${allRecords.length} Data Not CAI)`;
+
+    const months = Array.from(new Set(allRecords.map(r => r.bulan).filter(Boolean)));
+    const hasils = Array.from(new Set(allRecords.map(r => r.hasilFu).filter(Boolean))).sort();
+    bulanSel.innerHTML = `<option value="all">Semua Bulan</option>` + months.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+    hasilSel.innerHTML = `<option value="all">Semua Hasil FU</option>` + hasils.map(h => `<option value="${esc(h)}">${esc(h)}</option>`).join('');
+    searchEl.value = '';
+
+    const renderModalRows = () => {
+      const bVal = bulanSel.value;
+      const hVal = hasilSel.value;
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = allRecords.filter(r => {
+        if (bVal !== 'all' && r.bulan !== bVal) return false;
+        if (hVal !== 'all' && r.hasilFu !== hVal) return false;
+        if (q) {
+          const hay = `${r.vin} ${r.kecamatan} ${r.bulan} ${r.hasilFu} ${r.reasonFu}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const counts = {};
+      filtered.forEach(r => { counts[r.hasilFu] = (counts[r.hasilFu] || 0) + 1; });
+      chipsEl.innerHTML = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `<span style="background:#fff; border:1px solid #fdba74; color:#9a3412; border-radius:999px; padding:2px 10px; font-size:11px; font-weight:700;">${esc(k)}: <strong>${v}</strong></span>`)
+        .join('') || '<span style="font-size:11.5px; color:#64748b;">Tidak ada data.</span>';
+
+      tbodyEl.innerHTML = filtered.map((r, i) => `
+        <tr style="border-bottom:1px solid #e2e8f0; ${i % 2 === 1 ? 'background:#f8fafc;' : ''}">
+          <td style="padding:7px 6px; text-align:center; color:#64748b; font-weight:700;">${i + 1}</td>
+          <td style="padding:7px 8px; font-family:monospace; font-weight:700; color:#0f172a;">${esc(r.vin)}</td>
+          <td style="padding:7px 8px; font-weight:700; color:#9a3412;">${esc(r.kecamatan)}</td>
+          <td style="padding:7px 8px;">${esc(r.bulan)}</td>
+          <td style="padding:7px 8px;"><span style="background:#fef3c7; color:#92400e; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700;">${esc(r.hasilFu)}</span></td>
+          <td style="padding:7px 8px; color:#334155;">${esc(r.reasonFu)}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="6" style="text-align:center; padding:20px; color:#94a3b8;">Tidak ada data Not CAI yang cocok.</td></tr>`;
+    };
+
+    bulanSel.onchange = renderModalRows;
+    hasilSel.onchange = renderModalRows;
+    searchEl.oninput = renderModalRows;
+    renderModalRows();
+    modal.style.display = 'flex';
   }
 
   document.addEventListener('DOMContentLoaded', () => {
