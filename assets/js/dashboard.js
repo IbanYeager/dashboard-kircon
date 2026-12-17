@@ -457,11 +457,11 @@
     const v = (variant || '').toUpperCase();
     if (m.includes('RANGGA') || v.includes('RANGGA')) return 'HILUX RANGGA';
     if (m === 'INV ZENIX HYBRID') return 'INNOVA ZENIX HYBRID';
-    if (m === 'INV REBORN' || m === 'INNOVA') return 'INNOVA REBORN';
-    if (m === 'INV ZENIX GAS' || m === 'INNOVA ZENIX') {
-      if (v.includes('HYBRID') || v.includes('HEV') || /\bHV\b/.test(v)) return 'INNOVA ZENIX HYBRID';
+    if (m === 'INV ZENIX GAS' || m === 'INNOVA ZENIX' || m.includes('ZENIX') || v.includes('ZENIX')) {
+      if (v.includes('HYBRID') || v.includes('HEV') || /\bHV\b/.test(v) || m.includes('HYBRID')) return 'INNOVA ZENIX HYBRID';
       return 'INNOVA ZENIX GAS';
     }
+    if (m === 'INV REBORN' || m === 'INNOVA') return 'INNOVA REBORN';
     if (m === 'VELOZ HYBRID' || m === 'VELOZ HYBRID (HV)') return 'VELOZ';
     if (m === 'NEW AGYA') return 'AGYA';
     if (m === 'ALPHARD') return 'ALPHARD HYBRID';
@@ -3759,11 +3759,11 @@
       const v = (variant || '').toUpperCase();
       if (m.includes('RANGGA') || v.includes('RANGGA')) return 'HILUX RANGGA';
       if (m === 'INV ZENIX HYBRID') return 'INNOVA ZENIX HYBRID';
-      if (m === 'INV REBORN' || m === 'INNOVA') return 'INNOVA REBORN';
-      if (m === 'INV ZENIX GAS' || m === 'INNOVA ZENIX') {
-        if (v.includes('HYBRID') || v.includes('HEV') || /\bHV\b/.test(v)) return 'INNOVA ZENIX HYBRID';
+      if (m === 'INV ZENIX GAS' || m === 'INNOVA ZENIX' || m.includes('ZENIX') || v.includes('ZENIX')) {
+        if (v.includes('HYBRID') || v.includes('HEV') || /\bHV\b/.test(v) || m.includes('HYBRID')) return 'INNOVA ZENIX HYBRID';
         return 'INNOVA ZENIX GAS';
       }
+      if (m === 'INV REBORN' || m === 'INNOVA') return 'INNOVA REBORN';
       if (m === 'VELOZ HYBRID' || m === 'VELOZ HYBRID (HV)') return 'VELOZ';
       if (m === 'NEW AGYA') return 'AGYA';
       if (m === 'ALPHARD') return 'ALPHARD HYBRID';
