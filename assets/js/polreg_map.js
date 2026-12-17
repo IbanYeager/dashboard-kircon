@@ -1479,10 +1479,16 @@
     };
   }
 
-  function renderDistrictCarAnalytics(districtId) {
-    if (!districtId || !allDistrictsCars || !allDistrictsCars[districtId]) return;
+  function getScaledDistCars(districtId) {
+    if (!districtId || !allDistrictsCars || !allDistrictsCars[districtId]) return null;
     const distInfo = allDistricts.find(d => d.id === districtId);
-    const distCars = buildScaledDistCars(allDistrictsCars[districtId], distInfo);
+    return buildScaledDistCars(allDistrictsCars[districtId], distInfo);
+  }
+
+  function renderDistrictCarAnalytics(districtId) {
+    const distCars = getScaledDistCars(districtId);
+    if (!distCars) return;
+    const distInfo = allDistricts.find(d => d.id === districtId);
     const distName = distInfo ? distInfo.name : capitalize(districtId);
 
     // 1. UPDATE INSPECTOR HUD
@@ -1961,10 +1967,11 @@
       b.classList.toggle('active', b.getAttribute('data-mode') === mode);
     });
     const targetDistrictId = selectedDistrictId || 'kiaracondong';
-    if (allDistrictsCars && allDistrictsCars[targetDistrictId]) {
-      renderInspectorCarChart(allDistrictsCars[targetDistrictId]);
-      renderInspectorMiniCarList(allDistrictsCars[targetDistrictId]);
-      updateInspectorTopCarBanner(allDistrictsCars[targetDistrictId], mode);
+    const scaledCars = getScaledDistCars(targetDistrictId);
+    if (scaledCars) {
+      renderInspectorCarChart(scaledCars);
+      renderInspectorMiniCarList(scaledCars);
+      updateInspectorTopCarBanner(scaledCars, mode);
     }
   }
 
@@ -1974,8 +1981,9 @@
     const btnToyota = document.getElementById('btnCpFilterToyota');
     if (btnAll) btnAll.classList.toggle('active', mode === 'all');
     if (btnToyota) btnToyota.classList.toggle('active', mode === 'toyota');
-    if (selectedDistrictId && allDistrictsCars[selectedDistrictId]) {
-      renderMainCarRankingChart(allDistrictsCars[selectedDistrictId]);
+    const scaledCars = getScaledDistCars(selectedDistrictId);
+    if (scaledCars) {
+      renderMainCarRankingChart(scaledCars);
     }
   }
 
@@ -2478,8 +2486,9 @@
     if (carSearch) {
       carSearch.addEventListener('input', (e) => {
         currentCarTableSearch = e.target.value.trim();
-        if (selectedDistrictId && allDistrictsCars[selectedDistrictId]) {
-          renderCarDetailTable(allDistrictsCars[selectedDistrictId]);
+        const scaledCars = getScaledDistCars(selectedDistrictId);
+        if (scaledCars) {
+          renderCarDetailTable(scaledCars);
         }
       });
     }
@@ -2489,8 +2498,9 @@
     if (brandFilter) {
       brandFilter.addEventListener('change', (e) => {
         currentCarTableBrandFilter = e.target.value;
-        if (selectedDistrictId && allDistrictsCars[selectedDistrictId]) {
-          renderCarDetailTable(allDistrictsCars[selectedDistrictId]);
+        const scaledCars = getScaledDistCars(selectedDistrictId);
+        if (scaledCars) {
+          renderCarDetailTable(scaledCars);
         }
       });
     }
