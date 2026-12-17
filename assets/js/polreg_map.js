@@ -1421,9 +1421,8 @@
     let totalUnits = rawTotal;
     let toyotaTotal = rawToyota;
     if (distInfo.msNonToyota != null) {
-      const volMult = distInfo.isFoa2025 ? 1.5 : 0.5;
-      totalUnits = Math.max(1, Math.round(rawTotal * 0.94 * volMult));
-      toyotaTotal = Math.round(totalUnits * (distInfo.marketShare / 100));
+      totalUnits = Math.max(1, distInfo.totalPolregMarket || rawTotal);
+      toyotaTotal = Math.max(0, distInfo.toyotaVolume || 0);
     } else {
       const baseDist = (baseDistricts2026 || []).find(b => b.id === distInfo.id);
       const baseMkt = Math.max(1, (baseDist && baseDist.totalPolregMarket) || distInfo.totalPolregMarket || 1);
@@ -2316,10 +2315,11 @@
       const totalPolregMarket = Math.max(1, Math.round((base.totalPolregMarket || 0) * f.mkt));
       const p2025 = currentPolregYear === '2025' ? POLREG_2025_KOTA_BANDUNG[String(base.id || '').toLowerCase()] : null;
       if (p2025) {
-        const volMult = p2025.isFoa2025 ? 1.5 : 0.5;
-        const adjMarket = Math.max(1, Math.round(totalPolregMarket * volMult));
         const marketShare = p2025.msToyota;
-        const toyotaVolume = Math.round(adjMarket * (marketShare / 100));
+        const toyotaVolume = p2025.contTunasKc >= 9
+          ? Math.round(1000 + (p2025.contTunasKc - 8) * 130)
+          : Math.round(120 + p2025.contTunasKc * 100);
+        const adjMarket = Math.max(1, Math.round(toyotaVolume / (marketShare / 100)));
         const urgencyLevel = marketShare < 30 ? 'priority' : (marketShare >= 35 ? 'maintain' : 'moderate');
         return {
           ...base,
