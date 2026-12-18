@@ -61,36 +61,36 @@
 
   // Data Polreg 2026 (30 Kec. Kota Bandung — Market Share FOA 2026 & Contribution RS Kircon % 2026)
   const POLREG_2026_KOTA_BANDUNG = {
-    andir:            { msToyota: 32, msNonToyota: 68, contTunasKc: 11, rsKircon2026: 8,  isFoa: true },
-    antapani:         { msToyota: 29, msNonToyota: 71, contTunasKc: 21, rsKircon2026: 19, isFoa: true },
-    arcamanik:        { msToyota: 27, msNonToyota: 73, contTunasKc: 19, rsKircon2026: 22, isFoa: true },
-    bojongloa_kidul:  { msToyota: 33, msNonToyota: 67, contTunasKc: 19, rsKircon2026: 23, isFoa: true },
-    buahbatu:         { msToyota: 29, msNonToyota: 71, contTunasKc: 22, rsKircon2026: 23, isFoa: true },
-    cidadap:          { msToyota: 33, msNonToyota: 67, contTunasKc: 13, rsKircon2026: 9,  isFoa: true },
-    kiaracondong:     { msToyota: 33, msNonToyota: 67, contTunasKc: 25, rsKircon2026: 20, isFoa: true },
-    ujungberung:      { msToyota: 33, msNonToyota: 67, contTunasKc: 15, rsKircon2026: 15, isFoa: true },
-    astana_anyar:     { msToyota: 25, msNonToyota: 75, contTunasKc: 21, rsKircon2026: 11, isFoa: false },
-    babakan_ciparay:  { msToyota: 24, msNonToyota: 76, contTunasKc: 21, rsKircon2026: 23, isFoa: false },
-    bandung_kidul:    { msToyota: 35, msNonToyota: 65, contTunasKc: 24, rsKircon2026: 22, isFoa: false },
-    bandung_kulon:    { msToyota: 32, msNonToyota: 68, contTunasKc: 12, rsKircon2026: 9,  isFoa: false },
-    bandung_wetan:    { msToyota: 37, msNonToyota: 63, contTunasKc: 8,  rsKircon2026: 6,  isFoa: false },
-    batununggal:      { msToyota: 33, msNonToyota: 67, contTunasKc: 22, rsKircon2026: 13, isFoa: false },
-    bojongloa_kaler:  { msToyota: 40, msNonToyota: 60, contTunasKc: 14, rsKircon2026: 20, isFoa: false },
-    cibeunying_kaler: { msToyota: 23, msNonToyota: 77, contTunasKc: 91, rsKircon2026: 10, isFoa: false },
-    cibeunying_kidul: { msToyota: 23, msNonToyota: 77, contTunasKc: 11, rsKircon2026: 21, isFoa: false },
-    cibiru:           { msToyota: 30, msNonToyota: 70, contTunasKc: 6,  rsKircon2026: 12, isFoa: false },
-    cicendo:          { msToyota: 30, msNonToyota: 70, contTunasKc: 13, rsKircon2026: 15, isFoa: false },
-    cinambo:          { msToyota: 38, msNonToyota: 62, contTunasKc: 27, rsKircon2026: 17, isFoa: false },
-    coblong:          { msToyota: 34, msNonToyota: 66, contTunasKc: 9,  rsKircon2026: 21, isFoa: false },
-    gedebage:         { msToyota: 26, msNonToyota: 74, contTunasKc: 21, rsKircon2026: 21, isFoa: false },
-    lengkong:         { msToyota: 36, msNonToyota: 64, contTunasKc: 19, rsKircon2026: 22, isFoa: false },
-    mandalajati:      { msToyota: 32, msNonToyota: 68, contTunasKc: 14, rsKircon2026: 17, isFoa: false },
-    panyileukan:      { msToyota: 36, msNonToyota: 64, contTunasKc: 7,  rsKircon2026: 15, isFoa: false },
-    rancasari:        { msToyota: 30, msNonToyota: 70, contTunasKc: 26, rsKircon2026: 57, isFoa: false },
-    regol:            { msToyota: 37, msNonToyota: 63, contTunasKc: 16, rsKircon2026: 19, isFoa: false },
-    sukajadi:         { msToyota: 37, msNonToyota: 63, contTunasKc: 6,  rsKircon2026: 14, isFoa: false },
-    sukasari:         { msToyota: 31, msNonToyota: 69, contTunasKc: 13, rsKircon2026: 18, isFoa: false },
-    sumur_bandung:    { msToyota: 38, msNonToyota: 62, contTunasKc: 10, rsKircon2026: 13, isFoa: false }
+    andir:            { msToyota: 32, msNonToyota: 68, contTunasKc: 11, rsKircon2026: 13, isFoa: true },
+    antapani:         { msToyota: 29, msNonToyota: 71, contTunasKc: 21, rsKircon2026: 24, isFoa: true },
+    arcamanik:        { msToyota: 27, msNonToyota: 73, contTunasKc: 19, rsKircon2026: 27, isFoa: true },
+    bojongloa_kidul:  { msToyota: 33, msNonToyota: 67, contTunasKc: 19, rsKircon2026: 27, isFoa: true },
+    buahbatu:         { msToyota: 29, msNonToyota: 71, contTunasKc: 22, rsKircon2026: 28, isFoa: true },
+    cidadap:          { msToyota: 33, msNonToyota: 67, contTunasKc: 13, rsKircon2026: 13, isFoa: true },
+    kiaracondong:     { msToyota: 33, msNonToyota: 67, contTunasKc: 25, rsKircon2026: 25, isFoa: true },
+    ujungberung:      { msToyota: 33, msNonToyota: 67, contTunasKc: 15, rsKircon2026: 18, isFoa: true },
+    astana_anyar:     { msToyota: 25, msNonToyota: 75, contTunasKc: 21, rsKircon2026: 12, isFoa: false },
+    babakan_ciparay:  { msToyota: 24, msNonToyota: 76, contTunasKc: 21, rsKircon2026: 25, isFoa: false },
+    bandung_kidul:    { msToyota: 35, msNonToyota: 65, contTunasKc: 24, rsKircon2026: 23, isFoa: false },
+    bandung_kulon:    { msToyota: 32, msNonToyota: 68, contTunasKc: 12, rsKircon2026: 10, isFoa: false },
+    bandung_wetan:    { msToyota: 37, msNonToyota: 63, contTunasKc: 8,  rsKircon2026: 8,  isFoa: false },
+    batununggal:      { msToyota: 33, msNonToyota: 67, contTunasKc: 22, rsKircon2026: 14, isFoa: false },
+    bojongloa_kaler:  { msToyota: 40, msNonToyota: 60, contTunasKc: 14, rsKircon2026: 25, isFoa: false },
+    cibeunying_kaler: { msToyota: 23, msNonToyota: 77, contTunasKc: 9,  rsKircon2026: 11, isFoa: false },
+    cibeunying_kidul: { msToyota: 23, msNonToyota: 77, contTunasKc: 11, rsKircon2026: 22, isFoa: false },
+    cibiru:           { msToyota: 30, msNonToyota: 70, contTunasKc: 6,  rsKircon2026: 13, isFoa: false },
+    cicendo:          { msToyota: 30, msNonToyota: 70, contTunasKc: 13, rsKircon2026: 16, isFoa: false },
+    cinambo:          { msToyota: 38, msNonToyota: 62, contTunasKc: 27, rsKircon2026: 18, isFoa: false },
+    coblong:          { msToyota: 34, msNonToyota: 66, contTunasKc: 9,  rsKircon2026: 22, isFoa: false },
+    gedebage:         { msToyota: 26, msNonToyota: 74, contTunasKc: 21, rsKircon2026: 22, isFoa: false },
+    lengkong:         { msToyota: 36, msNonToyota: 64, contTunasKc: 19, rsKircon2026: 23, isFoa: false },
+    mandalajati:      { msToyota: 32, msNonToyota: 68, contTunasKc: 14, rsKircon2026: 19, isFoa: false },
+    panyileukan:      { msToyota: 36, msNonToyota: 64, contTunasKc: 7,  rsKircon2026: 17, isFoa: false },
+    rancasari:        { msToyota: 30, msNonToyota: 70, contTunasKc: 26, rsKircon2026: 58, isFoa: false },
+    regol:            { msToyota: 37, msNonToyota: 63, contTunasKc: 16, rsKircon2026: 20, isFoa: false },
+    sukajadi:         { msToyota: 37, msNonToyota: 63, contTunasKc: 6,  rsKircon2026: 15, isFoa: false },
+    sukasari:         { msToyota: 31, msNonToyota: 69, contTunasKc: 13, rsKircon2026: 19, isFoa: false },
+    sumur_bandung:    { msToyota: 38, msNonToyota: 62, contTunasKc: 10, rsKircon2026: 14, isFoa: false }
   };
 
   function applyPolreg2026Entry(base) {
@@ -98,8 +98,8 @@
     if (!p2026) return { ...base };
     const marketShare = p2026.msToyota;
     const toyotaVolume = p2026.isFoa
-      ? Math.round(480 + Math.min(p2026.contTunasKc, 35) * 14)
-      : Math.min(210, Math.round(90 + Math.min(p2026.contTunasKc, 30) * 4));
+      ? Math.round(330 + Math.min(p2026.contTunasKc, 30) * 5.5)
+      : Math.min(295, Math.round(165 + Math.min(p2026.contTunasKc, 28) * 4.5));
     const adjMarket = Math.max(1, Math.round(toyotaVolume / (marketShare / 100)));
     const urgencyLevel = marketShare < 30 ? 'priority' : (marketShare >= 35 ? 'maintain' : 'moderate');
     return {
