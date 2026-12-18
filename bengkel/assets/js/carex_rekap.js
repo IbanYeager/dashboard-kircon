@@ -198,6 +198,29 @@
       return Math.round(v) + '%';
     };
 
+    // 0. Tabel DATA TARIKAN CFAM TAM
+    const cHead = document.getElementById('retensi-cfam-tam-thead');
+    const cBody = document.getElementById('retensi-cfam-tam-tbody');
+    const cPeriod = document.getElementById('retensi-cfam-tam-period');
+    if (cHead && cBody && ret.cfamTam) {
+      const cfam = ret.cfamTam;
+      const cLabels = cfam.labels || ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
+      const cVals = cfam.ownSales || [];
+      if (cPeriod && cfam.period) cPeriod.textContent = cfam.period;
+      cHead.innerHTML = `
+        <tr>
+          <th style="min-width:160px; text-align:left; background:#fef08a; color:#713f12; padding:7px 10px; font-size:11px; font-weight:800;">DATA TARIKAN CFAM TAM</th>
+          ${cLabels.map(l => `<th class="numeric" style="text-align:center; background:#fef9c3; color:#713f12; padding:7px 8px; font-size:11px; border-left:1px solid #fde047;">${l}</th>`).join('')}
+        </tr>
+      `;
+      cBody.innerHTML = `
+        <tr style="background:#ffffff;">
+          <td style="padding:7px 10px; font-weight:800; color:#047857; background:#ecfdf5;">OWN SALES</td>
+          ${cLabels.map((_, i) => `<td class="numeric" style="text-align:center; padding:7px 8px; font-weight:800; color:#0f172a; border-left:1px solid #e2e8f0;">${fmtDecPct(cVals[i])}</td>`).join('')}
+        </tr>
+      `;
+    }
+
     // 1. Tabel Retensi 1st - 8th
     const vHead = document.getElementById('retensi-visits-thead');
     const vBody = document.getElementById('retensi-visits-tbody');
