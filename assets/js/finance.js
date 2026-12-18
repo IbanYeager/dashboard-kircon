@@ -317,7 +317,7 @@
 
     if (!rekapPl2026Cache) {
       try {
-        const res = await fetch('../data/rekap_pl_2026.json?v=20261217');
+        const res = await fetch('../data/rekap_pl_2026.json?v=20261218');
         if (res.ok) rekapPl2026Cache = await res.json();
       } catch (e) {
         console.warn('Gagal memuat rekap_pl_2026.json:', e);
