@@ -13,7 +13,7 @@
 
   const ANNUAL_TARGETS = {
     '2024': { rs: 500, foa: 350 },
-    '2025': { rs: 610, foa: 426 },
+    '2025': { rs: 610, foa: 425 },
     '2026': { rs: 711, foa: 556 }
   };
 
@@ -234,13 +234,13 @@
 
   function getFoaTargetRatio(yr) {
     if (String(yr) === '2024') return 350 / 500;
-    if (String(yr) === '2025') return 426 / 610;
+    if (String(yr) === '2025') return (window.SUMMARY_2025_FOA_TARGET || 425) / 610;
     return 556 / 779;
   }
 
   function getPmaTargetRatio(yr) {
     if (String(yr) === '2024') return 440 / 500;
-    if (String(yr) === '2025') return 541 / 610;
+    if (String(yr) === '2025') return (window.SUMMARY_2025_PMA_TARGET || 533) / 610;
     return 681 / 779;
   }
 
@@ -301,15 +301,8 @@
       const city = r.CITY || r.city;
       const ownerCity = r['Owner City'] || r.owner_city || r.ownerCity;
       const cUpper = String(ownerCity || city || '').toUpperCase();
-      if (year === '2026') {
-        if (isFoaCity(city, ownerCity)) monthlyFoaActual[m] += 1;
-        if (cUpper.includes('BANDUNG') || cUpper.includes('CIMAHI')) monthlyPmaActual[m] += 1;
-      } else {
-        if (cUpper.includes('BANDUNG') || cUpper.includes('CIMAHI')) {
-          monthlyFoaActual[m] += 1;
-          monthlyPmaActual[m] += 1;
-        }
-      }
+      if (isFoaCity(city, ownerCity)) monthlyFoaActual[m] += 1;
+      if (isPmaCity(city, ownerCity) || cUpper.includes('BANDUNG') || cUpper.includes('CIMAHI')) monthlyPmaActual[m] += 1;
     });
 
     const s26 = window.dealerSyncSummary2026 || summary2026;
@@ -333,7 +326,7 @@
 
     const spvShare = spvFilter === 'ALL' ? 1 : (SPV_SHARES[spvFilter] || 0.3);
     const baseTgtRS = ANNUAL_TARGETS[year].rs;
-    const baseTgtFOA = ANNUAL_TARGETS[year].foa;
+    const baseTgtFOA = year === '2025' ? (window.SUMMARY_2025_FOA_TARGET || 425) : ANNUAL_TARGETS[year].foa;
     const targetRS = spvFilter === 'ALL' ? baseTgtRS : Math.round(baseTgtRS * spvShare);
     const targetFOA = spvFilter === 'ALL' ? baseTgtFOA : Math.round(baseTgtFOA * spvShare);
 
@@ -352,7 +345,7 @@
       const mAct = monthlyActual[m] || 0;
       const mFoaAct = monthlyFoaActual[m] || 0;
       const mPmaAct = monthlyPmaActual[m] || 0;
-      const mFoaTgt = Math.round(mTgt * 0.714);
+      const mFoaTgt = Math.round(mTgt * getFoaTargetRatio(year));
       const mPmaTgt = Math.round(mTgt * 0.87);
       const isPending = (year === '2026' && m === 'Dec' && mAct === 0);
       return { year, month: m, fullMonth: FULL_MONTHS[idx], target: mTgt, actual: mAct, foaActual: mFoaAct, foaTarget: mFoaTgt, pmaActual: mPmaAct, pmaTarget: mPmaTgt, isPending };
