@@ -298,12 +298,11 @@
         other22Sum += d.total;
       }
     });
-    if (!Number.isFinite(ds.grandTotal)) ds.grandTotal = grandSum;
-    if (!Number.isFinite(ds.foa8Total)) ds.foa8Total = foa8Sum;
-    if (!Number.isFinite(ds.other22Total)) ds.other22Total = other22Sum;
-    if (!ds.districts.every(d => Number.isFinite(d.rank))) {
-      [...ds.districts].sort((a, b) => b.total - a.total).forEach((d, idx) => { d.rank = idx + 1; });
-    }
+    ds.grandTotal = grandSum;
+    ds.foa8Total = foa8Sum;
+    ds.other22Total = other22Sum;
+    ds.districts.sort((a, b) => b.total - a.total);
+    ds.districts.forEach((d, idx) => { d.rank = idx + 1; });
     ds.foa8TargetYtd = tgtAllFoa;
     ds.foa8AchvPct = tgtAllFoa > 0 ? ((ds.foa8Total / tgtAllFoa) * 100).toFixed(1) : '0.0';
     ds.foa8Surplus = ds.foa8Total - tgtAllFoa;
@@ -425,7 +424,7 @@
       elPeakMonth.innerHTML = `<strong>${MONTH_NAMES[maxMonth] || maxMonth}</strong> <span style="font-size: 11px; color: #166534; font-weight: 700;">(${maxVal} Unit)</span>`;
     }
 
-    const topD = dataset.districts[0];
+    const topD = [...dataset.districts].sort((a, b) => b.total - a.total)[0];
     if (elTopDistrict && topD) {
       const pct = ((topD.total / dataset.grandTotal) * 100).toFixed(1);
       elTopDistrict.innerHTML = `<strong>${topD.name}</strong> <span style="font-size: 11px; color: #1e40af; font-weight: 700;">(${topD.total} Unit &bull; ${pct}%)</span>`;
@@ -513,9 +512,12 @@
     let targetDataset = null;
 
     if (selectedDistrict === 'ALL') {
-      const monthlyKotaTargets = [50, 52, 46, 48, 50, 50, 52, 52, 52, 52, 52, 52];
+      const targetYtdKota = activeYear === '2025' ? (window.SUMMARY_2025_FOA_TARGET || 425) : 556;
+      const monthlyKotaTargets = activeYear === '2025'
+        ? [36, 36, 35, 35, 35, 35, 35, 35, 35, 36, 36, 36]
+        : [50, 52, 46, 48, 50, 50, 52, 52, 52, 52, 52, 52];
       const targetArr = MONTHS.map((m, idx) => idx < activeMonths ? monthlyKotaTargets[idx] : 0);
-      chartTitle = `Tren Total Penjualan 30 Kecamatan se-Kota Bandung (YTD ${dataset.grandTotal} Unit vs Target 556 Unit)`;
+      chartTitle = `Tren Total Penjualan 30 Kecamatan se-Kota Bandung (YTD ${dataset.grandTotal} Unit vs Target ${targetYtdKota} Unit)`;
       chartData = MONTHS.map(m => dataset.monthlyTotals[m] || 0);
       barColor = chartData.map((val, idx) => {
         if (idx >= activeMonths) return 'rgba(148, 163, 184, 0.45)';
@@ -529,7 +531,7 @@
 
       targetDataset = {
         type: 'line',
-        label: 'Target Kota Bandung (YTD 556 Unit)',
+        label: `Target Kota Bandung (YTD ${targetYtdKota} Unit)`,
         data: targetArr,
         borderColor: '#dc2626',
         backgroundColor: 'transparent',

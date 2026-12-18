@@ -3,7 +3,7 @@
     "source": "Google Spreadsheet Total DO YTD 2025 (gid=389587875)",
     "year": 2025,
     "total_districts": 30,
-    "grand_total_units": 414
+    "grand_total_units": 411
   },
   "months": [
     "JAN",
@@ -20,7 +20,7 @@
     "DEC"
   ],
   "monthlyTotals": {
-    "JAN": 55,
+    "JAN": 52,
     "FEB": 37,
     "MAR": 35,
     "APR": 33,
@@ -33,7 +33,7 @@
     "NOV": 37,
     "DEC": 30
   },
-  "grandTotal": 414,
+  "grandTotal": 411,
   "activeMonths": 12,
   "districts": [
     {
