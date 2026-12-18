@@ -317,7 +317,7 @@
 
     if (!rekapPl2026Cache) {
       try {
-        const res = await fetch('../data/rekap_pl_2026.json?v=20261218');
+        const res = await fetch('../data/rekap_pl_2026.json?v=20261218_fix');
         if (res.ok) rekapPl2026Cache = await res.json();
       } catch (e) {
         console.warn('Gagal memuat rekap_pl_2026.json:', e);
@@ -336,15 +336,15 @@
     };
     const fmtPctExcel = (val) => ((Number(val) || 0) * 100).toFixed(2).replace('.', ',') + '%';
 
-    const dividerBeforeRows = new Set([7, 11, 16, 19, 23, 27, 30]);
+    const dividerBeforeRows = new Set([7, 11, 16, 20, 24, 28, 32]);
     const getRowStyle = (r) => {
       const lbl = r.label.toUpperCase();
       if (lbl === 'TOTAL REVENUE') return { bg: '#f0fdf4', labelColor: '#166534', valColor: '#15803d', bold: true };
       if (lbl === 'TOTAL GROSS PROFIT') return { bg: '#eff6ff', labelColor: '#1e40af', valColor: '#1d4ed8', bold: true };
       if (lbl === 'TOTAL OPEX' || lbl.startsWith('FIXED COST')) return { bg: '#fef2f2', labelColor: '#991b1b', valColor: '#b91c1c', bold: true };
-      if (lbl.startsWith('PBT ')) return { bg: '#fefce8', labelColor: '#854d0e', valColor: '#a16207', bold: true };
+      if (lbl === 'PBT' || lbl.startsWith('PBT ')) return { bg: '#fefce8', labelColor: '#854d0e', valColor: '#a16207', bold: true };
       if (lbl === 'ABSORTION RATE') return { bg: '#eef2ff', labelColor: '#3730a3', valColor: '#4338ca', bold: true };
-      if (lbl === 'TOTAL GP' || lbl === 'TOTAL RASIO OPEX') return { bg: '#f8fafc', labelColor: '#0f172a', valColor: '#0f172a', bold: true };
+      if (lbl === 'TOTAL GP' || lbl === 'TOTAL RASIO OPEX' || lbl === 'RASIO PBT') return { bg: '#f8fafc', labelColor: '#0f172a', valColor: '#0f172a', bold: true };
       return { bg: '#ffffff', labelColor: '#334155', valColor: '#1e293b', bold: false };
     };
 

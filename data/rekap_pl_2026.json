@@ -243,7 +243,26 @@
                                 }
                  },
                  {
-                     "row":  19,
+                     "row":  18,
+                     "label":  "PBT",
+                     "isRatio":  false,
+                     "isTotal":  true,
+                     "values":  {
+                                    "JAN":  1418056647.1744139,
+                                    "FEB":  1185398696.8913379,
+                                    "MAR":  847874442.90480518,
+                                    "APR":  1646618662.8528755,
+                                    "MAY":  942541108.19424963,
+                                    "JUN":  1618016722.9096589,
+                                    "JUL":  1163866683.3400586,
+                                    "AUG":  1410833643.039839,
+                                    "SEP":  1493722081.8289413,
+                                    "OCT":  1254784979.2433181,
+                                    "TOTAL":  12981713668.3795
+                                }
+                 },
+                 {
+                     "row":  20,
                      "label":  "RASIO GP SALES",
                      "isRatio":  true,
                      "isTotal":  false,
@@ -262,7 +281,7 @@
                                 }
                  },
                  {
-                     "row":  20,
+                     "row":  21,
                      "label":  "RASIO GP BENGKEL",
                      "isRatio":  true,
                      "isTotal":  false,
@@ -281,7 +300,7 @@
                                 }
                  },
                  {
-                     "row":  21,
+                     "row":  22,
                      "label":  "TOTAL GP",
                      "isRatio":  true,
                      "isTotal":  true,
@@ -300,7 +319,7 @@
                                 }
                  },
                  {
-                     "row":  23,
+                     "row":  24,
                      "label":  "RASIO OPEX SALES",
                      "isRatio":  true,
                      "isTotal":  false,
@@ -319,7 +338,7 @@
                                 }
                  },
                  {
-                     "row":  24,
+                     "row":  25,
                      "label":  "RASIO OPEX BENGKEL",
                      "isRatio":  true,
                      "isTotal":  false,
@@ -338,7 +357,7 @@
                                 }
                  },
                  {
-                     "row":  25,
+                     "row":  26,
                      "label":  "TOTAL RASIO OPEX",
                      "isRatio":  true,
                      "isTotal":  true,
@@ -357,7 +376,7 @@
                                 }
                  },
                  {
-                     "row":  27,
+                     "row":  28,
                      "label":  "RASIO PBT SALES",
                      "isRatio":  true,
                      "isTotal":  false,
@@ -376,7 +395,7 @@
                                 }
                  },
                  {
-                     "row":  28,
+                     "row":  29,
                      "label":  "RASIO PBT BENGKEL",
                      "isRatio":  true,
                      "isTotal":  false,
@@ -396,6 +415,25 @@
                  },
                  {
                      "row":  30,
+                     "label":  "RASIO PBT",
+                     "isRatio":  true,
+                     "isTotal":  true,
+                     "values":  {
+                                    "JAN":  0.052411004737992414,
+                                    "FEB":  0.050325803201298022,
+                                    "MAR":  0.049559807472802545,
+                                    "APR":  0.058631801111768272,
+                                    "MAY":  0.047569277751266362,
+                                    "JUN":  0.054656571838847257,
+                                    "JUL":  0.045425507077767581,
+                                    "AUG":  0.044596010842153318,
+                                    "SEP":  0.043628089623862713,
+                                    "OCT":  0.047243737485047448,
+                                    "TOTAL":  0.049308519110948752
+                                }
+                 },
+                 {
+                     "row":  32,
                      "label":  "ABSORTION RATE",
                      "isRatio":  true,
                      "isTotal":  true,
