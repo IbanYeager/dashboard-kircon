@@ -1,5 +1,6 @@
-Options -Indexes
+Options -Indexes -MultiViews
 RewriteEngine On
+RewriteBase /
 
 # Route /api/* dan /bengkel/api/* ke PHP Router
 RewriteRule ^bengkel/api/(.*)$ api/router.php?__endpoint=$1 [QSA,L]
