@@ -26,6 +26,9 @@ if ($endpoint === '') {
     $endpoint = trim($uriPath, '/');
 }
 
+$endpoint = trim($endpoint, '/');
+$endpoint = preg_replace('/\.php$/', '', $endpoint);
+
 if ($endpoint === 'auth-pin') {
     require __DIR__ . '/auth-pin.php';
     exit;
