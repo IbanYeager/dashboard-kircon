@@ -637,6 +637,12 @@
           </button>
           <button type="button" class="tab-nav-link" data-target="pane-carex">
             Winback <span style="font-size: 9px; background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">REKAP</span>
+          </button>
+          <button type="button" class="tab-nav-link" data-target="pane-kpi-tam">
+            KPI GR (TAM) <span style="font-size: 9px; background: #dbeafe; color: #1d4ed8; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">24–26</span>
+          </button>
+          <button type="button" class="tab-nav-link" data-target="pane-otoxpert">
+            OtoXpert Bandung <span style="font-size: 9px; background: #fce7f3; color: #be185d; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">THS OX</span>
           </button></nav>
       </div>
 
@@ -4128,7 +4134,7 @@
         <div>
           <h2 id="psdn-sheet-title" style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a;">KIARA CONDONG (140400 - 146) — REPORT KPI PART - 2026</h2>
           <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap;">
-            <span id="psdn-file-badge" class="tag-badge green" style="font-weight: 700;">File: PSDN GR-okt.xlsx</span>
+            <span id="psdn-file-badge" class="tag-badge green" style="font-weight: 700;">File: PART PERFORMANCE 2026 YTM NOV.xlsx</span>
             <span style="font-size: 11px; color: #64748b;">Update data dilakukan melalui impor file Excel PSDN (.xlsx)</span>
           </div>
         </div>
@@ -4461,6 +4467,121 @@
       </div>
     </div>
 
+    <!-- TAB: KPI GR VERSI TAM (2024 - 2026) -->
+    <div id="pane-kpi-tam" class="tab-pane-container">
+      <div style="background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); border-radius: 12px; padding: 16px 20px; color: #fff; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+        <div>
+          <h2 style="margin: 0; font-size: 16px; font-weight: 800;">REPORT KPI GR VERSI TAM (2024 – 2026)</h2>
+          <p style="margin: 2px 0 0 0; font-size: 12px; color: #bae6fd;">Benchmark Resmi TAM: SBI, SBE 1-4/1-5 Tahun, CPUS, T-CARE, FIR, OTD &amp; Perbandingan Group Dealer</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <label for="kpi-tam-year-select" style="font-size: 12px; font-weight: 700;">Tahun:</label>
+          <select id="kpi-tam-year-select" class="corporate-select" style="min-width: 170px; background: #fff; color: #0f172a;">
+            <option value="2026" selected>2026 (YTD Nov)</option>
+            <option value="2025">2025 (YTD Dec)</option>
+            <option value="2024">2024 (YTD Dec)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="kpi-tam-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px;"></div>
+
+      <section style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: #0f172a;">Benchmark Outlet Area Bandung (Versi TAM)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 11.5px; color: #64748b;">Perbandingan Tunas Toyota Kiara Condong vs Cimindi, Gatsu, Auto2000 &amp; Plaza Bandung</p>
+        <div style="overflow-x: auto;">
+          <table class="corporate-data-table" style="font-size: 11.5px;">
+            <thead>
+              <tr>
+                <th>Nama Bengkel</th>
+                <th class="numeric">SBI Same</th>
+                <th class="numeric">SBI Total</th>
+                <th class="numeric">SBE 1-4 Thn</th>
+                <th class="numeric">SBE 1-5 Thn</th>
+                <th class="numeric">CPUS YTD</th>
+                <th class="numeric">Unit Entry</th>
+                <th class="numeric">T-CARE 1-2</th>
+                <th class="numeric">FIR Ratio</th>
+                <th class="numeric">OTD Rate</th>
+                <th class="numeric">DB Valid</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-kpi-tam-bandung"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px 18px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: #0f172a;">Summary Group Dealer Nasional</h3>
+        <p style="margin: 0 0 12px 0; font-size: 11.5px; color: #64748b;">Posisi Tunas Toyota Nasional dibandingkan Group Dealer Toyota Indonesia</p>
+        <div style="overflow-x: auto;">
+          <table class="corporate-data-table" style="font-size: 11.5px;">
+            <thead>
+              <tr>
+                <th style="text-align:center;">No</th>
+                <th>Group Dealer</th>
+                <th class="numeric">SBI 1st SO</th>
+                <th class="numeric">SBI 1st Total</th>
+                <th class="numeric">SBE 1-4</th>
+                <th class="numeric">SBE 1-5</th>
+                <th class="numeric">CPUS vs Tgt</th>
+                <th class="numeric">Service Share</th>
+                <th class="numeric">T-CARE 1-2</th>
+                <th class="numeric">Part vs Tgt</th>
+                <th class="numeric">FIR Rate</th>
+                <th class="numeric">Appt Rate</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-kpi-tam-groups"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB: OTOXPERT EXPANSION BANDUNG -->
+    <div id="pane-otoxpert" class="tab-pane-container">
+      <div style="background: linear-gradient(135deg, #0f172a 0%, #be185d 100%); border-radius: 12px; padding: 16px 20px; color: #fff; margin-bottom: 18px;">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 800;">PROJECT THS OTOXPERT EXPANSION — BANDUNG AREA</h2>
+        <p style="margin: 2px 0 0 0; font-size: 12px; color: #fbcfe8;">Kolaborasi All Tunas Area Bandung (Notulen 25 Sep 2026) &bull; Mapping Fleet, Feasibility Study &amp; Dokumentasi Activity</p>
+      </div>
+
+      <div id="ox-fleet-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px;"></div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 18px;">
+        <section style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px 18px;">
+          <h3 style="margin: 0 0 8px 0; font-size: 14px; font-weight: 800; color: #0f172a;">Feasibility Study THS Mobile OtoXpert</h3>
+          <div id="ox-feasibility-box"></div>
+        </section>
+        <section style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px 18px;">
+          <h3 style="margin: 0 0 8px 0; font-size: 14px; font-weight: 800; color: #0f172a;">Potensi Fleet Area Kiara Condong (21 Unit)</h3>
+          <table class="corporate-data-table" style="font-size: 12px; margin-bottom: 14px;">
+            <thead><tr><th>Nama PT / Instansi</th><th class="numeric">Qty Unit</th></tr></thead>
+            <tbody id="tbody-ox-kircon-fleet"></tbody>
+          </table>
+          <h4 style="margin: 0 0 6px 0; font-size: 13px; font-weight: 800; color: #0f172a;">Highlight Big Fleet</h4>
+          <ul style="margin: 0; padding-left: 18px; font-size: 12px; color: #334155; line-height: 1.6;">
+            <li><strong>Sudeco Bandung</strong> (2 km dari Kircon): ±200 unit (Mitsubishi Xpander &amp; Elf) / ±1.000 unit All Brand</li>
+            <li><strong>CSM / Indorent Bandung</strong> (4 km dari Kircon): ±100 unit (Daihatsu Sigra) / ±1.000 unit All Brand</li>
+            <li><strong>TPI</strong>: ±1.000 unit All Brand (Proses PKS MoU)</li>
+          </ul>
+        </section>
+      </div>
+
+      <section style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px;">
+        <h3 style="margin: 0 0 10px 0; font-size: 14px; font-weight: 800; color: #0f172a;">Notulen Meeting OtoXpert Collab All Tunas Bandung (25 Sep 2026)</h3>
+        <div style="overflow-x: auto;">
+          <table class="corporate-data-table" style="font-size: 12px;">
+            <thead><tr><th>Subject</th><th>Activity</th><th>Comment / Status</th><th>PIC</th></tr></thead>
+            <tbody id="tbody-ox-notulen"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px 18px;">
+        <h3 style="margin: 0 0 10px 0; font-size: 14px; font-weight: 800; color: #0f172a;">Dokumentasi Activity OtoXpert Bandung</h3>
+        <div id="ox-photo-gallery" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;"></div>
+      </section>
+    </div>
   </main>
 
   <!-- Pusat Pembaruan & Impor Data Bengkel Modal -->
@@ -5385,6 +5506,8 @@
 
   <script src="assets/js/expense_dealer.js?v=20261215_v2"></script>
   <script src="assets/js/carex_rekap.js?v=20261218_cfam_v6"></script>
+  <script src="assets/js/kpi_gr_tam.js?v=20261220"></script>
+  <script src="assets/js/otoxpert.js?v=20261220"></script>
   <script src="../assets/js/pin_lock.js?v=20261214_global"></script>
 </body>
 </html>

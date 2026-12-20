@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "Final Progress Activity TCO — Tunas Toyota Kiaracondong",
+    "updatedAsOf": "25 November 2026",
+    "updatedAt": "2026-12-20T12:19:58.690Z"
+  },
+  "ocComparison": {
+    "y2025": {
+      "rtco": 23502000,
+      "ntco": 84066000,
+      "rs": 561,
+      "salesPerUnit": 191743,
+      "ocLevel": "Practitioner"
+    },
+    "ytmOct2026": {
+      "rtco": 297217000,
+      "ntco": 7250000,
+      "rs": 666,
+      "salesPerUnit": 457158,
+      "targetSkor3": 250000,
+      "ocScore": 3,
+      "rankNote": "THE BEST IN TUNAS DEALERS"
+    },
+    "bandungOct2026": [
+      {
+        "outlet": "Tunas Toyota Kiara Condong",
+        "rtco": 297217000,
+        "ntco": 7250000,
+        "salesPerUnit": 457158,
+        "score": 3
+      },
+      {
+        "outlet": "Tunas Toyota Cimindi",
+        "rtco": 18692000,
+        "ntco": 11455000,
+        "salesPerUnit": 50838,
+        "score": 1
+      },
+      {
+        "outlet": "Tunas Toyota Gatot Subroto",
+        "rtco": 16254000,
+        "ntco": 3332000,
+        "salesPerUnit": 38555,
+        "score": 1
+      }
+    ]
+  },
+  "stockUpgrade": {
+    "before": {
+      "pcs": 18,
+      "value": 8360000
+    },
+    "after": {
+      "pcs": 65,
+      "value": 30127000
+    }
+  },
+  "programs": [
+    {
+      "name": "Program Bundling",
+      "salesPkg": 13,
+      "revenueMio": 35.3
+    },
+    {
+      "name": "Program Promo",
+      "salesPkg": 9,
+      "revenueMio": 11.9
+    },
+    {
+      "name": "Voucher TCO & GR Merch",
+      "salesPkg": 5,
+      "revenueMio": 6.5
+    },
+    {
+      "name": "Awareness Activity",
+      "salesPkg": 2,
+      "revenueMio": 5.6
+    }
+  ],
+  "surveyOffering": {
+    "respondents": 29,
+    "topObstacle": "Harga Terlalu Tinggi (76,9%) & Kurang Edukasi (30,8%)",
+    "topSuggestions": [
+      {
+        "label": "Item Variasi Lebih Banyak & Menarik",
+        "pct": 38
+      },
+      {
+        "label": "Harga Lebih Terjangkau",
+        "pct": 25
+      },
+      {
+        "label": "Program Tambahan",
+        "pct": 13
+      },
+      {
+        "label": "Reward Sales / Bundling / Diskon / Variasi Display",
+        "pct": 24
+      }
+    ]
+  },
+  "topItems": {
+    "tco": [
+      {
+        "name": "SIDE VISOR (16251TAD79)",
+        "qty": 51
+      },
+      {
+        "name": "Premium Horn (6A201TA560)",
+        "qty": 37
+      },
+      {
+        "name": "VELOZ SIDE VISOR SET",
+        "qty": 20
+      },
+      {
+        "name": "SIDE VISOR SET (BZA15M2)",
+        "qty": 8
+      },
+      {
+        "name": "FDVR SET / RAD GRILLE / CARGO NET",
+        "qty": 6
+      }
+    ],
+    "merchandise": [
+      {
+        "name": "Gazoo Umbrella Folding Black",
+        "qty": 44
+      },
+      {
+        "name": "Gazoo Sporty Polo Shirt Black",
+        "qty": 23
+      },
+      {
+        "name": "GAZOO KEYCHAIN RED & WHITE",
+        "qty": 22
+      },
+      {
+        "name": "GAZOO RACING CAP CLASSIC",
+        "qty": 21
+      },
+      {
+        "name": "GR T-SHIRT PRIUS / POLO SHIRT",
+        "qty": 19
+      }
+    ]
+  },
+  "nextProject": [
+    "T-REC (TCO Recommendation by Unit/Age/Occupation/Tenor)",
+    "TCO Ambassador (3 Sales, 1 SA, 1 MRA, 1 CRC)",
+    "TCO Loyalty (Redeem Point)"
+  ]
+}

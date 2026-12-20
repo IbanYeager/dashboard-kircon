@@ -1,0 +1,21 @@
+Options -Indexes
+RewriteEngine On
+
+# Route /api/* dan /bengkel/api/* ke PHP Router
+RewriteRule ^bengkel/api/(.*)$ api/router.php?__endpoint=$1 [QSA,L]
+RewriteRule ^api/auth-pin/?$ api/auth-pin.php [QSA,L]
+RewriteRule ^api/(.*)$ api/router.php?__endpoint=$1 [QSA,L]
+
+# Lindungi file sensitif agar tidak bisa diakses langsung dari browser
+<FilesMatch "^(\.env.*|\.pin_secret\.json|config(\.example)?\.php)$">
+  Require all denied
+</FilesMatch>
+
+# Caching aman untuk asset statis & data JSON
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-XSS-Protection "1; mode=block"
+  <FilesMatch "\.(json|css|js|png|jpe?g|svg|webp|ico)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>

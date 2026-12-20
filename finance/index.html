@@ -442,6 +442,73 @@
       </div>
     </div>
 
+    <!-- BENCHMARK CABANG OM EPICOR & LK TOYOTA (2024 - 2026) -->
+    <div style="margin-top: 22px; display: grid; grid-template-columns: 1fr; gap: 18px;">
+      <section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a;">Benchmark All Cabang Tunas — OM Epicor (2024 – Okt 2026)</h3>
+            <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">Perbandingan Unit, Entry, Net Sales, Gross Profit, dan EBT Kiaracondong (#146) vs seluruh cabang Tunas Toyota</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <label style="font-size: 12px; font-weight: 600; color: #334155; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;">
+              <input type="checkbox" id="om-epicor-bandung-only"> Khusus Bandung Area
+            </label>
+            <select id="om-epicor-year-select" class="corporate-select" style="min-width: 150px;">
+              <option value="2026" selected>2026 (YTD Okt)</option>
+              <option value="2025">2025 (FY Des)</option>
+              <option value="2024">2024 (FY Des)</option>
+            </select>
+          </div>
+        </div>
+        <div style="overflow-x: auto; max-height: 440px;">
+          <table class="corporate-data-table" style="width: 100%; font-size: 11.5px;">
+            <thead>
+              <tr>
+                <th style="text-align:center;">Rank</th>
+                <th>Kode</th>
+                <th>Cabang</th>
+                <th class="numeric">NV Unit</th>
+                <th class="numeric">Entry</th>
+                <th class="numeric">Net Sales</th>
+                <th class="numeric">Gross Profit</th>
+                <th class="numeric">GP %</th>
+                <th class="numeric">EBT Actual</th>
+                <th class="numeric">EBT Budget</th>
+                <th class="numeric">Ach %</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-om-epicor-branches"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a;">LK Toyota — Laporan Keuangan Input OC (Jutaan Rupiah)</h3>
+            <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">Ringkasan Profit &amp; Loss Tunas Toyota dari file resmi LK Toyota Dec-25 &amp; Oct-26</p>
+          </div>
+          <select id="lk-period-select" class="corporate-select" style="min-width: 170px;">
+            <option value="oct_2026" selected>LK Toyota Oct-26 (YTD)</option>
+            <option value="dec_2025">LK Toyota Dec-25 (FY)</option>
+          </select>
+        </div>
+        <div style="overflow-x: auto; max-height: 360px;">
+          <table class="corporate-data-table" style="width: 100%; font-size: 12px;">
+            <thead>
+              <tr>
+                <th>Pos Laporan Keuangan</th>
+                <th class="numeric">Tahun Sebelumnya (Jt Rp)</th>
+                <th class="numeric">YTD Periode Aktif (Jt Rp)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-lk-summary"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
     </div>
     <!-- END #sec-fin-pl -->
 
@@ -728,6 +795,7 @@
   <script src="../assets/js/finance_data.js?v=20261120_tunas_benchmarks_v6"></script>
   <script src="../assets/js/chart_target_issues.js?v=20261212_cti_v1"></script>
   <script src="../assets/js/finance.js?v=20261217_rekap_pl_2026"></script>
+  <script src="../assets/js/finance_om_epicor.js?v=20261220"></script>
   <script src="../assets/js/ar_finance.js?v=20261215_ar_mon_v1"></script>
   <script src="../assets/js/tbp_kontes.js?v=20261130_tbp_dist_v2"></script>
 

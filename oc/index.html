@@ -158,6 +158,7 @@
               <option value="2026" selected>2026 (Final YTM Okt)</option>
               <option value="2025">2025 (Final YTM Des)</option>
               <option value="2024">2024 (YTM Des)</option>
+              <option value="2023">2023 (YTM Des — Merdeka Motor)</option>
             </select>
             <svg class="select-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="6 9 12 15 18 9"></polyline>
@@ -591,15 +592,23 @@
       function renderAll() {
         if (!ocData) return;
         const yr = document.getElementById('oc-filter-year').value || '2026';
-        const sYr = ocData.sales[yr] || ocData.sales['2026'];
+        const sYr = ocData.sales[yr] || null;
         const gYr = ocData.gr[yr] || ocData.gr['2026'];
 
         // KPIs
-        document.getElementById('kpi-oc-sales-score').textContent = sYr.score.toFixed(2);
-        document.getElementById('kpi-oc-sales-badge').innerHTML = badgeHtml(sYr.level);
-        document.getElementById('kpi-oc-sales-period').textContent = sYr.period;
-        document.getElementById('kpi-oc-sales-proc').textContent = sYr.processScore || '-';
-        document.getElementById('kpi-oc-sales-bar').style.width = `${Math.min(100, (sYr.score / 3) * 100)}%`;
+        if (sYr) {
+          document.getElementById('kpi-oc-sales-score').textContent = sYr.score.toFixed(2);
+          document.getElementById('kpi-oc-sales-badge').innerHTML = badgeHtml(sYr.level);
+          document.getElementById('kpi-oc-sales-period').textContent = sYr.period;
+          document.getElementById('kpi-oc-sales-proc').textContent = sYr.processScore || '-';
+          document.getElementById('kpi-oc-sales-bar').style.width = `${Math.min(100, (sYr.score / 3) * 100)}%`;
+        } else {
+          document.getElementById('kpi-oc-sales-score').textContent = '-';
+          document.getElementById('kpi-oc-sales-badge').innerHTML = badgeHtml('N/A (Pre-Tunas)');
+          document.getElementById('kpi-oc-sales-period').textContent = 'YTM Dec 2023 (Tidak tersedia)';
+          document.getElementById('kpi-oc-sales-proc').textContent = '-';
+          document.getElementById('kpi-oc-sales-bar').style.width = '0%';
+        }
 
         document.getElementById('kpi-oc-gr-score').textContent = gYr.score.toFixed(2);
         document.getElementById('kpi-oc-gr-badge').innerHTML = badgeHtml(gYr.level);
@@ -607,7 +616,7 @@
         document.getElementById('kpi-oc-gr-proc').textContent = gYr.processScore || '-';
         document.getElementById('kpi-oc-gr-bar').style.width = `${Math.min(100, (gYr.score / 3) * 100)}%`;
 
-        const avg = (sYr.score + gYr.score) / 2;
+        const avg = sYr ? (sYr.score + gYr.score) / 2 : gYr.score;
         const avgLvl = avg >= 2.61 ? 'Stable' : (avg >= 2.01 ? 'Practitioner' : 'Beginner');
         document.getElementById('kpi-oc-avg-score').textContent = avg.toFixed(2);
         document.getElementById('kpi-oc-avg-badge').innerHTML = badgeHtml(avgLvl);
@@ -617,14 +626,14 @@
         document.getElementById('kpi-oc-gap-badge').innerHTML = `<span class="oc-badge ${gap >= 0 ? 'stable' : 'improve'}">${gap >= 0 ? '+' : ''}${gap.toFixed(2)} pts</span>`;
         document.getElementById('kpi-oc-gap-note').textContent = gap >= 0 ? 'Tercapai (Di atas 2.61)' : `Kurang ${Math.abs(gap).toFixed(2)} poin`;
 
-        document.getElementById('oc-status-label').textContent = `OC Sales ${sYr.score.toFixed(2)} (${sYr.level}) • OC GR ${gYr.score.toFixed(2)} (${gYr.level})`;
+        document.getElementById('oc-status-label').textContent = `OC Sales ${sYr ? sYr.score.toFixed(2) + ' (' + sYr.level + ')' : 'N/A'} • OC GR ${gYr.score.toFixed(2)} (${gYr.level})`;
 
         renderYearlyChart();
-        renderMonthlyChart(yr, sYr, gYr);
+        renderMonthlyChart(yr, sYr || gYr, gYr);
 
         // Summary Table
         const summaryRows = [];
-        ['2026', '2025', '2024'].forEach(y => {
+        ['2026', '2025', '2024', '2023'].forEach(y => {
           const s = ocData.sales[y];
           const g = ocData.gr[y];
           if (s) summaryRows.push({ div: 'OC Sales', y, period: s.period, score: s.score, proc: s.processScore || '-', lvl: s.level, note: s.requirement || '-' });
@@ -645,34 +654,40 @@
         // Quarterly Cards
         document.getElementById('oc-qtr-yr-lbl').textContent = yr;
         const qCards = [
-          ...(sYr.quarters || []).map(q => ({ div: 'OC Sales', q: q.q, lvl: q.level, col: '#2563eb' })),
+          ...((sYr && sYr.quarters) || []).map(q => ({ div: 'OC Sales', q: q.q, lvl: q.level, col: '#2563eb' })),
           ...(gYr.quarters || []).map(q => ({ div: 'OC GR', q: q.q, lvl: q.level, col: '#16a34a' }))
         ];
-        document.getElementById('oc-quarters-grid').innerHTML = qCards.map(item => `
+        document.getElementById('oc-quarters-grid').innerHTML = qCards.length ? qCards.map(item => `
           <div style="border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; background:#f8fafc;">
             <div style="font-size:11px; font-weight:800; color:${item.col};">${item.div} &bull; ${esc(item.q)}</div>
             <div style="margin-top:6px;">${badgeHtml(item.lvl)}</div>
           </div>
-        `).join('');
+        `).join('') : '<div style="font-size:12px; color:#64748b;">Data kuartalan tidak tersedia untuk tahun ini.</div>';
 
         // Sales Parameters
         document.getElementById('oc-sales-yr-lbl').textContent = yr;
         document.getElementById('oc-sales-proc-yr-lbl').textContent = yr;
-        document.getElementById('oc-sales-sub').textContent = `${sYr.period} • Skor Result: ${sYr.score.toFixed(2)} • Skor Process: ${sYr.processScore || '-'}`;
-        document.getElementById('oc-sales-level-pill').innerHTML = badgeHtml(sYr.level);
-        document.getElementById('tbody-oc-sales-params').innerHTML = sYr.parameters.map((p, i) => `
-          <tr>
-            <td style="text-align:center; color:#64748b;">${i + 1}</td>
-            <td style="font-weight:700; color:#0f172a;">${esc(p.name)}</td>
-            <td style="font-size:11.5px; color:#475569; max-width:340px;">${esc(p.desc || '-')}</td>
-            <td class="numeric" style="font-weight:800; color:#1d4ed8;">${esc(p.actual)}</td>
-            <td class="numeric" style="color:#475569;">${esc(p.target)}</td>
-            <td style="text-align:center; font-weight:800;">${p.index}</td>
-            <td style="text-align:center;">${badgeHtml(p.status)}</td>
-          </tr>
-        `).join('');
+        if (sYr) {
+          document.getElementById('oc-sales-sub').textContent = `${sYr.period} • Skor Result: ${sYr.score.toFixed(2)} • Skor Process: ${sYr.processScore || '-'}`;
+          document.getElementById('oc-sales-level-pill').innerHTML = badgeHtml(sYr.level);
+          document.getElementById('tbody-oc-sales-params').innerHTML = sYr.parameters.map((p, i) => `
+            <tr>
+              <td style="text-align:center; color:#64748b;">${i + 1}</td>
+              <td style="font-weight:700; color:#0f172a;">${esc(p.name)}</td>
+              <td style="font-size:11.5px; color:#475569; max-width:340px;">${esc(p.desc || '-')}</td>
+              <td class="numeric" style="font-weight:800; color:#1d4ed8;">${esc(p.actual)}</td>
+              <td class="numeric" style="color:#475569;">${esc(p.target)}</td>
+              <td style="text-align:center; font-weight:800;">${p.index}</td>
+              <td style="text-align:center;">${badgeHtml(p.status)}</td>
+            </tr>
+          `).join('');
+        } else {
+          document.getElementById('oc-sales-sub').textContent = 'Data OC Sales 2023 tidak tersedia (Pre-Tunas)';
+          document.getElementById('oc-sales-level-pill').innerHTML = badgeHtml('N/A');
+          document.getElementById('tbody-oc-sales-params').innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:16px;">Data OC Sales tahun 2023 tidak tersedia pada arsip Merdeka Motor.</td></tr>';
+        }
 
-        document.getElementById('tbody-oc-sales-process').innerHTML = (sYr.processParams || []).map((p, i) => `
+        document.getElementById('tbody-oc-sales-process').innerHTML = ((sYr && sYr.processParams) || []).map((p, i) => `
           <tr>
             <td style="text-align:center; color:#64748b;">${i + 1}</td>
             <td style="font-weight:700; color:#0f172a;">${esc(p.name)}</td>

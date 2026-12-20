@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "REPORT KPI PART - 2026",
+    "title": "REPORT KPI PART - 2025 & 2026 (YTM NOV)",
     "branch": "KIARA CONDONG",
     "code": "140400 - 146",
-    "source_file": "PSDN GR-okt.xlsx",
-    "updated_at": "2026-12-12T03:46:01.720Z"
+    "source_file": "PART PERFORMANCE 2026 YTM NOV.xlsx & DB_PERFORMANCE PART YTD 2025.xlsx",
+    "updated_at": "2026-12-20T12:19:58.484Z"
   },
   "months": [
     "Jan",
@@ -38,10 +38,10 @@
         524763.296680046,
         585782.284666097,
         597986.082263308,
-        5430689.93075861,
+        561374.689471677,
         null
       ],
-      "summary": null
+      "ytd": 5992064.62023029
     },
     {
       "rowNum": 4,
@@ -63,7 +63,7 @@
         319294,
         372259
       ],
-      "summary": 3345844
+      "ytd": 4037397
     },
     {
       "rowNum": 5,
@@ -85,7 +85,7 @@
         1777,
         1732
       ],
-      "summary": 16846
+      "ytd": 20355
     },
     {
       "rowNum": 6,
@@ -107,7 +107,7 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": null
     },
     {
       "rowNum": 7,
@@ -126,10 +126,10 @@
         808,
         836,
         807,
-        8201,
+        794,
         null
       ],
-      "summary": null
+      "ytd": 8995
     },
     {
       "rowNum": 8,
@@ -151,7 +151,7 @@
         23,
         24
       ],
-      "summary": 225.5
+      "ytd": 272.5
     },
     {
       "rowNum": 9,
@@ -173,13 +173,13 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": null
     },
     {
       "rowNum": 10,
       "label": "Sales Total",
       "isSection": false,
-      "isRed": false,
+      "isRed": true,
       "isPercent": false,
       "values": [
         580581.847747748,
@@ -192,17 +192,17 @@
         679129.971,
         781353.393,
         679719.1426,
-        6665947.1623964,
+        781761.724,
         null
       ],
-      "summary": null
+      "ytd": 7447708.8863964
     },
     {
       "rowNum": 11,
       "label": "Sales Achv",
       "isSection": false,
-      "isRed": false,
-      "isPercent": true,
+      "isRed": true,
+      "isPercent": false,
       "values": [
         1.05719705166104,
         1.11888561167016,
@@ -214,10 +214,10 @@
         1.29416438858542,
         1.33386313217953,
         1.13668053949908,
-        null,
+        1.39258455833792,
         null
       ],
-      "summary": 1.22745861895769
+      "ytd": 1.2429286662316
     },
     {
       "rowNum": 12,
@@ -236,10 +236,10 @@
         696978.242666667,
         725681.375333333,
         713400.835533333,
-        487024.178533333,
-        226573.047533333
+        747611.419866667,
+        487160.288866667
       ],
-      "summary": 614034.013533033
+      "ytd": 657465.220421922
     },
     {
       "rowNum": 13,
@@ -258,10 +258,10 @@
         840.507389851485,
         934.633245215311,
         842.278987112763,
-        null,
+        984.586554156171,
         null
       ],
-      "summary": 812.821261114059
+      "ytd": 827.983200266414
     },
     {
       "rowNum": 14,
@@ -280,10 +280,10 @@
         31587.4405116279,
         32556.391375,
         27743.6384734694,
-        0,
+        33989.640173913,
         0
       ],
-      "summary": 29560.7412966581
+      "ytd": 27331.0417849409
     },
     {
       "rowNum": 15,
@@ -292,7 +292,7 @@
       "isRed": false,
       "isPercent": false,
       "values": [
-        0,
+        null,
         null,
         null,
         null,
@@ -305,7 +305,7 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": 0
     },
     {
       "rowNum": 16,
@@ -324,10 +324,10 @@
         57742.03396,
         62821.21689,
         59078.46376,
-        557955.90785,
+        55816.69616,
         null
       ],
-      "summary": null
+      "ytd": 613772.60401
     },
     {
       "rowNum": 17,
@@ -346,10 +346,10 @@
         0.16592410141471,
         0.142289403548032,
         0.175574852781056,
-        0.159537769506981,
+        0.127504035917496,
         null
       ],
-      "summary": null
+      "ytd": 0.156625611907937
     },
     {
       "rowNum": 18,
@@ -368,16 +368,16 @@
         142794.88504,
         141956.96619,
         135500.7565,
-        1416347.53201,
+        130779.35803,
         null
       ],
-      "summary": null
+      "ytd": 1547126.89004
     },
     {
       "rowNum": 19,
       "label": "Gross Profit Ratio (Part+TMO)",
       "isSection": false,
-      "isRed": true,
+      "isRed": false,
       "isPercent": true,
       "values": [
         0.270650444898641,
@@ -390,10 +390,10 @@
         0.238815539222045,
         0.212713322373029,
         0.223401237788203,
-        0.242224409481865,
+        0.200930696677356,
         null
       ],
-      "summary": null
+      "ytd": 0.238470435590546
     },
     {
       "rowNum": 20,
@@ -415,7 +415,7 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": null
     },
     {
       "rowNum": 21,
@@ -434,10 +434,10 @@
         443345.6,
         507506.2,
         555322,
-        0,
+        567072,
         0
       ],
-      "summary": 5314870.2
+      "ytd": 5881942.2
     },
     {
       "rowNum": 22,
@@ -456,16 +456,16 @@
         300108.553,
         354191.752,
         379254.44,
-        3550671.393,
+        392059.296,
         null
       ],
-      "summary": null
+      "ytd": 3942730.689
     },
     {
       "rowNum": 23,
       "label": "PSDN %",
       "isSection": false,
-      "isRed": true,
+      "isRed": false,
       "isPercent": true,
       "values": [
         1.0707745353933,
@@ -478,10 +478,10 @@
         1.03196402155337,
         1.10756221817795,
         1.12443983242559,
-        0,
+        1.2278943418918,
         0
       ],
-      "summary": 1.06121845280294
+      "ytd": 0.976552637503817
     },
     {
       "rowNum": 24,
@@ -490,7 +490,7 @@
       "isRed": false,
       "isPercent": false,
       "values": [
-        0,
+        null,
         null,
         null,
         null,
@@ -503,7 +503,7 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": 0
     },
     {
       "rowNum": 25,
@@ -525,14 +525,14 @@
         0,
         0
       ],
-      "summary": 0
+      "ytd": 0
     },
     {
       "rowNum": 26,
       "label": "ORDER COMPOSITION",
       "isSection": true,
       "isRed": false,
-      "isPercent": true,
+      "isPercent": false,
       "values": [
         null,
         null,
@@ -547,7 +547,7 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": null
     },
     {
       "rowNum": 27,
@@ -566,10 +566,10 @@
         14885,
         55420,
         10111,
-        196624,
+        40530,
         null
       ],
-      "summary": null
+      "ytd": 237154
     },
     {
       "rowNum": 28,
@@ -588,10 +588,10 @@
         0.0335742589979465,
         0.10920063636661,
         0.0182074544138356,
-        null,
+        0.0714724056204503,
         null
       ],
-      "summary": 0.0369950709238393
+      "ytd": 0.0403189953141668
     },
     {
       "rowNum": 29,
@@ -610,10 +610,10 @@
         8054,
         30176,
         4558,
-        239780,
+        12184,
         null
       ],
-      "summary": null
+      "ytd": 251964
     },
     {
       "rowNum": 30,
@@ -632,10 +632,10 @@
         0.0181664146435647,
         0.0594593721219563,
         0.00820785058038399,
-        null,
+        0.021485807798657,
         null
       ],
-      "summary": 0.045114930558417
+      "ytd": 0.0428368711273633
     },
     {
       "rowNum": 31,
@@ -654,10 +654,10 @@
         420406.6,
         421910.2,
         540653,
-        4878466.2,
+        514358,
         null
       ],
-      "summary": null
+      "ytd": 5392824.2
     },
     {
       "rowNum": 32,
@@ -676,10 +676,10 @@
         0.948259326358489,
         0.831339991511434,
         0.97358469500578,
-        null,
+        0.907041786580893,
         null
       ],
-      "summary": 0.917889998517744
+      "ytd": 0.91684413355847
     },
     {
       "rowNum": 33,
@@ -701,13 +701,13 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": null
     },
     {
       "rowNum": 34,
       "label": "Stock Total",
       "isSection": false,
-      "isRed": false,
+      "isRed": true,
       "isPercent": false,
       "values": [
         306445.96,
@@ -720,10 +720,10 @@
         321091.96,
         252562.96,
         254107.21,
-        2846139.85,
+        235698.71,
         null
       ],
-      "summary": null
+      "ytd": 3081838.56
     },
     {
       "rowNum": 35,
@@ -742,10 +742,10 @@
         0.460691511361229,
         0.348035609821167,
         0.356191354626087,
-        0,
+        0.315269007049191,
         0
       ],
-      "summary": 4.63515015010954
+      "ytd": 4.68745488624061
     },
     {
       "rowNum": 36,
@@ -764,17 +764,17 @@
         9.90486749426642,
         8.35285463570801,
         8.72668818833912,
-        0,
+        7.2511871621314,
         0
       ],
-      "summary": 1045.2263588497
+      "ytd": 1277.33145650057
     },
     {
       "rowNum": 37,
       "label": "Stock Efficiensy %",
       "isSection": false,
       "isRed": false,
-      "isPercent": true,
+      "isPercent": false,
       "values": [
         0.9576011378972,
         0.965103824446811,
@@ -786,10 +786,10 @@
         0.981693842474287,
         0.979023210687743,
         0.973641204434931,
-        null,
+        0.995872018137053,
         null
       ],
-      "summary": 0.968775392396828
+      "ytd": 0.970847739668751
     },
     {
       "rowNum": 38,
@@ -808,17 +808,17 @@
         945.96,
         1405.96,
         1432.96,
-        38336.72,
+        972.96,
         null
       ],
-      "summary": null
+      "ytd": 39309.68
     },
     {
       "rowNum": 39,
       "label": "Stock Dead %",
       "isSection": false,
       "isRed": false,
-      "isPercent": true,
+      "isPercent": false,
       "values": [
         0.0297670754086626,
         0.0269561354389531,
@@ -830,10 +830,10 @@
         0.00294607189790738,
         0.00556677036094287,
         0.00563919457460495,
-        null,
+        0.00412798186294698,
         null
       ],
-      "summary": 0.0134697246166593
+      "ytd": 0.0127552690495248
     },
     {
       "rowNum": 40,
@@ -852,10 +852,10 @@
         4932,
         3892,
         5265,
-        50532.88,
+        0,
         null
       ],
-      "summary": null
+      "ytd": 50532.88
     },
     {
       "rowNum": 41,
@@ -874,10 +874,10 @@
         0.0153600856278058,
         0.0154100189513142,
         0.0207196009904638,
-        null,
+        0,
         null
       ],
-      "summary": 0.0177548829865124
+      "ytd": 0.0163969912817237
     },
     {
       "rowNum": 42,
@@ -887,7 +887,7 @@
       "isPercent": false,
       "values": [
         0,
-        0,
+        null,
         null,
         null,
         null,
@@ -899,14 +899,14 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": 0
     },
     {
       "rowNum": 43,
       "label": "Over Stock %",
       "isSection": false,
       "isRed": false,
-      "isPercent": true,
+      "isPercent": false,
       "values": [
         0,
         0,
@@ -918,10 +918,10 @@
         0,
         0,
         0,
-        null,
+        0,
         null
       ],
-      "summary": 0
+      "ytd": 0
     },
     {
       "rowNum": 44,
@@ -943,7 +943,7 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": null
     },
     {
       "rowNum": 45,
@@ -962,10 +962,10 @@
         2475,
         2391,
         2385,
-        25193,
+        2384,
         null
       ],
-      "summary": null
+      "ytd": 27577
     },
     {
       "rowNum": 46,
@@ -984,16 +984,16 @@
         2470,
         2386,
         2382,
-        25138,
+        2383,
         null
       ],
-      "summary": null
+      "ytd": 27521
     },
     {
       "rowNum": 47,
       "label": "Service Rate (%)",
       "isSection": false,
-      "isRed": true,
+      "isRed": false,
       "isPercent": true,
       "values": [
         0.998342312474099,
@@ -1006,10 +1006,10 @@
         0.997979797979798,
         0.997908824759515,
         0.99874213836478,
-        null,
+        0.999580536912752,
         null
       ],
-      "summary": 0.997816853887985
+      "ytd": 0.997969322261305
     },
     {
       "rowNum": 48,
@@ -1028,10 +1028,10 @@
         710,
         729,
         712,
-        7145,
+        705,
         null
       ],
-      "summary": null
+      "ytd": 7850
     },
     {
       "rowNum": 49,
@@ -1050,16 +1050,16 @@
         706,
         724,
         709,
-        7092,
+        704,
         null
       ],
-      "summary": null
+      "ytd": 7796
     },
     {
       "rowNum": 50,
       "label": "Fill Rate (%)",
       "isSection": false,
-      "isRed": true,
+      "isRed": false,
       "isPercent": true,
       "values": [
         0.994169096209913,
@@ -1072,10 +1072,10 @@
         0.994366197183099,
         0.993141289437586,
         0.995786516853933,
-        null,
+        0.998581560283688,
         null
       ],
-      "summary": 0.9925822253324
+      "ytd": 0.99312101910828
     },
     {
       "rowNum": 51,
@@ -1097,7 +1097,7 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": null
     },
     {
       "rowNum": 52,
@@ -1116,10 +1116,10 @@
         1410,
         1368,
         1360,
-        14418,
+        1270,
         null
       ],
-      "summary": null
+      "ytd": 15688
     },
     {
       "rowNum": 53,
@@ -1138,10 +1138,10 @@
         217,
         353.5,
         346.5,
-        2984,
+        343,
         null
       ],
-      "summary": null
+      "ytd": 3327
     },
     {
       "rowNum": 54,
@@ -1160,10 +1160,10 @@
         37,
         22,
         15,
-        265,
+        36,
         null
       ],
-      "summary": null
+      "ytd": 301
     },
     {
       "rowNum": 55,
@@ -1182,16 +1182,16 @@
         514,
         549,
         558,
-        6039,
+        605,
         null
       ],
-      "summary": null
+      "ytd": 6644
     },
     {
       "rowNum": 56,
       "label": "Total Jual TMO",
       "isSection": false,
-      "isRed": false,
+      "isRed": true,
       "isPercent": false,
       "values": [
         2565,
@@ -1204,10 +1204,10 @@
         2178,
         2292.5,
         2279.5,
-        0,
+        2254,
         0
       ],
-      "summary": 23706
+      "ytd": 25960
     },
     {
       "rowNum": 57,
@@ -1226,10 +1226,10 @@
         976,
         1000,
         916,
-        9972,
+        984,
         null
       ],
-      "summary": null
+      "ytd": 10956
     },
     {
       "rowNum": 58,
@@ -1248,10 +1248,10 @@
         70,
         210,
         238,
-        2130,
+        238,
         null
       ],
-      "summary": null
+      "ytd": 2368
     },
     {
       "rowNum": 59,
@@ -1270,10 +1270,10 @@
         36,
         12,
         12,
-        216,
+        24,
         null
       ],
-      "summary": null
+      "ytd": 240
     },
     {
       "rowNum": 60,
@@ -1292,16 +1292,16 @@
         252,
         264,
         468,
-        4224,
+        468,
         null
       ],
-      "summary": null
+      "ytd": 4692
     },
     {
       "rowNum": 61,
       "label": "Total Beli TMO",
       "isSection": false,
-      "isRed": false,
+      "isRed": true,
       "isPercent": false,
       "values": [
         1774,
@@ -1314,16 +1314,16 @@
         1334,
         1486,
         1634,
-        0,
+        1714,
         0
       ],
-      "summary": 16542
+      "ytd": 18256
     },
     {
       "rowNum": 62,
       "label": "TMO %",
       "isSection": false,
-      "isRed": true,
+      "isRed": false,
       "isPercent": true,
       "values": [
         1.01313535122787,
@@ -1336,10 +1336,10 @@
         0.871325930764206,
         0.89035350509287,
         0.884677855982675,
-        0,
+        0.964546989307822,
         0
       ],
-      "summary": 0.981954173097471
+      "ytd": 0.896880373372636
     },
     {
       "rowNum": 63,
@@ -1361,7 +1361,7 @@
         null,
         null
       ],
-      "summary": null
+      "ytd": null
     },
     {
       "rowNum": 64,
@@ -1380,10 +1380,10 @@
         2,
         15,
         11,
-        207,
+        7,
         null
       ],
-      "summary": null
+      "ytd": 214
     },
     {
       "rowNum": 65,
@@ -1402,10 +1402,5784 @@
         26,
         38,
         30,
-        286,
+        42,
         null
       ],
-      "summary": null
+      "ytd": 328
     }
-  ]
+  ],
+  "rows_2025": [
+    {
+      "rowNum": 3,
+      "label": "Interest",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "ytd": 0.08
+    },
+    {
+      "rowNum": 4,
+      "label": "Sales Target",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        396000,
+        396000,
+        378000,
+        396000,
+        387000,
+        387000,
+        450000,
+        423000,
+        414000,
+        450000,
+        405000,
+        432000
+      ],
+      "ytd": 4914000
+    },
+    {
+      "rowNum": 5,
+      "label": "Purchase Target",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        299134,
+        301702,
+        381946,
+        273897,
+        310529,
+        306371,
+        346491,
+        320558,
+        318771,
+        350138,
+        334820,
+        387605
+      ],
+      "ytd": 3931962
+    },
+    {
+      "rowNum": 6,
+      "label": "Batch Order Target",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "ytd": 0.8
+    },
+    {
+      "rowNum": 7,
+      "label": "Stock Month Target",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ytd": 0.3
+    },
+    {
+      "rowNum": 8,
+      "label": "Stock Efficiency Target",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "ytd": 0.8
+    },
+    {
+      "rowNum": 9,
+      "label": "Service RateTarget",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.97,
+        0.97,
+        0.97,
+        0.97,
+        0.97,
+        0.97,
+        0.97,
+        0.97,
+        0.97,
+        0.97,
+        0.97,
+        0.97
+      ],
+      "ytd": 0.97
+    },
+    {
+      "rowNum": 10,
+      "label": "Fill RateTarget",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.96,
+        0.96,
+        0.96,
+        0.96,
+        0.96,
+        0.96,
+        0.96,
+        0.96,
+        0.96,
+        0.96,
+        0.96,
+        0.96
+      ],
+      "ytd": 0.96
+    },
+    {
+      "rowNum": 11,
+      "label": "TMO TARGET",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        1650,
+        1665,
+        2106,
+        1512,
+        1713,
+        1689,
+        1911,
+        1767,
+        1758,
+        1932,
+        1848,
+        2139
+      ],
+      "ytd": 21690
+    },
+    {
+      "rowNum": 12,
+      "label": "UNIT ENTRY",
+      "isSection": true,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": null
+    },
+    {
+      "rowNum": 13,
+      "label": "Unit Entry",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        688,
+        711,
+        920,
+        709,
+        778,
+        764,
+        888,
+        817,
+        751,
+        791,
+        830,
+        944
+      ],
+      "ytd": 9591
+    },
+    {
+      "rowNum": 14,
+      "label": "PART SALES",
+      "isSection": true,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": null
+    },
+    {
+      "rowNum": 15,
+      "label": "Sales Total",
+      "isSection": false,
+      "isRed": true,
+      "isPercent": false,
+      "values": [
+        490028.1,
+        534747.932,
+        682225.137,
+        490507.091,
+        646399.446,
+        531163.547,
+        698571.682,
+        574327.022,
+        580018.382,
+        590497.898,
+        596195.477,
+        755594.433
+      ],
+      "ytd": 7170276.147
+    },
+    {
+      "rowNum": 16,
+      "label": "Sales Achv",
+      "isSection": false,
+      "isRed": true,
+      "isPercent": false,
+      "values": [
+        1.2374446969697,
+        1.35037356565657,
+        1.8048284047619,
+        1.23865427020202,
+        1.67028280620155,
+        1.372515625323,
+        1.55238151555556,
+        1.35774709692671,
+        1.40101058454106,
+        1.31221755111111,
+        1.47208759753086,
+        1.7490611875
+      ],
+      "ytd": 1.45915265506715
+    },
+    {
+      "rowNum": 17,
+      "label": "Sales Average",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        551808.7,
+        553944.677333333,
+        569000.389666667,
+        569160.053333333,
+        606377.224666667,
+        556023.361333333,
+        625378.225,
+        601354.083666667,
+        617639.028666667,
+        581614.434,
+        588903.919,
+        647429.269333333
+      ],
+      "ytd": 589052.7805
+    },
+    {
+      "rowNum": 18,
+      "label": "Sales/Unit",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        712.250145348837,
+        752.106796061885,
+        741.549061956522,
+        691.829465444288,
+        830.847616966581,
+        695.240244764398,
+        786.679822072072,
+        702.970651162791,
+        772.328071904128,
+        746.520730720607,
+        718.307803614458,
+        800.417831567797
+      ],
+      "ytd": 8951.04824158436
+    },
+    {
+      "rowNum": 19,
+      "label": "PURCHASE PART",
+      "isSection": true,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": null
+    },
+    {
+      "rowNum": 20,
+      "label": "Gross AI",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        506407,
+        484932.36,
+        609219,
+        442286.8,
+        498314.8,
+        481850,
+        539002.8,
+        530856.4,
+        511612.4,
+        560502,
+        544011.8,
+        502800
+      ],
+      "ytd": 6211795.36
+    },
+    {
+      "rowNum": 21,
+      "label": "Dpp AI",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        326885.93,
+        313286.254,
+        389762.363,
+        286868.398,
+        324632.599,
+        309914.482,
+        346964.113,
+        347748.893,
+        330767,
+        372837,
+        353162.788,
+        325509.957
+      ],
+      "ytd": 4028339.777
+    },
+    {
+      "rowNum": 22,
+      "label": "Gross LK",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": 0
+    },
+    {
+      "rowNum": 23,
+      "label": "Dpp LK",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ytd": 0
+    },
+    {
+      "rowNum": 24,
+      "label": "Purchase AlAchv",
+      "isSection": false,
+      "isRed": true,
+      "isPercent": false,
+      "values": [
+        1.69291020077958,
+        1.60732232467799,
+        1.59503961292958,
+        1.61479242196884,
+        1.60472870488747,
+        1.57276635190668,
+        1.55560404166342,
+        1.65603853280842,
+        1.60495277173896,
+        1.60080311191587,
+        1.62478884176573,
+        1.29719688858503
+      ],
+      "ytd": 1.57982080193044
+    },
+    {
+      "rowNum": 25,
+      "label": "Gross Profit",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.354499582351745,
+        0.35395886139667,
+        0.360226186313953,
+        0.351397333133162,
+        0.34853911824413,
+        0.3568237376777,
+        0.356285138036389,
+        0.344928509856903,
+        0.353481268241348,
+        0.334815932860186,
+        0.350817780055506,
+        0.35260549522673
+      ],
+      "ytd": 0.351501531595851
+    },
+    {
+      "rowNum": 26,
+      "label": "Netto",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.280482201128078,
+        0.279879477503488,
+        0.286865455677953,
+        0.277024227332431,
+        0.273838270469457,
+        0.283072859598077,
+        0.282472500531228,
+        0.269813645653828,
+        0.279347120333023,
+        0.258541493161487,
+        0.276378218835204,
+        0.278370925346062
+      ],
+      "ytd": 0.277140373885508
+    },
+    {
+      "rowNum": 27,
+      "label": "Ratio",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": true,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ytd": 0
+    },
+    {
+      "rowNum": 28,
+      "label": "Pajak Masuk",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        32688.593,
+        31328.6254,
+        38976.2363,
+        28686.8398,
+        32463.2599,
+        30991.4482,
+        34696.4113,
+        34774.8893,
+        33076.7,
+        37283.7,
+        35316.2788,
+        32550.9957
+      ],
+      "ytd": 402833.9777
+    },
+    {
+      "rowNum": 29,
+      "label": "Bunga",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        4794.32697333333,
+        4594.86505866667,
+        5716.51465733333,
+        4207.40317066667,
+        4761.27811866667,
+        4545.41240266667,
+        5088.80699066667,
+        5100.31709733333,
+        4851.24933333333,
+        5468.276,
+        5179.72089066667,
+        4774.146036
+      ],
+      "ytd": 59082.3167293333
+    },
+    {
+      "rowNum": 30,
+      "label": "KOMPOSISI ORDER TUNAS",
+      "isSection": true,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": null
+    },
+    {
+      "rowNum": 31,
+      "label": "EmergencyType",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        2160,
+        18202,
+        784,
+        21320,
+        15400,
+        3050,
+        8,
+        18883,
+        9910,
+        77582,
+        10901,
+        10980
+      ],
+      "ytd": 189180
+    },
+    {
+      "rowNum": 32,
+      "label": "RouteType",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        2880,
+        4065,
+        7403,
+        9656,
+        35995,
+        22660,
+        17023,
+        47266,
+        7173,
+        12152.5,
+        13737,
+        29327
+      ],
+      "ytd": 209337.5
+    },
+    {
+      "rowNum": 33,
+      "label": "BatchType",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        501367,
+        462665.36,
+        601032,
+        411310.8,
+        446919.8,
+        456140,
+        521971.8,
+        464707.4,
+        494529.4,
+        470767.5,
+        519373.8,
+        462493
+      ],
+      "ytd": 5813277.86
+    },
+    {
+      "rowNum": 34,
+      "label": "MipItemOrderType2",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": 0
+    },
+    {
+      "rowNum": 35,
+      "label": "MipUnitOrderType2",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": 0
+    },
+    {
+      "rowNum": 36,
+      "label": "MipAmtOrderType2",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": 0
+    },
+    {
+      "rowNum": 37,
+      "label": "EmergencyType% (5%)",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": true,
+      "values": [
+        0.00426534388347712,
+        0.0375351317037287,
+        0.00128689354731221,
+        0.0482040160366531,
+        0.0309041593787702,
+        0.00632977067552143,
+        0.0000148422234541268,
+        0.0355708248030918,
+        0.0193701325456537,
+        0.138415206368577,
+        0.0200381682897319,
+        0.0218377088305489
+      ],
+      "ytd": 0.0304549633457339
+    },
+    {
+      "rowNum": 38,
+      "label": "RouteType%  (15%)",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": true,
+      "values": [
+        0.0056871251779695,
+        0.00838261237092942,
+        0.0121516236361637,
+        0.0218319877509345,
+        0.0722334556388853,
+        0.0470270831171526,
+        0.03158239623245,
+        0.0890372613007962,
+        0.0140203794904111,
+        0.0216814569796361,
+        0.0252512905050957,
+        0.0583273667462212
+      ],
+      "ytd": 0.0336999994153059
+    },
+    {
+      "rowNum": 39,
+      "label": "BatchType%  (80%)",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": true,
+      "values": [
+        0.990047530938553,
+        0.954082255925342,
+        0.986561482816524,
+        0.929963996212412,
+        0.896862384982344,
+        0.946643146207326,
+        0.968402761544096,
+        0.875391913896112,
+        0.966609487963935,
+        0.839903336651787,
+        0.954710541205172,
+        0.91983492442323
+      ],
+      "ytd": 0.93584503723896
+    },
+    {
+      "rowNum": 40,
+      "label": "OpportunityProfit",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        136729.89,
+        130931.7372,
+        164489.13,
+        119417.436,
+        134544.996,
+        130099.5,
+        145530.756,
+        143331.228,
+        138135.348,
+        151335.54,
+        146883.186,
+        135756
+      ],
+      "ytd": 1677184.7472
+    },
+    {
+      "rowNum": 41,
+      "label": "LostProfitAmt",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        360.000000000029,
+        2023.45,
+        448.549999999988,
+        2614.8,
+        3339.75,
+        1438.00000000001,
+        851.950000000012,
+        4251.59999999998,
+        1349.64999999999,
+        8365.82500000001,
+        1776.95000000001,
+        2564.34999999998
+      ],
+      "ytd": 29384.8749999998
+    },
+    {
+      "rowNum": 42,
+      "label": "LostProfit%",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": true,
+      "values": [
+        0.000710890647246245,
+        0.00417264378891934,
+        0.000736270536539386,
+        0.00591200099121204,
+        0.00670208871982129,
+        0.00298433122340981,
+        0.00158060403396793,
+        0.00800894554534894,
+        0.00263803222908591,
+        0.0149255934858395,
+        0.003266381354228,
+        0.0051001392203659
+      ],
+      "ytd": 0.00473049630533865
+    },
+    {
+      "rowNum": 43,
+      "label": "MipAmtOrderType 2",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ytd": 0
+    },
+    {
+      "rowNum": 44,
+      "label": "OpportunityProfit",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ytd": 0
+    },
+    {
+      "rowNum": 45,
+      "label": "LostProfitAmt",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ytd": 0
+    },
+    {
+      "rowNum": 46,
+      "label": "PERSEDIAAN",
+      "isSection": true,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": null
+    },
+    {
+      "rowNum": 47,
+      "label": "Stock Total",
+      "isSection": false,
+      "isRed": true,
+      "isPercent": false,
+      "values": [
+        381588.5,
+        335423.5,
+        392765.5,
+        370370.5,
+        326114.5,
+        318078.5,
+        257769,
+        205825,
+        207455,
+        237090,
+        264863.96,
+        226347.96
+      ],
+      "ytd": 3523691.92
+    },
+    {
+      "rowNum": 48,
+      "label": "Stock Dead",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2570,
+        2570,
+        2570,
+        2570,
+        2570,
+        null,
+        null
+      ],
+      "ytd": 12850
+    },
+    {
+      "rowNum": 49,
+      "label": "Stock Month",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.691523167358543,
+        0.605518048507506,
+        0.690272813749901,
+        0.650731719190225,
+        0.53780796298751,
+        0.572059596987533,
+        0.412180964567482,
+        0.342269231373657,
+        0.335883890705296,
+        0.407641190005267,
+        0.449757509594702,
+        0.34961032922264
+      ],
+      "ytd": 0.503771368687522
+    },
+    {
+      "rowNum": 50,
+      "label": "Stock Efficiensy %",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.814239684896164,
+        0.829734648884172,
+        0.839632045075242,
+        0.823884461640438,
+        0.809901123685086,
+        0.812367072908103,
+        0.899468128440581,
+        0.919640471274141,
+        0.873813598129715,
+        0.886646421190265,
+        1,
+        1
+      ],
+      "ytd": 0.865654259581241
+    },
+    {
+      "rowNum": 51,
+      "label": "Stock Dead %",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.00807976647274179,
+        0.00997016708758617,
+        0.0124863354791692,
+        0.0123882287725049,
+        0.0108397654898984,
+        0,
+        0
+      ],
+      "ytd": 0.00364674332823058
+    },
+    {
+      "rowNum": 52,
+      "label": "Non Moving Amt",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        55132,
+        44525,
+        51245,
+        54476,
+        61994,
+        57112,
+        23344,
+        0,
+        23608,
+        24305,
+        null,
+        null
+      ],
+      "ytd": 395741
+    },
+    {
+      "rowNum": 53,
+      "label": "Non Moving %",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": true,
+      "values": [
+        0.144480245080761,
+        0.132742637292855,
+        0.130472253800296,
+        0.147085148520198,
+        0.190098876314914,
+        0.179553160619155,
+        0.0905617044718333,
+        0,
+        0.11379817309778,
+        0.102513813319836,
+        0,
+        0
+      ],
+      "ytd": 0.112308626572552
+    },
+    {
+      "rowNum": 54,
+      "label": "Over Stock",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        15752,
+        12586,
+        11742,
+        10752,
+        0,
+        0,
+        0,
+        13970,
+        0,
+        0,
+        null,
+        null
+      ],
+      "ytd": 64802
+    },
+    {
+      "rowNum": 55,
+      "label": "Over stock %",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        0.0412800700230746,
+        0.0375227138229731,
+        0.0298957011244623,
+        0.0290303898393636,
+        0,
+        0,
+        0,
+        0.0678731932466902,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ytd": 0.0183903705179765
+    },
+    {
+      "rowNum": 56,
+      "label": "PELAYANAN",
+      "isSection": true,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": null
+    },
+    {
+      "rowNum": 57,
+      "label": "Service Rate Item Order",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        2210,
+        2456,
+        2869,
+        1987,
+        2341,
+        2319,
+        2840,
+        2544,
+        2415,
+        2487,
+        2674,
+        2893
+      ],
+      "ytd": 30035
+    },
+    {
+      "rowNum": 58,
+      "label": "Service Rate Item Supply",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        2205,
+        2450,
+        2862,
+        1986,
+        2332,
+        2318,
+        2828,
+        2537,
+        2407,
+        2471,
+        2664,
+        2885
+      ],
+      "ytd": 29945
+    },
+    {
+      "rowNum": 59,
+      "label": "Fill Rate WO Order",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        601,
+        597,
+        762,
+        553,
+        641,
+        632,
+        721,
+        674,
+        632,
+        637,
+        711,
+        785
+      ],
+      "ytd": 7946
+    },
+    {
+      "rowNum": 60,
+      "label": "Fill Rate WO Supply",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        596,
+        592,
+        755,
+        552,
+        637,
+        631,
+        710,
+        667,
+        624,
+        623,
+        701,
+        777
+      ],
+      "ytd": 7865
+    },
+    {
+      "rowNum": 61,
+      "label": "Service Rate (%)",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": true,
+      "values": [
+        0.997737556561086,
+        0.997557003257329,
+        0.997560125479261,
+        0.999496728736789,
+        0.996155489107219,
+        0.999568779646399,
+        0.995774647887324,
+        0.997248427672956,
+        0.996687370600414,
+        0.993566546039405,
+        0.996260284218399,
+        0.997234704459039
+      ],
+      "ytd": 0.997003495921425
+    },
+    {
+      "rowNum": 62,
+      "label": "Fill Rate (%)",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": true,
+      "values": [
+        0.991680532445923,
+        0.991624790619765,
+        0.990813648293963,
+        0.998191681735985,
+        0.993759750390016,
+        0.998417721518987,
+        0.984743411927878,
+        0.989614243323442,
+        0.987341772151899,
+        0.978021978021978,
+        0.985935302390999,
+        0.989808917197452
+      ],
+      "ytd": 0.989806191794614
+    },
+    {
+      "rowNum": 63,
+      "label": "PROD. CHEMICAL",
+      "isSection": true,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ytd": null
+    },
+    {
+      "rowNum": 64,
+      "label": "Jual - TMO Syntetic",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        1474,
+        1330,
+        1459,
+        1304,
+        1508,
+        1549,
+        1707,
+        1382,
+        1588,
+        1316,
+        1251,
+        1029
+      ],
+      "ytd": 16897
+    },
+    {
+      "rowNum": 65,
+      "label": "Jual - TMO FULL",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        567,
+        587,
+        935,
+        528,
+        673,
+        655,
+        748,
+        717,
+        719,
+        730,
+        746,
+        681
+      ],
+      "ytd": 8286
+    },
+    {
+      "rowNum": 66,
+      "label": "Jual - TMO LITE",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        98,
+        77,
+        147,
+        182,
+        140,
+        157.5,
+        196,
+        161,
+        203,
+        231,
+        178.5,
+        318.5
+      ],
+      "ytd": 2089.5
+    },
+    {
+      "rowNum": 67,
+      "label": "Beli - TMO Syntetic",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        1344,
+        1140,
+        1188,
+        924,
+        1068,
+        1128,
+        1248,
+        1116,
+        1116,
+        1092,
+        924,
+        984
+      ],
+      "ytd": 13272
+    },
+    {
+      "rowNum": 68,
+      "label": "Beli - TMO FULL",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        348,
+        456,
+        768,
+        384,
+        432,
+        540,
+        492,
+        456,
+        504,
+        588,
+        636,
+        588
+      ],
+      "ytd": 6192
+    },
+    {
+      "rowNum": 69,
+      "label": "Beli - TMO LITE",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": false,
+      "values": [
+        98,
+        70,
+        168,
+        252,
+        70,
+        126,
+        168,
+        182,
+        168,
+        224,
+        210,
+        266
+      ],
+      "ytd": 2002
+    },
+    {
+      "rowNum": 70,
+      "label": "TMO %",
+      "isSection": false,
+      "isRed": false,
+      "isPercent": true,
+      "values": [
+        1.02545454545455,
+        0.958558558558559,
+        0.928774928774929,
+        0.865079365079365,
+        0.875656742556918,
+        0.987566607460036,
+        0.910518053375196,
+        0.889643463497453,
+        0.921501706484642,
+        0.869565217391304,
+        0.844155844155844,
+        0.73492286115007
+      ],
+      "ytd": 0.897372060857538
+    }
+  ],
+  "benchmarks": {
+    "west_java_2026": [
+      {
+        "rowNum": 3,
+        "label": "Sales Target",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          1930366.91542429,
+          1801675.78772933,
+          1587190.57490441,
+          1973263.95798927,
+          1758778.74516435,
+          1887469.8728593,
+          2144852.12824921,
+          1844572.83029432,
+          2059058.04311924,
+          2101955.08568422,
+          1973263.95798927,
+          0
+        ],
+        "ytd": 21062447.8994072
+      },
+      {
+        "rowNum": 4,
+        "label": "PSDN TARGET",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          1372463,
+          1278558,
+          1394961,
+          1443539,
+          1274689,
+          1409568,
+          1483809,
+          1189937,
+          1351506,
+          1423467,
+          1348103,
+          1555843
+        ],
+        "ytd": 16526443
+      },
+      {
+        "rowNum": 5,
+        "label": "TMO TARGET",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          7254,
+          6523,
+          6845,
+          6669,
+          6959,
+          7100,
+          7680,
+          6495,
+          7260,
+          8018,
+          7596,
+          7371
+        ],
+        "ytd": 85770
+      },
+      {
+        "rowNum": 6,
+        "label": "UNIT ENTRY",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 7,
+        "label": "Unit Entry",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          2855,
+          2704,
+          3031,
+          2946,
+          2712,
+          2799,
+          2951,
+          2667,
+          2821,
+          2841,
+          2771,
+          0
+        ],
+        "ytd": 31098
+      },
+      {
+        "rowNum": 8,
+        "label": "Hari Kerja",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          22.5,
+          21,
+          19.5,
+          23,
+          20.5,
+          24,
+          25,
+          21.5,
+          24,
+          24.5,
+          23,
+          24
+        ],
+        "ytd": 272.5
+      },
+      {
+        "rowNum": 9,
+        "label": "PART SALES",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 10,
+        "label": "Sales Total",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          2029062.26756757,
+          1956489.7036036,
+          2173775.299,
+          2281329.1944,
+          2155929.32,
+          2344296.048,
+          2467839.23,
+          2191665.559,
+          2369817.201,
+          2567346.5506,
+          2404713.501,
+          0
+        ],
+        "ytd": 24942263.8741712
+      },
+      {
+        "rowNum": 11,
+        "label": "Sales Achv",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          1.05112776817437,
+          1.0859277329077,
+          1.36957422339212,
+          1.15611962868092,
+          1.22581042437975,
+          1.24203097581031,
+          1.15058711856954,
+          1.18816970683142,
+          1.15092297126797,
+          1.22140885316029,
+          1.21864765799015,
+          null
+        ],
+        "ytd": 1.18420536840227
+      },
+      {
+        "rowNum": 12,
+        "label": "Sales Average",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          2264007.42252252,
+          2162617.32372372,
+          2053109.09005706,
+          2137198.06566787,
+          2203677.9378,
+          2260518.18746667,
+          2322688.19933333,
+          2334600.279,
+          2343107.33,
+          2376276.43686667,
+          2447292.41753333,
+          1657353.35053333
+        ],
+        "ytd": 2213537.17004204
+      },
+      {
+        "rowNum": 13,
+        "label": "Sales/Unit",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          710.704822265348,
+          723.553884468788,
+          717.180897063675,
+          774.381939714868,
+          794.95918879056,
+          837.547712754555,
+          836.272189088445,
+          821.771863142107,
+          840.062814959234,
+          903.677068145019,
+          867.814327318658,
+          null
+        ],
+        "ytd": 802.053632843629
+      },
+      {
+        "rowNum": 14,
+        "label": "Sales/Day",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          90180.5452252252,
+          93166.1763620764,
+          111475.656358974,
+          99188.2258434783,
+          105167.283902439,
+          97679.002,
+          98713.5692,
+          101937.932976744,
+          98742.383375,
+          104789.655126531,
+          104552.760913043,
+          0
+        ],
+        "ytd": 91531.2435749401
+      },
+      {
+        "rowNum": 15,
+        "label": "Discount Jual",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 16,
+        "label": "Gross Profit Part",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          197354.68394,
+          184652.42214,
+          179649.59994,
+          192393.66245,
+          174666.43892,
+          167588.56815,
+          185165.28293,
+          172014.15,
+          177451.41962,
+          198086.25922,
+          176561.43912,
+          0
+        ],
+        "ytd": 2005583.92643
+      },
+      {
+        "rowNum": 17,
+        "label": "Gross Profit Ratio (Part)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.1686,
+          0.1605,
+          0.1583,
+          0.161926202182007,
+          0.15067443743384,
+          0.152414587553993,
+          0.151,
+          0.1616,
+          0.147514236631375,
+          0.150075240204627,
+          0.143355040032152,
+          null
+        ],
+        "ytd": 0.155087249457999
+      },
+      {
+        "rowNum": 18,
+        "label": "Gross Profit Part+TMO",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          500687.70773,
+          465857.35199,
+          464868.94454,
+          495061.21499,
+          443330.75516,
+          497031.517669999,
+          492721.39578,
+          459811.39193,
+          463774.06398,
+          469117.38123,
+          443469.29887,
+          0
+        ],
+        "ytd": 5195731.02387
+      },
+      {
+        "rowNum": 19,
+        "label": "Gross Profit Ratio (Part+TMO)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.2594,
+          0.2469,
+          0.2439,
+          0.251389898159778,
+          0.242487292234789,
+          0.240102973371759,
+          0.2294,
+          0.2323,
+          0.215695246375229,
+          0.213387542625172,
+          0.210473597150646,
+          null
+        ],
+        "ytd": 0.235039686356125
+      },
+      {
+        "rowNum": 20,
+        "label": "PURCHASE PART",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 21,
+        "label": "Gross TAM",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          2320692,
+          2148634.2,
+          2289087.76,
+          2247029.8,
+          2021773.38,
+          2220749.2,
+          2408664.4,
+          1879031.6,
+          2214080.6,
+          2384972.2,
+          2340344.3,
+          0
+        ],
+        "ytd": 24475059.44
+      },
+      {
+        "rowNum": 22,
+        "label": "PSDN ACTUAL",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          1521103,
+          1402694,
+          1489973.879,
+          1476287.269,
+          1318006.149,
+          1478066.732,
+          1639687.27,
+          1273779.723,
+          1519491.982,
+          1639527.601,
+          1593059.542,
+          0
+        ],
+        "ytd": 16351677.147
+      },
+      {
+        "rowNum": 23,
+        "label": "PSDN %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          1.10830164456164,
+          1.09709062866135,
+          1.06811149487333,
+          1.02268609923251,
+          1.03398252358026,
+          1.04859554984222,
+          1.10505278644354,
+          1.0704597999726,
+          1.12429540231416,
+          1.15178476283609,
+          1.18170461900908,
+          0
+        ],
+        "ytd": 0.989425077556011
+      },
+      {
+        "rowNum": 24,
+        "label": "Gross LK",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 25,
+        "label": "Dpp LK",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 26,
+        "label": "ORDER COMPOSITION",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 27,
+        "label": "Type 1 (VOR, TWC, Emergency)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          92086,
+          130315,
+          100520,
+          24420,
+          90819,
+          39440,
+          117506,
+          15367,
+          151846,
+          128452,
+          40530,
+          0
+        ],
+        "ytd": 931301
+      },
+      {
+        "rowNum": 28,
+        "label": "Type 1 (5%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.0396804056721013,
+          0.0606501562713653,
+          0.0439126894811582,
+          0.0108676796364694,
+          0.0449204648247965,
+          0.0177597722426287,
+          0.0487847123908171,
+          0.00817814878685382,
+          0.0685819658055809,
+          0.053858908711808,
+          0.0173179647114316,
+          null
+        ],
+        "ytd": 0.0380510209702682
+      },
+      {
+        "rowNum": 29,
+        "label": "Type 2 (Route)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          161926,
+          89941,
+          67274,
+          198491,
+          129551,
+          154432,
+          120428,
+          152937,
+          209614,
+          128470,
+          173658,
+          0
+        ],
+        "ytd": 1586722
+      },
+      {
+        "rowNum": 30,
+        "label": "Type 2 (15%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.0697748774934373,
+          0.0418596148194979,
+          0.0293889999219602,
+          0.0883348320525166,
+          0.0640779037262821,
+          0.069540495612922,
+          0.049997832823867,
+          0.0813913933113206,
+          0.0946731568850745,
+          0.0538664559695916,
+          0.074201902685857,
+          null
+        ],
+        "ytd": 0.0648301592030781
+      },
+      {
+        "rowNum": 31,
+        "label": "Type 3 (Batch, MIP)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          2066680,
+          1928378.2,
+          2121293.76,
+          2024118.8,
+          1801403.38,
+          2026877.2,
+          2170730.4,
+          1710727.6,
+          1852620.6,
+          2128050.2,
+          2126156.3,
+          0
+        ],
+        "ytd": 21957036.44
+      },
+      {
+        "rowNum": 32,
+        "label": "Type 3 (80%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.890544716834461,
+          0.897490228909137,
+          0.926698310596882,
+          0.900797488311014,
+          0.891001631448921,
+          0.912699732144449,
+          0.901217454785316,
+          0.910430457901826,
+          0.836744877309344,
+          0.8922746353186,
+          0.908480132602711,
+          null
+        ],
+        "ytd": 0.897118819826654
+      },
+      {
+        "rowNum": 33,
+        "label": "INVENTORY",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 34,
+        "label": "Stock Total",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          1313880.68,
+          1104399.68,
+          1124317.68,
+          1070021.14,
+          1006802.01,
+          1072092.64,
+          1095905.64,
+          1137565.64,
+          1115939.64,
+          1047434.89,
+          1011793.438,
+          0
+        ],
+        "ytd": 12100153.078
+      },
+      {
+        "rowNum": 35,
+        "label": "Stock Month",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.580334086774368,
+          0.510677348176597,
+          0.547617116618365,
+          0.500665407286723,
+          0.456873480797798,
+          0.474268530969654,
+          0.471826412307322,
+          0.487263558662498,
+          0.476264841013493,
+          0.440788316438948,
+          0.413433813937038,
+          0
+        ],
+        "ytd": 5.46643320101563
+      },
+      {
+        "rowNum": 36,
+        "label": "Stock Day",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          13.0575169524233,
+          10.7242243117085,
+          10.6785337740581,
+          11.5153043675946,
+          9.36590635635486,
+          11.3824447432717,
+          11.795660307683,
+          10.4761665112437,
+          11.4303561843238,
+          10.7993137527542,
+          9.50897772055187,
+          0
+        ],
+        "ytd": 1489.60304727676
+      },
+      {
+        "rowNum": 37,
+        "label": "Stock Efficiensy %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.909451534061678,
+          0.918156549991032,
+          0.923403428112951,
+          0.920210062391851,
+          0.936527818413871,
+          0.945543959708557,
+          0.956699812221059,
+          0.964496185028936,
+          0.965663985195472,
+          0.95984777631381,
+          0.965355734991434,
+          null
+        ],
+        "ytd": 0.941620007991109
+      },
+      {
+        "rowNum": 38,
+        "label": "Stock Dead Amount",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          71789,
+          64493,
+          62868,
+          53870.92,
+          40568.92,
+          37389.92,
+          30724.92,
+          24099.92,
+          23974.92,
+          26969.92,
+          26095.92,
+          0
+        ],
+        "ytd": 462845.36
+      },
+      {
+        "rowNum": 39,
+        "label": "Stock Dead %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.0546389037397216,
+          0.0583964312630007,
+          0.0559165804454841,
+          0.0503456595259417,
+          0.0402948341352636,
+          0.0348756428362385,
+          0.0280360998963378,
+          0.0211855203362155,
+          0.0214840652134196,
+          0.0257485407995145,
+          0.0257917466351467,
+          null
+        ],
+        "ytd": 0.0382511987258679
+      },
+      {
+        "rowNum": 40,
+        "label": "Non Moving Amount",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          29582.88,
+          25894.88,
+          23250.88,
+          31506,
+          23335,
+          20992,
+          16728,
+          16288,
+          14342,
+          15086.92,
+          8956.92,
+          0
+        ],
+        "ytd": 225963.48
+      },
+      {
+        "rowNum": 41,
+        "label": "Non Moving %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.0225156518779163,
+          0.023447018745967,
+          0.0206799914415648,
+          0.0294442780822069,
+          0.0231773474508657,
+          0.019580397455205,
+          0.0152640878826027,
+          0.0143182946348485,
+          0.0128519495911087,
+          0.0144036828866757,
+          0.00885251837341922,
+          null
+        ],
+        "ytd": 0.0186744315169729
+      },
+      {
+        "rowNum": 42,
+        "label": "Over Stock Amount",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          17598,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 17598
+      },
+      {
+        "rowNum": 43,
+        "label": "Over Stock %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.0133939103206845,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "ytd": 0.00145436176605038
+      },
+      {
+        "rowNum": 44,
+        "label": "SERVICE",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 45,
+        "label": "Service Rate Item Order",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          8738,
+          8731,
+          9564,
+          9032,
+          8669,
+          9166,
+          8849,
+          8094,
+          8388,
+          8463,
+          8361,
+          0
+        ],
+        "ytd": 96055
+      },
+      {
+        "rowNum": 46,
+        "label": "Service Rate Item Supply",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          8630,
+          8668,
+          9519,
+          8965,
+          8576,
+          9112,
+          8793,
+          8045,
+          8312,
+          8397,
+          8296,
+          0
+        ],
+        "ytd": 95313
+      },
+      {
+        "rowNum": 47,
+        "label": "Service Rate (%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.987640192263676,
+          0.992784331691673,
+          0.995294855708908,
+          0.992581930912312,
+          0.989272119044873,
+          0.994108662448178,
+          0.993671601310883,
+          0.993946132937979,
+          0.990939437291369,
+          0.992201347040057,
+          0.992225810309772,
+          null
+        ],
+        "ytd": 0.992275258966217
+      },
+      {
+        "rowNum": 48,
+        "label": "Fill Rate WO Order",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          2455,
+          2313,
+          2593,
+          2516,
+          2335,
+          2456,
+          2545,
+          2342,
+          2409,
+          2474,
+          2411,
+          0
+        ],
+        "ytd": 26849
+      },
+      {
+        "rowNum": 49,
+        "label": "Fill Rate WO Supply",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          2408,
+          2287,
+          2563,
+          2472,
+          2289,
+          2420,
+          2505,
+          2303,
+          2377,
+          2427,
+          2376,
+          0
+        ],
+        "ytd": 26427
+      },
+      {
+        "rowNum": 50,
+        "label": "Fill Rate (%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.980855397148676,
+          0.988759187202767,
+          0.98843038951022,
+          0.982511923688394,
+          0.980299785867238,
+          0.985342019543974,
+          0.984282907662082,
+          0.98334756618275,
+          0.986716479867165,
+          0.981002425222312,
+          0.985483201990875,
+          null
+        ],
+        "ytd": 0.984282468620805
+      },
+      {
+        "rowNum": 51,
+        "label": "TMO",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 52,
+        "label": "Jual - TMO Syntetic",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          4875,
+          4618,
+          4256,
+          4927,
+          4179,
+          4796,
+          4605,
+          4249,
+          4187,
+          4105,
+          4010,
+          0
+        ],
+        "ytd": 48807
+      },
+      {
+        "rowNum": 53,
+        "label": "Jual - TMO LITE",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          838.5,
+          787.5,
+          717.5,
+          1043,
+          904.5,
+          938.5,
+          1137.5,
+          886.5,
+          1025.5,
+          1085,
+          969.5,
+          0
+        ],
+        "ytd": 10333.5
+      },
+      {
+        "rowNum": 54,
+        "label": "Jual - TMO Full Synt 0W",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          141,
+          81,
+          98,
+          60,
+          104,
+          90,
+          81,
+          98,
+          102,
+          88,
+          83,
+          0
+        ],
+        "ytd": 1026
+      },
+      {
+        "rowNum": 55,
+        "label": "Jual - TMO Full Synt 5W",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          2441,
+          2520,
+          2994,
+          2500,
+          2481,
+          2692,
+          2466,
+          2219,
+          2511,
+          2420,
+          2415,
+          0
+        ],
+        "ytd": 27659
+      },
+      {
+        "rowNum": 56,
+        "label": "Total Jual TMO",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          8295.5,
+          8006.5,
+          8065.5,
+          8530,
+          7668.5,
+          8516.5,
+          8289.5,
+          7452.5,
+          7825.5,
+          7698,
+          7477.5,
+          0
+        ],
+        "ytd": 87825.5
+      },
+      {
+        "rowNum": 57,
+        "label": "Beli - TMO Syntetic",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          4308,
+          4212,
+          4148,
+          3912,
+          3932,
+          4508,
+          3744,
+          3472,
+          4048,
+          3472,
+          3828,
+          0
+        ],
+        "ytd": 43584
+      },
+      {
+        "rowNum": 58,
+        "label": "Beli - TMO LITE",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          704,
+          994,
+          728,
+          840,
+          803.5,
+          784,
+          896,
+          686,
+          842,
+          994,
+          896,
+          0
+        ],
+        "ytd": 9167.5
+      },
+      {
+        "rowNum": 59,
+        "label": "Beli - TMO Full Synt 0W",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          132,
+          48,
+          108,
+          48,
+          96,
+          96,
+          72,
+          108,
+          60,
+          96,
+          72,
+          0
+        ],
+        "ytd": 936
+      },
+      {
+        "rowNum": 60,
+        "label": "Beli - TMO Full Synt 5W",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          2292,
+          2220,
+          2580,
+          2208,
+          2412,
+          2316,
+          2280,
+          1644,
+          2088,
+          2184,
+          2220,
+          0
+        ],
+        "ytd": 24444
+      },
+      {
+        "rowNum": 61,
+        "label": "Total Beli TMO",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          7436,
+          7474,
+          7564,
+          7008,
+          7243.5,
+          7704,
+          6992,
+          5910,
+          7038,
+          6746,
+          7016,
+          0
+        ],
+        "ytd": 78131.5
+      },
+      {
+        "rowNum": 62,
+        "label": "TMO %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          1.02508960573477,
+          1.14579181358271,
+          1.10504017531045,
+          1.05083220872695,
+          1.04088231067682,
+          1.08507042253521,
+          0.910416666666667,
+          0.909930715935335,
+          0.969421487603306,
+          0.841356946869544,
+          0.92364402317009,
+          0
+        ],
+        "ytd": 0.910942054331351
+      },
+      {
+        "rowNum": 63,
+        "label": "CROSS SELLING TIRE AND TGB",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 64,
+        "label": "Jual - TIRE",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          137,
+          137,
+          118,
+          106,
+          28,
+          17,
+          18,
+          10,
+          29,
+          47,
+          23,
+          0
+        ],
+        "ytd": 670
+      },
+      {
+        "rowNum": 65,
+        "label": "Jual - BATTERY",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          121,
+          90,
+          80,
+          98,
+          84,
+          97,
+          103,
+          89,
+          100,
+          114,
+          116,
+          0
+        ],
+        "ytd": 1092
+      }
+    ],
+    "all_tunas_2026": [
+      {
+        "rowNum": 3,
+        "label": "Sales Target",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          19353379.5210462,
+          18063154.2196431,
+          15912778.7173047,
+          19783454.6215139,
+          17633079.1191754,
+          18923304.4205785,
+          21503755.0233847,
+          18493229.3201108,
+          20643604.8224493,
+          21073679.922917,
+          19783454.6215139,
+          0
+        ],
+        "ytd": 211166874.329638
+      },
+      {
+        "rowNum": 4,
+        "label": "PSDN TARGET",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          14304680,
+          13778788,
+          14243642,
+          14385707,
+          13685730,
+          14823324,
+          16274196,
+          12461561,
+          14934739,
+          15560802,
+          15532468,
+          16851262.4480785
+        ],
+        "ytd": 176836899.448079
+      },
+      {
+        "rowNum": 5,
+        "label": "TMO TARGET",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          63807,
+          62306,
+          66186,
+          61698,
+          60852,
+          66681,
+          72823,
+          55591,
+          66920,
+          69535,
+          70920,
+          76517
+        ],
+        "ytd": 793836
+      },
+      {
+        "rowNum": 6,
+        "label": "UNIT ENTRY",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 7,
+        "label": "Unit Entry",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          24284,
+          23576,
+          25167,
+          25387,
+          23326,
+          24724,
+          25646,
+          22957,
+          24402,
+          25192,
+          24303,
+          0
+        ],
+        "ytd": 268964
+      },
+      {
+        "rowNum": 8,
+        "label": "Hari Kerja",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          22.5,
+          21,
+          19.5,
+          23,
+          20.5,
+          24,
+          25,
+          21.5,
+          24,
+          24.5,
+          23,
+          24
+        ],
+        "ytd": 272.5
+      },
+      {
+        "rowNum": 9,
+        "label": "PART SALES",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 10,
+        "label": "Sales Total",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          20034523.1441441,
+          19688946.3747748,
+          21457386.598,
+          22759994.7994,
+          20717985.992,
+          22122510.792,
+          24127816.32542,
+          21058909.374,
+          22875687.8306,
+          23615990.0904,
+          23600702.6503,
+          0
+        ],
+        "ytd": 242060453.971039
+      },
+      {
+        "rowNum": 11,
+        "label": "Sales Achv",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          1.03519507393307,
+          1.0900059942667,
+          1.34843744007235,
+          1.15045603686675,
+          1.17494998190474,
+          1.16906171883714,
+          1.12202805041174,
+          1.13873618336085,
+          1.10812467237909,
+          1.12063911840657,
+          1.19295153964844,
+          null
+        ],
+        "ytd": 1.14629936508496
+      },
+      {
+        "rowNum": 12,
+        "label": "Sales Average",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          22618891.048048,
+          21757429.5063063,
+          20393618.7056396,
+          21302109.2573916,
+          21645122.4631333,
+          21866830.5278,
+          22322771.0364733,
+          22436412.1638067,
+          22687471.1766733,
+          22516862.4316667,
+          23364126.8571,
+          15439961.1335667
+        ],
+        "ytd": 21529300.5256338
+      },
+      {
+        "rowNum": 13,
+        "label": "Sales/Unit",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          825.009188936919,
+          835.126670121088,
+          852.600095283506,
+          896.521637034703,
+          888.19283168996,
+          894.77878951626,
+          940.802321041098,
+          917.319744478808,
+          937.451349504139,
+          937.440063925056,
+          971.102442097684,
+          null
+        ],
+        "ytd": 899.973431280911
+      },
+      {
+        "rowNum": 14,
+        "label": "Sales/Day",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          890423.250850851,
+          937568.874989275,
+          1100378.79989744,
+          989564.991278261,
+          1010633.46302439,
+          921771.283,
+          965112.6530168,
+          979484.156930232,
+          953153.659608333,
+          963917.962873469,
+          1026117.50653478,
+          0
+        ],
+        "ytd": 888295.243930418
+      },
+      {
+        "rowNum": 15,
+        "label": "Discount Jual",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 16,
+        "label": "Gross Profit Part",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          2026038.29994,
+          2187911.3126,
+          1989826.13076,
+          2264289.24397,
+          2078794.37416,
+          2083024.18754,
+          2461727.53317,
+          1974277.83622,
+          2074887.53362,
+          2226143.06277,
+          2269433.82625,
+          0
+        ],
+        "ytd": 23636353.341
+      },
+      {
+        "rowNum": 17,
+        "label": "Gross Profit Ratio (Part)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.158310368847959,
+          0.175975807613543,
+          0.171922021701705,
+          0.173491995771487,
+          0.174258052678264,
+          0.175979086298537,
+          0.185107119801113,
+          0.176212776651186,
+          0.168054839565831,
+          0.170851549278388,
+          null,
+          null
+        ],
+        "ytd": 0.173016361820801
+      },
+      {
+        "rowNum": 18,
+        "label": "Gross Profit Part+TMO",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          4629143.46119,
+          4673902.64341,
+          4666575.42378,
+          4889834.21073,
+          4457253.83692,
+          4962529.58142,
+          5190178.67564,
+          4434303.02574,
+          4603387.13565,
+          4665840.577,
+          4625644.4442,
+          0
+        ],
+        "ytd": 51798593.01568
+      },
+      {
+        "rowNum": 19,
+        "label": "Gross Profit Ratio (Part+TMO)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.257304243184755,
+          0.258648836752404,
+          0.257114723048845,
+          0.259899929965397,
+          0.257476290964204,
+          0.259132366109746,
+          0.248800540308165,
+          0.24362683022898,
+          0.229044345051317,
+          0.225945435752918,
+          null,
+          null
+        ],
+        "ytd": 0.249699354136673
+      },
+      {
+        "rowNum": 20,
+        "label": "PURCHASE PART",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 21,
+        "label": "Gross TAM",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          22214932.1,
+          21951476.5,
+          22873923.16,
+          23452567.24,
+          20959543.08,
+          23029199.255,
+          24567759.8,
+          20867731.4,
+          23389459,
+          24535617.5,
+          23817031.6,
+          0
+        ],
+        "ytd": 251659240.635
+      },
+      {
+        "rowNum": 22,
+        "label": "PSDN ACTUAL",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          14739523,
+          14316403.044,
+          14746187.327,
+          15371632.473,
+          13639443.779,
+          15355027.63,
+          16428068.261,
+          14177521.196,
+          15820105.125,
+          16707312.889,
+          16362359.009,
+          0
+        ],
+        "ytd": 167663583.733
+      },
+      {
+        "rowNum": 23,
+        "label": "PSDN %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          1.03039865274861,
+          1.03901758587185,
+          1.03528208073469,
+          1.068535072555,
+          0.996617920929318,
+          1.0358693927219,
+          1.00945498388983,
+          1.13770026050508,
+          1.05928232994229,
+          1.07367942147198,
+          1.05342943626216,
+          0
+        ],
+        "ytd": 0.948125556692584
+      },
+      {
+        "rowNum": 24,
+        "label": "Gross LK",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 25,
+        "label": "Dpp LK",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 26,
+        "label": "ORDER COMPOSITION",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 27,
+        "label": "Type 1 (VOR, TWC, Emergency)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          1406980,
+          711874,
+          536433,
+          635512.5,
+          514005,
+          416230,
+          453942,
+          811401,
+          530075,
+          734296,
+          456769,
+          0
+        ],
+        "ytd": 7207517.5
+      },
+      {
+        "rowNum": 28,
+        "label": "Type 1 (5%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.0633348773548581,
+          0.032429435896943,
+          0.0234517269402246,
+          0.027097779680004,
+          0.0245236739197084,
+          0.0180740109715117,
+          0.0184771425516786,
+          0.038883047919622,
+          0.0226629867753675,
+          0.0299277570658248,
+          0.019178250575945,
+          null
+        ],
+        "ytd": 0.0286399874759759
+      },
+      {
+        "rowNum": 29,
+        "label": "Type 2 (Route)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          726585,
+          780065,
+          597272,
+          967920,
+          892939,
+          972716,
+          880821,
+          787313,
+          993268.5,
+          1034304,
+          763119,
+          0
+        ],
+        "ytd": 9396322.5
+      },
+      {
+        "rowNum": 30,
+        "label": "Type 2 (15%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.0327070547291927,
+          0.0355358784180189,
+          0.0261114805633543,
+          0.041271387907979,
+          0.0426029802554264,
+          0.0422383769938856,
+          0.0358527194652888,
+          0.0377287298225431,
+          0.0424665016835148,
+          0.0421552055904034,
+          0.0320408946344094,
+          null
+        ],
+        "ytd": 0.0373374825271295
+      },
+      {
+        "rowNum": 31,
+        "label": "Type 3 (Batch, MIP)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          20081367.1,
+          20459537.5,
+          21740218.16,
+          21849134.74,
+          19552599.08,
+          21640253.255,
+          23232996.8,
+          19269017.4,
+          21866115.5,
+          22767017.5,
+          22597143.6,
+          0
+        ],
+        "ytd": 235055400.635
+      },
+      {
+        "rowNum": 32,
+        "label": "Type 3 (80%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.903958067915949,
+          0.932034685685038,
+          0.950436792496421,
+          0.931630832412017,
+          0.932873345824865,
+          0.939687612034603,
+          0.945670137983033,
+          0.923388222257835,
+          0.934870511541118,
+          0.927917037343772,
+          0.948780854789646,
+          null
+        ],
+        "ytd": 0.934022529996895
+      },
+      {
+        "rowNum": 33,
+        "label": "INVENTORY",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 34,
+        "label": "Stock Total",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          12421281.773,
+          11818870.031,
+          12461435.695,
+          11190237.586,
+          10523842.21,
+          10598589.999,
+          10696882.34,
+          9632943.04,
+          9305036.24,
+          9077649.151,
+          9487128.333,
+          0
+        ],
+        "ytd": 117213896.398
+      },
+      {
+        "rowNum": 35,
+        "label": "Stock Month",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.549155206000779,
+          0.543210769800465,
+          0.611045831290056,
+          0.525311247388195,
+          0.48619924548473,
+          0.484687983726113,
+          0.479191509088289,
+          0.429344182557824,
+          0.410139859464249,
+          0.403148936871134,
+          0.406055333932456,
+          0
+        ],
+        "ytd": 5.44438943840463
+      },
+      {
+        "rowNum": 36,
+        "label": "Stock Day",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          12.3559921350175,
+          11.4074261658098,
+          11.9153937101561,
+          12.0821586899285,
+          9.96708453243696,
+          11.6325116094267,
+          11.9797877272072,
+          9.23089992499322,
+          9.84335662714198,
+          9.87714895334279,
+          9.33927268044648,
+          0
+        ],
+        "ytd": 1483.59612196526
+      },
+      {
+        "rowNum": 37,
+        "label": "Stock Efficiensy %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.855517100183571,
+          0.876243186009869,
+          0.88733419371868,
+          0.869481066083238,
+          0.88490232029049,
+          0.913332494219829,
+          0.938746324473454,
+          0.940315091907779,
+          0.942585508941554,
+          0.937715050384194,
+          0.942673595116424,
+          null
+        ],
+        "ytd": 0.905085146967354
+      },
+      {
+        "rowNum": 38,
+        "label": "Stock Dead Amount",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          959897.82,
+          918618.32,
+          907117.32,
+          936837.88,
+          788129.82,
+          634502.36,
+          436742.36,
+          399237.32,
+          381654.92,
+          385126,
+          360800.04,
+          0
+        ],
+        "ytd": 7108664.16
+      },
+      {
+        "rowNum": 39,
+        "label": "Stock Dead %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.0772784836172478,
+          0.0777247162876429,
+          0.0727939654950007,
+          0.0837192126440701,
+          0.074889931288698,
+          0.0598666766107441,
+          0.0408289393225204,
+          0.0414449995543626,
+          0.0410159520238472,
+          0.042425741906711,
+          0.038030479544057,
+          null
+        ],
+        "ytd": 0.0606469401534313
+      },
+      {
+        "rowNum": 40,
+        "label": "Non Moving Amount",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          606352.99,
+          544047.38,
+          496860.38,
+          523700,
+          423140,
+          284051,
+          218481,
+          175704,
+          152589,
+          180274.92,
+          183062.92,
+          0
+        ],
+        "ytd": 3788263.59
+      },
+      {
+        "rowNum": 41,
+        "label": "Non Moving %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.0488156537369616,
+          0.0460320977024881,
+          0.0398718407863196,
+          0.0467997212726918,
+          0.0402077484208118,
+          0.0268008291694273,
+          0.0204247362040256,
+          0.0182399085378584,
+          0.0163985390345992,
+          0.0198592077090951,
+          0.0192959253395186,
+          null
+        ],
+        "ytd": 0.0323192360838935
+      },
+      {
+        "rowNum": 42,
+        "label": "Over Stock Amount",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          228412,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 228412
+      },
+      {
+        "rowNum": 43,
+        "label": "Over Stock %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.01838876246222,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "ytd": 0.00194867679532149
+      },
+      {
+        "rowNum": 44,
+        "label": "SERVICE",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 45,
+        "label": "Service Rate Item Order",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          75214,
+          75797,
+          79633,
+          77475,
+          71791,
+          75824,
+          73755,
+          67392,
+          70355,
+          72923,
+          69213,
+          0
+        ],
+        "ytd": 809372
+      },
+      {
+        "rowNum": 46,
+        "label": "Service Rate Item Supply",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          74610,
+          75281,
+          79239,
+          76796,
+          71192,
+          75305,
+          73186,
+          66839,
+          69852,
+          72296,
+          68725,
+          0
+        ],
+        "ytd": 803321
+      },
+      {
+        "rowNum": 47,
+        "label": "Service Rate (%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.991969580131358,
+          0.993192342704856,
+          0.995052302437432,
+          0.991235882542756,
+          0.991656335752392,
+          0.993155201519308,
+          0.992285268795336,
+          0.991794278252612,
+          0.992850543671381,
+          0.991401889664441,
+          0.992949301431812,
+          null
+        ],
+        "ytd": 0.992523833292973
+      },
+      {
+        "rowNum": 48,
+        "label": "Fill Rate WO Order",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          20036,
+          19858,
+          21207,
+          21071,
+          19434,
+          20807,
+          21150,
+          19172,
+          20281,
+          20839,
+          19844,
+          0
+        ],
+        "ytd": 223699
+      },
+      {
+        "rowNum": 49,
+        "label": "Fill Rate WO Supply",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          19636,
+          19523,
+          20939,
+          20622,
+          19044,
+          20456,
+          20779,
+          18847,
+          19970,
+          20439,
+          19529,
+          0
+        ],
+        "ytd": 219784
+      },
+      {
+        "rowNum": 50,
+        "label": "Fill Rate (%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.98003593531643,
+          0.983130224594622,
+          0.987362663271561,
+          0.978691092022211,
+          0.979932077801791,
+          0.98313067717595,
+          0.982458628841608,
+          0.98304819528479,
+          0.984665450421577,
+          0.980805220979893,
+          0.984126184237049,
+          null
+        ],
+        "ytd": 0.982498804196711
+      },
+      {
+        "rowNum": 51,
+        "label": "TMO",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 52,
+        "label": "Jual - TMO Syntetic",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          40177,
+          39158,
+          39405,
+          42888,
+          36730,
+          38647,
+          40082,
+          34795,
+          38580,
+          38263,
+          36304,
+          0
+        ],
+        "ytd": 425029
+      },
+      {
+        "rowNum": 53,
+        "label": "Jual - TMO LITE",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          7361.5,
+          7019,
+          7346.5,
+          8586.25,
+          7570,
+          8294.5,
+          9684,
+          7776,
+          9025,
+          9193.75,
+          8846,
+          0
+        ],
+        "ytd": 90702.5
+      },
+      {
+        "rowNum": 54,
+        "label": "Jual - TMO Full Synt 0W",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          1707,
+          1544,
+          1696,
+          1423,
+          1524,
+          1552,
+          1638,
+          1479,
+          1571,
+          1164,
+          1365,
+          0
+        ],
+        "ytd": 16663
+      },
+      {
+        "rowNum": 55,
+        "label": "Jual - TMO Full Synt 5W",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          20428,
+          22047,
+          26035,
+          20158,
+          20272,
+          21687,
+          20642,
+          21523.5,
+          18912,
+          19839,
+          18779,
+          0
+        ],
+        "ytd": 230322.5
+      },
+      {
+        "rowNum": 56,
+        "label": "Total Jual TMO",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          69673.5,
+          69768,
+          74482.5,
+          73055.25,
+          66096,
+          70180.5,
+          72046,
+          65573.5,
+          68088,
+          68459.75,
+          65294,
+          0
+        ],
+        "ytd": 762717
+      },
+      {
+        "rowNum": 57,
+        "label": "Beli - TMO Syntetic",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          35388,
+          37460,
+          41880,
+          39256,
+          38104,
+          39532,
+          39264,
+          31896,
+          37604,
+          36244,
+          37600,
+          0
+        ],
+        "ytd": 414228
+      },
+      {
+        "rowNum": 58,
+        "label": "Beli - TMO LITE",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          7566,
+          7051,
+          7300,
+          8398,
+          8059,
+          8692,
+          9145,
+          7750,
+          8175,
+          8900,
+          8882,
+          0
+        ],
+        "ytd": 89918
+      },
+      {
+        "rowNum": 59,
+        "label": "Beli - TMO Full Synt 0W",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          1012,
+          1660,
+          1844,
+          1191,
+          1352,
+          1377,
+          2068,
+          1116,
+          1597,
+          1323,
+          1200,
+          0
+        ],
+        "ytd": 15740
+      },
+      {
+        "rowNum": 60,
+        "label": "Beli - TMO Full Synt 5W",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          17248,
+          20592,
+          27088,
+          19250,
+          19717,
+          22392,
+          21659,
+          15799,
+          18668,
+          18272,
+          19316,
+          0
+        ],
+        "ytd": 220001
+      },
+      {
+        "rowNum": 61,
+        "label": "Total Beli TMO",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          61214,
+          66763,
+          78112,
+          68095,
+          67232,
+          71993,
+          72136,
+          56561,
+          66044,
+          64739,
+          66998,
+          0
+        ],
+        "ytd": 739887
+      },
+      {
+        "rowNum": 62,
+        "label": "TMO %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.959361825505039,
+          1.07153404166533,
+          1.18018916387151,
+          1.10368245323998,
+          1.10484454085322,
+          1.07966287248242,
+          0.990566167282315,
+          1.01744886762246,
+          0.986909742976689,
+          0.931027540087726,
+          0.944698251551043,
+          0
+        ],
+        "ytd": 0.932040119117803
+      },
+      {
+        "rowNum": 63,
+        "label": "CROSS SELLING TIRE AND TGB",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 64,
+        "label": "Jual - TIRE",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          314,
+          322,
+          380,
+          343,
+          298,
+          282,
+          271,
+          186,
+          293,
+          320,
+          290,
+          0
+        ],
+        "ytd": 3299
+      },
+      {
+        "rowNum": 65,
+        "label": "Jual - BATTERY",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          811,
+          683,
+          640,
+          637,
+          668,
+          736,
+          693,
+          716,
+          785,
+          775,
+          768,
+          0
+        ],
+        "ytd": 7912
+      }
+    ],
+    "all_tunas_2025": [
+      {
+        "rowNum": 3,
+        "label": "Interest",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.08,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": 0.08
+      },
+      {
+        "rowNum": 4,
+        "label": "Sales Target",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          17685875.72,
+          17685775.723,
+          16881876.8265,
+          17685775.723,
+          17283826.27475,
+          17283826.27475,
+          20097472.4125,
+          18891624.06775,
+          18489674.6195,
+          20097472.4125,
+          18087725.17125,
+          19293573.516
+        ],
+        "ytd": 219464498.7415
+      },
+      {
+        "rowNum": 5,
+        "label": "Purchase Target",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          12966131,
+          13636239,
+          16446787,
+          12623031,
+          13916336,
+          13805528,
+          15567771,
+          14377932,
+          14286084,
+          15468371,
+          14701667,
+          16691749
+        ],
+        "ytd": 174487626
+      },
+      {
+        "rowNum": 6,
+        "label": "Batch Order Target",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8
+        ],
+        "ytd": 0.8
+      },
+      {
+        "rowNum": 7,
+        "label": "Stock Month Target",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "ytd": 0.3
+      },
+      {
+        "rowNum": 8,
+        "label": "Stock Efficiency Target",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8
+        ],
+        "ytd": 0.8
+      },
+      {
+        "rowNum": 9,
+        "label": "Service RateTarget",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.97,
+          0.97,
+          0.97,
+          0.97,
+          0.97,
+          0.97,
+          0.97,
+          0.97,
+          0.97,
+          0.97,
+          0.97,
+          0.97
+        ],
+        "ytd": 0.97
+      },
+      {
+        "rowNum": 10,
+        "label": "Fill RateTarget",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.96,
+          0.96,
+          0.96,
+          0.96,
+          0.96,
+          0.96,
+          0.96,
+          0.96,
+          0.96,
+          0.96,
+          0.96,
+          0.96
+        ],
+        "ytd": 0.96
+      },
+      {
+        "rowNum": 11,
+        "label": "TMO TARGET",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          57438.584482777,
+          60774.7853785204,
+          73818.7893824644,
+          58536.4192862351,
+          61268.7125777731,
+          61547.4587346033,
+          69126.82415992,
+          63465.2116501777,
+          63425.2255045623,
+          68803.3881606673,
+          65666.2565434678,
+          75499.4842057417
+        ],
+        "ytd": 779371.14006691
+      },
+      {
+        "rowNum": 12,
+        "label": "UNIT ENTRY",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 13,
+        "label": "Unit Entry",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          23556,
+          23046,
+          28048,
+          21927,
+          23483,
+          23476,
+          25483,
+          23680,
+          23299,
+          24966,
+          24055,
+          26697
+        ],
+        "ytd": 291716
+      },
+      {
+        "rowNum": 14,
+        "label": "PART SALES",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 15,
+        "label": "Sales Total",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          19500919.208,
+          20305975.197,
+          24399501.522,
+          17435428.429,
+          21782627.742,
+          20221460.024,
+          24112377.269,
+          22064584.939,
+          22230095.39,
+          22919035.082,
+          22144636.199,
+          24998296.499
+        ],
+        "ytd": 262114937.5
+      },
+      {
+        "rowNum": 16,
+        "label": "Sales Achv",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          1.10262672410094,
+          1.14815292894348,
+          1.4453074011119,
+          0.985844709447806,
+          1.26028967172751,
+          1.16996431823326,
+          1.19977163168055,
+          1.16795596079358,
+          1.20229781472494,
+          1.14039390683502,
+          1.22429083753431,
+          1.29567995676224
+        ],
+        "ytd": 1.19433866982166
+      },
+      {
+        "rowNum": 17,
+        "label": "Sales Average",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          21888736.0693333,
+          21572397.135,
+          21402131.9756667,
+          20713635.0493333,
+          21205852.5643333,
+          19813172.065,
+          22038821.6783333,
+          22132807.4106667,
+          22802352.5326667,
+          22404571.8036667,
+          22431255.557,
+          23353989.26
+        ],
+        "ytd": 21813310.2584167
+      },
+      {
+        "rowNum": 18,
+        "label": "Sales/Unit",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          827.853591781287,
+          881.106274277532,
+          869.919478108956,
+          795.157952706709,
+          927.59135297875,
+          861.367354915659,
+          946.214231801593,
+          931.781458572635,
+          954.122296665093,
+          918.009896739566,
+          920.583504427354,
+          936.370996703749
+        ],
+        "ytd": 898.52780615393
+      },
+      {
+        "rowNum": 19,
+        "label": "PURCHASE PART",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 20,
+        "label": "Gross AI",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          20970981.15,
+          21613063.805,
+          25980497.92,
+          18453384.344,
+          22249447.412,
+          21608147.61,
+          23780498.867,
+          21847980.112,
+          22201768.355,
+          24017897.42,
+          22096419.7,
+          26016808.9
+        ],
+        "ytd": 270836895.595
+      },
+      {
+        "rowNum": 21,
+        "label": "Dpp AI",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          13723948.432,
+          13986677.298,
+          16698497.867,
+          11933516.572,
+          14557128.323,
+          14061131.727,
+          16007542.219,
+          14327168.738,
+          14424880,
+          15732063,
+          14378830.624,
+          16895255.778
+        ],
+        "ytd": 176726640.578
+      },
+      {
+        "rowNum": 22,
+        "label": "Gross LK",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 23,
+        "label": "Dpp LK",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 24,
+        "label": "Purchase AlAchv",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          1.61736613258034,
+          1.58497249901531,
+          1.57967011550645,
+          1.46188220119241,
+          1.59880067655739,
+          1.56518081814763,
+          1.52754680596214,
+          1.51954955079771,
+          1.55408356516733,
+          1.55271019941272,
+          1.50298736190937,
+          1.55866283994565
+        ],
+        "ytd": 1.55218396744649
+      },
+      {
+        "rowNum": 25,
+        "label": "Gross Profit",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.345574327980358,
+          0.35286003760539,
+          0.357267981606105,
+          0.353315557214842,
+          0.345730792615156,
+          0.349267138452318,
+          0.326862640328646,
+          0.344233715677414,
+          0.350282384297041,
+          0.344985835983306,
+          0.349268758503895,
+          0.350602303190227
+        ],
+        "ytd": 0.347479448138887
+      },
+      {
+        "rowNum": 26,
+        "label": "Netto",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.270533517588772,
+          0.288146041365929,
+          0.292994779766715,
+          0.288647112936326,
+          0.280303871876672,
+          0.28419385229755,
+          0.259548904361511,
+          0.278657087245155,
+          0.285310622726745,
+          0.279484419581637,
+          0.284195634354284,
+          0.28566253350925
+        ],
+        "ytd": 0.272657091525479
+      },
+      {
+        "rowNum": 27,
+        "label": "Ratio",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 28,
+        "label": "Pajak Masuk",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          1372394.8432,
+          1398667.7298,
+          1669849.7867,
+          1193351.6572,
+          1455712.8323,
+          1406113.1727,
+          1600754.2219,
+          1432716.8738,
+          1442488,
+          1573206.3,
+          1437883.0624,
+          1689525.5778
+        ],
+        "ytd": 17672664.0578
+      },
+      {
+        "rowNum": 29,
+        "label": "Bunga",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          201284.577002667,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 2591990.72847733
+      },
+      {
+        "rowNum": 30,
+        "label": "KOMPOSISI ORDER TUNAS",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 31,
+        "label": "EmergencyType",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          543636,
+          461446,
+          622926,
+          391580,
+          865042,
+          599386,
+          954838,
+          790376,
+          788741,
+          1116796,
+          850610,
+          642401
+        ],
+        "ytd": 8627778
+      },
+      {
+        "rowNum": 32,
+        "label": "RouteType",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          537855,
+          592999,
+          665159,
+          515429,
+          876750.5,
+          812554,
+          935490,
+          923133,
+          733912,
+          890639.5,
+          859017.4,
+          818152
+        ],
+        "ytd": 9161090.4
+      },
+      {
+        "rowNum": 33,
+        "label": "BatchType",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          19889490.15,
+          20558618.805,
+          24692412.92,
+          17546375.344,
+          20507654.912,
+          20196207.61,
+          21890170.867,
+          20134471.112,
+          20679115.355,
+          22010461.92,
+          20386792.3,
+          24556255.9
+        ],
+        "ytd": 253048027.195
+      },
+      {
+        "rowNum": 34,
+        "label": "MipItemOrderType2",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 35,
+        "label": "MipUnitOrderType2",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 36,
+        "label": "MipAmtOrderType2",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 37,
+        "label": "EmergencyType% (5%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.0259232506152913,
+          0.0213503279388482,
+          0.0239766767333765,
+          0.0212199557924083,
+          0.0388792577173602,
+          0.0277388886274829,
+          0.0401521433734521,
+          0.0361761588919557,
+          0.0355260440244333,
+          0.046498491540314,
+          0.0384953766967053,
+          0.0246917676364222
+        ],
+        "ytd": 0.0318559920761375
+      },
+      {
+        "rowNum": 38,
+        "label": "RouteType%  (15%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.0256475839710533,
+          0.0274370633127366,
+          0.0256022421913614,
+          0.0279314076156219,
+          0.0394054955057955,
+          0.037604056334008,
+          0.0393385355467951,
+          0.0422525558549447,
+          0.0330564659654562,
+          0.0370823259182693,
+          0.0388758636766842,
+          0.0314470542157843
+        ],
+        "ytd": 0.0338251196531922
+      },
+      {
+        "rowNum": 39,
+        "label": "BatchType%  (80%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.948429165413655,
+          0.951212608748415,
+          0.950421081075262,
+          0.95084863659197,
+          0.921715246776844,
+          0.934657055038509,
+          0.920509321079753,
+          0.9215712852531,
+          0.931417490010111,
+          0.916419182541417,
+          0.922628759626611,
+          0.943861178147794
+        ],
+        "ytd": 0.93431888827067
+      },
+      {
+        "rowNum": 40,
+        "label": "OpportunityProfit",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          5662164.9105,
+          5835527.22735,
+          7014734.4384,
+          4982413.77288,
+          6007350.80124,
+          5834199.8547,
+          6420734.69409,
+          5898954.63024,
+          5994477.45585,
+          6484832.3034,
+          5966033.319,
+          7024538.403
+        ],
+        "ytd": 73125961.81065
+      },
+      {
+        "rowNum": 41,
+        "label": "LostProfitAmt",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          81256.3500000006,
+          75794.5500000007,
+          95550.5499999998,
+          64929.4499999993,
+          130341.725000001,
+          100566.3,
+          142258.300000001,
+          125194.25,
+          115569.7,
+          156211.575,
+          128011.869999999,
+          105147.699999999
+        ],
+        "ytd": 1320832.31999999
+      },
+      {
+        "rowNum": 42,
+        "label": "LostProfit%",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.00387470426008182,
+          0.00350688595952168,
+          0.00367777978290571,
+          0.00351856596002189,
+          0.00585820054702582,
+          0.00465409167944868,
+          0.005982141114685,
+          0.0057302436819428,
+          0.00520542770071615,
+          0.00650396544994488,
+          0.00579333085350471,
+          0.0040415294744314
+        ],
+        "ytd": 0.00487685519027333
+      },
+      {
+        "rowNum": 43,
+        "label": "MipAmtOrderType 2",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 44,
+        "label": "OpportunityProfit",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 45,
+        "label": "LostProfitAmt",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ytd": 0
+      },
+      {
+        "rowNum": 46,
+        "label": "PERSEDIAAN",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 47,
+        "label": "Stock Total",
+        "isSection": false,
+        "isRed": true,
+        "isPercent": false,
+        "values": [
+          13665174.007,
+          12729614.163,
+          14920809.113,
+          13834412.451,
+          13316138.184,
+          12169071.8,
+          12527949.681,
+          11133890.2,
+          11435459.948,
+          12203791.112,
+          11866075.52,
+          14094037.024
+        ],
+        "ytd": 153896423.203
+      },
+      {
+        "rowNum": 48,
+        "label": "Stock Dead",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          363875,
+          354987,
+          355423,
+          561030,
+          366309,
+          358851,
+          365123,
+          366282,
+          367668.3,
+          247039,
+          0,
+          0
+        ],
+        "ytd": 3706587.3
+      },
+      {
+        "rowNum": 49,
+        "label": "Stock Month",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.624301648286821,
+          0.590088068717543,
+          0.697164615654381,
+          0.667889166631101,
+          0.627946372049986,
+          0.614190991734064,
+          0.568449160479228,
+          0.503049161067301,
+          0.501503515113958,
+          0.544700930637861,
+          0.528997384468611,
+          0.60349591100223
+        ],
+        "ytd": 0.589314743820257
+      },
+      {
+        "rowNum": 50,
+        "label": "Stock Efficiensy %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.89374405336835,
+          0.893364089231744,
+          0.900433348570512,
+          0.868270733834579,
+          0.888016857485624,
+          0.881064470340293,
+          0.889260410895164,
+          0.882814274565057,
+          0.869150755037037,
+          0.901106632445283,
+          1,
+          1
+        ],
+        "ytd": 0.906097633725133
+      },
+      {
+        "rowNum": 51,
+        "label": "Stock Dead %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.0266279082735137,
+          0.0278867053984879,
+          0.0238206250953463,
+          0.0405532220459024,
+          0.0275086511523392,
+          0.0294887733343804,
+          0.0291446732543753,
+          0.0328979353505749,
+          0.0321515970211852,
+          0.0202428079711301,
+          0,
+          0
+        ],
+        "ytd": 0.02408494767361
+      },
+      {
+        "rowNum": 52,
+        "label": "Non Moving Amt",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          619437,
+          542720,
+          536622,
+          736463,
+          680296,
+          678967,
+          595699,
+          551748,
+          671437,
+          606205,
+          0,
+          0
+        ],
+        "ytd": 6219594
+      },
+      {
+        "rowNum": 53,
+        "label": "Non Moving %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.0453296093911935,
+          0.0426344422580752,
+          0.0359646716163977,
+          0.0532341364411733,
+          0.0510880850438612,
+          0.0557944772747581,
+          0.0475496003071789,
+          0.0495557249163459,
+          0.0587153470916953,
+          0.0496734985412785,
+          0,
+          0
+        ],
+        "ytd": 0.0404141556415247
+      },
+      {
+        "rowNum": 54,
+        "label": "Over Stock",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          468694,
+          459727,
+          593570,
+          524904,
+          444578,
+          409517,
+          426518,
+          386703,
+          457216,
+          353630,
+          0,
+          0
+        ],
+        "ytd": 4525057
+      },
+      {
+        "rowNum": 55,
+        "label": "Over stock %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          0.0342984289669426,
+          0.0361147631116932,
+          0.039781354717744,
+          0.0379419076783458,
+          0.0333864063181758,
+          0.0336522790505682,
+          0.0340453155432817,
+          0.0347320651680219,
+          0.0399823008500821,
+          0.028977061042308,
+          0,
+          0
+        ],
+        "ytd": 0.0294032629597319
+      },
+      {
+        "rowNum": 56,
+        "label": "PELAYANAN",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 57,
+        "label": "Service Rate Item Order",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          71518,
+          75891,
+          85237,
+          63042,
+          73010,
+          73792,
+          80287,
+          75234,
+          74339,
+          76613,
+          77085,
+          85771
+        ],
+        "ytd": 911819
+      },
+      {
+        "rowNum": 58,
+        "label": "Service Rate Item Supply",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          71133,
+          75439,
+          84858,
+          62704,
+          72589,
+          73340,
+          79805,
+          74766,
+          73853,
+          75982,
+          76622,
+          85204
+        ],
+        "ytd": 906295
+      },
+      {
+        "rowNum": 59,
+        "label": "Fill Rate WO Order",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          19566,
+          19307,
+          22657,
+          17352,
+          19492,
+          19558,
+          21159,
+          20043,
+          19780,
+          20504,
+          20328,
+          22704
+        ],
+        "ytd": 242450
+      },
+      {
+        "rowNum": 60,
+        "label": "Fill Rate WO Supply",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          19281,
+          19025,
+          22349,
+          17082,
+          19190,
+          19262,
+          20837,
+          19733,
+          19437,
+          20110,
+          19944,
+          22303
+        ],
+        "ytd": 238553
+      },
+      {
+        "rowNum": 61,
+        "label": "Service Rate (%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.994616739841718,
+          0.994044089549485,
+          0.99555357415207,
+          0.994638494971606,
+          0.994233666621011,
+          0.993874674761492,
+          0.993996537421999,
+          0.993779408246272,
+          0.993462381791523,
+          0.991763799877305,
+          0.993993643380684,
+          0.99338937403085
+        ],
+        "ytd": 0.993941780112062
+      },
+      {
+        "rowNum": 62,
+        "label": "Fill Rate (%)",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          0.985433915976694,
+          0.985393898586005,
+          0.986405967250739,
+          0.984439834024896,
+          0.984506464190437,
+          0.984865528172615,
+          0.984781889503285,
+          0.984533253504964,
+          0.982659251769464,
+          0.980784237222005,
+          0.981109799291617,
+          0.982337914023961
+        ],
+        "ytd": 0.983926582800577
+      },
+      {
+        "rowNum": 63,
+        "label": "PROD. CHEMICAL",
+        "isSection": true,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ytd": null
+      },
+      {
+        "rowNum": 64,
+        "label": "Jual - TMO Syntetic",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          38298.73,
+          39285.15,
+          43480.7,
+          35400.67,
+          38107.83,
+          38514,
+          41856.6,
+          40164.7,
+          39788.5,
+          40739.8,
+          39543,
+          44466
+        ],
+        "ytd": 479645.68
+      },
+      {
+        "rowNum": 65,
+        "label": "Jual - TMO FULL",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          22444.74,
+          23340.96,
+          31873,
+          19340,
+          22928.91,
+          23828.67,
+          25463.42,
+          22941,
+          22660.64,
+          22925.36,
+          22632,
+          27630
+        ],
+        "ytd": 288008.7
+      },
+      {
+        "rowNum": 66,
+        "label": "Jual - TMO LITE",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          5019,
+          5178,
+          5285,
+          6106,
+          5548.5,
+          5760.5,
+          6718.5,
+          6447,
+          7280.25,
+          7015.75,
+          6577.5,
+          7335.25
+        ],
+        "ytd": 74271.25
+      },
+      {
+        "rowNum": 67,
+        "label": "Beli - TMO Syntetic",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          37420,
+          38128,
+          46044,
+          33864,
+          36892,
+          38361,
+          40388,
+          36244,
+          40704,
+          40112,
+          41192,
+          46080
+        ],
+        "ytd": 475429
+      },
+      {
+        "rowNum": 68,
+        "label": "Beli - TMO FULL",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          22572,
+          23744,
+          33028,
+          20644,
+          20880,
+          21780,
+          25232,
+          20900,
+          23588,
+          24340,
+          22848,
+          28356
+        ],
+        "ytd": 287912
+      },
+      {
+        "rowNum": 69,
+        "label": "Beli - TMO LITE",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": false,
+        "values": [
+          5474,
+          5621,
+          6254.5,
+          6186,
+          5240,
+          5510,
+          6734,
+          7152,
+          7400,
+          7238,
+          6596,
+          6762
+        ],
+        "ytd": 76167.5
+      },
+      {
+        "rowNum": 70,
+        "label": "TMO %",
+        "isSection": false,
+        "isRed": false,
+        "isPercent": true,
+        "values": [
+          1.04445470828044,
+          1.01805378027493,
+          1.07116359752689,
+          0.931180975273928,
+          0.942928251130878,
+          0.977148386569979,
+          0.949269705320076,
+          0.900398793515093,
+          1.01366608456718,
+          0.936756193597529,
+          0.975234517253297,
+          0.985914020248885
+        ],
+        "ytd": 0.979431955787414
+      }
+    ]
+  }
 }

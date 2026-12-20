@@ -568,6 +568,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-cr-customer-profiling">
             <i class="fa-solid fa-id-card-clip" style="color: #7c3aed; margin-right: 5px;"></i>Customer Profiling
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-cr-employee-happiness">
+            <i class="fa-solid fa-face-smile" style="color: #059669; margin-right: 5px;"></i>Employee Happiness (24–26)
+          </button>
         </nav>
       </div>
 
@@ -1997,6 +2000,26 @@
       </div>
     </div>
 
+    <div id="pane-cr-employee-happiness" class="tab-pane-container">
+      <div style="background: linear-gradient(135deg, #064e3b 0%, #059669 100%); border-radius: 12px; padding: 16px 20px; color: #fff; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+        <div>
+          <h2 style="margin: 0; font-size: 16px; font-weight: 800;">EMPLOYEE HAPPINESS SURVEY (2024 – 2026) &amp; ACTION PLAN</h2>
+          <p style="margin: 2px 0 0 0; font-size: 12px; color: #a7f3d0;">Monitoring Kebahagiaan Karyawan, 16 Faktor Survey, Suara Karyawan &amp; Kaizen Action Plan Tunas Kiara Condong</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <label for="eh-year-select" style="font-size: 12px; font-weight: 700;">Tahun:</label>
+          <select id="eh-year-select" class="corporate-select" style="min-width: 150px; background: #fff; color: #0f172a;">
+            <option value="2026" selected>2026 (Raw Report)</option>
+            <option value="2025">2025 (Survey + AP)</option>
+            <option value="2024">2024 (All Branches)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="eh-trend-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px;"></div>
+      <div id="eh-detail-body"></div>
+    </div>
+
     <div id="cr-nps-improvement-section" style="margin-top: 22px;"></div>
   </main>
 
@@ -3205,6 +3228,7 @@
   <script src="../assets/js/cr_real_promotor_issues.js?v=20261210_v2"></script>
   <script src="../assets/js/cr_improvement.js?v=20261212_imp_v1"></script>
   <script src="../assets/js/cr_customer_profiling.js?v=20261215_cp_v1"></script>
+  <script src="../assets/js/cr_employee_happiness.js?v=20261220"></script>
   <script src="../assets/js/pin_lock.js?v=20261214_global"></script>
 </body>
 </html>

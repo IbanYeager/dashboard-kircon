@@ -1,0 +1,808 @@
+{
+  "meta": {
+    "title": "Employee Happiness Survey (2024 – 2026)",
+    "branch": "Tunas Toyota Kiara Condong",
+    "updatedAt": "2026-12-20T12:19:58.670Z"
+  },
+  "trend": [
+    {
+      "year": "2024",
+      "ehScore": 95.56,
+      "responseRate": 100,
+      "npsScore": 93.33,
+      "respondents": 45,
+      "totalEmployee": 45
+    },
+    {
+      "year": "2025",
+      "ehScore": 100,
+      "responseRate": 100,
+      "npsScore": 100,
+      "respondents": 58,
+      "totalEmployee": 58
+    },
+    {
+      "year": "2026",
+      "ehScore": 100,
+      "responseRate": 70.5,
+      "npsScore": 100,
+      "respondents": 55,
+      "totalEmployee": 78
+    }
+  ],
+  "y2024": {
+    "branches": [
+      {
+        "branch": "Tunas Toyota Kiara Condong",
+        "isKC": true,
+        "totalEmployee": 45,
+        "happyYes": 43,
+        "respondents": 45,
+        "ehScore": 95.56,
+        "responseRate": 100,
+        "npsScore": 93.33
+      },
+      {
+        "branch": "Tunas Toyota Hayam Wuruk",
+        "isKC": false,
+        "totalEmployee": 32,
+        "happyYes": 36,
+        "respondents": 37,
+        "ehScore": 97.3,
+        "responseRate": 115.63,
+        "npsScore": 94.59
+      },
+      {
+        "branch": "Tunas Toyota Cipondoh",
+        "isKC": false,
+        "totalEmployee": 79,
+        "happyYes": 77,
+        "respondents": 79,
+        "ehScore": 97.47,
+        "responseRate": 100,
+        "npsScore": 98.73
+      },
+      {
+        "branch": "Tunas Toyota Bekasi",
+        "isKC": false,
+        "totalEmployee": 53,
+        "happyYes": 52,
+        "respondents": 53,
+        "ehScore": 98.11,
+        "responseRate": 100,
+        "npsScore": 98.11
+      },
+      {
+        "branch": "Tunas Toyota Cinere",
+        "isKC": false,
+        "totalEmployee": 50,
+        "happyYes": 54,
+        "respondents": 55,
+        "ehScore": 98.18,
+        "responseRate": 110,
+        "npsScore": 90.91
+      },
+      {
+        "branch": "Tunas Toyota Jatinegara",
+        "isKC": false,
+        "totalEmployee": 53,
+        "happyYes": 55,
+        "respondents": 56,
+        "ehScore": 98.21,
+        "responseRate": 105.66,
+        "npsScore": 98.21
+      },
+      {
+        "branch": "Tunas Toyota Gatot Subroto",
+        "isKC": false,
+        "totalEmployee": 55,
+        "happyYes": 56,
+        "respondents": 57,
+        "ehScore": 98.25,
+        "responseRate": 103.64,
+        "npsScore": 100
+      },
+      {
+        "branch": "Tunas Toyota Jatiwaringin",
+        "isKC": false,
+        "totalEmployee": 56,
+        "happyYes": 57,
+        "respondents": 58,
+        "ehScore": 98.28,
+        "responseRate": 103.57,
+        "npsScore": 94.83
+      },
+      {
+        "branch": "Tunas Toyota Bandar Jaya Lampung",
+        "isKC": false,
+        "totalEmployee": 59,
+        "happyYes": 58,
+        "respondents": 59,
+        "ehScore": 98.31,
+        "responseRate": 100,
+        "npsScore": 100
+      },
+      {
+        "branch": "Tunas Toyota Serang",
+        "isKC": false,
+        "totalEmployee": 61,
+        "happyYes": 60,
+        "respondents": 61,
+        "ehScore": 98.36,
+        "responseRate": 100,
+        "npsScore": 98.36
+      },
+      {
+        "branch": "Tunas Toyota Pasar Minggu",
+        "isKC": false,
+        "totalEmployee": 61,
+        "happyYes": 61,
+        "respondents": 62,
+        "ehScore": 98.39,
+        "responseRate": 101.64,
+        "npsScore": 96.77
+      },
+      {
+        "branch": "Tunas Toyota Cimindi",
+        "isKC": false,
+        "totalEmployee": 70,
+        "happyYes": 71,
+        "respondents": 72,
+        "ehScore": 98.61,
+        "responseRate": 102.86,
+        "npsScore": 95.83
+      },
+      {
+        "branch": "Tunas Toyota Dewi Sartika",
+        "isKC": false,
+        "totalEmployee": 70,
+        "happyYes": 72,
+        "respondents": 73,
+        "ehScore": 98.63,
+        "responseRate": 104.29,
+        "npsScore": 97.26
+      },
+      {
+        "branch": "Tunas Toyota Radin Inten",
+        "isKC": false,
+        "totalEmployee": 110,
+        "happyYes": 110,
+        "respondents": 110,
+        "ehScore": 100,
+        "responseRate": 100,
+        "npsScore": 99.09
+      },
+      {
+        "branch": "Tunas Toyota Bintaro",
+        "isKC": false,
+        "totalEmployee": 100,
+        "happyYes": 100,
+        "respondents": 100,
+        "ehScore": 100,
+        "responseRate": 100,
+        "npsScore": 100
+      },
+      {
+        "branch": "Tunas Toyota Lebak",
+        "isKC": false,
+        "totalEmployee": 20,
+        "happyYes": 20,
+        "respondents": 20,
+        "ehScore": 100,
+        "responseRate": 100,
+        "npsScore": 100
+      },
+      {
+        "branch": "Tunas Toyota Cakung BP",
+        "isKC": false,
+        "totalEmployee": 37,
+        "happyYes": 37,
+        "respondents": 37,
+        "ehScore": 100,
+        "responseRate": 100,
+        "npsScore": 94.59
+      },
+      {
+        "branch": "Tunas Toyota Ciputat",
+        "isKC": false,
+        "totalEmployee": 57,
+        "happyYes": 57,
+        "respondents": 57,
+        "ehScore": 100,
+        "responseRate": 100,
+        "npsScore": 100
+      },
+      {
+        "branch": "Tunas Toyota Mampang",
+        "isKC": false,
+        "totalEmployee": 58,
+        "happyYes": 58,
+        "respondents": 58,
+        "ehScore": 100,
+        "responseRate": 100,
+        "npsScore": 98.28
+      },
+      {
+        "branch": "Tunas Toyota Pecenongan",
+        "isKC": false,
+        "totalEmployee": 80,
+        "happyYes": 80,
+        "respondents": 80,
+        "ehScore": 100,
+        "responseRate": 100,
+        "npsScore": 96.25
+      },
+      {
+        "branch": "Tunas Toyota Tangerang",
+        "isKC": false,
+        "totalEmployee": 68,
+        "happyYes": 68,
+        "respondents": 68,
+        "ehScore": 100,
+        "responseRate": 100,
+        "npsScore": 100
+      },
+      {
+        "branch": "Tunas Toyota Cilegon",
+        "isKC": false,
+        "totalEmployee": 103,
+        "happyYes": 104,
+        "respondents": 104,
+        "ehScore": 100,
+        "responseRate": 100.97,
+        "npsScore": 98.08
+      },
+      {
+        "branch": "Tunas Toyota Latumenten",
+        "isKC": false,
+        "totalEmployee": 48,
+        "happyYes": 49,
+        "respondents": 49,
+        "ehScore": 100,
+        "responseRate": 102.08,
+        "npsScore": 100
+      },
+      {
+        "branch": "Tunas Toyota Kebayoran Lama",
+        "isKC": false,
+        "totalEmployee": 52,
+        "happyYes": 54,
+        "respondents": 54,
+        "ehScore": 100,
+        "responseRate": 103.85,
+        "npsScore": 100
+      },
+      {
+        "branch": "Tunas Toyota Balaraja",
+        "isKC": false,
+        "totalEmployee": 46,
+        "happyYes": 52,
+        "respondents": 52,
+        "ehScore": 100,
+        "responseRate": 113.04,
+        "npsScore": 98.08
+      }
+    ],
+    "improvementPlan": {
+      "strongPoint": "Karyawan memiliki kesempatan untuk dapat melakukan yang terbaik dalam pekerjaan saya sehari-hari",
+      "weakPoint": "Jam kerja di perusahaan (Allowance untuk cuti & izin tidak masuk kerja) memenuhi kebutuhan bisnis & kebutuhan pribadi karyawan",
+      "strongAction": "Meningkatkan Kesempatan dalam peningkatan karier dan memberikan reward untuk Karyawan berprestasi guna meningkatkan Kualitas kerja karyawan",
+      "weakAction": "Melakukan program Kaderisasi dan back up untuk menunjang proses kerja, sehingga tidak ada pekerjaan yang pending karena ada PIC yang cuti/berhalangan hadir",
+      "dueDate": "Q1 2025",
+      "pic": "All Head"
+    }
+  },
+  "y2025": {
+    "totalEmployee": 58,
+    "respondents": 58,
+    "responseRate": 100,
+    "ehScore": 100,
+    "proudScore": 100,
+    "npsScore": 100,
+    "npsBreakdown": {
+      "promoter": 58,
+      "passive": 0,
+      "detractor": 0
+    },
+    "byFunction": [
+      {
+        "name": "Sales",
+        "total": 28,
+        "happy": 28,
+        "ehScore": 100
+      },
+      {
+        "name": "GR",
+        "total": 28,
+        "happy": 28,
+        "ehScore": 100
+      },
+      {
+        "name": "BP",
+        "total": 2,
+        "happy": 2,
+        "ehScore": 100
+      }
+    ],
+    "factors": [
+      {
+        "no": 1,
+        "label": "Fasilitas & alat kerja memadai",
+        "yesCount": 57,
+        "pctYes": 98.3,
+        "noReasons": []
+      },
+      {
+        "no": 2,
+        "label": "Pembagian beban kerja sesuai kapasitas",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 3,
+        "label": "Penghasilan sesuai pekerjaan",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 4,
+        "label": "Jam kerja & allowance cuti/izin",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 5,
+        "label": "Kesempatan melakukan yang terbaik",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 6,
+        "label": "Kepedulian atasan/rekan kerja",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 7,
+        "label": "Dorongan partisipasi ide dari atasan",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 8,
+        "label": "Perlakuan respect dari atasan",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 9,
+        "label": "Kesempatan menyampaikan opini",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 10,
+        "label": "Dedikasi rekan kerja pada kualitas",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 11,
+        "label": "Memiliki teman baik di tempat kerja",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 12,
+        "label": "Dorongan pengembangan diri",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 13,
+        "label": "Diskusi progress kerja (6 bulan)",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 14,
+        "label": "Kesempatan belajar & berkembang",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 15,
+        "label": "Pelatihan sesuai kelancaran kerja",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 16,
+        "label": "Diskusi apresiasi karir dengan atasan",
+        "yesCount": 58,
+        "pctYes": 100,
+        "noReasons": []
+      }
+    ],
+    "sampleFeedback": [
+      {
+        "fn": "Sales",
+        "jabatan": "SALESMAN",
+        "happy": "Ya",
+        "reason": "Happy karena banyak support system",
+        "wish": "semoga semakin baik, dan baik lagi"
+      },
+      {
+        "fn": "GR",
+        "jabatan": "WASHING STAFF",
+        "happy": "Ya",
+        "reason": "Saya merasa nyaman berada di lingkungan ini",
+        "wish": "Atasan bisa lebih sering memberikan apresiasi"
+      },
+      {
+        "fn": "GR",
+        "jabatan": "WASHING STAFF",
+        "happy": "Ya",
+        "reason": "Atasan dan rekan kerja selalu memberi semangat",
+        "wish": "Ingin lebih banyak kesempatan untuk mengembangkan diri"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SECURITY",
+        "happy": "Ya",
+        "reason": "Setiap hari saya termotivasi untuk bekerja lebih baik",
+        "wish": "Ingin suasana kerja lebih positif dan penuh semangat"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SALESMAN",
+        "happy": "Ya",
+        "reason": "Pekerjaan saya sesuai dengan kemampuan saya",
+        "wish": "Ingin ada penghargaan sederhana untuk kinerja harian atau mingguan"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SALESMAN",
+        "happy": "Ya",
+        "reason": "Saya mendapat banyak pengalaman berharga",
+        "wish": "Ingin fasilitas kerja diperbarui agar lebih nyaman"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SALESMAN",
+        "happy": "Ya",
+        "reason": "Saya merasa dihargai di tempat kerja ini",
+        "wish": "Harapannya, perusahaan lebih memperhatikan kesejahteraan karyawan"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SALESMAN",
+        "happy": "Ya",
+        "reason": "Rekan kerja saya ramah dan saling membantu",
+        "wish": "Semoga hubungan antar tim bisa makin kompak."
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SECURITY",
+        "happy": "Ya",
+        "reason": "Saya memiliki keseimbangan antara pekerjaan dan kehidupan pribadi",
+        "wish": "Saya berharap suasana kerja lebih terbuka dan penuh semangat"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "ADMINISTRATION",
+        "happy": "Ya",
+        "reason": "Lingkungan kantor yang nyaman untuk bekerja.",
+        "wish": "kesejahteraan seperti bonus tahunan dapat ditingkatkan"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SALES SUPERVISOR",
+        "happy": "Ya",
+        "reason": "Budaya kerja di perusahaan sangat terbuka dan transparan",
+        "wish": "Adanya kegiatan rekreasi atau employee gathering untuk mempererat kebersamaan."
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SALES SUPERVISOR",
+        "happy": "Ya",
+        "reason": "Ada peluang untuk berkembang dan belajar hal baru.",
+        "wish": "Ingin lebih banyak kesempatan untuk memberi ide dan inovasi."
+      },
+      {
+        "fn": "GR",
+        "jabatan": "TECHNICIAN",
+        "happy": "Ya",
+        "reason": "Karena suasana nya nyaman",
+        "wish": "Untuk sekarang saya sudah bahagia"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "CASHIER",
+        "happy": "Ya",
+        "reason": "Karena bekerja di tunas toyota menyenangkan",
+        "wish": "Harapan nya semoga tunas lebih maju dan bisa membuka cabang yang lebih banyak lagi"
+      },
+      {
+        "fn": "GR",
+        "jabatan": "TECHNICAL LEADER",
+        "happy": "Ya",
+        "reason": "gajian tetap waktu",
+        "wish": "agar Technical leader semakin bahagia, gaji penyetaraan dengan mekanik seperti tubagus,taufik ismail dan hanif"
+      }
+    ],
+    "actionPlan": {
+      "background": "Masih ada karyawan mengeluhkan terkait fasilitas dan alat kerja yang dibutuhkan sehingga mendukung kelancaran penyelesaian tugas, yang dimana beberapa kondisi alat penunjang kerja rusak dan sudah diajukan budgeting untuk perbaikan. proses approval membutuhkan waktu yang cukup lama karena masih dalam tahap approval ke top management",
+      "kaizenPlan": "Rutin melakukan perawatan dan pengecekan, koordinasi dengan pihak HRGA untuk penjadwalan pengecekan dan perbaikan rutin alat-alat bengkel. kontroling laporan kondisi alat kerja tiap mingguan, dengan membentuk PIC mulai dari mekanik, Foreman, Kepala Gudang dan Kepala Bengkel",
+      "schedule": "Weekly & Monthly"
+    }
+  },
+  "y2026": {
+    "totalEmployee": 78,
+    "respondents": 55,
+    "responseRate": 70.5,
+    "ehScore": 100,
+    "proudScore": 100,
+    "npsScore": 100,
+    "npsBreakdown": {
+      "promoter": 55,
+      "passive": 0,
+      "detractor": 0
+    },
+    "byFunction": [
+      {
+        "name": "GR",
+        "total": 33,
+        "happy": 33,
+        "ehScore": 100
+      },
+      {
+        "name": "BP",
+        "total": 2,
+        "happy": 2,
+        "ehScore": 100
+      },
+      {
+        "name": "Sales",
+        "total": 20,
+        "happy": 20,
+        "ehScore": 100
+      }
+    ],
+    "factors": [
+      {
+        "no": 1,
+        "label": "Fasilitas & alat kerja memadai",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 2,
+        "label": "Pembagian beban kerja sesuai kapasitas",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 3,
+        "label": "Penghasilan sesuai pekerjaan",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 4,
+        "label": "Jam kerja & allowance cuti/izin",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 5,
+        "label": "Kesempatan melakukan yang terbaik",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 6,
+        "label": "Kepedulian atasan/rekan kerja",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 7,
+        "label": "Dorongan partisipasi ide dari atasan",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 8,
+        "label": "Perlakuan respect dari atasan",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 9,
+        "label": "Kesempatan menyampaikan opini",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 10,
+        "label": "Dedikasi rekan kerja pada kualitas",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 11,
+        "label": "Memiliki teman baik di tempat kerja",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 12,
+        "label": "Dorongan pengembangan diri",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 13,
+        "label": "Diskusi progress kerja (6 bulan)",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 14,
+        "label": "Kesempatan belajar & berkembang",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 15,
+        "label": "Pelatihan sesuai kelancaran kerja",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      },
+      {
+        "no": 16,
+        "label": "Diskusi apresiasi karir dengan atasan",
+        "yesCount": 55,
+        "pctYes": 100,
+        "noReasons": []
+      }
+    ],
+    "sampleFeedback": [
+      {
+        "fn": "GR",
+        "jabatan": "SECURITY",
+        "happy": "Ya",
+        "reason": "Karena saya anggap perusahaan adalah rumah kedua saya dan tempat saya mencari rezeki",
+        "wish": "Semoga perusahaan trus berjaya"
+      },
+      {
+        "fn": "BP",
+        "jabatan": "SALESMAN",
+        "happy": "Ya",
+        "reason": "Merubah nasib menjadi lebih baik",
+        "wish": "Merubah nasib menjadi lebih baik"
+      },
+      {
+        "fn": "GR",
+        "jabatan": "WASHING STAFF",
+        "happy": "Ya",
+        "reason": "karena saya bekerja di tempat ini",
+        "wish": "tunas toyota kiaracondong menjadi tempat yang nyaman"
+      },
+      {
+        "fn": "GR",
+        "jabatan": "TECHNICIAN",
+        "happy": "Ya",
+        "reason": "karena saya merasa disini semua orang profesional",
+        "wish": "perbanyak reward dan family gathering"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "OTHERS",
+        "happy": "Ya",
+        "reason": "Lingkungan baik dan nyaman",
+        "wish": "semoga lingkungan yang menyenangkan"
+      },
+      {
+        "fn": "GR",
+        "jabatan": "WASHING STAFF",
+        "happy": "Ya",
+        "reason": "Karena saya mendapatkan pekerjaan yang baik",
+        "wish": "semakin sukses"
+      },
+      {
+        "fn": "GR",
+        "jabatan": "WASHING STAFF",
+        "happy": "Ya",
+        "reason": "karena disini tempat saya bekerja",
+        "wish": "Karena lingkungan yang baik dan positif"
+      },
+      {
+        "fn": "GR",
+        "jabatan": "TECHNICIAN",
+        "happy": "Ya",
+        "reason": "Alhamdulillah bahagia",
+        "wish": "Bahagia kenaikan gaji dan peningkatan bonus 😁"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SALESMAN",
+        "happy": "Ya",
+        "reason": "Ya karena disini tempat saya mendapatkan penghasilan",
+        "wish": "Harapannya semakin banyak benefit yang menarik untuk karyawan"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SALESMAN",
+        "happy": "Ya",
+        "reason": "Karena saya mendapatkan bimbingan yang baik",
+        "wish": "Semakin maju semakin di depan"
+      },
+      {
+        "fn": "GR",
+        "jabatan": "TECHNICIAN",
+        "happy": "Ya",
+        "reason": "Alhamdulillah di syukuri saja",
+        "wish": "Kenaikan salary dan bonus tahunan, dan keharmonisan dealer people yg terjalin baik"
+      },
+      {
+        "fn": "GR",
+        "jabatan": "TECHNICIAN",
+        "happy": "Ya",
+        "reason": "Lingkungan nya bersih dan nyaman",
+        "wish": "."
+      },
+      {
+        "fn": "GR",
+        "jabatan": "CONTROLLER",
+        "happy": "Ya",
+        "reason": "Karena merupakan salah satu dari pintu rejeki saya dan keluarga",
+        "wish": "Semoga kedepannya kita jalin kerjasama yang baik antara pekerja dan perusahaan untuk memberikan pelayanan yang terbaik kepada pelanggan, agar tercipta suatu cycle bisnis yang berkembang dan berkelanjutan"
+      },
+      {
+        "fn": "Sales",
+        "jabatan": "SALESMAN",
+        "happy": "Ya",
+        "reason": "Karena saya nyaman bekerja di Tunas, perusahaannya punya reputasi baik, dan memberikan kesempatan untuk terus berkembang serta berprestasi.",
+        "wish": "Semoga kekompakan dan kerja sama antar semua divisi semakin baik, pengajian rutin bulanan bisa diadakan, serta program apresiasi yang sudah berjalan terus dipertahankan dan semakin variatif. \r\n\r\nHarapannya kita bisa tumbuh bersama, mencapai target & ber prestasi sebagai Best Sales , Best Team & Dealer kita meraih \"Best in Town\"."
+      },
+      {
+        "fn": "GR",
+        "jabatan": "TECHNICIAN",
+        "happy": "Ya",
+        "reason": "Tidak ada alasan kecuali merasa bersyukur atas segala nikmat yang Allah berikan",
+        "wish": "Saya berharap untuk ke depannya perusahaan dapat terus meningkatkan kesejahteraan karyawan, tidak lupa apresiasi terhadap hasil kerja serta apresiasi masa kerja per 10thn, kesempatan jenjang karier (promosi jabatan) mekanik dengan masa kerja 10thn . Selain itu, semoga komunikasi antara pimpinan dan karyawan semakin baik, lingkungan kerja tetap nyaman, dan seluruh karyawan dapat saling mendukung sehingga tercipta suasana kerja yang harmonis, produktif, dan membahagiakan."
+      }
+    ]
+  }
+}

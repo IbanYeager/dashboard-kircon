@@ -3,7 +3,7 @@
     "outlet": "Tunas Toyota Kiara Condong",
     "tonesCode": "TUT001356",
     "area": "Area 2 - West Java",
-    "updatedAt": "2026-12-11T02:22:10.695Z"
+    "updatedAt": "2026-12-20T12:19:58.427Z"
   },
   "sales": {
     "2024": {
@@ -493,6 +493,84 @@
     }
   },
   "gr": {
+    "2023": {
+      "period": "YTM Dec 2023 (Merdeka Motor — MEM001094)",
+      "outletName": "Merdeka Motor Kiara Condong",
+      "tonesCode": "MEM001094",
+      "score": 2.45,
+      "processScore": "90.0%",
+      "level": "Practitioner (Pre-Tunas)",
+      "essentialOk": false,
+      "requirement": "Data historis sebelum akuisisi Tunas Toyota (Merdeka Motor Kiara Condong).",
+      "parameters": [
+        {
+          "name": "NPS",
+          "val": 97.8,
+          "score": 3,
+          "target": "≥ 90%"
+        },
+        {
+          "name": "CPUS",
+          "val": 99.9,
+          "score": 2,
+          "target": "≥ 100%"
+        },
+        {
+          "name": "PS DLR Nett",
+          "val": 101.9,
+          "score": 3,
+          "target": "≥ 100%"
+        },
+        {
+          "name": "TSM FIR",
+          "val": "Passed",
+          "score": 3,
+          "target": "Passed"
+        },
+        {
+          "name": "GP Parts Ratio",
+          "val": 0,
+          "score": 1,
+          "target": "≥ 26%"
+        },
+        {
+          "name": "GP Service Ratio",
+          "val": 0,
+          "score": 1,
+          "target": "≥ 40%"
+        },
+        {
+          "name": "1st Service T-Care Lite (LCGC)",
+          "val": 96.1,
+          "score": 3,
+          "target": "≥ 90%"
+        },
+        {
+          "name": "1st Service T-Care (Non-LCGC)",
+          "val": 92.6,
+          "score": 3,
+          "target": "≥ 90%"
+        },
+        {
+          "name": "PM Rate T-Care Lite 2nd (LCGC)",
+          "val": 76.9,
+          "score": 3,
+          "target": "≥ 70%"
+        },
+        {
+          "name": "PM Rate T-Care 2nd-3rd (Non-LCGC)",
+          "val": 88.4,
+          "score": 2,
+          "target": "≥ 90%"
+        },
+        {
+          "name": "SSC Completion",
+          "val": 121.5,
+          "score": 3,
+          "target": "≥ 100%"
+        }
+      ]
+    },
     "2024": {
       "period": "YTM Dec 2024 (LQ)",
       "score": 2.6,

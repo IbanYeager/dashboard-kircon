@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "title": "Project THS OtoXpert Expansion — Bandung Area",
+    "meetingDate": "2026-09-25",
+    "updatedAt": "2026-12-20T12:19:58.688Z"
+  },
+  "fleetMapping": {
+    "summary": [
+      {
+        "branch": "Tunas Toyota Kiara Condong",
+        "units": 21
+      },
+      {
+        "branch": "Tunas Toyota Cimindi",
+        "units": 88
+      },
+      {
+        "branch": "Tunas Toyota Gatsu",
+        "units": 11
+      }
+    ],
+    "bigFleet": [
+      {
+        "name": "Sudeco Bandung (Surya Sudeco)",
+        "estUnits": "±200 – 1.000 Unit All Brand",
+        "highlight": "Mitsubishi Xpander & Elf (2 km dari Kircon)",
+        "needs": [
+          "Periodical Maintenance",
+          "Vehicle Check-Up"
+        ]
+      },
+      {
+        "name": "CSM / Indorent Bandung",
+        "estUnits": "±100 – 1.000 Unit All Brand",
+        "highlight": "Daihatsu Sigra (4 km dari Kircon)",
+        "needs": [
+          "Periodical Maintenance",
+          "On-Site / OX THS Mobile Service"
+        ]
+      },
+      {
+        "name": "TPI",
+        "estUnits": "±1.000 Unit All Brand",
+        "highlight": "Proses PKS Big Fleet - MoU",
+        "needs": [
+          "On-Site Fleet Maintenance"
+        ]
+      }
+    ],
+    "kirconAccounts": [
+      {
+        "instansi": "PT Mirasurya Multi Sarana",
+        "qty": 6
+      },
+      {
+        "instansi": "PT AKUR PRATAMA",
+        "qty": 5
+      },
+      {
+        "instansi": "Dinas Kehutanan Provinsi Jawa Barat",
+        "qty": 3
+      },
+      {
+        "instansi": "PT RESKA MULTI USAHA",
+        "qty": 3
+      },
+      {
+        "instansi": "PT Mahkota Permata Perdana",
+        "qty": 2
+      },
+      {
+        "instansi": "PT SENTINEL MITRA ADIYAKSA",
+        "qty": 2
+      }
+    ]
+  },
+  "feasibility": {
+    "targetVolumePerMonth": 50,
+    "gpPerUnit": 300000,
+    "totalGpPerMonth": 15000000,
+    "totalOpexPerMonth": 12356000,
+    "potentialPbtPerMonth": 2644000,
+    "equipmentCapex": 21400000,
+    "opexItems": [
+      {
+        "item": "THS OX Calya/Avanza",
+        "detail": "Qty 1",
+        "monthly": 2000000
+      },
+      {
+        "item": "Mekanik Magang",
+        "detail": "Qty 2, Rate Rp 3.500.000",
+        "monthly": 7000000
+      },
+      {
+        "item": "Equipment & Tools",
+        "detail": "Qty 1 set",
+        "monthly": 356000
+      },
+      {
+        "item": "Insentif SA/Kabeng",
+        "detail": "50 unit/bln",
+        "monthly": 1000000
+      },
+      {
+        "item": "ATK, Bensin, Operasional",
+        "detail": "Biaya / bulan",
+        "monthly": 2000000
+      }
+    ]
+  },
+  "notulen": [
+    {
+      "subject": "Manpower",
+      "activity": "2 Orang Mekanik (UMR Bandung, jam 08.00–16.00), SIM A, Basic Teknisi R4, maks 25 thn",
+      "comment": "Backup mekanik dari SMM JKT; rekrutmen dibantu kandidat Tunas Bandung",
+      "pic": "Bp. Arifin"
+    },
+    {
+      "subject": "Support Tunas Kircon",
+      "activity": "1. Space Sparepart, 2. Area Parkir THS, 3. Area Standby Mekanik",
+      "comment": "Host dealer operasional Bandung Area",
+      "pic": "Bp. Bogy"
+    },
+    {
+      "subject": "All Tunas Bandung",
+      "activity": "Kandidat mekanik (2 orang) & Database Fleet PKS di 3 cabang Bandung (potensi Non-Toyota)",
+      "comment": "Kolaborasi Gatsu, Kircon, Cimindi",
+      "pic": "All Kabeng"
+    },
+    {
+      "subject": "Operasional & PKS",
+      "activity": "Initial stock fast-moving part dari OtoXpert Jakarta, proses MoU Big Fleet & Tenda Stall on-the-spot",
+      "comment": "Termasuk layanan storing after-hour",
+      "pic": "Bp. Arifin"
+    }
+  ],
+  "timeline": [
+    {
+      "step": "01",
+      "title": "Final Mapping Area",
+      "items": [
+        "Validasi titik fleet",
+        "Coverage area",
+        "Prioritas customer"
+      ]
+    },
+    {
+      "step": "02",
+      "title": "Readiness Unit & Tools",
+      "items": [
+        "Persiapan unit THS",
+        "Equipment dasar (Rp 21,4 Jt)",
+        "Kebutuhan operasional"
+      ]
+    },
+    {
+      "step": "03",
+      "title": "Manpower Readiness",
+      "items": [
+        "Penentuan teknisi",
+        "PIC operasional",
+        "Flow koordinasi"
+      ]
+    },
+    {
+      "step": "04",
+      "title": "Trial Service & Pilot",
+      "items": [
+        "Uji coba servis awal",
+        "Evaluasi hasil",
+        "Monitoring pilot"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "title": "OtoXpert Activity Bandung (1)",
+      "src": "assets/img/otoxpert/OtoXpert_Activity_Bandung_1.jpeg"
+    },
+    {
+      "title": "OtoXpert Activity Bandung (2)",
+      "src": "assets/img/otoxpert/OtoXpert_Activity_Bandung_2.jpeg"
+    },
+    {
+      "title": "OtoXpert Activity Bandung (3)",
+      "src": "assets/img/otoxpert/OtoXpert_Activity_Bandung_3.jpeg"
+    },
+    {
+      "title": "OtoXpert Activity Bandung (4)",
+      "src": "assets/img/otoxpert/OtoXpert_Activity_Bandung_4.jpeg"
+    },
+    {
+      "title": "OtoXpert Activity Bandung (5)",
+      "src": "assets/img/otoxpert/OtoXpert_Activity_Bandung_5.jpeg"
+    },
+    {
+      "title": "OtoXpert Activity Bandung (6)",
+      "src": "assets/img/otoxpert/OtoXpert_Activity_Bandung_6.jpeg"
+    },
+    {
+      "title": "OtoXpert Activity Bandung (7)",
+      "src": "assets/img/otoxpert/OtoXpert_Activity_Bandung_7.jpeg"
+    }
+  ]
+}
