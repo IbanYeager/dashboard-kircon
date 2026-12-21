@@ -338,7 +338,7 @@
 
     if (!rekapPlCacheByYear[yr]) {
       try {
-        const res = await fetch(`../data/rekap_pl_${yr}.json?v=20261221_pl`);
+        const res = await fetch(`../data/rekap_pl_${yr}.json?v=20261221_pl2`);
         if (res.ok) rekapPlCacheByYear[yr] = await res.json();
       } catch (e) {
         console.warn(`Gagal memuat rekap_pl_${yr}.json:`, e);
