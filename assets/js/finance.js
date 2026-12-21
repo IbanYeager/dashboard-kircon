@@ -326,7 +326,7 @@
       const periodMap = {
         '2024': 'Data resmi Profit & Loss 2024 (Maret – Desember & Total 2024)',
         '2025': 'Data resmi Profit & Loss 2025 (Januari – Desember & Total 2025)',
-        '2026': 'Data resmi Rekap P&L 2026 (Januari – Oktober & Total 2026)'
+        '2026': 'Data resmi Rekap P&L 2026 (Januari – November & Total 2026)'
       };
       subEl.textContent = periodMap[yr] || `Data resmi Rekap P&L ${yr}`;
     }
@@ -338,7 +338,7 @@
 
     if (!rekapPlCacheByYear[yr]) {
       try {
-        const res = await fetch(`../data/rekap_pl_${yr}.json?v=20261221_pl2`);
+        const res = await fetch(`../data/rekap_pl_${yr}.json?v=20261221_nov`);
         if (res.ok) rekapPlCacheByYear[yr] = await res.json();
       } catch (e) {
         console.warn(`Gagal memuat rekap_pl_${yr}.json:`, e);
