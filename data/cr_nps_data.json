@@ -18,7 +18,7 @@
     "recommendationNo": 0,
     "salesSuccessRate": 100,
     "grSuccessRate": 100,
-    "totalSurveys": 393
+    "totalSurveys": 396
   },
   "monthlyNps": [
     {
@@ -299,14 +299,14 @@
     {
       "month": "December",
       "branch": {
-        "detractors": null,
-        "passives": null,
-        "promoters": null,
-        "nps": null
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
       },
       "recommendation": {
-        "yes": 100,
-        "no": 0
+        "yes": 66.7,
+        "no": 33.3
       },
       "sales": {
         "detractors": null,
@@ -315,10 +315,10 @@
         "nps": null
       },
       "gr": {
-        "detractors": null,
-        "passives": null,
-        "promoters": null,
-        "nps": null
+        "detractors": 0,
+        "passives": 0,
+        "promoters": 100,
+        "nps": 100
       }
     }
   ],
@@ -4696,6 +4696,51 @@
       "nopol": "-",
       "dealer": "TUT001356",
       "interviewer": "tam_dealer"
+    },
+    {
+      "id": 394,
+      "custCode": "2612060190",
+      "date": "06/12/2026",
+      "staff": "Dwi Mulyadi",
+      "model": "CALYA",
+      "nopol": "D1596ALS",
+      "dealer": "Tunas Toyota Kiara Condong",
+      "interviewer": "Raw NPS Des 2026",
+      "score": 10,
+      "reason": "Pelayanannya Bagus",
+      "recommend": "Ya",
+      "division": "GR",
+      "classification": "Pelayanan petugas bengkel"
+    },
+    {
+      "id": 395,
+      "custCode": "2612071277",
+      "date": "07/12/2026",
+      "staff": "Dodi",
+      "model": "VELOZ HYBRID",
+      "nopol": "D1503uca",
+      "dealer": "Tunas Toyota Kiara Condong",
+      "interviewer": "Raw NPS Des 2026",
+      "score": 10,
+      "reason": "Karena layanan nya bagus",
+      "recommend": "Tidak",
+      "division": "GR",
+      "classification": "Kondisi kendaraan setelah servis"
+    },
+    {
+      "id": 396,
+      "custCode": "2612140206",
+      "date": "14/12/2026",
+      "staff": "Ase yulianti",
+      "model": "RUSH",
+      "nopol": "D1223vdb",
+      "dealer": "Tunas Toyota Kiara Condong",
+      "interviewer": "Raw NPS Des 2026",
+      "score": 10,
+      "reason": "Sangat puas pelayanan nya ( p didin)",
+      "recommend": "Ya",
+      "division": "GR",
+      "classification": "Kemudahan mendapatkan jadwal service"
     }
   ]
 }
