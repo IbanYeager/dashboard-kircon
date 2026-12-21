@@ -410,6 +410,162 @@
     });
 
     tbody.innerHTML = html;
+
+    // Sinkronkan KPI Cards di atas tabel dan Grafik Bulanan di bawah tabel dengan data P&L tahun aktif
+    syncHeroCardsFromPlData(plData, yr);
+    syncTrendChartFromPlData(plData, yr);
+  }
+
+  function mapCurrentMonthToPlKey(m) {
+    if (!m || m === 'all') return 'TOTAL';
+    const up = String(m).trim().toUpperCase();
+    const map = { MEI: 'MAY', AGU: 'AUG', AGS: 'AUG', OKT: 'OCT', DES: 'DEC' };
+    return map[up] || up;
+  }
+
+  function syncHeroCardsFromPlData(plData, yr) {
+    if (!plData || !Array.isArray(plData.rows)) return;
+    const key = mapCurrentMonthToPlKey(currentMonth);
+    const getRowVal = (rowNum) => {
+      const r = plData.rows.find(x => x.row === rowNum);
+      if (!r || !r.values) return 0;
+      return r.values[key] !== undefined ? Number(r.values[key]) || 0 : (Number(r.values.TOTAL) || 0);
+    };
+
+    const rev = getRowVal(5);
+    const gp = getRowVal(9);
+    const opex = getRowVal(13);
+    const pbt = getRowVal(18);
+    const ratioGp = getRowVal(22) * 100;
+    const ratioOpex = getRowVal(26) * 100;
+    const ratioPbt = getRowVal(30) * 100;
+
+    const elRev = document.getElementById('fin-kpi-revenue');
+    const elRevSub = document.getElementById('fin-kpi-revenue-sub');
+    if (elRev) elRev.textContent = formatRp(rev, true);
+    if (elRevSub) elRevSub.textContent = 'Nominal: ' + formatRp(rev, false);
+
+    const elGp = document.getElementById('fin-kpi-gp');
+    const elGpRatio = document.getElementById('fin-kpi-gp-ratio');
+    if (elGp) elGp.textContent = formatRp(gp, true);
+    if (elGpRatio) elGpRatio.textContent = 'Ratio GP: ' + formatPct(ratioGp);
+
+    const elOpex = document.getElementById('fin-kpi-opex');
+    const elOpexRatio = document.getElementById('fin-kpi-opex-ratio');
+    if (elOpex) elOpex.textContent = formatRp(opex, true);
+    if (elOpexRatio) elOpexRatio.textContent = 'Ratio Opex: ' + formatPct(ratioOpex);
+
+    const elEbt = document.getElementById('fin-kpi-ebt');
+    const elEbtRatio = document.getElementById('fin-kpi-ebt-ratio');
+    if (elEbt) elEbt.textContent = formatRp(pbt, true);
+    if (elEbtRatio) elEbtRatio.textContent = 'Ratio PBT: ' + formatPct(ratioPbt);
+  }
+
+  function syncTrendChartFromPlData(plData, yr) {
+    const ctxTrend = document.getElementById('chart-fin-trend');
+    if (!ctxTrend || typeof Chart === 'undefined' || !plData || !Array.isArray(plData.rows)) return;
+
+    const subEl = document.getElementById('fin-trend-chart-sub');
+    if (subEl) subEl.textContent = `Aktual kinerja finansial bulanan sesuai tabel P&L (${yr})`;
+
+    const monthKeys = (plData.months || []).filter(m => m !== 'TOTAL');
+    const labelMap = { JAN: 'Jan', FEB: 'Feb', MAR: 'Mar', APR: 'Apr', MAY: 'Mei', JUN: 'Jun', JUL: 'Jul', AUG: 'Ags', SEP: 'Sep', OCT: 'Okt', NOV: 'Nov', DEC: 'Des' };
+    const labels = monthKeys.map(k => labelMap[k] || k);
+
+    const getSeries = (rowNum) => {
+      const r = plData.rows.find(x => x.row === rowNum);
+      return monthKeys.map(k => (r && r.values && r.values[k] !== undefined ? Number(r.values[k]) / 1e9 : null));
+    };
+
+    const revData = getSeries(5);
+    const gpData = getSeries(9);
+    const pbtData = getSeries(18);
+    const opexData = getSeries(13);
+
+    if (chartTrend) chartTrend.destroy();
+    chartTrend = new Chart(ctxTrend, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            type: 'bar',
+            label: 'Revenue (Miliar Rp)',
+            data: revData,
+            backgroundColor: 'rgba(37, 99, 235, 0.75)',
+            borderColor: '#2563eb',
+            borderWidth: 1.5,
+            borderRadius: 4,
+            order: 2,
+            yAxisID: 'y'
+          },
+          {
+            type: 'line',
+            label: 'Gross Profit (Miliar Rp)',
+            data: gpData,
+            borderColor: '#10b981',
+            backgroundColor: '#10b981',
+            borderWidth: 2.5,
+            tension: 0.3,
+            pointRadius: 4,
+            order: 1,
+            yAxisID: 'y1'
+          },
+          {
+            type: 'line',
+            label: 'PBT (Miliar Rp)',
+            data: pbtData,
+            borderColor: '#f59e0b',
+            backgroundColor: '#f59e0b',
+            borderWidth: 2.5,
+            tension: 0.3,
+            pointRadius: 4,
+            order: 0,
+            yAxisID: 'y1'
+          },
+          {
+            type: 'line',
+            label: 'OPEX (Miliar Rp)',
+            data: opexData,
+            borderColor: '#dc2626',
+            backgroundColor: '#dc2626',
+            borderWidth: 2.2,
+            borderDash: [4, 3],
+            tension: 0.3,
+            pointRadius: 3.5,
+            order: 0,
+            yAxisID: 'y1'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11, weight: '700' } } },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: Rp ${(Number(ctx.raw) || 0).toFixed(2).replace('.', ',')} M`
+            }
+          }
+        },
+        scales: {
+          y: {
+            type: 'linear',
+            position: 'left',
+            title: { display: true, text: 'Revenue (Miliar Rp)', font: { size: 10, weight: '700' } },
+            grid: { color: 'rgba(148, 163, 184, 0.15)' }
+          },
+          y1: {
+            type: 'linear',
+            position: 'right',
+            title: { display: true, text: 'GP / OPEX / PBT (Miliar Rp)', font: { size: 10, weight: '700' } },
+            grid: { drawOnChartArea: false }
+          }
+        }
+      }
+    });
   }
 
   function renderOpexTable() {
