@@ -12,6 +12,8 @@
 
   let reviewStore = { meta: { place_name: 'Tunas Toyota Kiara Condong', maps_url: MAPS_URL }, reviews: [] };
   let starFilter = 'all';
+  let yearFilter = 'all';
+  let timeFilter = 'all';
   let searchQuery = '';
   const charts = { dist: null, monthly: null };
 
@@ -236,6 +238,73 @@
     }
   }
 
+  function parseReviewTime(dateStr) {
+    const s = String(dateStr || '').trim();
+    const base = reviewStore?.meta?.updated_at ? new Date(reviewStore.meta.updated_at) : new Date();
+    const baseYear = base.getFullYear();
+    if (!s || s === '-') return { year: null, month: -1, daysAgo: null };
+
+    const iso = s.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);
+    if (iso) {
+      const d = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3] || 1));
+      return { year: Number(iso[1]), month: Number(iso[2]) - 1, daysAgo: Math.max(0, Math.round((base - d) / 86400000)) };
+    }
+    const dmy = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+    if (dmy) {
+      let yr = Number(dmy[3]);
+      if (yr < 100) yr += 2000;
+      const d = new Date(yr, Number(dmy[2]) - 1, Number(dmy[1]));
+      return { year: yr, month: Number(dmy[2]) - 1, daysAgo: Math.max(0, Math.round((base - d) / 86400000)) };
+    }
+
+    const lower = s.toLowerCase();
+    const yrMatch = lower.match(/\b(20\d{2})\b/);
+    const mIdx = extractMonthIdx(s);
+    if (yrMatch) {
+      const yr = Number(yrMatch[1]);
+      return { year: yr, month: mIdx, daysAgo: null };
+    }
+
+    if (lower.includes('tahun') || lower.includes('year')) {
+      const yNum = lower.includes('setahun') || lower.startsWith('a ') ? 1 : (parseInt(lower.match(/\d+/)?.[0] || '1', 10));
+      return { year: baseYear - yNum, month: -1, daysAgo: yNum * 365 };
+    }
+    if (lower.includes('bulan') || lower.includes('month')) {
+      const mNum = lower.includes('sebulan') || lower.startsWith('a ') ? 1 : (parseInt(lower.match(/\d+/)?.[0] || '1', 10));
+      const d = new Date(base);
+      d.setMonth(d.getMonth() - mNum);
+      return { year: d.getFullYear(), month: d.getMonth(), daysAgo: mNum * 30 };
+    }
+    if (lower.includes('minggu') || lower.includes('week')) {
+      const wNum = lower.includes('seminggu') || lower.startsWith('a ') ? 1 : (parseInt(lower.match(/\d+/)?.[0] || '1', 10));
+      const d = new Date(base.getTime() - wNum * 7 * 86400000);
+      return { year: d.getFullYear(), month: d.getMonth(), daysAgo: wNum * 7 };
+    }
+    if (lower.includes('hari') || lower.includes('day') || lower.includes('jam') || lower.includes('hour') || lower.includes('menit') || lower.includes('minute') || lower.includes('baru')) {
+      return { year: baseYear, month: base.getMonth(), daysAgo: 1 };
+    }
+    return { year: null, month: mIdx, daysAgo: null };
+  }
+
+  function populateYearFilter(reviews) {
+    const sel = document.getElementById('gr-year-filter');
+    if (!sel) return;
+    const years = new Set();
+    reviews.forEach(r => {
+      const info = parseReviewTime(r.date);
+      if (info.year) years.add(info.year);
+    });
+    const sorted = [...years].sort((a, b) => b - a);
+    const prev = yearFilter;
+    sel.innerHTML = '<option value="all">Semua Tahun</option>' + sorted.map(y => `<option value="${y}">${y}</option>`).join('');
+    if (prev !== 'all' && sorted.includes(Number(prev))) {
+      sel.value = prev;
+    } else {
+      yearFilter = 'all';
+      sel.value = 'all';
+    }
+  }
+
   function renderTable(reviews) {
     const tbody = document.getElementById('gr-reviews-tbody');
     if (!tbody) return;
@@ -244,6 +313,21 @@
       if (starFilter === '5' && r.rating !== 5) return false;
       if (starFilter === '4' && r.rating !== 4) return false;
       if (starFilter === 'low' && r.rating > 3) return false;
+      const tInfo = parseReviewTime(r.date);
+      if (yearFilter !== 'all' && String(tInfo.year || '') !== yearFilter) return false;
+      if (timeFilter !== 'all') {
+        if (timeFilter === 'recent_week' && (tInfo.daysAgo === null || tInfo.daysAgo > 30)) {
+          if (tInfo.daysAgo === null || tInfo.daysAgo > 28) return false;
+        }
+        if (timeFilter === 'recent_1m' && (tInfo.daysAgo === null || tInfo.daysAgo > 35)) return false;
+        if (timeFilter === 'recent_3m' && (tInfo.daysAgo === null || tInfo.daysAgo > 95)) return false;
+        if (timeFilter === 'recent_6m' && (tInfo.daysAgo === null || tInfo.daysAgo > 185)) return false;
+        if (timeFilter === 'older_1y' && (tInfo.daysAgo === null || tInfo.daysAgo < 360)) return false;
+        if (timeFilter.startsWith('m_')) {
+          const targetM = Number(timeFilter.slice(2));
+          if (tInfo.month !== targetM) return false;
+        }
+      }
       if (searchQuery) {
         const hay = `${r.author} ${r.text} ${r.reply} ${r.date}`.toLowerCase();
         if (!hay.includes(searchQuery)) return false;
@@ -288,6 +372,7 @@
 
   function renderAll() {
     const reviews = Array.isArray(reviewStore.reviews) ? reviewStore.reviews : [];
+    populateYearFilter(reviews);
     renderKpis(reviews);
     renderCharts(reviews);
     renderTable(reviews);
@@ -409,6 +494,8 @@
     const fileInput = document.getElementById('gr-file-input');
     const btnCopyScript = document.getElementById('btn-copy-gr-script');
     const starSel = document.getElementById('gr-star-filter');
+    const yearSel = document.getElementById('gr-year-filter');
+    const timeSel = document.getElementById('gr-time-filter');
     const searchEl = document.getElementById('gr-search-input');
 
     if (btnImport && fileInput && !btnImport.dataset.bound) {
@@ -445,6 +532,22 @@
       starSel.dataset.bound = '1';
       starSel.addEventListener('change', () => {
         starFilter = starSel.value;
+        renderTable(reviewStore.reviews || []);
+      });
+    }
+
+    if (yearSel && !yearSel.dataset.bound) {
+      yearSel.dataset.bound = '1';
+      yearSel.addEventListener('change', () => {
+        yearFilter = yearSel.value || 'all';
+        renderTable(reviewStore.reviews || []);
+      });
+    }
+
+    if (timeSel && !timeSel.dataset.bound) {
+      timeSel.dataset.bound = '1';
+      timeSel.addEventListener('change', () => {
+        timeFilter = timeSel.value || 'all';
         renderTable(reviewStore.reviews || []);
       });
     }
