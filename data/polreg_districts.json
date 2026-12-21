@@ -128,7 +128,23 @@
       "center": [
         -6.915989,
         107.616413
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMPLEK MERDEKA",
+          "unit": 1342
+        },
+        {
+          "nama": "BUMI TAMANSARI",
+          "unit": 1198
+        },
+        {
+          "nama": "BRAGA CITY WALK RESIDENCE",
+          "unit": 1054
+        }
+      ],
+      "totalKomplek": 77,
+      "totalUnitRumah": 8034
     },
     {
       "rank": 2,
@@ -558,7 +574,35 @@
       "center": [
         -6.956812,
         107.631913
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP BATUNUNGGAL ASRI I",
+          "unit": 734
+        },
+        {
+          "nama": "KOMPLEK BUAH BATU REGENCY",
+          "unit": 656
+        },
+        {
+          "nama": "KOMP JAKAPURWA",
+          "unit": 577
+        },
+        {
+          "nama": "KOMP. H. BARDAN",
+          "unit": 498
+        },
+        {
+          "nama": "KOMP. BATUNUNGGAL INDAH",
+          "unit": 420
+        },
+        {
+          "nama": "GRIYA CARINGIN",
+          "unit": 341
+        }
+      ],
+      "totalKomplek": 46,
+      "totalUnitRumah": 5626
     },
     {
       "rank": 3,
@@ -768,7 +812,35 @@
       "center": [
         -6.932738,
         107.627074
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMPLEK SESKOAD FLAT H",
+          "unit": 519
+        },
+        {
+          "nama": "RESIDENCE LT 17 UNIT A",
+          "unit": 464
+        },
+        {
+          "nama": "KOMPLEK PENGAIRAN",
+          "unit": 408
+        },
+        {
+          "nama": "KOMP. BURANGRANG",
+          "unit": 352
+        },
+        {
+          "nama": "TURANGGA RESIDENCE",
+          "unit": 297
+        },
+        {
+          "nama": "PALASARI INDAH",
+          "unit": 241
+        }
+      ],
+      "totalKomplek": 35,
+      "totalUnitRumah": 4021
     },
     {
       "rank": 4,
@@ -1286,7 +1358,35 @@
       "center": [
         -6.921819,
         107.692174
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "CLUSTER CIPTA PESONA KAVLING 3",
+          "unit": 372
+        },
+        {
+          "nama": "REGENCY JALAN RINJANI 2 NOMOR 6",
+          "unit": 332
+        },
+        {
+          "nama": "PERUMAHAN PINUS REGENCY",
+          "unit": 292
+        },
+        {
+          "nama": "KOMP. GRAHA PESONA",
+          "unit": 253
+        },
+        {
+          "nama": "KOMPLEK PINUS REGENCY",
+          "unit": 213
+        },
+        {
+          "nama": "KOMP. GRIYA CINAMBO",
+          "unit": 173
+        }
+      ],
+      "totalKomplek": 26,
+      "totalUnitRumah": 2835
     },
     {
       "rank": 5,
@@ -2436,7 +2536,35 @@
       "center": [
         -6.95146,
         107.652301
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. VILLA ILHAMI PERMATA",
+          "unit": 547
+        },
+        {
+          "nama": "KOMP. BRIMOB",
+          "unit": 488
+        },
+        {
+          "nama": "KOMPLEK DE GREEM GRANDE RESIDENCE",
+          "unit": 430
+        },
+        {
+          "nama": "KOMP. ANTABARU ENDAH",
+          "unit": 371
+        },
+        {
+          "nama": "PERUMAHAN KIARA RESIDEN",
+          "unit": 312
+        },
+        {
+          "nama": "KOMP SARI BUNGA BAKUNG RESIDENCE A",
+          "unit": 254
+        }
+      ],
+      "totalKomplek": 36,
+      "totalUnitRumah": 4202
     },
     {
       "rank": 6,
@@ -3058,7 +3186,27 @@
       "center": [
         -6.889545,
         107.615685
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. DAGO ASRI",
+          "unit": 390
+        },
+        {
+          "nama": "BUKIT DAGO RESIDENCE",
+          "unit": 348
+        },
+        {
+          "nama": "KOMP. TUBAGUS ISMAIL",
+          "unit": 306
+        },
+        {
+          "nama": "TAMAN SARI BUKIT BANDUNG",
+          "unit": 265
+        }
+      ],
+      "totalKomplek": 25,
+      "totalUnitRumah": 2569
     },
     {
       "rank": 7,
@@ -3288,7 +3436,27 @@
       "center": [
         -6.912235,
         107.576037
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUMAHAN CEMPAKA HIJAU",
+          "unit": 326
+        },
+        {
+          "nama": "KOMP. SUDIRMAN RESIDENCE",
+          "unit": 291
+        },
+        {
+          "nama": "GARUDA INDAH",
+          "unit": 256
+        },
+        {
+          "nama": "KEBON JATI RESIDENCE",
+          "unit": 221
+        }
+      ],
+      "totalKomplek": 22,
+      "totalUnitRumah": 2174
     },
     {
       "rank": 8,
@@ -3766,7 +3934,35 @@
       "center": [
         -6.915194,
         107.660176
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP GRIYA PESONA",
+          "unit": 479
+        },
+        {
+          "nama": "KOMP. CIBODAS ELITE",
+          "unit": 427
+        },
+        {
+          "nama": "KOMP MITRA DAGO PARAHYANGAN",
+          "unit": 376
+        },
+        {
+          "nama": "KOMPLEK SWEET ANTAPANI I",
+          "unit": 325
+        },
+        {
+          "nama": "KOMP. SETRA DAGO UTARA III",
+          "unit": 273
+        },
+        {
+          "nama": "KOMP. GRIYA PESONA",
+          "unit": 222
+        }
+      ],
+      "totalKomplek": 32,
+      "totalUnitRumah": 3662
     },
     {
       "rank": 9,
@@ -4196,7 +4392,35 @@
       "center": [
         -6.938877,
         107.561613
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "BUMI ASRI",
+          "unit": 398
+        },
+        {
+          "nama": "PERUM CIJERAH 2",
+          "unit": 356
+        },
+        {
+          "nama": "TAMAN HOLIS INDAH F1",
+          "unit": 313
+        },
+        {
+          "nama": "TAMAN HOLIS INDAH",
+          "unit": 270
+        },
+        {
+          "nama": "TAMAN HOLIS INDAH C2-51",
+          "unit": 228
+        },
+        {
+          "nama": "KOMP. HOLIS REGENCY",
+          "unit": 185
+        }
+      ],
+      "totalKomplek": 28,
+      "totalUnitRumah": 3070
     },
     {
       "rank": 10,
@@ -5242,7 +5466,35 @@
       "center": [
         -6.916319,
         107.554017
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "TAMAN BUKIT CIBOGO",
+          "unit": 342
+        },
+        {
+          "nama": "PONDOK MAS III",
+          "unit": 306
+        },
+        {
+          "nama": "KOMP ANEKA BAKTI",
+          "unit": 269
+        },
+        {
+          "nama": "KOMPLEK ANEKA BAKTI",
+          "unit": 232
+        },
+        {
+          "nama": "KOMP. MGG",
+          "unit": 196
+        },
+        {
+          "nama": "KOMP. MELONG GREEN GARDEN",
+          "unit": 159
+        }
+      ],
+      "totalKomplek": 25,
+      "totalUnitRumah": 2644
     },
     {
       "rank": 11,
@@ -5632,7 +5884,35 @@
       "center": [
         -6.929044,
         107.704078
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. BUMI PANYILEUKAN",
+          "unit": 306
+        },
+        {
+          "nama": "BUMI PANYILEUKAN J.1",
+          "unit": 273
+        },
+        {
+          "nama": "KOMP BUMI PANYILEUKAN",
+          "unit": 240
+        },
+        {
+          "nama": "BUMI PANYILEUKAN I.6",
+          "unit": 207
+        },
+        {
+          "nama": "BUMI PANYILEUKAN C.9",
+          "unit": 175
+        },
+        {
+          "nama": "KOMP. GONDANGDIA 2",
+          "unit": 142
+        }
+      ],
+      "totalKomplek": 23,
+      "totalUnitRumah": 2363
     },
     {
       "rank": 12,
@@ -6102,7 +6382,35 @@
       "center": [
         -6.914326,
         107.677759
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMPLEK PUTRACO GADING REGENCY A.2",
+          "unit": 430
+        },
+        {
+          "nama": "KOMPLEK GRIYA CARAKA",
+          "unit": 384
+        },
+        {
+          "nama": "KOMP MITRA MANUNGGAL",
+          "unit": 338
+        },
+        {
+          "nama": "KOMP VASATI RABBANI",
+          "unit": 292
+        },
+        {
+          "nama": "KOMP. CISARANTEN INDAH CK.10",
+          "unit": 246
+        },
+        {
+          "nama": "CLUSTER GRAHA PERMATA INTEN",
+          "unit": 200
+        }
+      ],
+      "totalKomplek": 30,
+      "totalUnitRumah": 3330
     },
     {
       "rank": 13,
@@ -6296,7 +6604,23 @@
       "center": [
         -6.904249,
         107.615074
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. CIHAPIT",
+          "unit": 237
+        },
+        {
+          "nama": "TAMAN PRAMUKA RESIDENCE",
+          "unit": 212
+        },
+        {
+          "nama": "KOMP. RIAU",
+          "unit": 187
+        }
+      ],
+      "totalKomplek": 16,
+      "totalUnitRumah": 1416
     },
     {
       "rank": 14,
@@ -6926,7 +7250,31 @@
       "center": [
         -6.870859,
         107.584931
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PONDOK HIJAU",
+          "unit": 394
+        },
+        {
+          "nama": "KOMP. SETRADUTA",
+          "unit": 352
+        },
+        {
+          "nama": "KOMP. SARIJADI",
+          "unit": 310
+        },
+        {
+          "nama": "KOMP. GERLONG GIRANG",
+          "unit": 268
+        },
+        {
+          "nama": "SETIABUDI REGENCY",
+          "unit": 225
+        }
+      ],
+      "totalKomplek": 27,
+      "totalUnitRumah": 2869
     },
     {
       "rank": 15,
@@ -7272,7 +7620,35 @@
       "center": [
         -6.942209,
         107.614579
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP BATU MAS VI",
+          "unit": 346
+        },
+        {
+          "nama": "KOMP BATU MAS H.8",
+          "unit": 309
+        },
+        {
+          "nama": "KOMP. PASIRLUYU",
+          "unit": 271
+        },
+        {
+          "nama": "BUMI ANCOL",
+          "unit": 234
+        },
+        {
+          "nama": "KOMP. KEMBAR PERMAI",
+          "unit": 197
+        },
+        {
+          "nama": "CISEUREUH RESIDENCE",
+          "unit": 160
+        }
+      ],
+      "totalKomplek": 25,
+      "totalUnitRumah": 2657
     },
     {
       "rank": 16,
@@ -7622,7 +7998,35 @@
       "center": [
         -6.949581,
         107.576942
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "TAMAN KOPO MELATI I",
+          "unit": 375
+        },
+        {
+          "nama": "KOMP. HOLIS REGENCY M17",
+          "unit": 335
+        },
+        {
+          "nama": "TAMAN KOPO INDAH I",
+          "unit": 295
+        },
+        {
+          "nama": "KOMP. CARINGIN PERMAI",
+          "unit": 255
+        },
+        {
+          "nama": "MARGAHAYU KENCANA",
+          "unit": 214
+        },
+        {
+          "nama": "SUMBER SARI INDAH",
+          "unit": 174
+        }
+      ],
+      "totalKomplek": 27,
+      "totalUnitRumah": 2908
     },
     {
       "rank": 17,
@@ -7816,7 +8220,31 @@
       "center": [
         -6.888368,
         107.593695
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. SUKAMULYA INDAH",
+          "unit": 298
+        },
+        {
+          "nama": "KOMP. SETRASARI MALL",
+          "unit": 266
+        },
+        {
+          "nama": "KOMP. CIPEDES INDAH",
+          "unit": 234
+        },
+        {
+          "nama": "SUKAGALIH RESIDENCE",
+          "unit": 202
+        },
+        {
+          "nama": "KARANG SETRA",
+          "unit": 170
+        }
+      ],
+      "totalKomplek": 21,
+      "totalUnitRumah": 2130
     },
     {
       "rank": 18,
@@ -8058,7 +8486,35 @@
       "center": [
         -6.946549,
         107.67112
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. PATRAMAYA",
+          "unit": 407
+        },
+        {
+          "nama": "KOMP. GRAND SHARON",
+          "unit": 363
+        },
+        {
+          "nama": "PURI PANDAWA 3",
+          "unit": 320
+        },
+        {
+          "nama": "GRAHA REG",
+          "unit": 276
+        },
+        {
+          "nama": "KOMP PASIR PAGOR",
+          "unit": 232
+        },
+        {
+          "nama": "KOMPLEK BANDUNG INTEN INDAH",
+          "unit": 189
+        }
+      ],
+      "totalKomplek": 28,
+      "totalUnitRumah": 3107
     },
     {
       "rank": 19,
@@ -9056,7 +9512,35 @@
       "center": [
         -6.858249,
         107.546522
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "RESIDENCE JALAN ALAM ASRI LESTARI",
+          "unit": 361
+        },
+        {
+          "nama": "KOMP. GRIYA ASRI CAHAYA",
+          "unit": 323
+        },
+        {
+          "nama": "PURI CIPAGERAN INDAH I",
+          "unit": 284
+        },
+        {
+          "nama": "PERUMAHAN ROSALIE HILLS",
+          "unit": 245
+        },
+        {
+          "nama": "KOMP ALAM ASRI",
+          "unit": 206
+        },
+        {
+          "nama": "KOMP. CIPAGERAN ASRI",
+          "unit": 168
+        }
+      ],
+      "totalKomplek": 26,
+      "totalUnitRumah": 2787
     },
     {
       "rank": 20,
@@ -9394,7 +9878,35 @@
       "center": [
         -6.90394,
         107.587393
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. GRAHA INDAH",
+          "unit": 283
+        },
+        {
+          "nama": "GRAHA INDAH",
+          "unit": 253
+        },
+        {
+          "nama": "KOMP. PAJAJARAN",
+          "unit": 222
+        },
+        {
+          "nama": "KOMP. ISTANA REGENCY",
+          "unit": 192
+        },
+        {
+          "nama": "PASIRKALIKI RESIDENCE",
+          "unit": 162
+        },
+        {
+          "nama": "ARJUNA INDAH",
+          "unit": 131
+        }
+      ],
+      "totalKomplek": 22,
+      "totalUnitRumah": 2203
     },
     {
       "rank": 21,
@@ -9504,7 +10016,27 @@
       "center": [
         -6.920076,
         107.637045
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. GUMURUH",
+          "unit": 249
+        },
+        {
+          "nama": "KOMP. BINONG JATI",
+          "unit": 223
+        },
+        {
+          "nama": "MALEER RESIDENCE",
+          "unit": 196
+        },
+        {
+          "nama": "KEBON WARU INDAH",
+          "unit": 169
+        }
+      ],
+      "totalKomplek": 18,
+      "totalUnitRumah": 1677
     },
     {
       "rank": 22,
@@ -9874,7 +10406,35 @@
       "center": [
         -6.956673,
         107.698854
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "GRIYA CEMPAKA ARUM",
+          "unit": 241
+        },
+        {
+          "nama": "CLUSTER CYNTHIA",
+          "unit": 215
+        },
+        {
+          "nama": "PERUM ADIPURA",
+          "unit": 189
+        },
+        {
+          "nama": "KOMP. BUMI ADIPURA 7",
+          "unit": 163
+        },
+        {
+          "nama": "RESIDENCE RUKO",
+          "unit": 137
+        },
+        {
+          "nama": "KOMP. BUMI ADIPURA",
+          "unit": 112
+        }
+      ],
+      "totalKomplek": 19,
+      "totalUnitRumah": 1837
     },
     {
       "rank": 23,
@@ -10180,7 +10740,35 @@
       "center": [
         -6.95408,
         107.598872
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. CIBADUYUT PERMAI",
+          "unit": 307
+        },
+        {
+          "nama": "KOMPLEK SAUYUNAN X",
+          "unit": 275
+        },
+        {
+          "nama": "KOMP SAUYUNAN IV",
+          "unit": 242
+        },
+        {
+          "nama": "KOMP. MEKAR WANGI",
+          "unit": 209
+        },
+        {
+          "nama": "KOMP. SINGGASANA PRADANA",
+          "unit": 176
+        },
+        {
+          "nama": "CIBADUYUT PERMAI",
+          "unit": 143
+        }
+      ],
+      "totalKomplek": 23,
+      "totalUnitRumah": 2372
     },
     {
       "rank": 24,
@@ -12882,7 +13470,35 @@
       "center": [
         -6.842781,
         107.465293
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP LAKSANA MEKAR ASRI E 83",
+          "unit": 311
+        },
+        {
+          "nama": "PERUM BATUJAJAR REGENCY 2",
+          "unit": 277
+        },
+        {
+          "nama": "PONDOK PADALARANG INDAH A1.3",
+          "unit": 244
+        },
+        {
+          "nama": "PERUM LAKSANAMEKAR",
+          "unit": 211
+        },
+        {
+          "nama": "KOTA BARU PARAHYANGAN",
+          "unit": 177
+        },
+        {
+          "nama": "PERUM PADALARANG INDAH",
+          "unit": 144
+        }
+      ],
+      "totalKomplek": 23,
+      "totalUnitRumah": 2384
     },
     {
       "rank": 25,
@@ -13268,7 +13884,31 @@
       "center": [
         -6.930476,
         107.650884
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. RAFFLESIA",
+          "unit": 241
+        },
+        {
+          "nama": "GRIYA KIARACONDONG",
+          "unit": 215
+        },
+        {
+          "nama": "KOMPLEK SUKAPURA",
+          "unit": 189
+        },
+        {
+          "nama": "BABAKAN SURABAYA RESIDENCE",
+          "unit": 163
+        },
+        {
+          "nama": "BUMI KIARA RESIDENCE",
+          "unit": 137
+        }
+      ],
+      "totalKomplek": 18,
+      "totalUnitRumah": 1725
     },
     {
       "rank": 26,
@@ -13574,7 +14214,23 @@
       "center": [
         -6.924836,
         107.599261
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. NYENGSERET",
+          "unit": 261
+        },
+        {
+          "nama": "PANJUNAN RESIDENCE",
+          "unit": 233
+        },
+        {
+          "nama": "CIBADAK INDAH",
+          "unit": 205
+        }
+      ],
+      "totalKomplek": 17,
+      "totalUnitRumah": 1539
     },
     {
       "rank": 27,
@@ -13936,7 +14592,35 @@
       "center": [
         -6.89932,
         107.649151
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMPLEK PURI ASRI",
+          "unit": 237
+        },
+        {
+          "nama": "KOMPLEK PERUMAHAN PPI 2",
+          "unit": 211
+        },
+        {
+          "nama": "KOMP. SURAPATI CORE",
+          "unit": 186
+        },
+        {
+          "nama": "KOMPLEK PUSSENIF",
+          "unit": 161
+        },
+        {
+          "nama": "KOMPLEK SURAPATI CORE",
+          "unit": 135
+        },
+        {
+          "nama": "KOMP. PADASUKA",
+          "unit": 110
+        }
+      ],
+      "totalKomplek": 19,
+      "totalUnitRumah": 1820
     },
     {
       "rank": 28,
@@ -14670,7 +15354,31 @@
       "center": [
         -6.879294,
         107.536913
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. PONDOK RANCABELUT",
+          "unit": 232
+        },
+        {
+          "nama": "KOMPLEK PADASUKA INDAH",
+          "unit": 208
+        },
+        {
+          "nama": "KOMP. BAROS INDAH",
+          "unit": 183
+        },
+        {
+          "nama": "KOMP. SRIWIJAYA",
+          "unit": 158
+        },
+        {
+          "nama": "KARANGMEKAR RESIDENCE",
+          "unit": 133
+        }
+      ],
+      "totalKomplek": 18,
+      "totalUnitRumah": 1694
     },
     {
       "rank": 29,
@@ -14892,7 +15600,27 @@
       "center": [
         -6.932399,
         107.590665
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP CETARIP BARAT",
+          "unit": 231
+        },
+        {
+          "nama": "KOMP. JAMIKA",
+          "unit": 207
+        },
+        {
+          "nama": "SUKAASIH RESIDENCE",
+          "unit": 182
+        },
+        {
+          "nama": "BABAKAN TAROGONG INDAH",
+          "unit": 157
+        }
+      ],
+      "totalKomplek": 17,
+      "totalUnitRumah": 1557
     },
     {
       "rank": 30,
@@ -16254,7 +16982,35 @@
       "center": [
         -6.849261,
         107.516146
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP TANIMULYA",
+          "unit": 206
+        },
+        {
+          "nama": "KOMP PURI CIPAGERAN INDAH 2",
+          "unit": 184
+        },
+        {
+          "nama": "VILLA PAKUHAJI",
+          "unit": 161
+        },
+        {
+          "nama": "TAMAN BUNGA CILAME",
+          "unit": 139
+        },
+        {
+          "nama": "CLUSTER GRAND MILLENIA",
+          "unit": 117
+        },
+        {
+          "nama": "PERUMAHAN BUKIT CIMAHI",
+          "unit": 95
+        }
+      ],
+      "totalKomplek": 17,
+      "totalUnitRumah": 1562
     },
     {
       "rank": 31,
@@ -17960,7 +18716,35 @@
       "center": [
         -7.026587,
         107.66176
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMPLEK PASIR ENDAH I",
+          "unit": 197
+        },
+        {
+          "nama": "PERUM BUMI BALE ENDAH ASRI",
+          "unit": 176
+        },
+        {
+          "nama": "KOMP GRAHA PELANGI CIGADO",
+          "unit": 155
+        },
+        {
+          "nama": "KOMP. BUMI BALEENDAH ASRI",
+          "unit": 134
+        },
+        {
+          "nama": "GRAHA RANCAMANYAR",
+          "unit": 113
+        },
+        {
+          "nama": "KOMP BOJONG MALAKA INDAH",
+          "unit": 92
+        }
+      ],
+      "totalKomplek": 17,
+      "totalUnitRumah": 1527
     },
     {
       "rank": 32,
@@ -19330,7 +20114,35 @@
       "center": [
         -6.946282,
         107.736584
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP BINA KARYA I",
+          "unit": 214
+        },
+        {
+          "nama": "KOMP GRIYA MITRA",
+          "unit": 191
+        },
+        {
+          "nama": "KOMP. PERMATA BIRU",
+          "unit": 168
+        },
+        {
+          "nama": "KOMP. PERMATA BIRUBLOK",
+          "unit": 145
+        },
+        {
+          "nama": "KOMP. TAMAN SARI",
+          "unit": 122
+        },
+        {
+          "nama": "KOMP BUMI HARAPAN",
+          "unit": 99
+        }
+      ],
+      "totalKomplek": 18,
+      "totalUnitRumah": 1659
     },
     {
       "rank": 33,
@@ -19888,7 +20700,35 @@
       "center": [
         -6.974348,
         107.574851
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP MUTIARA CIBADUYUT",
+          "unit": 202
+        },
+        {
+          "nama": "TAMAN KOPO INDAH  II A3",
+          "unit": 181
+        },
+        {
+          "nama": "TAMAN KOPO INDAH I",
+          "unit": 159
+        },
+        {
+          "nama": "KOMP. SADANG SARI",
+          "unit": 137
+        },
+        {
+          "nama": "TAMAN KOPO INDAH II",
+          "unit": 116
+        },
+        {
+          "nama": "TAMAN KOPO INDAH III",
+          "unit": 94
+        }
+      ],
+      "totalKomplek": 17,
+      "totalUnitRumah": 1549
     },
     {
       "rank": 34,
@@ -20534,7 +21374,35 @@
       "center": [
         -6.95414,
         107.547699
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP PEPABRI",
+          "unit": 237
+        },
+        {
+          "nama": "TAMAN KOPO INDAH III",
+          "unit": 212
+        },
+        {
+          "nama": "TAMAN RAHAYU II D.8-14",
+          "unit": 186
+        },
+        {
+          "nama": "TAMAN KOPO INDAH II",
+          "unit": 161
+        },
+        {
+          "nama": "TAMAN KOPO INDAH III E.11",
+          "unit": 136
+        },
+        {
+          "nama": "TAMAN KOPO INDAH III RUKO C33",
+          "unit": 110
+        }
+      ],
+      "totalKomplek": 19,
+      "totalUnitRumah": 1822
     },
     {
       "rank": 35,
@@ -21000,7 +21868,35 @@
       "center": [
         -6.897548,
         107.665396
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "BUKIT BDG B.IA",
+          "unit": 181
+        },
+        {
+          "nama": "KOMP BUMI PASUNDAN",
+          "unit": 162
+        },
+        {
+          "nama": "KOMP. JATIHANDAP",
+          "unit": 142
+        },
+        {
+          "nama": "KOMP. SINDANGLAYA",
+          "unit": 123
+        },
+        {
+          "nama": "PASIR IMPUN RESIDENCE",
+          "unit": 104
+        },
+        {
+          "nama": "KARANG PAMULANG",
+          "unit": 84
+        }
+      ],
+      "totalKomplek": 16,
+      "totalUnitRumah": 1396
     },
     {
       "rank": 36,
@@ -21654,7 +22550,23 @@
       "center": [
         -6.893551,
         107.635963
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. CIGADUNG RAYA",
+          "unit": 218
+        },
+        {
+          "nama": "KOMP. CIGADUNG GREENLAND",
+          "unit": 195
+        },
+        {
+          "nama": "SUKALUYU RESIDENCE",
+          "unit": 172
+        }
+      ],
+      "totalKomplek": 15,
+      "totalUnitRumah": 1305
     },
     {
       "rank": 37,
@@ -23924,7 +24836,35 @@
       "center": [
         -6.908604,
         107.710387
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMPLEK CIJAMBE INDAH",
+          "unit": 229
+        },
+        {
+          "nama": "KOMPLEK TARUNA PARAHYANGAN JLN TARUNA",
+          "unit": 204
+        },
+        {
+          "nama": "KOMP GRIYA WINAYA",
+          "unit": 180
+        },
+        {
+          "nama": "KOMP CIJAMBE INDAH",
+          "unit": 155
+        },
+        {
+          "nama": "KOMP UJUNG BERUNG INDAH",
+          "unit": 131
+        },
+        {
+          "nama": "KOMP UJUNGBERUNG INDAH",
+          "unit": 106
+        }
+      ],
+      "totalKomplek": 19,
+      "totalUnitRumah": 1785
     },
     {
       "rank": 38,
@@ -24726,7 +25666,35 @@
       "center": [
         -6.868459,
         107.602837
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP.  GANESA",
+          "unit": 139
+        },
+        {
+          "nama": "BUKIT JARIAN 2",
+          "unit": 125
+        },
+        {
+          "nama": "BUKIT JARIAN DLM",
+          "unit": 110
+        },
+        {
+          "nama": "KOMP. PUNCLUT",
+          "unit": 95
+        },
+        {
+          "nama": "CIUMBULEUIT RESIDENCE",
+          "unit": 80
+        },
+        {
+          "nama": "HEGARMANAH ESTATE",
+          "unit": 65
+        }
+      ],
+      "totalKomplek": 14,
+      "totalUnitRumah": 1094
     },
     {
       "rank": 39,
@@ -26696,7 +27664,35 @@
       "center": [
         -6.810936,
         107.581034
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PONDOK HIJAU INDAH",
+          "unit": 200
+        },
+        {
+          "nama": "KOMPLEK DUTA REGENCY CIHANJUANG A.21",
+          "unit": 178
+        },
+        {
+          "nama": "KOMP. TRINITY KAMPUNG DAUN",
+          "unit": 157
+        },
+        {
+          "nama": "VILLA ISTANA BUNGA",
+          "unit": 135
+        },
+        {
+          "nama": "KOMP. SARIWANGI ASRI",
+          "unit": 114
+        },
+        {
+          "nama": "CIGUGUR GIRANG",
+          "unit": 93
+        }
+      ],
+      "totalKomplek": 17,
+      "totalUnitRumah": 1537
     },
     {
       "rank": 40,
@@ -28458,7 +29454,35 @@
       "center": [
         -6.981794,
         107.785928
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM ABDI NEGARA",
+          "unit": 236
+        },
+        {
+          "nama": "KOMPLEK BUMI ABDI NEGARA 1",
+          "unit": 211
+        },
+        {
+          "nama": "PERUMAHAN KENCANA",
+          "unit": 185
+        },
+        {
+          "nama": "PERUM RANCAEKEK KENCANA",
+          "unit": 160
+        },
+        {
+          "nama": "KOMP. BUMI RANCAEKEK",
+          "unit": 135
+        },
+        {
+          "nama": "ABDI NEGARA",
+          "unit": 109
+        }
+      ],
+      "totalKomplek": 19,
+      "totalUnitRumah": 1816
     },
     {
       "rank": 41,
@@ -29164,7 +30188,31 @@
       "center": [
         -6.922032,
         107.718003
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP PUSKOPAD",
+          "unit": 159
+        },
+        {
+          "nama": "KOMP. CIBIRU INDAH",
+          "unit": 142
+        },
+        {
+          "nama": "KOMP. MANGLAYANG REGENCY",
+          "unit": 125
+        },
+        {
+          "nama": "KOMP. PASIR BIRU",
+          "unit": 108
+        },
+        {
+          "nama": "PALASARI CIBIRU",
+          "unit": 91
+        }
+      ],
+      "totalKomplek": 14,
+      "totalUnitRumah": 1165
     },
     {
       "rank": 42,
@@ -29994,7 +31042,35 @@
       "center": [
         -6.984503,
         107.652179
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "GRIYA BANDUNG INDAH",
+          "unit": 170
+        },
+        {
+          "nama": "KOMP. GRIYA BANDUNG ASRI I CLUSTER",
+          "unit": 152
+        },
+        {
+          "nama": "RESIDENCE CLUSTER MONTE ROSSA",
+          "unit": 133
+        },
+        {
+          "nama": "KOMP GBI",
+          "unit": 115
+        },
+        {
+          "nama": "KOMP. GBA 1",
+          "unit": 97
+        },
+        {
+          "nama": "CLUSTER CALLOSA 169J",
+          "unit": 79
+        }
+      ],
+      "totalKomplek": 15,
+      "totalUnitRumah": 1286
     },
     {
       "rank": 43,
@@ -30492,7 +31568,31 @@
       "center": [
         -6.9752,
         107.615
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "TAMAN CIBADUYUT INDAH",
+          "unit": 115
+        },
+        {
+          "nama": "KOMP. TAMAN CIBADUYUT INDAH",
+          "unit": 102
+        },
+        {
+          "nama": "KOMP. SUKAPURA PERMAI",
+          "unit": 90
+        },
+        {
+          "nama": "KOMP. PASIGARAN",
+          "unit": 78
+        },
+        {
+          "nama": "CITEUREUP DAYEUHKOLOT",
+          "unit": 65
+        }
+      ],
+      "totalKomplek": 11,
+      "totalUnitRumah": 810
     },
     {
       "rank": 44,
@@ -32462,7 +33562,35 @@
       "center": [
         -6.809357,
         107.633364
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP MUTIARA LANGENSARI",
+          "unit": 166
+        },
+        {
+          "nama": "KOMPLEK BALITSA",
+          "unit": 149
+        },
+        {
+          "nama": "KOMP. SESPIM POLRI UB",
+          "unit": 131
+        },
+        {
+          "nama": "KOMP. LEMBANG ASRI",
+          "unit": 113
+        },
+        {
+          "nama": "VILLA LEMBANG",
+          "unit": 95
+        },
+        {
+          "nama": "CIHIDEUNG RESIDENCE",
+          "unit": 77
+        }
+      ],
+      "totalKomplek": 15,
+      "totalUnitRumah": 1271
     },
     {
       "rank": 45,
@@ -33888,7 +35016,35 @@
       "center": [
         -6.858369,
         107.675886
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP GRAHA PURAMAS",
+          "unit": 130
+        },
+        {
+          "nama": "PERUM NUANSA VALEY REGENCY",
+          "unit": 116
+        },
+        {
+          "nama": "GRAHA KUSUMAH",
+          "unit": 102
+        },
+        {
+          "nama": "KOMPLEK USB YPKP",
+          "unit": 88
+        },
+        {
+          "nama": "PERUM GREEN PADASUKA",
+          "unit": 74
+        },
+        {
+          "nama": "KOMP. NVR",
+          "unit": 60
+        }
+      ],
+      "totalKomplek": 13,
+      "totalUnitRumah": 990
     },
     {
       "rank": 46,
@@ -35198,7 +36354,31 @@
       "center": [
         -7.043465,
         107.511593
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP SOREANG INDAH",
+          "unit": 133
+        },
+        {
+          "nama": "KOMP. SOREANG INDAH",
+          "unit": 119
+        },
+        {
+          "nama": "GADING TUTUKA 1 & 2",
+          "unit": 104
+        },
+        {
+          "nama": "BUMI PARAHYANGAN KENCANA",
+          "unit": 90
+        },
+        {
+          "nama": "SOREANG RESIDENCE",
+          "unit": 76
+        }
+      ],
+      "totalKomplek": 12,
+      "totalUnitRumah": 942
     },
     {
       "rank": 47,
@@ -36252,7 +37432,35 @@
       "center": [
         -7.002286,
         107.553673
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. TAMAN KOPO KATAPANG",
+          "unit": 118
+        },
+        {
+          "nama": "KOMPLEK TAMAN KOPO KATAPANG",
+          "unit": 105
+        },
+        {
+          "nama": "PERUMAHAN BUKIT BUNGA KOPO JLN DAHLIA C",
+          "unit": 92
+        },
+        {
+          "nama": "BUMI SUKAGALIH PERMAI C",
+          "unit": 80
+        },
+        {
+          "nama": "TAMAN BUNGA SUKAMUKTI A3",
+          "unit": 67
+        },
+        {
+          "nama": "GADING JUNTI ASRI",
+          "unit": 55
+        }
+      ],
+      "totalKomplek": 12,
+      "totalUnitRumah": 877
     },
     {
       "rank": 48,
@@ -37414,7 +38622,27 @@
       "center": [
         -7.057613,
         107.736295
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM SAUNG INDAH",
+          "unit": 99
+        },
+        {
+          "nama": "KOMP. MAJALAYA INDAH",
+          "unit": 89
+        },
+        {
+          "nama": "GRIYA BIRU",
+          "unit": 78
+        },
+        {
+          "nama": "SUKAMAJU MAJALAYA",
+          "unit": 67
+        }
+      ],
+      "totalKomplek": 9,
+      "totalUnitRumah": 633
     },
     {
       "rank": 49,
@@ -39808,7 +41036,23 @@
       "center": [
         -6.919014,
         107.506345
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. BATUJAJAR REGENCY",
+          "unit": 89
+        },
+        {
+          "nama": "PERUM GIRIASIH",
+          "unit": 80
+        },
+        {
+          "nama": "SELACAU INDAH",
+          "unit": 70
+        }
+      ],
+      "totalKomplek": 8,
+      "totalUnitRumah": 539
     },
     {
       "rank": 50,
@@ -44022,7 +45266,35 @@
       "center": [
         -6.928325,
         107.454279
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM ALAM SANGGAR INDAH CITAPEN",
+          "unit": 79
+        },
+        {
+          "nama": "PERUMAHAN BUMI CITRA INDAH 2",
+          "unit": 70
+        },
+        {
+          "nama": "PERUM BUMI CITRA INDAH 2",
+          "unit": 62
+        },
+        {
+          "nama": "PERUMAHAN PARAHYANGAN ASRI",
+          "unit": 53
+        },
+        {
+          "nama": "PERUM PARAHYANGAN ASRI",
+          "unit": 45
+        },
+        {
+          "nama": "PERUM CIHAMPELAS ASRI",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 10,
+      "totalUnitRumah": 594
     },
     {
       "rank": 51,
@@ -45848,7 +47120,27 @@
       "center": [
         -6.828104,
         107.405652
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "GRIYA SUKARAME ASRI",
+          "unit": 58
+        },
+        {
+          "nama": "PERUM CIPATAT INDAH",
+          "unit": 52
+        },
+        {
+          "nama": "RAJAMANDALA RESIDENCE",
+          "unit": 45
+        },
+        {
+          "nama": "CITATAH",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 7,
+      "totalUnitRumah": 380
     },
     {
       "rank": 52,
@@ -47762,7 +49054,27 @@
       "center": [
         -6.988907,
         107.858392
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM CICALENGKA CENGKEH INDAH",
+          "unit": 77
+        },
+        {
+          "nama": "KOMP. CICALENGKA RESIDENCE",
+          "unit": 69
+        },
+        {
+          "nama": "GRIYA CICALENGKA",
+          "unit": 60
+        },
+        {
+          "nama": "BABAKAN PEUTEUY",
+          "unit": 52
+        }
+      ],
+      "totalKomplek": 8,
+      "totalUnitRumah": 498
     },
     {
       "rank": 53,
@@ -48772,7 +50084,35 @@
       "center": [
         -7.05732,
         107.541058
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUMAHAN BUMI PARAHIYANGAN KENCANA BLO",
+          "unit": 60
+        },
+        {
+          "nama": "BUMI PARAHYANGAN KENCANA K 03",
+          "unit": 54
+        },
+        {
+          "nama": "BUMI PARAHYANGAN KENCANA",
+          "unit": 48
+        },
+        {
+          "nama": "PERUMAHAN BUMI SENJA PERDANA",
+          "unit": 45
+        },
+        {
+          "nama": "KOMP. CANGKUANG PERMAI",
+          "unit": 45
+        },
+        {
+          "nama": "PARK VIEW RESIDENCE",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 9,
+      "totalUnitRumah": 477
     },
     {
       "rank": 54,
@@ -50162,7 +51502,31 @@
       "center": [
         -7.075491,
         107.79803
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM BUMI KEMBANG LOA PERMAI",
+          "unit": 46
+        },
+        {
+          "nama": "PERUM MUSTIKA",
+          "unit": 45
+        },
+        {
+          "nama": "PERUM PASEH INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "CIJAGRA RESIDENCE",
+          "unit": 45
+        },
+        {
+          "nama": "MEKARPAWITAN",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 8,
+      "totalUnitRumah": 406
     },
     {
       "rank": 55,
@@ -51396,7 +52760,27 @@
       "center": [
         -7.07818,
         107.593784
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP GPI",
+          "unit": 69
+        },
+        {
+          "nama": "KOMP. BANJARAN INDAH",
+          "unit": 61
+        },
+        {
+          "nama": "GRIYA ARJASARI BANJARAN",
+          "unit": 54
+        },
+        {
+          "nama": "CIAPUS RESIDENCE",
+          "unit": 47
+        }
+      ],
+      "totalKomplek": 8,
+      "totalUnitRumah": 471
     },
     {
       "rank": 56,
@@ -52506,7 +53890,31 @@
       "center": [
         -7.018024,
         107.588994
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "BUMI RANCAMULYA INDAH 2",
+          "unit": 53
+        },
+        {
+          "nama": "PERUMAHAN RANCAMULYA ASRI",
+          "unit": 48
+        },
+        {
+          "nama": "KOMP. PAMEUNGPEUK INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "RANCATUNGKU RESIDENCE",
+          "unit": 45
+        },
+        {
+          "nama": "LANGONSARI",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 8,
+      "totalUnitRumah": 416
     },
     {
       "rank": 57,
@@ -53880,7 +55288,23 @@
       "center": [
         -7.013183,
         107.762713
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM SOLOKANJERUK",
+          "unit": 47
+        },
+        {
+          "nama": "CIBODAS SOLOKANJERUK",
+          "unit": 45
+        },
+        {
+          "nama": "PANYADAP",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 6,
+      "totalUnitRumah": 317
     },
     {
       "rank": 58,
@@ -58122,7 +59546,19 @@
       "center": [
         -6.740107,
         107.361324
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM CIPEUNDEUY ASRI",
+          "unit": 51
+        },
+        {
+          "nama": "NANGGELENG RESIDENCE",
+          "unit": 46
+        }
+      ],
+      "totalKomplek": 5,
+      "totalUnitRumah": 277
     },
     {
       "rank": 59,
@@ -60192,7 +61628,35 @@
       "center": [
         -7.029926,
         107.702819
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. PERMATA REGENCY",
+          "unit": 46
+        },
+        {
+          "nama": "PERUM AQUAMAS SQUARE RAYA LASWI BLO",
+          "unit": 45
+        },
+        {
+          "nama": "KOMP PERUM BARANANGSIANG INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "KOMPLEK CIPARAY INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "KOMP. CIPARAY CENTRAL",
+          "unit": 45
+        },
+        {
+          "nama": "BUMI CIPARAY",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 9,
+      "totalUnitRumah": 451
     },
     {
       "rank": 60,
@@ -61442,7 +62906,31 @@
       "center": [
         -6.871879,
         107.723186
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. PASIR JATI",
+          "unit": 48
+        },
+        {
+          "nama": "KOMP PASIRJATI",
+          "unit": 45
+        },
+        {
+          "nama": "KOMP. CILENGKRANG INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "PASIRANGIN RESIDENCE",
+          "unit": 45
+        },
+        {
+          "nama": "JATIENDAH",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 8,
+      "totalUnitRumah": 408
     },
     {
       "rank": 61,
@@ -63284,7 +64772,23 @@
       "center": [
         -7.196575,
         107.558831
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM PANGALENGAN ASRI",
+          "unit": 57
+        },
+        {
+          "nama": "MARGAMULYA",
+          "unit": 51
+        },
+        {
+          "nama": "SUKAMANAH",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 6,
+      "totalUnitRumah": 333
     },
     {
       "rank": 62,
@@ -65410,7 +66914,27 @@
       "center": [
         -6.796445,
         107.544185
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM BUKIT PURI ASRI",
+          "unit": 50
+        },
+        {
+          "nama": "KOMP. CISARUA INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "JAMBUDIPA RESIDENCE",
+          "unit": 45
+        },
+        {
+          "nama": "PASIRHALANG",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 7,
+      "totalUnitRumah": 365
     },
     {
       "rank": 63,
@@ -66464,7 +67988,35 @@
       "center": [
         -7.073652,
         107.648185
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. GRAND CENDANA RESIDENCE",
+          "unit": 45
+        },
+        {
+          "nama": "KOMP. GIRI SEDAYU C.23",
+          "unit": 45
+        },
+        {
+          "nama": "KOMP. PRIMA SWARGA RESIDENCE",
+          "unit": 45
+        },
+        {
+          "nama": "KOMP BATUKARUT REGENCY",
+          "unit": 45
+        },
+        {
+          "nama": "PERUM LEBAK WANGI ASRI",
+          "unit": 45
+        },
+        {
+          "nama": "PERUM ARJASARI INDAH",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 8,
+      "totalUnitRumah": 390
     },
     {
       "rank": 64,
@@ -69022,7 +70574,23 @@
       "center": [
         -6.734546,
         107.42659
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM CIKALONG INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "MANDALAMUKTI",
+          "unit": 45
+        },
+        {
+          "nama": "CIPTAHARJA",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 5,
+      "totalUnitRumah": 255
     },
     {
       "rank": 65,
@@ -70676,7 +72244,27 @@
       "center": [
         -7.002599,
         107.507516
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMPLEK PERMATA SUKAMUKTI",
+          "unit": 51
+        },
+        {
+          "nama": "KOMP. KUTAWARINGIN",
+          "unit": 46
+        },
+        {
+          "nama": "JATISARI RESIDENCE",
+          "unit": 45
+        },
+        {
+          "nama": "GAJAHMEKAR",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 7,
+      "totalUnitRumah": 367
     },
     {
       "rank": 66,
@@ -71734,7 +73322,23 @@
       "center": [
         -7.038215,
         107.826114
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM BOJONG BADAK ENDAH",
+          "unit": 45
+        },
+        {
+          "nama": "PERUM CIKANCUNG ASRI",
+          "unit": 45
+        },
+        {
+          "nama": "HEGARMANAH CIKANCUNG",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 5,
+      "totalUnitRumah": 255
     },
     {
       "rank": 67,
@@ -73028,7 +74632,19 @@
       "center": [
         -7.121822,
         107.768694
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM IBUN ASRI",
+          "unit": 45
+        },
+        {
+          "nama": "LAKSANA RESIDENCE",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 4,
+      "totalUnitRumah": 210
     },
     {
       "rank": 68,
@@ -76794,7 +78410,19 @@
       "center": [
         -6.951968,
         107.457136
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM CILILIN INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "KARANGTANJUNG",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 4,
+      "totalUnitRumah": 210
     },
     {
       "rank": 69,
@@ -78868,7 +80496,19 @@
       "center": [
         -7.105,
         107.472
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM PASIRJAMBU ASRI",
+          "unit": 45
+        },
+        {
+          "nama": "CISONDARI",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 4,
+      "totalUnitRumah": 210
     },
     {
       "rank": 70,
@@ -80494,7 +82134,23 @@
       "center": [
         -7.116948,
         107.576647
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "KOMP. GRIYA JAGABAYA",
+          "unit": 45
+        },
+        {
+          "nama": "PERUM CIMAUNG INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "CAMPAKAMULYA",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 5,
+      "totalUnitRumah": 255
     },
     {
       "rank": 71,
@@ -81448,7 +83104,19 @@
       "center": [
         -7.026696,
         107.884581
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM NAGREG INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "CITAMAN RESIDENCE",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 3,
+      "totalUnitRumah": 150
     },
     {
       "rank": 72,
@@ -84042,7 +85710,19 @@
       "center": [
         -6.897591,
         107.378505
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM SAGULING ASRI",
+          "unit": 45
+        },
+        {
+          "nama": "CIPANGERAN",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 3,
+      "totalUnitRumah": 150
     },
     {
       "rank": 73,
@@ -85472,7 +87152,19 @@
       "center": [
         -7.091039,
         107.43679
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM CIWIDEY ASRI",
+          "unit": 45
+        },
+        {
+          "nama": "LEBAKMUNCANG",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 3,
+      "totalUnitRumah": 150
     },
     {
       "rank": 74,
@@ -87726,7 +89418,23 @@
       "center": [
         -7.116045,
         107.709992
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUMAHAN BUMI PADMA",
+          "unit": 45
+        },
+        {
+          "nama": "PERUM PACET INDAH",
+          "unit": 45
+        },
+        {
+          "nama": "CIKAWAO",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 4,
+      "totalUnitRumah": 195
     },
     {
       "rank": 75,
@@ -89216,7 +90924,19 @@
       "center": [
         -7.159899,
         107.356263
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM RANCABALI",
+          "unit": 45
+        },
+        {
+          "nama": "ALAMENDAH",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 3,
+      "totalUnitRumah": 150
     },
     {
       "rank": 76,
@@ -92670,7 +94390,19 @@
       "center": [
         -7.047999,
         107.322659
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM GUNUNGHALU",
+          "unit": 45
+        },
+        {
+          "nama": "SIRNAJAYA",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 3,
+      "totalUnitRumah": 150
     },
     {
       "rank": 77,
@@ -94772,7 +96504,19 @@
       "center": [
         -6.966794,
         107.26347
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM RONGGA ASRI",
+          "unit": 45
+        },
+        {
+          "nama": "BOJONG",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 2,
+      "totalUnitRumah": 90
     },
     {
       "rank": 78,
@@ -96750,7 +98494,19 @@
       "center": [
         -7.25446,
         107.671827
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM KERTASARI",
+          "unit": 45
+        },
+        {
+          "nama": "CIHAWUK",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 3,
+      "totalUnitRumah": 150
     },
     {
       "rank": 79,
@@ -98216,7 +99972,19 @@
       "center": [
         -7.028391,
         107.403904
-      ]
+      ],
+      "komplekList": [
+        {
+          "nama": "PERUM SINDANGKERTA",
+          "unit": 45
+        },
+        {
+          "nama": "CINTAKARYA",
+          "unit": 45
+        }
+      ],
+      "totalKomplek": 3,
+      "totalUnitRumah": 150
     }
   ]
 }

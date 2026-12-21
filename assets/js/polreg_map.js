@@ -820,20 +820,24 @@
     // Render Battle-Card Content (Opsi 1 Peringkat Wilayah vs Opsi 2 Segmen & Harga Setara)
     renderBattleCardContent(dist);
 
-    if (elDemografi) elDemografi.textContent = dist.targetSegment || '-';
-    if (elVenue) elVenue.textContent = dist.venueRecom || '-';
+    if (elDemografi) elDemografi.textContent = dist.targetSegment || dist.targetSegmenKonsumen || '-';
+    if (elVenue) elVenue.textContent = dist.venueRecom || dist.venueAktivitas || '-';
 
+    const komplekArr = Array.isArray(dist.komplekList) ? dist.komplekList : [];
+    const totalKomp = dist.totalKomplek || komplekArr.length;
     if (elHousingCount) {
-      elHousingCount.textContent = `${dist.totalKomplek || 0} Komplek (${(dist.totalUnitRumah || 0).toLocaleString('id-ID')} Rumah)`;
+      elHousingCount.textContent = `${totalKomp} Komplek (${(dist.totalUnitRumah || 0).toLocaleString('id-ID')} Unit Rumah)`;
     }
 
-    if (elHousingChips && Array.isArray(dist.komplekList)) {
-      if (dist.komplekList.length > 0) {
-        elHousingChips.innerHTML = dist.komplekList.slice(0, 5).map(k => `
-          <span class="pi-housing-chip" title="${k.unit} Unit">${escapeHtml(k.nama)}</span>
-        `).join('');
+    if (elHousingChips) {
+      if (komplekArr.length > 0) {
+        elHousingChips.innerHTML = komplekArr.slice(0, 6).map(k => {
+          const nama = typeof k === 'string' ? k : (k.nama || '');
+          const unitTitle = (k && k.unit) ? `${k.unit} Unit` : 'Komplek Terdata';
+          return `<span class="pi-housing-chip" title="${unitTitle}">${escapeHtml(nama)}</span>`;
+        }).join('');
       } else {
-        elHousingChips.innerHTML = '<span class="pi-housing-chip">Data komplek terdaftar di kecamatan</span>';
+        elHousingChips.innerHTML = `<span class="pi-housing-chip">Area ${escapeHtml(dist.name || 'Kecamatan')}</span>`;
       }
     }
   }
