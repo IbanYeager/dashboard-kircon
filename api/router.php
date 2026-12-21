@@ -88,7 +88,9 @@ function serveSnapshotOrFallback(string $key, string $rootDir, array $fallbackPa
     }
     $local = readLocalFallback($rootDir, $fallbackPaths);
     if ($local !== null) {
-        header('X-Cache: LOCAL-JSON-FALLBACK');
+        // Auto-seed ke MySQL saat pertama kali diakses agar tersimpan di database
+        saveSnapshot($key, $local, 'auto_seed_json');
+        header('X-Cache: LOCAL-JSON-SEEDED');
         echo json_encode($local, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         exit;
     }
