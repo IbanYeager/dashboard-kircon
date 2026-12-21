@@ -406,7 +406,59 @@
 
     <!-- WRAPPER #sec-fin-pl -->
     <div id="sec-fin-pl">
-    <!-- 7. LAPORAN LABA RUGI (REKAP PL 2026 - TABEL EXCEL) -->
+    <!-- 4. HERO KPI CARDS (REVENUE, GROSS PROFIT, OPEX, PBT + TUNAS BENCHMARK) -->
+    <section class="fin-kpi-grid" aria-label="Indikator Finansial Utama">
+
+      <!-- CARD 1: REVENUE -->
+      <div class="fin-kpi-card">
+        <div>
+          <div class="kpi-main-label">REVENUE</div>
+          <div class="kpi-giant-number" id="fin-kpi-revenue" style="margin: 10px 0 4px;">Rp 268,03 M</div>
+        </div>
+        <div class="kpi-description" id="fin-kpi-revenue-sub" style="font-size: 11px;">
+          Nominal: Rp 268.029.189.604
+        </div>
+      </div>
+
+      <!-- CARD 2: GROSS PROFIT (WITH BLUE 'TUNAS' BENCHMARK BOTTOM BAR) -->
+      <div class="fin-kpi-card">
+        <div>
+          <div class="kpi-main-label" id="fin-kpi-gp-label">GROSS PROFIT</div>
+          <div class="kpi-giant-number" id="fin-kpi-gp" style="margin: 10px 0 4px;">Rp 16,70 M</div>
+          <div id="fin-kpi-gp-ratio" style="font-size: 11.5px; font-weight: 700; color: #0284c7;">Ratio GP: 6.23%</div>
+        </div>
+        <div class="fin-tunas-bar" id="fin-kpi-gp-tunas">
+          TUNAS 5,76%
+        </div>
+      </div>
+
+      <!-- CARD 3: OPEX (WITH BLUE 'TUNAS' BENCHMARK BOTTOM BAR) -->
+      <div class="fin-kpi-card">
+        <div>
+          <div class="kpi-main-label">OPEX</div>
+          <div class="kpi-giant-number" id="fin-kpi-opex" style="margin: 10px 0 4px;">-Rp 7,87 M</div>
+          <div id="fin-kpi-opex-ratio" style="font-size: 11.5px; font-weight: 700; color: #0284c7;">Ratio Opex: -2.94%</div>
+        </div>
+        <div class="fin-tunas-bar" id="fin-kpi-opex-tunas">
+          TUNAS -3,61%
+        </div>
+      </div>
+
+      <!-- CARD 4: PBT (WITH BLUE 'TUNAS' BENCHMARK BOTTOM BAR) -->
+      <div class="fin-kpi-card">
+        <div>
+          <div class="kpi-main-label">PBT</div>
+          <div class="kpi-giant-number" id="fin-kpi-ebt" style="margin: 10px 0 4px;">Rp 10,20 M</div>
+          <div id="fin-kpi-ebt-ratio" style="font-size: 11.5px; font-weight: 700; color: #0284c7;">Ratio PBT: 3.81%</div>
+        </div>
+        <div class="fin-tunas-bar" id="fin-kpi-ebt-tunas">
+          TUNAS 3,77%
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 7. LAPORAN LABA RUGI (REKAP PL - TABEL EXCEL) -->
     <div class="table-viewport-card" style="margin-bottom: 24px; border: 1px solid #cbd5e1; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);">
       <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 14px 18px;">
         <div class="panel-title-block" style="margin-bottom: 0;">
