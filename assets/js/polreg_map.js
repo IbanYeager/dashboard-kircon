@@ -831,13 +831,31 @@
 
     if (elHousingChips) {
       if (komplekArr.length > 0) {
-        elHousingChips.innerHTML = komplekArr.slice(0, 6).map(k => {
+        elHousingChips.innerHTML = komplekArr.map(k => {
           const nama = typeof k === 'string' ? k : (k.nama || '');
-          const unitTitle = (k && k.unit) ? `${k.unit} Unit` : 'Komplek Terdata';
-          return `<span class="pi-housing-chip" title="${unitTitle}">${escapeHtml(nama)}</span>`;
+          const unitBadge = (k && k.unit) ? ` <span style="opacity:0.75; font-weight:600;">(${Number(k.unit).toLocaleString('id-ID')})</span>` : '';
+          const unitTitle = (k && k.unit) ? `${k.unit} Unit Rumah` : 'Komplek Terdata';
+          return `<span class="pi-housing-chip" title="${unitTitle}">${escapeHtml(nama)}${unitBadge}</span>`;
         }).join('');
       } else {
         elHousingChips.innerHTML = `<span class="pi-housing-chip">Area ${escapeHtml(dist.name || 'Kecamatan')}</span>`;
+      }
+    }
+
+    const elDetailTbody = document.getElementById('inspectorHousingDetailTbody');
+    if (elDetailTbody) {
+      if (komplekArr.length > 0) {
+        elDetailTbody.innerHTML = komplekArr.map((k, idx) => {
+          const nama = typeof k === 'string' ? k : (k.nama || '');
+          const unit = (k && k.unit) ? `${Number(k.unit).toLocaleString('id-ID')} unit` : '-';
+          return `<tr style="border-bottom:1px solid #f1f5f9;">
+            <td style="padding:5px 8px; color:#64748b;">${idx + 1}</td>
+            <td style="padding:5px 8px; font-weight:700; color:#0f172a;">${escapeHtml(nama)}</td>
+            <td style="padding:5px 8px; text-align:right; color:#6d28d9; font-weight:700;">${unit}</td>
+          </tr>`;
+        }).join('');
+      } else {
+        elDetailTbody.innerHTML = '<tr><td colspan="3" style="padding:8px; text-align:center; color:#64748b;">Belum ada rincian komplek.</td></tr>';
       }
     }
   }
