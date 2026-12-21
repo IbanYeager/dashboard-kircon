@@ -41,13 +41,21 @@
     const date = raw.date || raw.Date || raw.createTime || raw.updateTime || raw.tanggal || raw.Tanggal || raw.time || '-';
     const text = raw.text || raw.Text || raw.comment || raw.Comment || raw.ulasan || raw.Ulasan || raw.review || raw.Review || '';
     const reply = raw.reply || raw.Reply || raw.reviewReply?.comment || raw.balasan || raw.Balasan || '';
+    const photosRaw = raw.photos || raw.Photos || raw.foto || raw.Foto || raw.photo_urls || [];
+    let photos = [];
+    if (Array.isArray(photosRaw)) {
+      photos = photosRaw.map(u => String(u || '').trim()).filter(u => /^https?:\/\//i.test(u));
+    } else if (typeof photosRaw === 'string' && photosRaw.trim()) {
+      photos = photosRaw.split(/[\s,;|\n]+/).map(u => u.trim()).filter(u => /^https?:\/\//i.test(u));
+    }
     const rating = parseRating(ratingRaw);
     return {
       author: String(author).trim() || 'Pelanggan',
       rating,
       date: String(date).trim(),
       text: String(text).trim(),
-      reply: String(reply).trim()
+      reply: String(reply).trim(),
+      photos
     };
   }
 
@@ -270,6 +278,7 @@
           <td style="padding: 9px 10px; color: #475569; font-size: 11.5px; white-space: nowrap;">${escapeHtml(r.date)}</td>
           <td style="padding: 9px 12px; color: #334155; font-size: 12px; line-height: 1.45;">
             ${r.text ? escapeHtml(r.text) : '<span style="color:#94a3b8;font-style:italic;">(Tanpa komentar teks)</span>'}
+            ${Array.isArray(r.photos) && r.photos.length ? `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">${r.photos.map((url, pIdx) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Buka Foto ${pIdx + 1}" style="display:inline-flex; align-items:center; gap:5px; padding:3px 7px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; color:#0369a1; font-size:11px; font-weight:600; text-decoration:none;"><img src="${escapeHtml(url)}" alt="Foto ${pIdx + 1}" loading="lazy" style="width:28px; height:28px; object-fit:cover; border-radius:4px;"><span>Foto ${pIdx + 1}</span></a>`).join('')}</div>` : ''}
             ${r.reply ? `<div style="margin-top:6px; padding:6px 10px; background:#f8fafc; border-left:3px solid #2563eb; font-size:11px; color:#475569;"><strong>Balasan Dealer:</strong> ${escapeHtml(r.reply)}</div>` : ''}
           </td>
         </tr>
@@ -356,7 +365,7 @@
     if (btnCopyScript && !btnCopyScript.dataset.bound) {
       btnCopyScript.dataset.bound = '1';
       btnCopyScript.addEventListener('click', async () => {
-        const snippet = `(async()=>{const getCards=()=>[...document.querySelectorAll('div[data-review-id]')];const findScroller=()=>{let el=getCards()[0];while(el&&el!==document.body){const st=getComputedStyle(el);if((st.overflowY==='auto'||st.overflowY==='scroll')&&el.scrollHeight>el.clientHeight)return el;el=el.parentElement;}return document.querySelector('div.m6QErb.DxyBCb.kA9KIf.dS8AEf')||document.querySelector('div.m6QErb.DxyBCb');};const pane=findScroller();if(!pane){alert('Buka tab Ulasan di Google Maps dulu!');return;}let prev=0,same=0;console.log('Mulai auto-scroll semua ulasan sampai mentok...');for(let i=0;i<2000;i++){const cards=getCards();if(cards.length)cards[cards.length-1].scrollIntoView({block:'end'});pane.scrollTop=pane.scrollHeight;await new Promise(r=>setTimeout(r,1000));const cur=new Set(getCards().map(e=>e.getAttribute('data-review-id'))).size;if(cur===prev){same++;pane.scrollTop=Math.max(0,pane.scrollHeight-500);await new Promise(r=>setTimeout(r,250));pane.scrollTop=pane.scrollHeight;const hasSpinner=!!pane.querySelector('.lXJj5c, [role="progressbar"]');if(same>=(hasSpinner?40:20))break;}else{same=0;prev=cur;}if(i%5===0)console.log('Loaded:',cur,'reviews...');}document.querySelectorAll('button.w8nwRe').forEach(b=>b.click());await new Promise(r=>setTimeout(r,500));const seen=new Set();const out=[];getCards().forEach(c=>{const id=c.getAttribute('data-review-id');if(!id||seen.has(id))return;seen.add(id);const a=c.querySelector('.d4r55')?.textContent?.trim()||'';if(!a)return;const r=(c.querySelector('span[role="img"]')?.getAttribute('aria-label')||'5').match(/[1-5]/)?.[0]||5;const d=c.querySelector('.rsqaWe')?.textContent?.trim()||'';const t=c.querySelector('.wiI7pd')?.textContent?.trim()||'';const rep=c.querySelector('.CDe7pd .wiI7pd')?.textContent?.trim()||'';out.push({author:a,rating:Number(r),date:d,text:t,reply:rep});});const b=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='google_reviews.json';l.click();console.log('Selesai! Total unik:',out.length);})();`;
+        const snippet = `(async()=>{const getCards=()=>[...document.querySelectorAll('div[data-review-id]')];const findScroller=()=>{let el=getCards()[0];while(el&&el!==document.body){const st=getComputedStyle(el);if((st.overflowY==='auto'||st.overflowY==='scroll')&&el.scrollHeight>el.clientHeight)return el;el=el.parentElement;}return document.querySelector('div.m6QErb.DxyBCb.kA9KIf.dS8AEf')||document.querySelector('div.m6QErb.DxyBCb');};const pane=findScroller();if(!pane){alert('Buka tab Ulasan di Google Maps dulu!');return;}let prev=0,same=0;console.log('Mulai auto-scroll semua ulasan sampai mentok...');for(let i=0;i<2000;i++){const cards=getCards();if(cards.length)cards[cards.length-1].scrollIntoView({block:'end'});pane.scrollTop=pane.scrollHeight;await new Promise(r=>setTimeout(r,1000));const cur=new Set(getCards().map(e=>e.getAttribute('data-review-id'))).size;if(cur===prev){same++;pane.scrollTop=Math.max(0,pane.scrollHeight-500);await new Promise(r=>setTimeout(r,250));pane.scrollTop=pane.scrollHeight;const hasSpinner=!!pane.querySelector('.lXJj5c, [role="progressbar"]');if(same>=(hasSpinner?40:20))break;}else{same=0;prev=cur;}if(i%5===0)console.log('Loaded:',cur,'reviews...');}document.querySelectorAll('button.w8nwRe').forEach(b=>b.click());await new Promise(r=>setTimeout(r,500));const seen=new Set();const out=[];getCards().forEach(c=>{const id=c.getAttribute('data-review-id');if(!id||seen.has(id))return;seen.add(id);const a=c.querySelector('.d4r55')?.textContent?.trim()||'';if(!a)return;const r=(c.querySelector('span[role="img"]')?.getAttribute('aria-label')||'5').match(/[1-5]/)?.[0]||5;const d=c.querySelector('.rsqaWe')?.textContent?.trim()||'';const t=c.querySelector('.wiI7pd')?.textContent?.trim()||'';const rep=c.querySelector('.CDe7pd .wiI7pd')?.textContent?.trim()||'';const pSet=new Set();c.querySelectorAll('.KtCyie button, button.Tya61d, .KtCyie img').forEach(el=>{const bg=el.tagName==='IMG'?el.src:(el.style.backgroundImage||getComputedStyle(el).backgroundImage||'');const m=String(bg).match(/https?:\/\/[^"')\s]+/);if(m)pSet.add(m[0]);});out.push({author:a,rating:Number(r),date:d,text:t,reply:rep,photos:[...pSet]});});const b=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='google_reviews.json';l.click();console.log('Selesai! Total unik:',out.length);})();`;
         try {
           await navigator.clipboard.writeText(snippet);
           alert('Script Auto-Scroll semua ulasan sudah disalin!\n\nCara pakai:\n1. Di tab Google Maps Ulasan, tekan F12 -> Console -> Paste & Enter.\n2. Tunggu sebentar, script akan otomatis menggulir ke bawah sampai semua ulasan termuat.\n3. File google_reviews.json otomatis terunduh, lalu klik Impor Google Review di sini.');
