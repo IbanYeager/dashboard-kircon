@@ -413,7 +413,7 @@
 
     // Sinkronkan KPI Cards di atas tabel dan Grafik Bulanan di bawah tabel dengan data P&L tahun aktif
     syncHeroCardsFromPlData(plData, yr);
-    syncTrendChartFromPlData(plData, yr);
+    renderCharts();
   }
 
   function mapCurrentMonthToPlKey(m) {
@@ -623,10 +623,24 @@
     const stream = currentStream;
     const months = getPaddedFinanceMonthly(financeData.monthly);
     const labels = months.map(m => m.monthName);
-    const revData = months.map(m => (m[stream] ? m[stream].revenue / 1e9 : null));
-    const gpData = months.map(m => (m[stream] ? m[stream].gp / 1e9 : null));
-    const pbtData = months.map(m => (m[stream] ? m[stream].pbt / 1e9 : null));
-    const opexDataTrend = months.map(m => (m[stream] && m[stream].opex !== undefined ? Math.abs(m[stream].opex) / 1e9 : null));
+
+    // Gunakan data tabel P&L (rekap_pl_<year>.json) jika tersedia agar grafik 100% sama dengan tabel & tahun aktif
+    const plData = rekapPlCacheByYear[String(currentYear || '2026')];
+    const plMonthOrder = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const getPlSeries = (rowNum) => {
+      if (!plData || !Array.isArray(plData.rows)) return null;
+      const r = plData.rows.find(x => x.row === rowNum);
+      if (!r || !r.values) return null;
+      return plMonthOrder.map(k => (r.values[k] !== undefined ? Number(r.values[k]) / 1e9 : null));
+    };
+
+    const subEl = document.getElementById('fin-trend-chart-sub');
+    if (subEl) subEl.textContent = `Aktual kinerja finansial bulanan sesuai tabel P&L (${currentYear})`;
+
+    const revData = getPlSeries(5) || months.map(m => (m[stream] ? m[stream].revenue / 1e9 : null));
+    const gpData = getPlSeries(9) || months.map(m => (m[stream] ? m[stream].gp / 1e9 : null));
+    const pbtData = getPlSeries(18) || months.map(m => (m[stream] ? m[stream].pbt / 1e9 : null));
+    const opexDataTrend = getPlSeries(13) || months.map(m => (m[stream] && m[stream].opex !== undefined ? Math.abs(m[stream].opex) / 1e9 : null));
 
     // 1. Trend Chart
     const ctxTrend = document.getElementById('chart-fin-trend');
