@@ -309,27 +309,64 @@
     return FIN_MONTH_ORDER.map(name => map[name.toLowerCase()] || { monthName: name, _isEmpty: true, total: null, showroom: null, workshop: null });
   }
 
-  let rekapPl2026Cache = null;
+  const rekapPlCacheByYear = {};
 
   async function renderPlTable() {
     const tbody = document.getElementById('fin-pl-table-tbody');
     if (!tbody) return;
 
-    if (!rekapPl2026Cache) {
+    const yr = String(currentYear || '2026');
+    const titleEl = document.getElementById('fin-pl-title');
+    const subEl = document.getElementById('fin-pl-subtitle');
+    const badgeEl = document.getElementById('fin-pl-badge');
+    const theadRow = document.getElementById('fin-pl-thead-row');
+
+    if (titleEl) titleEl.textContent = `Laporan Laba Rugi — Profit & Loss Tunas Toyota Kiaracondong (${yr})`;
+    if (subEl) {
+      const periodMap = {
+        '2024': 'Data resmi Profit & Loss 2024 (Maret – Desember & Total 2024)',
+        '2025': 'Data resmi Profit & Loss 2025 (Januari – Desember & Total 2025)',
+        '2026': 'Data resmi Rekap P&L 2026 (Januari – Oktober & Total 2026)'
+      };
+      subEl.textContent = periodMap[yr] || `Data resmi Rekap P&L ${yr}`;
+    }
+    if (badgeEl) {
+      badgeEl.innerHTML = yr === '2026'
+        ? '<i class="fa-solid fa-file-excel" style="margin-right: 4px;"></i> REKAP PL 2026 (Excel)'
+        : `<i class="fa-solid fa-table" style="margin-right: 4px;"></i> PROFIT &amp; LOSS ${yr} (Spreadsheet)`;
+    }
+
+    if (!rekapPlCacheByYear[yr]) {
       try {
-        const res = await fetch('../data/rekap_pl_2026.json?v=20261218_fix');
-        if (res.ok) rekapPl2026Cache = await res.json();
+        const res = await fetch(`../data/rekap_pl_${yr}.json?v=20261221_pl`);
+        if (res.ok) rekapPlCacheByYear[yr] = await res.json();
       } catch (e) {
-        console.warn('Gagal memuat rekap_pl_2026.json:', e);
+        console.warn(`Gagal memuat rekap_pl_${yr}.json:`, e);
       }
     }
 
-    if (!rekapPl2026Cache || !Array.isArray(rekapPl2026Cache.rows)) {
-      tbody.innerHTML = '<tr><td colspan="12" style="padding:16px; text-align:center; color:#64748b;">Data Rekap P&amp;L 2026 belum tersedia.</td></tr>';
+    const plData = rekapPlCacheByYear[yr];
+    if (!plData || !Array.isArray(plData.rows)) {
+      tbody.innerHTML = `<tr><td colspan="14" style="padding:16px; text-align:center; color:#64748b;">Data Rekap P&amp;L ${yr} belum tersedia.</td></tr>`;
       return;
     }
 
-    const cols = rekapPl2026Cache.months || ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'TOTAL'];
+    const cols = plData.months || ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'TOTAL'];
+    const colLabelMap = { MAY: 'MEI', AUG: 'AGS', OCT: 'OKT', DEC: 'DES' };
+
+    if (theadRow) {
+      let thHtml = `<th style="padding: 10px 14px; text-align: left; min-width: 220px; position: sticky; left: 0; z-index: 2; background: #f1f5f9; color: #0f172a; font-weight: 800; border-right: 2px solid #cbd5e1;">KOMPONEN P&amp;L (${yr})</th>`;
+      cols.forEach((c) => {
+        if (c === 'TOTAL') {
+          thHtml += `<th style="padding: 10px 12px; text-align: right; min-width: 118px; background: #eff6ff; color: #1d4ed8; font-weight: 900; border-left: 2px solid #93c5fd;">TOTAL ${yr}</th>`;
+        } else {
+          const lbl = colLabelMap[c] || c;
+          thHtml += `<th style="padding: 10px 10px; text-align: right; min-width: 102px; color: #334155; font-weight: 700;">${lbl}</th>`;
+        }
+      });
+      theadRow.innerHTML = thHtml;
+    }
+
     const fmtRpExcel = (val) => {
       const n = Math.round(Number(val) || 0);
       return n.toLocaleString('id-ID');
@@ -344,14 +381,14 @@
       if (lbl === 'TOTAL OPEX' || lbl.startsWith('FIXED COST')) return { bg: '#fef2f2', labelColor: '#991b1b', valColor: '#b91c1c', bold: true };
       if (lbl === 'PBT' || lbl.startsWith('PBT ')) return { bg: '#fefce8', labelColor: '#854d0e', valColor: '#a16207', bold: true };
       if (lbl === 'ABSORTION RATE') return { bg: '#eef2ff', labelColor: '#3730a3', valColor: '#4338ca', bold: true };
-      if (lbl === 'TOTAL GP' || lbl === 'TOTAL RASIO OPEX' || lbl === 'RASIO PBT') return { bg: '#f8fafc', labelColor: '#0f172a', valColor: '#0f172a', bold: true };
+      if (lbl === 'TOTAL GP' || lbl === 'TOTAL RASIO GP' || lbl === 'TOTAL RASIO OPEX' || lbl === 'RASIO PBT') return { bg: '#f8fafc', labelColor: '#0f172a', valColor: '#0f172a', bold: true };
       return { bg: '#ffffff', labelColor: '#334155', valColor: '#1e293b', bold: false };
     };
 
     let html = '';
-    rekapPl2026Cache.rows.forEach((r) => {
+    plData.rows.forEach((r) => {
       if (dividerBeforeRows.has(r.row)) {
-        html += `<tr style="background:#e2e8f0; height:3px;"><td colspan="12" style="padding:0;"></td></tr>`;
+        html += `<tr style="background:#e2e8f0; height:3px;"><td colspan="${cols.length + 1}" style="padding:0;"></td></tr>`;
       }
       const st = getRowStyle(r);
       const fw = st.bold ? '800' : '500';
