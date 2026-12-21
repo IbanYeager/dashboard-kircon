@@ -4,34 +4,43 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
-    name: FTP Deploy
+    name: Fast FTP Deploy (Changed Files)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Sync files to Hostinger FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ./
-          dangerous-clean-slate: false
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/node_modules/**
-            **/scratch/**
-            **/scripts/**
-            **/*.xlsx
-            **/*.xls
-            **/*.csv
-            **/*.pptx
-            **/*.zip
-            **/.env*
-            **/api/config.php
+          fetch-depth: 2
+
+      - name: Upload changed files via FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          FILES=$(git diff --name-only --diff-filter=ACMR HEAD~1 HEAD || true)
+          if [ -z "$FILES" ]; then
+            echo "No changed files to deploy."
+            exit 0
+          fi
+          COUNT=0
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            [ ! -f "$f" ] && continue
+            case "$f" in
+              .github/*|.git*|node_modules/*|scratch/*|scripts/*|.env*|api/config.php|*.xlsx|*.xls|*.csv|*.pptx|*.zip)
+                echo "Skipping excluded: $f"
+                continue
+                ;;
+            esac
+            ENC=$(python3 -c "import urllib.parse, sys; print(urllib.parse.quote(sys.argv[1]))" "$f")
+            echo "Uploading: $f"
+            curl -fsS --ftp-create-dirs --user "${FTP_USERNAME}:${FTP_PASSWORD}" -T "$f" "ftp://${FTP_SERVER}/${ENC}"
+            COUNT=$((COUNT + 1))
+          done <<< "$FILES"
+          echo "Done! Uploaded $COUNT file(s)."
