@@ -278,7 +278,7 @@
           <td style="padding: 9px 10px; color: #475569; font-size: 11.5px; white-space: nowrap;">${escapeHtml(r.date)}</td>
           <td style="padding: 9px 12px; color: #334155; font-size: 12px; line-height: 1.45;">
             ${r.text ? escapeHtml(r.text) : '<span style="color:#94a3b8;font-style:italic;">(Tanpa komentar teks)</span>'}
-            ${Array.isArray(r.photos) && r.photos.length ? `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">${r.photos.map((url, pIdx) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Buka Foto ${pIdx + 1}" style="display:inline-flex; align-items:center; gap:5px; padding:3px 7px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; color:#0369a1; font-size:11px; font-weight:600; text-decoration:none;"><img src="${escapeHtml(url)}" alt="Foto ${pIdx + 1}" loading="lazy" style="width:28px; height:28px; object-fit:cover; border-radius:4px;"><span>Foto ${pIdx + 1}</span></a>`).join('')}</div>` : ''}
+            ${Array.isArray(r.photos) && r.photos.length ? `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">${r.photos.map((url, pIdx) => `<button type="button" class="gr-photo-thumb-btn" data-photos="${escapeHtml(JSON.stringify(r.photos))}" data-idx="${pIdx}" data-author="${escapeHtml(r.author)}" data-date="${escapeHtml(r.date)}" title="Lihat Foto ${pIdx + 1}" style="display:inline-flex; align-items:center; gap:5px; padding:3px 7px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; color:#0369a1; font-size:11px; font-weight:600; cursor:pointer;"><img src="${escapeHtml(url)}" alt="Foto ${pIdx + 1}" loading="lazy" style="width:28px; height:28px; object-fit:cover; border-radius:4px;"><span>Foto ${pIdx + 1}</span></button>`).join('')}</div>` : ''}
             ${r.reply ? `<div style="margin-top:6px; padding:6px 10px; background:#f8fafc; border-left:3px solid #2563eb; font-size:11px; color:#475569;"><strong>Balasan Dealer:</strong> ${escapeHtml(r.reply)}</div>` : ''}
           </td>
         </tr>
@@ -338,6 +338,72 @@
     renderAll();
   }
 
+  let lbState = { photos: [], idx: 0, author: '', date: '' };
+
+  function toHighResUrl(url) {
+    return String(url || '').replace(/=w\d+-h\d+[^"'\s]*/i, '=s1200');
+  }
+
+  function ensureLightbox() {
+    let lb = document.getElementById('gr-photo-lightbox');
+    if (lb) return lb;
+    lb = document.createElement('div');
+    lb.id = 'gr-photo-lightbox';
+    lb.style.cssText = 'display:none; position:fixed; inset:0; z-index:99999; background:rgba(15,23,42,0.88); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:20px;';
+    lb.innerHTML = `
+      <div style="position:relative; max-width:920px; width:100%; background:#0f172a; border:1px solid rgba(255,255,255,0.15); border-radius:14px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.5);">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.1); color:#f8fafc;">
+          <div>
+            <div id="gr-lb-author" style="font-size:13.5px; font-weight:800;"></div>
+            <div id="gr-lb-meta" style="font-size:11.5px; color:#94a3b8;"></div>
+          </div>
+          <button type="button" id="gr-lb-close" style="background:rgba(255,255,255,0.1); border:none; color:#fff; width:32px; height:32px; border-radius:8px; font-size:18px; cursor:pointer;">&times;</button>
+        </div>
+        <div style="position:relative; display:flex; align-items:center; justify-content:center; background:#020617; min-height:300px; max-height:75vh;">
+          <button type="button" id="gr-lb-prev" style="position:absolute; left:12px; background:rgba(15,23,42,0.75); border:1px solid rgba(255,255,255,0.2); color:#fff; width:38px; height:38px; border-radius:999px; font-size:18px; cursor:pointer;">&#8249;</button>
+          <img id="gr-lb-img" src="" alt="Foto Ulasan" style="max-width:100%; max-height:75vh; object-fit:contain; display:block;">
+          <button type="button" id="gr-lb-next" style="position:absolute; right:12px; background:rgba(15,23,42,0.75); border:1px solid rgba(255,255,255,0.2); color:#fff; width:38px; height:38px; border-radius:999px; font-size:18px; cursor:pointer;">&#8250;</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(lb);
+
+    const close = () => { lb.style.display = 'none'; };
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    lb.querySelector('#gr-lb-close').addEventListener('click', close);
+    lb.querySelector('#gr-lb-prev').addEventListener('click', () => {
+      if (!lbState.photos.length) return;
+      lbState.idx = (lbState.idx - 1 + lbState.photos.length) % lbState.photos.length;
+      renderLightbox();
+    });
+    lb.querySelector('#gr-lb-next').addEventListener('click', () => {
+      if (!lbState.photos.length) return;
+      lbState.idx = (lbState.idx + 1) % lbState.photos.length;
+      renderLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lb.style.display !== 'flex') return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') lb.querySelector('#gr-lb-prev').click();
+      if (e.key === 'ArrowRight') lb.querySelector('#gr-lb-next').click();
+    });
+    return lb;
+  }
+
+  function renderLightbox() {
+    const lb = ensureLightbox();
+    const img = lb.querySelector('#gr-lb-img');
+    const rawUrl = lbState.photos[lbState.idx] || '';
+    img.onerror = () => { if (img.src !== rawUrl) img.src = rawUrl; };
+    img.src = toHighResUrl(rawUrl);
+    lb.querySelector('#gr-lb-author').textContent = lbState.author || 'Pelanggan';
+    lb.querySelector('#gr-lb-meta').textContent = `${lbState.date || '-'} • Foto ${lbState.idx + 1} dari ${lbState.photos.length}`;
+    const showNav = lbState.photos.length > 1 ? 'block' : 'none';
+    lb.querySelector('#gr-lb-prev').style.display = showNav;
+    lb.querySelector('#gr-lb-next').style.display = showNav;
+    lb.style.display = 'flex';
+  }
+
   function bindEvents() {
     const btnImport = document.getElementById('btn-import-gr');
     const fileInput = document.getElementById('gr-file-input');
@@ -388,6 +454,26 @@
       searchEl.addEventListener('input', () => {
         searchQuery = String(searchEl.value || '').trim().toLowerCase();
         renderTable(reviewStore.reviews || []);
+      });
+    }
+
+    const tbody = document.getElementById('gr-reviews-tbody');
+    if (tbody && !tbody.dataset.lbBound) {
+      tbody.dataset.lbBound = '1';
+      tbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('.gr-photo-thumb-btn');
+        if (!btn) return;
+        try {
+          const photos = JSON.parse(btn.dataset.photos || '[]');
+          if (!photos.length) return;
+          lbState = {
+            photos,
+            idx: parseInt(btn.dataset.idx || '0', 10) || 0,
+            author: btn.dataset.author || 'Pelanggan',
+            date: btn.dataset.date || '-'
+          };
+          renderLightbox();
+        } catch (_) {}
       });
     }
   }
