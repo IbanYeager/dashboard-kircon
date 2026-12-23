@@ -630,17 +630,92 @@
     }
   }
 
-  async function loadControllingData() {
+  function parseCsvMatrix(csv) {
+    const rows = [];
+    let row = [], cur = '', inQ = false;
+    for (let i = 0; i < csv.length; i++) {
+      const ch = csv[i];
+      if (ch === '"') {
+        if (inQ && csv[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if (ch === ',' && !inQ) {
+        row.push(cur); cur = '';
+      } else if ((ch === '\n' || ch === '\r') && !inQ) {
+        if (ch === '\r' && csv[i + 1] === '\n') i++;
+        row.push(cur);
+        if (row.some(c => c !== '')) rows.push(row);
+        row = []; cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur !== '' || row.length > 0) {
+      row.push(cur);
+      if (row.some(c => c !== '')) rows.push(row);
+    }
+    return rows;
+  }
+
+  async function syncLiveGoogleSheetsToDb() {
+    const sid = '1mYMEPVXSJidgDAf7no-k5Nm-yMwhDtLwiWCgKIk88UA';
+    const sheetNames = ['Cabang', 'MDP DES KC', 'spv feryanto', 'SPV ALVIN', 'DO DES', 'SPK DESEMBER'];
+    const sheets = await Promise.all(sheetNames.map(async (name) => {
+      const url = `https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}&_t=${Date.now()}`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const csv = await res.text();
+        if (!csv || csv.trim().startsWith('<')) return null;
+        return { name, values: parseCsvMatrix(csv) };
+      } catch (_) {
+        return null;
+      }
+    }));
+    const valid = sheets.filter(Boolean);
+    if (!valid.length) return null;
+    const payload = {
+      ok: true,
+      mode: 'live_csv_readonly',
+      appsScriptConfigured: false,
+      syncedAt: new Date().toISOString(),
+      sheets: valid
+    };
+    try {
+      await fetch('/api/snapshot?key=controlling_data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ payload, source: 'controlling_live_sync' })
+      });
+    } catch (_) {}
+    return payload;
+  }
+
+  async function loadControllingData(forceLive = false) {
     if (state.loading) return;
     state.loading = true;
     const syncBtn = document.getElementById('ctrl-btn-sync');
     if (syncBtn) syncBtn.disabled = true;
 
     try {
-      const savedUrl = getSavedScriptUrl();
-      const qs = savedUrl ? `?appsScriptUrl=${encodeURIComponent(savedUrl)}` : '';
-      const res = await fetch('/api/controlling-data' + qs, { cache: 'no-store' });
-      const json = await res.json();
+      let json = null;
+      if (forceLive) {
+        json = await syncLiveGoogleSheetsToDb();
+      }
+      if (!json) {
+        const savedUrl = getSavedScriptUrl();
+        const qs = savedUrl ? `?appsScriptUrl=${encodeURIComponent(savedUrl)}` : '';
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 3000);
+          const res = await fetch('/api/controlling-data' + qs, { cache: 'no-store', signal: ctrl.signal });
+          clearTimeout(t);
+          if (res.ok) json = await res.json();
+        } catch (_) {}
+      }
+      if (!json || !json.ok || !Array.isArray(json.sheets)) {
+        const resLocal = await fetch('../data/controlling_data.json?v=20261223');
+        if (resLocal.ok) json = await resLocal.json();
+      }
       if (json && json.ok && Array.isArray(json.sheets)) {
         state.mode = json.mode || 'live_csv_readonly';
         state.appsScriptConfigured = Boolean(json.appsScriptConfigured);
@@ -649,6 +724,8 @@
         updateStatusUI();
         renderSubTabs();
         renderContent();
+      } else {
+        throw new Error('Data controlling belum tersedia');
       }
     } catch (err) {
       const area = document.getElementById('ctrl-content-area');
@@ -663,7 +740,7 @@
     const btnSync = document.getElementById('ctrl-btn-sync');
     if (btnSync && !btnSync._bound) {
       btnSync._bound = true;
-      btnSync.addEventListener('click', loadControllingData);
+      btnSync.addEventListener('click', () => loadControllingData(true));
     }
 
     const btnSetup = document.getElementById('ctrl-btn-setup');
