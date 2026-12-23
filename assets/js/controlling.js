@@ -658,7 +658,11 @@
 
   async function syncLiveGoogleSheetsToDb() {
     const sid = '1mYMEPVXSJidgDAf7no-k5Nm-yMwhDtLwiWCgKIk88UA';
-    const sheetNames = ['Cabang', 'MDP DES KC', 'spv feryanto', 'SPV ALVIN', 'DO DES', 'SPK DESEMBER'];
+    const sheetNames = [
+      'Cabang ', 'MDP DES KC', '8 Kecamatan ', 'spv feryanto', 'SPV ALVIN ',
+      'DO DES', 'plan spk ', 'spk outs nov', 'SPK DESEMBER ', 'OLX',
+      'TCO', 'ASURANSI', 'biaya iklan alvin', 'BIAYA IKLAN RIAN', 'HOT PROSPECT'
+    ];
     const sheets = await Promise.all(sheetNames.map(async (name) => {
       const url = `https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}&_t=${Date.now()}`;
       try {
@@ -666,7 +670,9 @@
         if (!res.ok) return null;
         const csv = await res.text();
         if (!csv || csv.trim().startsWith('<')) return null;
-        return { name, values: parseCsvMatrix(csv) };
+        const values = parseCsvMatrix(csv);
+        const colCount = values.reduce((mx, r) => Math.max(mx, r.length), 0);
+        return { name: name.trim(), rowCount: values.length, colCount, values };
       } catch (_) {
         return null;
       }
