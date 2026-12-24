@@ -35,8 +35,13 @@ if ($endpoint === 'auth-pin') {
 }
 
 if ($endpoint === 'fu-database' && $method === 'GET') {
-    require_once __DIR__ . '/fu_database_helper.php';
-    handleFuDatabaseRequest($rootDir);
+    try {
+        require_once __DIR__ . '/fu_database_helper.php';
+        handleFuDatabaseRequest($rootDir);
+    } catch (Throwable $e) {
+        echo json_encode(['ok' => false, 'err' => $e->getMessage(), 'line' => $e->getLine(), 'file' => basename($e->getFile())]);
+        exit;
+    }
 }
 
 if ($endpoint === 'ar-data' && $method === 'GET' && ($_GET['type'] ?? '') === 'booking-calendar') {
