@@ -34,12 +34,15 @@ if ($endpoint === 'auth-pin') {
     exit;
 }
 
+$rootDir = dirname(__DIR__);
+
 if ($endpoint === 'fu-database' && $method === 'GET') {
     try {
         require_once __DIR__ . '/fu_database_helper.php';
         handleFuDatabaseRequest($rootDir);
     } catch (Throwable $e) {
-        echo json_encode(['ok' => false, 'err' => $e->getMessage(), 'line' => $e->getLine(), 'file' => basename($e->getFile())]);
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'err' => $e->getMessage()]);
         exit;
     }
 }
@@ -48,8 +51,6 @@ if ($endpoint === 'ar-data' && $method === 'GET' && ($_GET['type'] ?? '') === 'b
     require_once __DIR__ . '/booking_calendar_helper.php';
     handleBookingCalendarRequest();
 }
-
-$rootDir = dirname(__DIR__);
 
 // Pemetaan endpoint -> [snapshot_key, fallback_json_paths]
 $ENDPOINT_MAP = [
