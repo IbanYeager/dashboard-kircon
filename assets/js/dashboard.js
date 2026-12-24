@@ -4830,6 +4830,7 @@
 
   let SPM_DATA_CACHE = null;
   let SPM_ACTIVE_MONTH = null;
+  let SPM_USER_SELECTED_MONTH = false;
   let SPM_SEARCH_QUERY = '';
   let SPM_INITIALIZED = false;
 
@@ -4920,9 +4921,9 @@
         SPM_DATA_CACHE = await resLocal.json();
         syncSpmMonthListWithData();
         if (!STATE || !STATE.month || STATE.month === 'all') {
-          SPM_ACTIVE_MONTH = getLatestSPMMonth();
+          if (!SPM_ACTIVE_MONTH && !SPM_USER_SELECTED_MONTH) SPM_ACTIVE_MONTH = getLatestSPMMonth();
         }
-        renderSPMTable();
+        renderSPMTable(true);
         return SPM_DATA_CACHE;
       }
     } catch (err) {
@@ -4954,6 +4955,7 @@
           const targetMonth = btn.getAttribute('data-month');
           if (targetMonth && targetMonth !== SPM_ACTIVE_MONTH) {
             SPM_ACTIVE_MONTH = targetMonth;
+            SPM_USER_SELECTED_MONTH = true;
             track.querySelectorAll('.spm-month-pill-btn').forEach(b => {
               b.classList.toggle('active', b.getAttribute('data-month') === SPM_ACTIVE_MONTH);
             });
@@ -4983,7 +4985,7 @@
   function renderSPMTable(preserveSelectedMonth = false) {
     initSPMModule();
 
-    if (!preserveSelectedMonth) {
+    if (!preserveSelectedMonth && !SPM_USER_SELECTED_MONTH) {
       if (STATE && STATE.month && STATE.month !== 'all') {
         const mapped = MAP_TO_SPM_MONTH[STATE.month.toLowerCase()];
         if (mapped && SPM_MONTH_LIST.some(m => m.key === mapped)) {
@@ -5021,7 +5023,7 @@
     if (!SPM_DATA_CACHE) {
       loadSPMData().then(() => {
         syncSpmMonthListWithData();
-        if (!STATE || !STATE.month || STATE.month === 'all') {
+        if (!SPM_ACTIVE_MONTH && !SPM_USER_SELECTED_MONTH && (!STATE || !STATE.month || STATE.month === 'all')) {
           SPM_ACTIVE_MONTH = getLatestSPMMonth();
         }
         if (track) {
@@ -5266,12 +5268,12 @@
   }
 
   function renderWSPerformanceTable(isTabActivation = false) {
-    if (isTabActivation) {
+    if (isTabActivation && !SPM_ACTIVE_MONTH && !SPM_USER_SELECTED_MONTH) {
       if (!STATE || !STATE.month || STATE.month === 'all') {
         SPM_ACTIVE_MONTH = getLatestSPMMonth();
       }
     }
-    renderSPMTable();
+    renderSPMTable(SPM_USER_SELECTED_MONTH);
   }
 
   
