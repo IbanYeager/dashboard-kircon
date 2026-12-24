@@ -138,6 +138,10 @@ if ($endpoint === 'market-issues') {
     elseif (isset($_GET['__target']))        $endpoint = 'target-model';
     elseif (isset($_GET['__tiktok']))        $endpoint = 'tiktok-data';
     elseif (isset($_GET['__carex']))         $endpoint = 'carex-rekap';
+    elseif (isset($_GET['__asuransi'])) {
+        require_once __DIR__ . '/asuransi_helper.php';
+        handleAsuransiRequest();
+    }
     elseif (isset($_GET['__customer_profiling'])) {
         $snapKey = 'customer_profiling';
         $fallbacks = ['data/customer_profiling.json'];
