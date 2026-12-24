@@ -39,6 +39,11 @@ if ($endpoint === 'fu-database' && $method === 'GET') {
     handleFuDatabaseRequest($rootDir);
 }
 
+if ($endpoint === 'ar-data' && $method === 'GET' && ($_GET['type'] ?? '') === 'booking-calendar') {
+    require_once __DIR__ . '/booking_calendar_helper.php';
+    handleBookingCalendarRequest();
+}
+
 $rootDir = dirname(__DIR__);
 
 // Pemetaan endpoint -> [snapshot_key, fallback_json_paths]
