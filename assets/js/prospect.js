@@ -40,8 +40,8 @@
       const res = await fetch(url);
       if (res.ok) {
         const json = await res.json();
-        rawProspects = json.records || [];
-        updateMetaUI(json.meta);
+        rawProspects = Array.isArray(json) ? json : (json.records || []);
+        updateMetaUI((json && json.meta) ? json.meta : { total: rawProspects.length, source: 'Database / Spreadsheet Prospek' });
         return rawProspects;
       }
     } catch (e) {
