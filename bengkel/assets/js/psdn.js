@@ -199,12 +199,20 @@
       psdnData.rows.find(r => !r.isSection && r.label.toLowerCase().includes(q));
   }
 
+  function getSummaryVal(row) {
+    if (!row) return null;
+    if (row.summary !== undefined && row.summary !== null) return row.summary;
+    if (row.ytd !== undefined && row.ytd !== null) return row.ytd;
+    return null;
+  }
+
   function getRowYtdAndLatest(row) {
     if (!row || !Array.isArray(row.values)) return { ytd: null, latestVal: null, latestMonth: '-' };
     // In Excel PSDN GR-okt, some rows without Nov/Dec formulas store their YTD summary in col L (index 10) while col N (summary) is null
-    const isColLSummary = row.summary === null && row.values[10] !== null && row.values[11] === null;
+    const rawSummary = getSummaryVal(row);
+    const isColLSummary = rawSummary === null && row.values[10] !== null && row.values[11] === null;
     const activeSlice = isColLSummary ? row.values.slice(0, 10) : row.values;
-    const ytd = row.summary !== null ? row.summary : (isColLSummary ? row.values[10] : null);
+    const ytd = rawSummary !== null ? rawSummary : (isColLSummary ? row.values[10] : null);
     let latestIdx = -1;
     for (let i = activeSlice.length - 1; i >= 0; i--) {
       if (activeSlice[i] !== null && activeSlice[i] !== undefined && activeSlice[i] !== 0) {
@@ -307,7 +315,7 @@
         return `<td style="text-align: right; padding: 7px 10px; font-variant-numeric: tabular-nums; font-size: 11.5px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #f1f5f9; ${dim}">${txt}</td>`;
       }).join('');
 
-      const sumTxt = formatCell(r.summary, r.isPercent, r.label);
+      const sumTxt = formatCell(getSummaryVal(r), r.isPercent, r.label);
       return `
         <tr style="${rowBg}">
           <td style="position: sticky; left: 0; z-index: 1; padding: 7px 12px; font-size: 11.5px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #cbd5e1; white-space: nowrap; ${stickyBg} ${labelColor} ${leftAccent}">
@@ -324,7 +332,8 @@
 
   function toPctSeries(row) {
     if (!row || !Array.isArray(row.values)) return new Array(12).fill(null);
-    const isColLSummary = row.summary === null && row.values[10] !== null && row.values[11] === null;
+    const rawSummary = getSummaryVal(row);
+    const isColLSummary = rawSummary === null && row.values[10] !== null && row.values[11] === null;
     return MONTHS_12.map((_, i) => {
       if (isColLSummary && i >= 10) return null;
       const v = row.values[i];
