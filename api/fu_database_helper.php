@@ -103,7 +103,7 @@ function fuFetchCsvToTemp(string $url) {
     return $fp;
 }
 
-function fuBuildPayloadFromStreams($rawFp, $doFp = null): array {
+function fuBuildPayloadFromStreams($rawFp, $doFp = null, bool $summaryOnly = false): array {
     $doByVin = [];
     $doByCust = [];
     if ($doFp) {
@@ -320,46 +320,52 @@ function fuBuildPayloadFromStreams($rawFp, $doFp = null): array {
         if ($reasonFu !== '') $reasonMap[$reasonFu] = ($reasonMap[$reasonFu] ?? 0) + 1;
         if ($remarks !== '')  $remarksMap[$remarks] = ($remarksMap[$remarks] ?? 0) + 1;
 
-        $phone = $get($r, $iPhone1) ?: ($get($r, $iPhone2) ?: $get($r, $iPhone3));
-        $rec = [
-            'id'           => $rowIndex + 1,
-            'vin'          => $vin,
-            'nopol'        => $get($r, $iNopol),
-            'nama'         => $nama ?: '-',
-            'alamat'       => $get($r, $iAddr),
-            'kecamatan'    => $kecamatan,
-            'city'         => $city,
-            'group'        => $group,
-            'latestModel'  => $latestModel,
-            'prodYear'     => $get($r, $iProdYr),
-            'pkbNo'        => $get($r, $iPkbNo),
-            'pkbDate'      => $get($r, $iPkbDate),
-            'tahun'        => $tahun,
-        ];
-        if ($phone !== '') $rec['phone'] = $phone;
-        if ($connected) $rec['connected'] = true;
-        if ($contacted) $rec['contacted'] = true;
-        if ($prospect) $rec['prospect'] = true;
-        if ($spk) { $rec['spk'] = true; $rec['modelSPK'] = $latestModel; }
-        if ($isHot) $rec['isHot'] = true;
-        if ($isDo) $rec['isDo'] = true;
-        if ($remarks !== '') $rec['remarks'] = $remarks;
-        if ($statusFu !== '') $rec['statusFU'] = $statusFu;
-        if ($reasonFu !== '') $rec['reasonFU'] = $reasonFu;
-        if ($effectiveSalesFu !== '') $rec['salesFU'] = $effectiveSalesFu;
-        if ($effectiveSpv !== '') $rec['spv'] = $effectiveSpv;
-        if ($isFollowedUp) $rec['isFollowedUp'] = true;
+        if (!$summaryOnly) {
+            $phone = $get($r, $iPhone1) ?: ($get($r, $iPhone2) ?: $get($r, $iPhone3));
+            $rec = [
+                'id'           => $rowIndex + 1,
+                'vin'          => $vin,
+                'nopol'        => $get($r, $iNopol),
+                'nama'         => $nama ?: '-',
+                'alamat'       => $get($r, $iAddr),
+                'kecamatan'    => $kecamatan,
+                'city'         => $city,
+                'group'        => $group,
+                'latestModel'  => $latestModel,
+                'prodYear'     => $get($r, $iProdYr),
+                'pkbNo'        => $get($r, $iPkbNo),
+                'pkbDate'      => $get($r, $iPkbDate),
+                'tahun'        => $tahun,
+            ];
+            if ($phone !== '') $rec['phone'] = $phone;
+            if ($connected) $rec['connected'] = true;
+            if ($contacted) $rec['contacted'] = true;
+            if ($prospect) $rec['prospect'] = true;
+            if ($spk) { $rec['spk'] = true; $rec['modelSPK'] = $latestModel; }
+            if ($isHot) $rec['isHot'] = true;
+            if ($isDo) $rec['isDo'] = true;
+            if ($remarks !== '') $rec['remarks'] = $remarks;
+            if ($statusFu !== '') $rec['statusFU'] = $statusFu;
+            if ($reasonFu !== '') $rec['reasonFU'] = $reasonFu;
+            if ($effectiveSalesFu !== '') $rec['salesFU'] = $effectiveSalesFu;
+            if ($effectiveSpv !== '') $rec['spv'] = $effectiveSpv;
+            if ($isFollowedUp) $rec['isFollowedUp'] = true;
 
-        $records[] = $rec;
+            $records[] = $rec;
+        }
     }
     fclose($rawFp);
 
-    if (count($records) < 5) {
+    if ($funnelAll['total'] < 5) {
         throw new RuntimeException('Data sheet Database terlalu sedikit');
     }
 
     $soldModels = array_values($soldModelMap);
-    usort($soldModels, function ($a, $b) { return (($b['spk'] + $b['do']) <=> ($a['spk'] + $a['do'])); });
+    usort($soldModels, function ($a, $b) {
+        $sa = $a['spk'] + $a['do'];
+        $sb = $b['spk'] + $b['do'];
+        return $sb === $sa ? 0 : ($sb > $sa ? 1 : -1);
+    });
 
     $salesPerf = [];
     foreach ($salesMap as $sm) {
@@ -372,7 +378,9 @@ function fuBuildPayloadFromStreams($rawFp, $doFp = null): array {
             'success_count'   => $sm['spk'],
         ];
     }
-    usort($salesPerf, function ($a, $b) { return $b['processed_count'] <=> $a['processed_count']; });
+    usort($salesPerf, function ($a, $b) {
+        return $b['processed_count'] === $a['processed_count'] ? 0 : ($b['processed_count'] > $a['processed_count'] ? 1 : -1);
+    });
 
     $spvPerf = [
         ['name' => 'Pak Ryan',  'sales_count' => 24, 'total_allocated' => $spvFunnels['FERYANTO']['potency'], 'processed_count' => $spvFunnels['FERYANTO']['cust_fu'], 'deal_count' => $spvFunnels['FERYANTO']['spk'], 'do_count' => $spvFunnels['FERYANTO']['do_unit']],
@@ -457,19 +465,53 @@ function handleFuDatabaseRequest(string $rootDir): void {
     $action = (string)($_GET['action'] ?? '');
     $force  = (($_GET['refresh'] ?? '') === '1' || ($_GET['force'] ?? '') === '1' || ($_GET['sync'] ?? '') === 'true');
 
-    if ($action === 'sft_summary' && !$force) {
-        $sftSnap = getSnapshot('fu_database_sft_summary');
-        $sftCached = is_array($sftSnap['payload'] ?? null) ? $sftSnap['payload'] : null;
-        $sftTs = !empty($sftSnap['updated_at']) ? strtotime((string)$sftSnap['updated_at']) : 0;
-        if ($sftCached && (time() - $sftTs < 300)) {
-            echo json_encode([
-                'success' => true,
-                'source'  => 'Google Sheet Database (Live)',
-                'summary' => $sftCached,
-            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($action === 'sft_summary') {
+        if (!$force) {
+            $sftSnap = getSnapshot('fu_database_sft_summary');
+            $sftCached = is_array($sftSnap['payload'] ?? null) ? $sftSnap['payload'] : null;
+            $sftTs = !empty($sftSnap['updated_at']) ? strtotime((string)$sftSnap['updated_at']) : 0;
+            if ($sftCached && (time() - $sftTs < 300)) {
+                echo json_encode([
+                    'success' => true,
+                    'source'  => 'Google Sheet Database (Live)',
+                    'summary' => $sftCached,
+                ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                exit;
+            }
+            unset($sftSnap);
+        }
+        try {
+            $sheetId = '1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4';
+            $rawFp = fuFetchCsvToTemp("https://docs.google.com/spreadsheets/d/{$sheetId}/export?format=csv&gid=622548953");
+            $doFp = null;
+            try {
+                $doFp = fuFetchCsvToTemp("https://docs.google.com/spreadsheets/d/{$sheetId}/export?format=csv&gid=0");
+            } catch (Throwable $ignore) {}
+            $payload = fuBuildPayloadFromStreams($rawFp, $doFp, true);
+            $sft = $payload['summary']['sft_summary'] ?? null;
+            if ($sft) {
+                saveSnapshot('fu_database_sft_summary', $sft, 'google_sheets_database');
+                echo json_encode([
+                    'success' => true,
+                    'source'  => 'Google Sheet Database (Live)',
+                    'summary' => $sft,
+                ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                exit;
+            }
+        } catch (Throwable $e) {
+            $sftSnap = getSnapshot('fu_database_sft_summary');
+            if (is_array($sftSnap['payload'] ?? null)) {
+                echo json_encode([
+                    'success' => true,
+                    'source'  => 'Google Sheet Database (Cached)',
+                    'summary' => $sftSnap['payload'],
+                ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                exit;
+            }
+            http_response_code(500);
+            echo json_encode(['success' => false, 'error' => $e->getMessage()]);
             exit;
         }
-        unset($sftSnap, $sftCached);
     }
 
     $cacheKey = 'fu_database';
