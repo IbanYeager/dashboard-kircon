@@ -1441,7 +1441,7 @@
     const ctxSold = document.getElementById('chart-sft-sold-units');
     if (ctxSold) {
       if (charts.sftSoldUnits) charts.sftSoldUnits.destroy();
-      const soldRows = (summary.soldModels || []).filter(m => (m.spk || 0) > 0 || (m.do || 0) > 0);
+      const soldRows = (s.soldModels || []).filter(m => (m.spk || 0) > 0 || (m.do || 0) > 0);
       charts.sftSoldUnits = new Chart(ctxSold, {
         type: 'bar',
         data: {
