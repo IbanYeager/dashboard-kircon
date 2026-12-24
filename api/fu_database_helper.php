@@ -443,6 +443,16 @@ function fuBuildPayloadFromStreams($rawFp, $doFp = null): array {
 function handleFuDatabaseRequest(string $rootDir): void {
     @ini_set('memory_limit', '512M');
     @set_time_limit(60);
+    register_shutdown_function(function () {
+        $err = error_get_last();
+        if ($err && in_array($err['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+            if (!headers_sent()) {
+                http_response_code(500);
+                header('Content-Type: application/json; charset=utf-8');
+            }
+            echo json_encode(['error' => $err['message'], 'line' => $err['line'], 'file' => basename($err['file'])]);
+        }
+    });
 
     $action = (string)($_GET['action'] ?? '');
     $force  = (($_GET['refresh'] ?? '') === '1' || ($_GET['force'] ?? '') === '1' || ($_GET['sync'] ?? '') === 'true');
