@@ -446,16 +446,36 @@ function handleFuDatabaseRequest(string $rootDir): void {
 
     $action = (string)($_GET['action'] ?? '');
     $force  = (($_GET['refresh'] ?? '') === '1' || ($_GET['force'] ?? '') === '1' || ($_GET['sync'] ?? '') === 'true');
-    $cacheKey = 'fu_database';
 
+    if ($action === 'sft_summary' && !$force) {
+        $sftSnap = getSnapshot('fu_database_sft_summary');
+        $sftCached = is_array($sftSnap['payload'] ?? null) ? $sftSnap['payload'] : null;
+        $sftTs = !empty($sftSnap['updated_at']) ? strtotime((string)$sftSnap['updated_at']) : 0;
+        if ($sftCached && (time() - $sftTs < 300)) {
+            echo json_encode([
+                'success' => true,
+                'source'  => 'Google Sheet Database (Live)',
+                'summary' => $sftCached,
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            exit;
+        }
+        unset($sftSnap, $sftCached);
+    }
+
+    $cacheKey = 'fu_database';
     $snap = getSnapshot($cacheKey);
     $cached = is_array($snap['payload'] ?? null) ? $snap['payload'] : null;
     $cachedTs = !empty($snap['updated_at']) ? strtotime((string)$snap['updated_at']) : 0;
+    $hasCached = ($cached && !empty($cached['records']));
+    $hasSftSummary = ($hasCached && !empty($cached['summary']['sft_summary']));
+    unset($snap);
 
     $payload = null;
-    if (!$force && $cached && !empty($cached['records']) && !empty($cached['summary']['sft_summary']) && (time() - $cachedTs < 300)) {
+    if (!$force && $hasCached && $hasSftSummary && (time() - $cachedTs < 300)) {
         $payload = $cached;
+        unset($cached);
     } else {
+        unset($cached);
         try {
             $sheetId = '1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4';
             $rawFp = fuFetchCsvToTemp("https://docs.google.com/spreadsheets/d/{$sheetId}/export?format=csv&gid=622548953");
@@ -464,11 +484,16 @@ function handleFuDatabaseRequest(string $rootDir): void {
                 $doFp = fuFetchCsvToTemp("https://docs.google.com/spreadsheets/d/{$sheetId}/export?format=csv&gid=0");
             } catch (Throwable $ignore) {}
             $payload = fuBuildPayloadFromStreams($rawFp, $doFp);
+            if (!empty($payload['summary']['sft_summary'])) {
+                saveSnapshot('fu_database_sft_summary', $payload['summary']['sft_summary'], 'google_sheets_database');
+            }
             saveSnapshot($cacheKey, $payload, 'google_sheets_database');
         } catch (Throwable $e) {
-            if ($cached && !empty($cached['records'])) {
-                $payload = $cached;
+            $fallbackSnap = getSnapshot($cacheKey);
+            if (is_array($fallbackSnap['payload'] ?? null) && !empty($fallbackSnap['payload']['records'])) {
+                $payload = $fallbackSnap['payload'];
             }
+            unset($fallbackSnap);
         }
     }
 
