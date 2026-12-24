@@ -1,6 +1,7 @@
 <?php
 /**
  * Live Google Sheet "Database" (gid=622548953) parser & cache untuk Hostinger PHP
+ * Streaming CSV parser untuk efisiensi memori pada dataset besar (>15.000 baris).
  */
 
 function fuResolveSpvName(string $salesName, string $rawSpv = ''): string {
@@ -66,59 +67,55 @@ function fuClassifyTerritory(string $kecRaw, string $kotaRaw): string {
     return 'other';
 }
 
-function fuFetchCsv(string $url): string {
+function fuFetchCsvToTemp(string $url) {
+    $fp = fopen('php://temp', 'w+b');
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
         curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FILE           => $fp,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_MAXREDIRS      => 5,
-            CURLOPT_TIMEOUT        => 20,
+            CURLOPT_TIMEOUT        => 25,
             CURLOPT_USERAGENT      => 'Mozilla/5.0',
         ]);
-        $data = curl_exec($ch);
+        $ok = curl_exec($ch);
         $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $err  = curl_error($ch);
         curl_close($ch);
-        if ($data !== false && $code < 400) {
-            return (string)$data;
+        if ($ok && $code < 400) {
+            rewind($fp);
+            return $fp;
         }
+        fclose($fp);
         throw new RuntimeException($err ?: "HTTP $code");
     }
     $ctx = stream_context_create([
-        'http' => ['method' => 'GET', 'timeout' => 20, 'header' => "User-Agent: Mozilla/5.0\r\n"]
+        'http' => ['method' => 'GET', 'timeout' => 25, 'header' => "User-Agent: Mozilla/5.0\r\n"]
     ]);
     $data = @file_get_contents($url, false, $ctx);
-    if ($data === false) throw new RuntimeException("Failed fetching $url");
-    return $data;
-}
-
-function fuParseCsv(string $csv): array {
-    $fp = fopen('php://temp', 'r+');
-    fwrite($fp, $csv);
-    rewind($fp);
-    $rows = [];
-    while (($row = fgetcsv($fp)) !== false) {
-        $rows[] = $row;
+    if ($data === false) {
+        fclose($fp);
+        throw new RuntimeException("Failed fetching $url");
     }
-    fclose($fp);
-    return $rows;
+    fwrite($fp, $data);
+    unset($data);
+    rewind($fp);
+    return $fp;
 }
 
-function fuBuildPayload(string $rawCsv, string $doCsv = ''): array {
+function fuBuildPayloadFromStreams($rawFp, $doFp = null): array {
     $doByVin = [];
     $doByCust = [];
-    if (trim($doCsv) !== '') {
-        $doRows = fuParseCsv($doCsv);
-        if (count($doRows) > 1) {
-            $dh = array_map(static fn($x) => strtolower(trim((string)$x)), $doRows[0]);
+    if ($doFp) {
+        $doHdr = fgetcsv($doFp);
+        if (is_array($doHdr)) {
+            $dh = array_map(function ($x) { return strtolower(trim((string)$x)); }, $doHdr);
             $iDoVin = array_search('chasis', $dh, true);
             $iDoCust = array_search('customer', $dh, true);
             $iDoSales = array_search('sales person2', $dh, true);
             if ($iDoSales === false) $iDoSales = array_search('sales person', $dh, true);
             $iDoSpv = array_search('supervisor', $dh, true);
-            for ($i = 1, $n = count($doRows); $i < $n; $i++) {
-                $dr = $doRows[$i];
+            while (($dr = fgetcsv($doFp)) !== false) {
                 $v = $iDoVin !== false ? strtoupper(trim((string)($dr[$iDoVin] ?? ''))) : '';
                 $c = $iDoCust !== false ? strtoupper(trim((string)($dr[$iDoCust] ?? ''))) : '';
                 $sl = $iDoSales !== false ? strtoupper(trim((string)($dr[$iDoSales] ?? ''))) : '';
@@ -129,15 +126,17 @@ function fuBuildPayload(string $rawCsv, string $doCsv = ''): array {
                 }
             }
         }
+        fclose($doFp);
     }
 
-    $rows = fuParseCsv($rawCsv);
-    if (count($rows) < 5) {
-        throw new RuntimeException('Data sheet Database terlalu sedikit');
+    $hdrRow = fgetcsv($rawFp);
+    if (!is_array($hdrRow) || count($hdrRow) < 3) {
+        fclose($rawFp);
+        throw new RuntimeException('Header sheet Database tidak valid');
     }
 
-    $hdr = array_map(static fn($h) => trim((string)$h), $rows[0]);
-    $col = static function (string $name) use ($hdr): int {
+    $hdr = array_map(function ($h) { return trim((string)$h); }, $hdrRow);
+    $col = function (string $name) use ($hdr): int {
         $idx = array_search($name, $hdr, true);
         if ($idx !== false) return $idx;
         $lower = strtolower($name);
@@ -180,7 +179,12 @@ function fuBuildPayload(string $rawCsv, string $doCsv = ''): array {
         if ($iAllSpk < 0 && preg_match('/^all\s*spk$/i', $h)) $iAllSpk = $k;
     }
 
-    $get = static fn(array $r, int $idx): string => ($idx >= 0 && isset($r[$idx])) ? trim((string)$r[$idx]) : '';
+    $get = function (array $r, int $idx): string {
+        return ($idx >= 0 && isset($r[$idx])) ? trim((string)$r[$idx]) : '';
+    };
+    $isTrue = function (string $v): bool {
+        return ($v === 'TRUE' || $v === '1' || $v === 'YA' || $v === 'YES');
+    };
 
     $salesMap = [];
     $statusMap = [];
@@ -207,9 +211,9 @@ function fuBuildPayload(string $rawCsv, string $doCsv = ''): array {
     $unassignedSpv = 0;
 
     $records = [];
-    $nRows = count($rows);
-    for ($i = 1; $i < $nRows; $i++) {
-        $r = $rows[$i];
+    $rowIndex = 0;
+    while (($r = fgetcsv($rawFp)) !== false) {
+        $rowIndex++;
         if (!is_array($r) || count($r) < 5) continue;
 
         $vin = $get($r, $iVin) ?: $get($r, $iEquip);
@@ -228,19 +232,11 @@ function fuBuildPayload(string $rawCsv, string $doCsv = ''): array {
         $remUpper = strtoupper($remarks);
         $statUpper = strtoupper($statusFu);
 
-        $connRaw = strtoupper($get($r, $iConn));
-        $contRaw = strtoupper($get($r, $iCont));
-        $prosRaw = strtoupper($get($r, $iPros));
-        $spkRaw = strtoupper($get($r, $iSpk));
-        $allDoRaw = strtoupper($get($r, $iAllDo));
-        $allSpkRaw = strtoupper($get($r, $iAllSpk));
-
-        $isTrue = static fn(string $v): bool => ($v === 'TRUE' || $v === '1' || $v === 'YA' || $v === 'YES');
-        $connected = $isTrue($connRaw);
-        $contacted = $isTrue($contRaw);
-        $prospect  = $isTrue($prosRaw);
-        $isDo      = $isTrue($allDoRaw) || $remUpper === 'SUDAH DO';
-        $spk       = $isTrue($spkRaw) || $isTrue($allSpkRaw) || $remUpper === 'BARU SPK' || $isDo;
+        $connected = $isTrue(strtoupper($get($r, $iConn)));
+        $contacted = $isTrue(strtoupper($get($r, $iCont)));
+        $prospect  = $isTrue(strtoupper($get($r, $iPros)));
+        $isDo      = $isTrue(strtoupper($get($r, $iAllDo))) || $remUpper === 'SUDAH DO';
+        $spk       = $isTrue(strtoupper($get($r, $iSpk))) || $isTrue(strtoupper($get($r, $iAllSpk))) || $remUpper === 'BARU SPK' || $isDo;
         $isHot     = $prospect || strpos($remUpper, 'JANJIAN') !== false || strpos($remUpper, 'TERTARIK') !== false || $spk;
         $isFollowedUp = ($salesFu !== '' || $statusFu !== '' || $connected || $contacted || $prospect || $spk);
 
@@ -326,7 +322,7 @@ function fuBuildPayload(string $rawCsv, string $doCsv = ''): array {
 
         $phone = $get($r, $iPhone1) ?: ($get($r, $iPhone2) ?: $get($r, $iPhone3));
         $rec = [
-            'id'           => $i + 1,
+            'id'           => $rowIndex + 1,
             'vin'          => $vin,
             'nopol'        => $get($r, $iNopol),
             'nama'         => $nama ?: '-',
@@ -356,9 +352,14 @@ function fuBuildPayload(string $rawCsv, string $doCsv = ''): array {
 
         $records[] = $rec;
     }
+    fclose($rawFp);
+
+    if (count($records) < 5) {
+        throw new RuntimeException('Data sheet Database terlalu sedikit');
+    }
 
     $soldModels = array_values($soldModelMap);
-    usort($soldModels, static fn($a, $b) => (($b['spk'] + $b['do']) <=> ($a['spk'] + $a['do'])));
+    usort($soldModels, function ($a, $b) { return (($b['spk'] + $b['do']) <=> ($a['spk'] + $a['do'])); });
 
     $salesPerf = [];
     foreach ($salesMap as $sm) {
@@ -371,7 +372,7 @@ function fuBuildPayload(string $rawCsv, string $doCsv = ''): array {
             'success_count'   => $sm['spk'],
         ];
     }
-    usort($salesPerf, static fn($a, $b) => $b['processed_count'] <=> $a['processed_count']);
+    usort($salesPerf, function ($a, $b) { return $b['processed_count'] <=> $a['processed_count']; });
 
     $spvPerf = [
         ['name' => 'Pak Ryan',  'sales_count' => 24, 'total_allocated' => $spvFunnels['FERYANTO']['potency'], 'processed_count' => $spvFunnels['FERYANTO']['cust_fu'], 'deal_count' => $spvFunnels['FERYANTO']['spk'], 'do_count' => $spvFunnels['FERYANTO']['do_unit']],
@@ -440,37 +441,33 @@ function fuBuildPayload(string $rawCsv, string $doCsv = ''): array {
 }
 
 function handleFuDatabaseRequest(string $rootDir): void {
+    @ini_set('memory_limit', '512M');
+    @set_time_limit(60);
+
     $action = (string)($_GET['action'] ?? '');
     $force  = (($_GET['refresh'] ?? '') === '1' || ($_GET['force'] ?? '') === '1' || ($_GET['sync'] ?? '') === 'true');
-    $cacheKey = 'fu_database_sheet_cache';
+    $cacheKey = 'fu_database';
 
     $snap = getSnapshot($cacheKey);
     $cached = is_array($snap['payload'] ?? null) ? $snap['payload'] : null;
-    $cachedTs = (int)($cached['_cached_at'] ?? 0);
+    $cachedTs = !empty($snap['updated_at']) ? strtotime((string)$snap['updated_at']) : 0;
 
     $payload = null;
-    if (!$force && $cached && !empty($cached['records']) && (time() - $cachedTs < 300)) {
+    if (!$force && $cached && !empty($cached['records']) && !empty($cached['summary']['sft_summary']) && (time() - $cachedTs < 300)) {
         $payload = $cached;
     } else {
         try {
             $sheetId = '1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4';
-            $rawCsv = fuFetchCsv("https://docs.google.com/spreadsheets/d/{$sheetId}/export?format=csv&gid=622548953");
-            $doCsv = '';
+            $rawFp = fuFetchCsvToTemp("https://docs.google.com/spreadsheets/d/{$sheetId}/export?format=csv&gid=622548953");
+            $doFp = null;
             try {
-                $doCsv = fuFetchCsv("https://docs.google.com/spreadsheets/d/{$sheetId}/export?format=csv&gid=0");
+                $doFp = fuFetchCsvToTemp("https://docs.google.com/spreadsheets/d/{$sheetId}/export?format=csv&gid=0");
             } catch (Throwable $ignore) {}
-            $payload = fuBuildPayload($rawCsv, $doCsv);
-            $payload['_cached_at'] = time();
+            $payload = fuBuildPayloadFromStreams($rawFp, $doFp);
             saveSnapshot($cacheKey, $payload, 'google_sheets_database');
-            saveSnapshot('fu_database', ['meta' => $payload['meta'], 'summary' => $payload['summary'], 'records' => $payload['records']], 'google_sheets_database');
         } catch (Throwable $e) {
             if ($cached && !empty($cached['records'])) {
                 $payload = $cached;
-            } else {
-                $oldSnap = getSnapshot('fu_database');
-                if (is_array($oldSnap['payload'] ?? null) && !empty($oldSnap['payload']['records'])) {
-                    $payload = $oldSnap['payload'];
-                }
             }
         }
     }
@@ -493,7 +490,6 @@ function handleFuDatabaseRequest(string $rootDir): void {
         }
     }
 
-    unset($payload['_cached_at']);
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }
