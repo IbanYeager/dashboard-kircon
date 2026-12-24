@@ -34,6 +34,11 @@ if ($endpoint === 'auth-pin') {
     exit;
 }
 
+if ($endpoint === 'fu-database' && $method === 'GET') {
+    require_once __DIR__ . '/fu_database_helper.php';
+    handleFuDatabaseRequest($rootDir);
+}
+
 $rootDir = dirname(__DIR__);
 
 // Pemetaan endpoint -> [snapshot_key, fallback_json_paths]
