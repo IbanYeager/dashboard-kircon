@@ -457,6 +457,8 @@ function handleFuDatabaseRequest(string $rootDir): void {
     if ($debug) {
         @ini_set('display_errors', '1');
         @error_reporting(E_ALL);
+        while (ob_get_level() > 0) { @ob_end_flush(); }
+        @ob_implicit_flush(true);
         echo "STEP1:start\n";
     }
     register_shutdown_function(function () {
@@ -491,11 +493,14 @@ function handleFuDatabaseRequest(string $rootDir): void {
         try {
             $sheetId = '1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4';
             $rawFp = fuFetchCsvToTemp("https://docs.google.com/spreadsheets/d/{$sheetId}/export?format=csv&gid=622548953");
+            if ($debug) echo "STEP2:raw_fetched\n";
             $doFp = null;
             try {
                 $doFp = fuFetchCsvToTemp("https://docs.google.com/spreadsheets/d/{$sheetId}/export?format=csv&gid=0");
             } catch (Throwable $ignore) {}
+            if ($debug) echo "STEP3:do_fetched\n";
             $payload = fuBuildPayloadFromStreams($rawFp, $doFp, true);
+            if ($debug) echo "STEP4:built\n";
             $sft = $payload['summary']['sft_summary'] ?? null;
             if ($sft) {
                 saveSnapshot('fu_database_sft_summary', $sft, 'google_sheets_database');
