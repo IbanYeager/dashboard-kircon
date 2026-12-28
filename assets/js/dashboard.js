@@ -5213,7 +5213,7 @@
       `;
       document.body.appendChild(modal);
       modal.addEventListener('click', (e) => {
-        if (e.target === modal || e.target.id === 'spm-lb-close' || e.target.id === 'spm-lb-cancel') {
+        if (e.target.id === 'spm-lb-close' || e.target.id === 'spm-lb-cancel') {
           modal.style.display = 'none';
         }
       });
