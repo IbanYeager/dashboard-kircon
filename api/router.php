@@ -159,14 +159,11 @@ if ($endpoint === 'market-issues') {
         handleAsuransiRequest();
     }
     elseif (isset($_GET['__customer_profiling'])) {
-        $snapKey = 'customer_profiling';
-        $fallbacks = ['data/customer_profiling.json'];
         if ($method === 'GET') {
-            $snap = getSnapshot($snapKey);
-            $data = $snap['payload'] ?? readLocalFallback($rootDir, $fallbacks) ?? [];
-            echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-            exit;
+            require_once __DIR__ . '/customer_profiling_helper.php';
+            handleCustomerProfilingRequest();
         }
+        $snapKey = 'customer_profiling';
         $body = readJsonBody();
         $saved = saveSnapshot($snapKey, $body, 'customer_profiling_editor');
         echo json_encode(['ok' => true, 'savedDb' => $saved]);
