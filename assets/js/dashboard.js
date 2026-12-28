@@ -5050,8 +5050,243 @@
     if (!monthData) return;
 
     renderSPMFunnelKPIs(monthData);
+    renderSPMPhotoProof();
     renderSPMTableHeaders(monthData);
     renderSPMTableBody();
+  }
+
+  let SPM_UPLOADED_PHOTOS_CACHE = null;
+  let SPM_SFT_PHOTOS_CACHE = null;
+  let SPM_PHOTOS_BOUND = false;
+
+  const SPM_MONTH_PREFIX = {
+    jan: '2026-01', feb: '2026-02', mar: '2026-03', apr: '2026-04',
+    mei: '2026-05', jun: '2026-06', jul: '2026-07', agu: '2026-08',
+    sep: '2026-09', okt: '2026-10', nov: '2026-11', des: '2026-12'
+  };
+
+  function bindSPMPhotoControls() {
+    if (SPM_PHOTOS_BOUND) return;
+    SPM_PHOTOS_BOUND = true;
+
+    const btn = document.getElementById('spm-photo-upload-btn');
+    const input = document.getElementById('spm-photo-file-input');
+    if (btn && input) {
+      btn.addEventListener('click', () => input.click());
+      input.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        input.value = '';
+
+        const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
+        const caption = window.prompt('Keterangan singkat aktivitas foto (opsional):', 'Dokumentasi Aktivitas Cabang') || 'Dokumentasi Aktivitas Cabang';
+
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengupload...';
+
+        try {
+          const imageData = await compressImageToDataUrl(file, 1280, 0.8);
+          const res = await fetch('/api/market-issues?__spm_photos=1', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              month: monthKey,
+              caption: caption.trim(),
+              activity: 'RESIDENSIAL & FOA',
+              location: 'Kiaracondong',
+              imageData
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Gagal upload foto');
+          SPM_UPLOADED_PHOTOS_CACHE = null;
+          await renderSPMPhotoProof();
+        } catch (err) {
+          alert('Gagal upload foto: ' + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      });
+    }
+  }
+
+  function compressImageToDataUrl(file, maxWidth, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Format gambar tidak didukung'));
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function ensureSPMPhotosLoaded() {
+    if (SPM_UPLOADED_PHOTOS_CACHE === null) {
+      try {
+        const r = await fetch('/api/market-issues?__spm_photos=1');
+        const j = await r.json();
+        SPM_UPLOADED_PHOTOS_CACHE = Array.isArray(j.photos) ? j.photos : [];
+      } catch (_) {
+        SPM_UPLOADED_PHOTOS_CACHE = [];
+      }
+    }
+    if (SPM_SFT_PHOTOS_CACHE === null) {
+      try {
+        const r2 = await fetch('https://salesforcetunassft.com/api/api_riwayat_aktivitas_foto.php');
+        const j2 = await r2.json();
+        SPM_SFT_PHOTOS_CACHE = Array.isArray(j2.photos) ? j2.photos : [];
+      } catch (_) {
+        SPM_SFT_PHOTOS_CACHE = [];
+      }
+    }
+  }
+
+  function openSPMPhotoModal(photo) {
+    let modal = document.getElementById('spm-photo-lightbox');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'spm-photo-lightbox';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.82);display:flex;align-items:center;justify-content:center;padding:20px;';
+      modal.innerHTML = `
+        <div style="background:#fff;border-radius:14px;max-width:760px;width:100%;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,0.35);">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #e2e8f0;">
+            <strong id="spm-lb-title" style="font-size:14px;color:#0f172a;">Bukti Foto Aktivitas</strong>
+            <button type="button" id="spm-lb-close" style="background:none;border:none;font-size:20px;cursor:pointer;color:#64748b;">&times;</button>
+          </div>
+          <div style="background:#0f172a;display:flex;justify-content:center;max-height:70vh;overflow:hidden;">
+            <img id="spm-lb-img" src="" alt="Bukti Aktivitas" style="max-width:100%;max-height:70vh;object-fit:contain;">
+          </div>
+          <div style="padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f8fafc;">
+            <div style="font-size:12.5px;color:#334155;">
+              <div id="spm-lb-caption" style="font-weight:700;color:#0f172a;"></div>
+              <div id="spm-lb-meta" style="color:#64748b;margin-top:2px;"></div>
+            </div>
+            <button type="button" id="spm-lb-delete" style="display:none;background:#ef4444;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">
+              <i class="fa-solid fa-trash"></i> Hapus Foto
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.id === 'spm-lb-close') modal.style.display = 'none';
+      });
+    }
+
+    document.getElementById('spm-lb-img').src = photo.fullUrl;
+    document.getElementById('spm-lb-caption').textContent = photo.caption || 'Dokumentasi Aktivitas Cabang';
+    document.getElementById('spm-lb-meta').textContent = [photo.dateText, photo.salesName, photo.sourceLabel].filter(Boolean).join(' • ');
+
+    const delBtn = document.getElementById('spm-lb-delete');
+    if (photo.isLocalUpload && photo.id) {
+      delBtn.style.display = 'inline-flex';
+      delBtn.onclick = async () => {
+        if (!confirm('Hapus foto bukti ini?')) return;
+        await fetch('/api/market-issues?__spm_photos=1&id=' + encodeURIComponent(photo.id), { method: 'DELETE' });
+        SPM_UPLOADED_PHOTOS_CACHE = null;
+        modal.style.display = 'none';
+        await renderSPMPhotoProof();
+      };
+    } else {
+      delBtn.style.display = 'none';
+    }
+    modal.style.display = 'flex';
+  }
+
+  async function renderSPMPhotoProof() {
+    bindSPMPhotoControls();
+    const grid = document.getElementById('spm-photo-proof-grid');
+    const badge = document.getElementById('spm-photo-status-badge');
+    if (!grid || !badge) return;
+
+    await ensureSPMPhotosLoaded();
+    const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
+    const prefix = SPM_MONTH_PREFIX[monthKey] || '2026-01';
+
+    const localPhotos = (SPM_UPLOADED_PHOTOS_CACHE || [])
+      .filter(p => String(p.month || '').toLowerCase() === monthKey)
+      .map(p => ({
+        id: p.id,
+        fullUrl: p.url,
+        caption: p.caption || 'Dokumentasi Aktivitas Cabang',
+        dateText: p.createdAt ? p.createdAt.slice(0, 10) : prefix,
+        salesName: p.location || 'Kiaracondong',
+        sourceLabel: 'Upload SPM',
+        isLocalUpload: true
+      }));
+
+    const sftPhotos = (SPM_SFT_PHOTOS_CACHE || [])
+      .filter(p => String(p.date || '').startsWith(prefix))
+      .map(p => ({
+        id: p.id || p.file_name,
+        fullUrl: /^https?:\/\//i.test(p.file_url) ? p.file_url : ('https://salesforcetunassft.com/' + String(p.file_url || '').replace(/^\/+/, '')),
+        caption: p.keterangan || p.tipe_aktivitas || 'Pameran & Event Cabang',
+        dateText: p.date_formatted || p.date || '',
+        salesName: p.nama_sales || 'Sales Force',
+        sourceLabel: 'Galeri Sales Force',
+        isLocalUpload: false
+      }));
+
+    const combined = [...localPhotos, ...sftPhotos];
+    if (combined.length === 0) {
+      badge.className = 'tag-badge orange';
+      badge.style.background = '#fef3c7';
+      badge.style.color = '#b45309';
+      badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Belum Ada Foto (Min. 1 Foto)';
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; padding: 18px; border: 1.5px dashed #cbd5e1; border-radius: 10px; text-align: center; background: #f8fafc; color: #64748b; font-size: 12.5px;">
+          Belum ada foto dokumentasi aktivitas untuk bulan ini. Klik <strong>Upload Foto Bukti</strong> di kanan atas untuk menambahkan minimal 1 foto bukti kegiatan cabang.
+        </div>
+      `;
+      return;
+    }
+
+    badge.className = 'tag-badge green';
+    badge.style.background = '';
+    badge.style.color = '';
+    badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Minimal 1 Foto Terpenuhi (${combined.length} Foto)`;
+
+    const displayList = combined.slice(0, 8);
+    grid.innerHTML = displayList.map((p, idx) => `
+      <div class="spm-photo-thumb" data-idx="${idx}" style="border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; cursor: pointer; background: #fff; transition: transform 0.15s ease, box-shadow 0.15s ease;">
+        <div style="height: 118px; background: #0f172a; position: relative; overflow: hidden;">
+          <img src="${p.fullUrl}" alt="Bukti Aktivitas" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+          <span style="position: absolute; top: 6px; left: 6px; background: rgba(15,23,42,0.75); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;">
+            ${p.sourceLabel}
+          </span>
+        </div>
+        <div style="padding: 8px 10px;">
+          <div style="font-size: 11.5px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.caption}</div>
+          <div style="font-size: 10.5px; color: #64748b; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.dateText}</div>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.spm-photo-thumb').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.getAttribute('data-idx'), 10);
+        if (displayList[idx]) openSPMPhotoModal(displayList[idx]);
+      });
+    });
   }
 
   function renderSPMFunnelKPIs(monthData) {

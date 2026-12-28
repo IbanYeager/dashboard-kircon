@@ -156,10 +156,20 @@ if ($endpoint === 'snapshot' || isset($_GET['__snapshot'])) {
     }
 }
 
-// 2. /api/market-issues sub-handlers via query flags (sesuai vercel.json)
+// 2. /api/spm-photos direct endpoint
+if ($endpoint === 'spm-photos') {
+    require_once __DIR__ . '/spm_photos_helper.php';
+    handleSpmPhotosRequest($rootDir, $method);
+}
+
+// 2b. /api/market-issues sub-handlers via query flags (sesuai vercel.json)
 if ($endpoint === 'market-issues') {
     if (isset($_GET['__controlling']))       $endpoint = 'controlling-data';
     elseif (isset($_GET['__spm']))           $endpoint = 'spm-data';
+    elseif (isset($_GET['__spm_photos'])) {
+        require_once __DIR__ . '/spm_photos_helper.php';
+        handleSpmPhotosRequest($rootDir, $method);
+    }
     elseif (isset($_GET['__sales']))         $endpoint = 'sales-data';
     elseif (isset($_GET['__target']))        $endpoint = 'target-model';
     elseif (isset($_GET['__tiktok']))        $endpoint = 'tiktok-data';

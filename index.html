@@ -2646,6 +2646,35 @@
           <!-- Dynamically populated via JS: Leads, Prospect, Hot Pros, SPK Firm, RS -->
         </div>
 
+        <!-- Bukti Foto Aktivitas Cabang (Minimal 1 Foto / Bulan) -->
+        <div class="spm-table-card" id="spm-photo-proof-card" style="margin-bottom: 18px; padding: 16px 20px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span style="font-size: 14.5px; font-weight: 800; color: #0f172a;">
+                  <i class="fa-solid fa-camera" style="color: #0284c7; margin-right: 4px;"></i>
+                  Bukti Foto Aktivitas Cabang
+                </span>
+                <span id="spm-photo-status-badge" class="tag-badge green" style="font-size: 11px; font-weight: 700;">
+                  Minimal 1 Foto Terpenuhi
+                </span>
+              </div>
+              <p style="margin: 3px 0 0; font-size: 12px; color: #64748b;">
+                Dokumentasi minimal 1 foto per bulan sebagai bukti aktivitas penjualan/pameran cabang di lapangan (otomatis terhubung dengan Galeri Sales Force &amp; upload manual).
+              </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <input type="file" id="spm-photo-file-input" accept="image/*" style="display: none;">
+              <button type="button" id="spm-photo-upload-btn" class="btn-sheet-link" style="background: #0284c7; color: #fff; border-color: #0284c7; cursor: pointer;">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Foto Bukti
+              </button>
+            </div>
+          </div>
+          <div id="spm-photo-proof-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px;">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+
         <!-- SPM by Activity Table Viewport Card -->
         <div class="spm-table-card">
           <div class="spm-table-toolbar">
