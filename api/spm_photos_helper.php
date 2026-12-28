@@ -42,11 +42,119 @@ function handleSpmPhotosRequest($rootDir, $method) {
 
     if ($method === 'POST') {
         $body = readJsonBody();
+        $action = strtolower(trim((string)($body['action'] ?? 'create')));
         $month = strtolower(trim((string)($body['month'] ?? '')));
         $imageData = (string)($body['imageData'] ?? '');
         $caption = trim((string)($body['caption'] ?? 'Dokumentasi Aktivitas Cabang'));
         $activity = trim((string)($body['activity'] ?? 'RESIDENSIAL & FOA'));
         $location = trim((string)($body['location'] ?? 'Kiaracondong'));
+        $dateText = trim((string)($body['dateText'] ?? ''));
+
+        $saveUploadedImage = function ($imgStr, $mKey) use ($uploadDir) {
+            if (!preg_match('/^data:image\/(png|jpe?g|webp);base64,(.+)$/i', $imgStr, $m)) {
+                return [null, 'Format gambar harus JPG, PNG, atau WEBP'];
+            }
+            $ext = strtolower($m[1]);
+            if ($ext === 'jpeg') $ext = 'jpg';
+            $bin = base64_decode($m[2]);
+            if ($bin === false || strlen($bin) < 100) {
+                return [null, 'Data gambar tidak valid'];
+            }
+            if (!is_dir($uploadDir)) @mkdir($uploadDir, 0755, true);
+            $id = 'spm_' . preg_replace('/[^a-z0-9]/', '', $mKey) . '_' . date('YmdHis') . '_' . bin2hex(random_bytes(3));
+            $fileName = $id . '.' . $ext;
+            if (file_put_contents($uploadDir . '/' . $fileName, $bin) === false) {
+                return [null, 'Gagal menyimpan file gambar di server'];
+            }
+            return [['id' => $id, 'url' => 'uploads/spm/' . $fileName], null];
+        };
+
+        if ($action === 'hide_sft') {
+            $sftId = trim((string)($body['sftId'] ?? ''));
+            if ($month === '' || $sftId === '') {
+                http_response_code(400);
+                echo json_encode(['ok' => false, 'error' => 'Bulan dan sftId wajib diisi']);
+                exit;
+            }
+            $all = $loadAll();
+            $all = array_values(array_filter($all, function ($it) use ($month, $sftId) {
+                return !(strtolower((string)($it['month'] ?? '')) === $month && ((string)($it['hiddenSftId'] ?? '') === $sftId || (string)($it['replacesSftId'] ?? '') === $sftId));
+            }));
+            array_unshift($all, [
+                'id' => 'hidden_' . $month . '_' . md5($sftId),
+                'month' => $month,
+                'hiddenSftId' => $sftId,
+                'createdAt' => date('c')
+            ]);
+            $saved = $saveAll($all);
+            echo json_encode(['ok' => true, 'savedDb' => $saved]);
+            exit;
+        }
+
+        if ($action === 'update') {
+            $targetId = trim((string)($body['id'] ?? ''));
+            $replacesSftId = trim((string)($body['replacesSftId'] ?? ''));
+            $fallbackUrl = trim((string)($body['existingUrl'] ?? ''));
+            $all = $loadAll();
+
+            $newUrl = $fallbackUrl;
+            if ($imageData !== '') {
+                [$savedImg, $err] = $saveUploadedImage($imageData, $month !== '' ? $month : 'spm');
+                if ($err) {
+                    http_response_code(400);
+                    echo json_encode(['ok' => false, 'error' => $err]);
+                    exit;
+                }
+                $newUrl = $savedImg['url'];
+            }
+
+            $updated = false;
+            foreach ($all as &$it) {
+                $matchId = ($targetId !== '' && (string)($it['id'] ?? '') === $targetId);
+                $matchSft = ($replacesSftId !== '' && (string)($it['replacesSftId'] ?? '') === $replacesSftId && strtolower((string)($it['month'] ?? '')) === $month);
+                if ($matchId || $matchSft) {
+                    if ($imageData !== '' && !empty($it['url']) && strpos((string)$it['url'], 'uploads/spm/') === 0) {
+                        $oldFile = $rootDir . '/' . $it['url'];
+                        if (file_exists($oldFile)) @unlink($oldFile);
+                    }
+                    if ($newUrl !== '') $it['url'] = $newUrl;
+                    if ($caption !== '') $it['caption'] = $caption;
+                    if ($location !== '') $it['location'] = $location;
+                    if ($activity !== '') $it['activity'] = $activity;
+                    if ($dateText !== '') $it['dateText'] = $dateText;
+                    $it['updatedAt'] = date('c');
+                    $updated = true;
+                    $savedItem = $it;
+                    break;
+                }
+            }
+            unset($it);
+
+            if (!$updated) {
+                if ($month === '' || $newUrl === '') {
+                    http_response_code(400);
+                    echo json_encode(['ok' => false, 'error' => 'Data foto tidak lengkap untuk disimpan']);
+                    exit;
+                }
+                $savedItem = [
+                    'id' => 'spm_edit_' . preg_replace('/[^a-z0-9]/', '', $month) . '_' . date('YmdHis') . '_' . bin2hex(random_bytes(3)),
+                    'month' => $month,
+                    'url' => $newUrl,
+                    'caption' => $caption !== '' ? $caption : 'Dokumentasi Aktivitas Cabang',
+                    'activity' => $activity !== '' ? $activity : 'RESIDENSIAL & FOA',
+                    'location' => $location !== '' ? $location : 'Kiaracondong',
+                    'dateText' => $dateText,
+                    'replacesSftId' => $replacesSftId !== '' ? $replacesSftId : null,
+                    'source' => 'spm_upload',
+                    'createdAt' => date('c')
+                ];
+                array_unshift($all, $savedItem);
+            }
+
+            $saved = $saveAll($all);
+            echo json_encode(['ok' => true, 'savedDb' => $saved, 'photo' => $savedItem]);
+            exit;
+        }
 
         if ($month === '' || $imageData === '') {
             http_response_code(400);
@@ -54,42 +162,21 @@ function handleSpmPhotosRequest($rootDir, $method) {
             exit;
         }
 
-        if (!preg_match('/^data:image\/(png|jpe?g|webp);base64,(.+)$/i', $imageData, $m)) {
+        [$savedImg, $err] = $saveUploadedImage($imageData, $month);
+        if ($err) {
             http_response_code(400);
-            echo json_encode(['ok' => false, 'error' => 'Format gambar harus JPG, PNG, atau WEBP']);
-            exit;
-        }
-
-        $ext = strtolower($m[1]);
-        if ($ext === 'jpeg') $ext = 'jpg';
-        $bin = base64_decode($m[2]);
-        if ($bin === false || strlen($bin) < 100) {
-            http_response_code(400);
-            echo json_encode(['ok' => false, 'error' => 'Data gambar tidak valid']);
-            exit;
-        }
-
-        if (!is_dir($uploadDir)) {
-            @mkdir($uploadDir, 0755, true);
-        }
-
-        $id = 'spm_' . preg_replace('/[^a-z0-9]/', '', $month) . '_' . date('YmdHis') . '_' . bin2hex(random_bytes(3));
-        $fileName = $id . '.' . $ext;
-        $filePath = $uploadDir . '/' . $fileName;
-
-        if (file_put_contents($filePath, $bin) === false) {
-            http_response_code(500);
-            echo json_encode(['ok' => false, 'error' => 'Gagal menyimpan file gambar di server']);
+            echo json_encode(['ok' => false, 'error' => $err]);
             exit;
         }
 
         $item = [
-            'id' => $id,
+            'id' => $savedImg['id'],
             'month' => $month,
-            'url' => 'uploads/spm/' . $fileName,
+            'url' => $savedImg['url'],
             'caption' => $caption !== '' ? $caption : 'Dokumentasi Aktivitas Cabang',
             'activity' => $activity !== '' ? $activity : 'RESIDENSIAL & FOA',
             'location' => $location !== '' ? $location : 'Kiaracondong',
+            'dateText' => $dateText,
             'source' => 'spm_upload',
             'createdAt' => date('c')
         ];
