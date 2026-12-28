@@ -174,6 +174,8 @@ if ($endpoint === 'market-issues') {
         echo json_encode(['ok' => true, 'savedDb' => $saved]);
         exit;
     }
+    require_once __DIR__ . '/market_issues_helper.php';
+    handleMarketIssuesRequest($rootDir, $method);
 }
 
 // 3. Standard endpoints mapped in $ENDPOINT_MAP
