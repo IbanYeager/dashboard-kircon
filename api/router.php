@@ -52,6 +52,11 @@ if ($endpoint === 'ar-data' && $method === 'GET' && ($_GET['type'] ?? '') === 'b
     handleBookingCalendarRequest();
 }
 
+if ($endpoint === 'olx-data' && $method === 'GET') {
+    require_once __DIR__ . '/olx_helper.php';
+    handleOlxDataRequest($rootDir);
+}
+
 // Pemetaan endpoint -> [snapshot_key, fallback_json_paths]
 $ENDPOINT_MAP = [
     'ar-data'            => ['ar_data', ['data/ar_data.json', 'bengkel/data/ar_data.json']],
