@@ -4889,8 +4889,9 @@
       const res = await fetch(url + '&_t=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
         const json = await res.json();
-        if (json && json.data) {
-          SPM_DATA_CACHE = json.data;
+        const spmPayload = (json && json.data) ? json.data : (json && (json.Jan || json.jan) ? json : null);
+        if (spmPayload) {
+          SPM_DATA_CACHE = spmPayload;
           saveSyncedCache('spm_data', SPM_DATA_CACHE);
           syncSpmMonthListWithData();
           if (!STATE || !STATE.month || STATE.month === 'all') {
