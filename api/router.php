@@ -57,6 +57,11 @@ if ($endpoint === 'olx-data' && $method === 'GET') {
     handleOlxDataRequest($rootDir);
 }
 
+if ($endpoint === 'carex-rekap' && $method === 'GET') {
+    require_once __DIR__ . '/carex_rekap_helper.php';
+    handleCarexRekapRequest($rootDir);
+}
+
 // Pemetaan endpoint -> [snapshot_key, fallback_json_paths]
 $ENDPOINT_MAP = [
     'ar-data'            => ['ar_data', ['data/ar_data.json', 'bengkel/data/ar_data.json']],
