@@ -389,7 +389,7 @@ function handleCarexRekapRequest(string $rootDir): void {
     $cached   = is_array($snap['payload'] ?? null) ? $snap['payload'] : null;
     $cachedTs = !empty($snap['updated_at']) ? strtotime((string)$snap['updated_at']) : 0;
 
-    if (!$force && $cached && !empty($cached['programs']) && !empty($cached['retensi']) && (time() - $cachedTs < 120)) {
+    if (!$force && $cached && !empty($cached['programs']) && !empty($cached['retensiTcare']) && (time() - $cachedTs < 120)) {
         echo json_encode($cached, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         exit;
     }
@@ -404,7 +404,7 @@ function handleCarexRekapRequest(string $rootDir): void {
             $payload = cxParseRekap($rekapCsv);
             $payload = cxAttachNotCai($payload, $notCaiCsv);
             if (strlen(trim($retensiCsv)) > 50) {
-                $payload['retensi'] = cxParseRetensi($retensiCsv);
+                $payload['retensiTcare'] = cxParseRetensi($retensiCsv);
             }
             saveSnapshot($cacheKey, $payload, 'google_sheets_carex');
             echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
