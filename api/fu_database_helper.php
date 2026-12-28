@@ -237,7 +237,8 @@ function fuBuildPayloadFromStreams($rawFp, $doFp = null, bool $summaryOnly = fal
         $connected = $isTrue(strtoupper($get($r, $iConn)));
         $contacted = $isTrue(strtoupper($get($r, $iCont)));
         $prospect  = $isTrue(strtoupper($get($r, $iPros)));
-        $isDo      = $isTrue(strtoupper($get($r, $iAllDo))) || $remUpper === 'SUDAH DO';
+        $allDoVal = strtoupper($get($r, $iAllDo));
+        $isDo      = ($allDoVal === 'DO' || $isTrue($allDoVal)) || $remUpper === 'SUDAH DO';
         $spk       = $isTrue(strtoupper($get($r, $iSpk))) || $isTrue(strtoupper($get($r, $iAllSpk))) || $remUpper === 'BARU SPK' || $isDo;
         $isHot     = $prospect || strpos($remUpper, 'JANJIAN') !== false || strpos($remUpper, 'TERTARIK') !== false || $spk;
         $isFollowedUp = ($salesFu !== '' || $statusFu !== '' || $connected || $contacted || $prospect || $spk);
