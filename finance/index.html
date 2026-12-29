@@ -128,11 +128,11 @@
       color: #ffffff;
     }
 
-    /* Finance KPI Grid (4 Columns: Revenue, GP, Opex, PBT) */
+    /* Finance KPI Grid (5 Columns: Revenue, GP, Opex, PBT, Absorption Rate) */
     .fin-kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
       margin-bottom: 24px;
     }
 
@@ -453,6 +453,18 @@
         </div>
         <div class="fin-tunas-bar" id="fin-kpi-ebt-tunas">
           TUNAS 3,77%
+        </div>
+      </div>
+
+      <!-- CARD 5: ABSORPTION RATE -->
+      <div class="fin-kpi-card">
+        <div>
+          <div class="kpi-main-label">ABSORPTION RATE</div>
+          <div class="kpi-giant-number" id="fin-kpi-absorption" style="margin: 10px 0 4px;">-</div>
+          <div id="fin-kpi-absorption-sub" style="font-size: 11.5px; font-weight: 700; color: #0284c7;">GP Bengkel / Fixed Cost</div>
+        </div>
+        <div class="fin-tunas-bar" id="fin-kpi-absorption-badge">
+          TARGET 100%
         </div>
       </div>
 

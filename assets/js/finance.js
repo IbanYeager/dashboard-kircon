@@ -459,6 +459,16 @@
     const elEbtRatio = document.getElementById('fin-kpi-ebt-ratio');
     if (elEbt) elEbt.textContent = formatRp(pbt, true);
     if (elEbtRatio) elEbtRatio.textContent = 'Ratio PBT: ' + formatPct(ratioPbt);
+
+    const gpGr = getRowVal(8);
+    const fixedCost = Math.abs(getRowVal(14) || getRowVal(13));
+    const absPct = fixedCost > 0 ? (gpGr / fixedCost) * 100 : 0;
+    const elAbs = document.getElementById('fin-kpi-absorption');
+    const elAbsSub = document.getElementById('fin-kpi-absorption-sub');
+    const elAbsBadge = document.getElementById('fin-kpi-absorption-badge');
+    if (elAbs) elAbs.textContent = formatPct(absPct);
+    if (elAbsSub) elAbsSub.textContent = `GP GR: ${formatRp(gpGr, true)} / FC: ${formatRp(fixedCost, true)}`;
+    if (elAbsBadge) elAbsBadge.textContent = `TAHUN ${yr || currentYear} • TARGET 100%`;
   }
 
   function syncTrendChartFromPlData(plData, yr) {
@@ -995,6 +1005,15 @@
 
     const elYtd = document.getElementById('fin-abs-ytd-badge');
     if (elYtd) elYtd.textContent = `Total YTD (${year}): ${ytdPct.toFixed(1)}%`;
+
+    if (String(year) === String(currentYear) && currentMonth === 'all') {
+      const elAbs = document.getElementById('fin-kpi-absorption');
+      const elAbsBadge = document.getElementById('fin-kpi-absorption-badge');
+      if (elAbs && (!elAbs.textContent || elAbs.textContent.trim() === '-' || elAbs.textContent.trim() === '0,00%')) {
+        elAbs.textContent = ytdPct.toFixed(2).replace('.', ',') + '%';
+      }
+      if (elAbsBadge) elAbsBadge.textContent = `TAHUN ${year} • TARGET 100%`;
+    }
 
     if (ctx && typeof Chart !== 'undefined') {
       if (finAbsorptionChart) finAbsorptionChart.destroy();
