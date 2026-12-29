@@ -5161,6 +5161,58 @@
     }
   }
 
+  const SPM_FOA_UNIT_HIGHLIGHT = {
+    'kiaracondong': {
+      unit: 'Veloz Hybrid',
+      bg: '#e0f2fe', fg: '#0369a1', border: '#bae6fd',
+      reason: 'Permintaan Innova (9) & Veloz Hybrid (2) tinggi; 96% kredit keluarga.'
+    },
+    'bojongloa kidul': {
+      unit: 'Hilux Rangga',
+      bg: '#fef3c7', fg: '#b45309', border: '#fde68a',
+      reason: 'Pasar niaga & pengusaha kuat (Hilux 2, Fortuner 2, 16 wiraswasta).'
+    },
+    'ujung berung': {
+      unit: 'Veloz Hybrid',
+      bg: '#e0f2fe', fg: '#0369a1', border: '#bae6fd',
+      reason: 'Minat MPV keluarga dominan (Calya 5, Innova 5, Veloz 3; 39% cash).'
+    },
+    'cidadap': {
+      unit: 'Veloz Hybrid',
+      bg: '#e0f2fe', fg: '#0369a1', border: '#bae6fd',
+      reason: 'Karakter residensial keluarga (Calya 4, Avanza 3, Veloz 1, Yaris 1).'
+    },
+    'antapani': {
+      unit: 'Veloz Hybrid',
+      bg: '#e0f2fe', fg: '#0369a1', border: '#bae6fd',
+      reason: 'Basis perumahan padat keluarga (Calya 8, Innova 6, Rush 2; 100% individu).'
+    },
+    'buah batu': {
+      unit: 'Veloz Hybrid',
+      bg: '#e0f2fe', fg: '#0369a1', border: '#bae6fd',
+      reason: 'Volume DO #1 FOA (28 unit): Avanza 7, Calya 6, Veloz 3, Raize 3.'
+    },
+    'andir': {
+      unit: 'Hilux Rangga',
+      bg: '#fef3c7', fg: '#b45309', border: '#fde68a',
+      reason: '85% pembeli DO wiraswasta/usaha (11/13 DO), cocok demo niaga.'
+    },
+    'arcamanik': {
+      unit: 'Veloz Hybrid / Hilux Rangga',
+      bg: '#ccfbf1', fg: '#0f766e', border: '#99f6e4',
+      reason: 'Cluster kuat MPV (Avanza 9, Innova 6) & niaga/PT (Hiace 4, Hilux 2).'
+    }
+  };
+
+  function getSPMUnitHighlight(r) {
+    if (!r || !String(r.activity || '').toLowerCase().includes('residensial')) return null;
+    const sub = String(r.subActivity || '').toLowerCase();
+    for (const [key, val] of Object.entries(SPM_FOA_UNIT_HIGHLIGHT)) {
+      if (sub.includes(key)) return val;
+    }
+    return null;
+  }
+
   function isSPMPhotoRow(r) {
     if (!r) return false;
     const act = String(r.activity || '').toLowerCase();
@@ -5273,6 +5325,7 @@
             </div>
           </div>
           <div id="spm-lb-thumbs" style="display:none;gap:8px;padding:8px 18px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;overflow-x:auto;"></div>
+          <div id="spm-lb-unit-highlight" style="display:none;padding:9px 18px;border-bottom:1px solid #e2e8f0;font-size:12px;"></div>
           <div id="spm-lb-empty-box" style="display:none;padding:34px 20px;text-align:center;background:#f8fafc;color:#64748b;">
             <i class="fa-solid fa-camera" style="font-size:28px;color:#94a3b8;margin-bottom:8px;display:block;"></i>
             <div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:4px;">Belum ada foto untuk aktivitas ini</div>
@@ -5328,6 +5381,17 @@
     const actTitle = String(rowObj.activity || '').replace(/\n/g, ' ');
     const subTitle = rowObj.subActivity ? ` • ${rowObj.subActivity}` : '';
     document.getElementById('spm-lb-subtitle').textContent = `${actTitle}${subTitle} (${rowObj.funnel})`;
+
+    const hlBox = document.getElementById('spm-lb-unit-highlight');
+    const hlInfo = getSPMUnitHighlight(rowObj);
+    if (hlBox && hlInfo) {
+      hlBox.style.display = 'block';
+      hlBox.style.background = hlInfo.bg;
+      hlBox.style.color = hlInfo.fg;
+      hlBox.innerHTML = `<strong>Unit Test Drive Dibawa: ${hlInfo.unit}</strong> &mdash; <span>${hlInfo.reason}</span>`;
+    } else if (hlBox) {
+      hlBox.style.display = 'none';
+    }
 
     const addBtn = document.getElementById('spm-lb-add-btn');
     const addInput = document.getElementById('spm-lb-add-input');
@@ -5652,6 +5716,14 @@
           </td>
           <td class="spm-cell-subact">
             ${r.subActivity ? `<span class="spm-subact-bullet">•</span>${r.subActivity}` : '-'}
+            ${(() => {
+              const hl = getSPMUnitHighlight(r);
+              if (!hl) return '';
+              return `<div style="margin-top:4px;padding:4px 7px;border-radius:6px;background:${hl.bg};border:1px solid ${hl.border};font-size:10.5px;line-height:1.35;color:${hl.fg};">
+                <div style="font-weight:800;"><i class="fa-solid fa-car-side" style="margin-right:4px;"></i>Unit: ${hl.unit}</div>
+                <div style="color:#334155;font-weight:500;margin-top:1px;">${hl.reason}</div>
+              </div>`;
+            })()}
           </td>
           <td class="spm-cell-photo" style="text-align: center; vertical-align: middle; padding: 4px 6px;">
             ${!isSPMPhotoRow(r) ? '-' : (() => {
