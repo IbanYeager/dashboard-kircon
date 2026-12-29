@@ -5353,11 +5353,26 @@
     return (act.includes('residensial') || act.includes('pameran')) && sub !== '' && fun === 'leads';
   }
 
+  function normalizeSPMSubKey(sub) {
+    return String(sub || '')
+      .split('(')[0]
+      .replace(/'+/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
   function getSPMRowKey(r) {
     const act = String(r.activity || '').replace(/\s+/g, ' ').trim().toLowerCase();
-    const sub = String(r.subActivity || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const sub = normalizeSPMSubKey(r.subActivity || '');
     const fun = String(r.funnel || '').replace(/\s+/g, ' ').trim().toLowerCase();
     return `${act}|${sub}|${fun}`;
+  }
+
+  function normalizeStoredRowKey(rk) {
+    const parts = String(rk || '').toLowerCase().split('|');
+    if (parts.length !== 3) return String(rk || '').toLowerCase().trim();
+    return `${parts[0].replace(/\s+/g, ' ').trim()}|${normalizeSPMSubKey(parts[1])}|${parts[2].replace(/\s+/g, ' ').trim()}`;
   }
 
   function getSPMRowPhotos(r) {
@@ -5373,7 +5388,7 @@
       .filter(p => {
         if (String(p.month || '').toLowerCase() !== monthKey) return false;
         const pRowKey = String(p.rowKey || '').toLowerCase();
-        if (pRowKey) return pRowKey === rowKey;
+        if (pRowKey) return normalizeStoredRowKey(pRowKey) === rowKey;
         if (isResFoaLeads) {
           const locNorm = String(p.location || '').toLowerCase().replace(/\s+/g, '');
           return locNorm.includes(kwNorm) || kwNorm.includes(locNorm);
