@@ -465,10 +465,8 @@
     const absPct = fixedCost > 0 ? (gpGr / fixedCost) * 100 : 0;
     const elAbs = document.getElementById('fin-kpi-absorption');
     const elAbsSub = document.getElementById('fin-kpi-absorption-sub');
-    const elAbsBadge = document.getElementById('fin-kpi-absorption-badge');
     if (elAbs) elAbs.textContent = formatPct(absPct);
     if (elAbsSub) elAbsSub.textContent = `GP GR: ${formatRp(gpGr, true)} / FC: ${formatRp(fixedCost, true)}`;
-    if (elAbsBadge) elAbsBadge.textContent = `TAHUN ${yr || currentYear} • TARGET 100%`;
   }
 
   function syncTrendChartFromPlData(plData, yr) {
@@ -1008,11 +1006,9 @@
 
     if (String(year) === String(currentYear) && currentMonth === 'all') {
       const elAbs = document.getElementById('fin-kpi-absorption');
-      const elAbsBadge = document.getElementById('fin-kpi-absorption-badge');
       if (elAbs && (!elAbs.textContent || elAbs.textContent.trim() === '-' || elAbs.textContent.trim() === '0,00%')) {
         elAbs.textContent = ytdPct.toFixed(2).replace('.', ',') + '%';
       }
-      if (elAbsBadge) elAbsBadge.textContent = `TAHUN ${year} • TARGET 100%`;
     }
 
     if (ctx && typeof Chart !== 'undefined') {
