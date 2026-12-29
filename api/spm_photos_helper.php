@@ -44,6 +44,7 @@ function handleSpmPhotosRequest($rootDir, $method) {
         $body = readJsonBody();
         $action = strtolower(trim((string)($body['action'] ?? 'create')));
         $month = strtolower(trim((string)($body['month'] ?? '')));
+        $rowKey = strtolower(trim((string)($body['rowKey'] ?? '')));
         $imageData = (string)($body['imageData'] ?? '');
         $caption = trim((string)($body['caption'] ?? 'Dokumentasi Aktivitas Cabang'));
         $activity = trim((string)($body['activity'] ?? 'RESIDENSIAL & FOA'));
@@ -118,6 +119,7 @@ function handleSpmPhotosRequest($rootDir, $method) {
                         if (file_exists($oldFile)) @unlink($oldFile);
                     }
                     if ($newUrl !== '') $it['url'] = $newUrl;
+                    if ($rowKey !== '') $it['rowKey'] = $rowKey;
                     if ($caption !== '') $it['caption'] = $caption;
                     if ($location !== '') $it['location'] = $location;
                     if ($activity !== '') $it['activity'] = $activity;
@@ -139,6 +141,7 @@ function handleSpmPhotosRequest($rootDir, $method) {
                 $savedItem = [
                     'id' => 'spm_edit_' . preg_replace('/[^a-z0-9]/', '', $month) . '_' . date('YmdHis') . '_' . bin2hex(random_bytes(3)),
                     'month' => $month,
+                    'rowKey' => $rowKey,
                     'url' => $newUrl,
                     'caption' => $caption !== '' ? $caption : 'Dokumentasi Aktivitas Cabang',
                     'activity' => $activity !== '' ? $activity : 'RESIDENSIAL & FOA',
@@ -172,6 +175,7 @@ function handleSpmPhotosRequest($rootDir, $method) {
         $item = [
             'id' => $savedImg['id'],
             'month' => $month,
+            'rowKey' => $rowKey,
             'url' => $savedImg['url'],
             'caption' => $caption !== '' ? $caption : 'Dokumentasi Aktivitas Cabang',
             'activity' => $activity !== '' ? $activity : 'RESIDENSIAL & FOA',
