@@ -411,6 +411,40 @@
 
     tbody.innerHTML = html;
 
+    // Sinkronkan opsi Bulan Buku dengan bulan yang tersedia di tabel P&L tahun aktif (mis. hingga November 2026)
+    const selectMonth = document.getElementById('filter-fin-month');
+    if (selectMonth && Array.isArray(plData.months)) {
+      const plMonthMeta = {
+        JAN: { val: 'Jan', name: 'Januari' }, FEB: { val: 'Feb', name: 'Februari' },
+        MAR: { val: 'Mar', name: 'Maret' }, APR: { val: 'Apr', name: 'April' },
+        MAY: { val: 'Mei', name: 'Mei' }, JUN: { val: 'Jun', name: 'Juni' },
+        JUL: { val: 'Jul', name: 'Juli' }, AUG: { val: 'Ags', name: 'Agustus' },
+        SEP: { val: 'Sep', name: 'September' }, OCT: { val: 'Okt', name: 'Oktober' },
+        NOV: { val: 'Nov', name: 'November' }, DEC: { val: 'Des', name: 'Desember' }
+      };
+      const availMonths = plData.months.filter(k => k !== 'TOTAL' && plMonthMeta[k]).map(k => plMonthMeta[k]);
+      if (availMonths.length > 0) {
+        const validSet = new Set(availMonths.map(x => x.val));
+        if (currentMonth !== 'all' && !validSet.has(currentMonth)) currentMonth = 'all';
+        selectMonth.innerHTML = `<option value="all">Semua Bulan (YTD ${yr})</option>` +
+          availMonths.map(x => `<option value="${x.val}">${x.name} ${yr}</option>`).join('');
+        selectMonth.value = currentMonth;
+
+        const elPeriodBadge = document.getElementById('fin-active-period-badge');
+        if (elPeriodBadge) {
+          let streamLabel = 'Total Cabang (Gabungan)';
+          if (currentStream === 'showroom') streamLabel = 'Showroom (Vehicle)';
+          if (currentStream === 'workshop') streamLabel = 'Bengkel (Workshop)';
+          if (currentMonth === 'all') {
+            elPeriodBadge.textContent = `${streamLabel} • ${availMonths[0].name} – ${availMonths[availMonths.length - 1].name} ${yr} (YTD)`;
+          } else {
+            const selObj = availMonths.find(x => x.val === currentMonth);
+            if (selObj) elPeriodBadge.textContent = `${streamLabel} • ${selObj.name} ${yr}`;
+          }
+        }
+      }
+    }
+
     // Sinkronkan KPI Cards di atas tabel dan Grafik Bulanan di bawah tabel dengan data P&L tahun aktif
     syncHeroCardsFromPlData(plData, yr);
     renderCharts();
