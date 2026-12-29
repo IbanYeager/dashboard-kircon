@@ -5166,7 +5166,7 @@
     const act = String(r.activity || '').toLowerCase();
     const sub = String(r.subActivity || '').trim();
     const fun = String(r.funnel || '').toLowerCase().trim();
-    return act.includes('residensial') && sub !== '' && fun === 'leads';
+    return (act.includes('residensial') || act.includes('pameran')) && sub !== '' && fun === 'leads';
   }
 
   function getSPMRowKey(r) {
