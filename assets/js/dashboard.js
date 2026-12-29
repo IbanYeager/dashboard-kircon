@@ -5216,10 +5216,11 @@
   }
 
   function getSPMUnitHighlight(r) {
-    const key = getSPMUnitHighlightKey(r);
-    if (!key) return null;
+    const distKey = getSPMUnitHighlightKey(r);
+    if (!distKey) return null;
     const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
-    const override = SPM_UNIT_HIGHLIGHTS_CACHE && (SPM_UNIT_HIGHLIGHTS_CACHE[`${monthKey}|${key}`] || SPM_UNIT_HIGHLIGHTS_CACHE[key]);
+    const scopedKey = `${monthKey}|${distKey}`;
+    const override = SPM_UNIT_HIGHLIGHTS_CACHE && SPM_UNIT_HIGHLIGHTS_CACHE[scopedKey];
     if (override) {
       if (override.hidden) return null;
       const unitStr = String(override.unit || '');
@@ -5231,16 +5232,18 @@
         palette = { bg: '#fef3c7', fg: '#b45309', border: '#fde68a' };
       }
       return {
-        key,
+        key: scopedKey,
+        distKey,
+        monthKey,
         unit: unitStr,
         reason: String(override.reason || ''),
         ...palette
       };
     }
-    return { key, ...SPM_FOA_UNIT_HIGHLIGHT[key] };
+    return { key: scopedKey, distKey, monthKey, ...SPM_FOA_UNIT_HIGHLIGHT[distKey] };
   }
 
-  function openSPMHighlightEditor(distKey, currentHl) {
+  function openSPMHighlightEditor(scopedKey, currentHl) {
     let modal = document.getElementById('spm-hl-editor-modal');
     if (!modal) {
       modal = document.createElement('div');
@@ -5279,7 +5282,10 @@
       });
     }
 
-    document.getElementById('spm-hl-modal-title').textContent = `Edit Keterangan (${distKey.toUpperCase()} • ${(SPM_ACTIVE_MONTH || '').toUpperCase()})`;
+    const displayLabel = scopedKey.includes('|')
+      ? `${scopedKey.split('|')[1].toUpperCase()} - ${scopedKey.split('|')[0].toUpperCase()}`
+      : scopedKey.toUpperCase();
+    document.getElementById('spm-hl-modal-title').textContent = `Edit Keterangan (${displayLabel})`;
     const unitInput = document.getElementById('spm-hl-unit-input');
     const reasonInput = document.getElementById('spm-hl-reason-input');
     const saveBtn = document.getElementById('spm-hl-save');
@@ -5291,14 +5297,12 @@
     saveBtn.onclick = async () => {
       saveBtn.disabled = true;
       try {
-        const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
         const res = await fetch('/api/market-issues?__spm_photos=1', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             action: 'save_highlight',
-            month: monthKey,
-            distKey,
+            distKey: scopedKey,
             unit: unitInput.value.trim(),
             reason: reasonInput.value.trim(),
             hidden: false
@@ -5317,14 +5321,13 @@
     };
 
     delBtn.onclick = async () => {
-      if (!confirm('Hapus keterangan unit & alasan ini?')) return;
+      if (!confirm(`Hapus keterangan unit & alasan untuk ${displayLabel}?`)) return;
       delBtn.disabled = true;
       try {
-        const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
         const res = await fetch('/api/market-issues?__spm_photos=1', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'save_highlight', month: monthKey, distKey, hidden: true })
+          body: JSON.stringify({ action: 'save_highlight', distKey: scopedKey, hidden: true })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || 'Gagal menghapus');
@@ -5921,11 +5924,10 @@
         const r = rowsToDisplay[idx];
         const hl = getSPMUnitHighlight(r);
         if (!hl || !confirm(`Hapus keterangan unit untuk ${hl.key.toUpperCase()}?`)) return;
-        const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
         const res = await fetch('/api/market-issues?__spm_photos=1', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'save_highlight', month: monthKey, distKey: hl.key, hidden: true })
+          body: JSON.stringify({ action: 'save_highlight', distKey: hl.key, hidden: true })
         });
         const data = await res.json();
         if (data && data.highlights) SPM_UNIT_HIGHLIGHTS_CACHE = data.highlights;
