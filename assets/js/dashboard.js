@@ -5172,9 +5172,22 @@
     const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
     const prefix = SPM_MONTH_PREFIX[monthKey] || '2026-01';
     const rowKey = getSPMRowKey(r);
+    const subClean = String(r.subActivity || '').trim().toLowerCase();
+    const kw = subClean.split('(')[0].trim();
+    const kwNorm = kw.replace(/\s+/g, '');
+    const isResFoaLeads = r.activity.toLowerCase().includes('residensial') && String(r.funnel || '').toLowerCase() === 'leads' && kwNorm.length >= 4;
 
     const monthRecords = (SPM_UPLOADED_PHOTOS_CACHE || [])
-      .filter(p => String(p.month || '').toLowerCase() === monthKey && String(p.rowKey || '').toLowerCase() === rowKey);
+      .filter(p => {
+        if (String(p.month || '').toLowerCase() !== monthKey) return false;
+        const pRowKey = String(p.rowKey || '').toLowerCase();
+        if (pRowKey) return pRowKey === rowKey;
+        if (isResFoaLeads) {
+          const locNorm = String(p.location || '').toLowerCase().replace(/\s+/g, '');
+          return locNorm.includes(kwNorm) || kwNorm.includes(locNorm);
+        }
+        return false;
+      });
 
     const hiddenSftSet = new Set(monthRecords.filter(p => p.hiddenSftId).map(p => String(p.hiddenSftId)));
     const replacedSftSet = new Set(monthRecords.filter(p => p.replacesSftId).map(p => String(p.replacesSftId)));
