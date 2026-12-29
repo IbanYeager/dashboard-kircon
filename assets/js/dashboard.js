@@ -5161,6 +5161,14 @@
     }
   }
 
+  function isSPMPhotoRow(r) {
+    if (!r) return false;
+    const act = String(r.activity || '').toLowerCase();
+    const sub = String(r.subActivity || '').trim();
+    const fun = String(r.funnel || '').toLowerCase().trim();
+    return act.includes('residensial') && sub !== '' && fun === 'leads';
+  }
+
   function getSPMRowKey(r) {
     const act = String(r.activity || '').replace(/\s+/g, ' ').trim().toLowerCase();
     const sub = String(r.subActivity || '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -5194,16 +5202,22 @@
 
     const localPhotos = monthRecords
       .filter(p => !p.hiddenSftId && p.url)
-      .map(p => ({
-        id: p.id,
-        sftId: p.replacesSftId || '',
-        fullUrl: p.url,
-        caption: p.caption || 'Dokumentasi Aktivitas Cabang',
-        dateText: p.dateText || (p.createdAt ? p.createdAt.slice(0, 10) : prefix),
-        salesName: p.location || r.subActivity || 'Kiaracondong',
-        sourceLabel: p.replacesSftId ? 'Diedit di SPM' : 'Upload SPM',
-        isLocalUpload: true
-      }));
+      .map(p => {
+        const sftFallback = p.replacesSftId
+          ? ('https://salesforcetunassft.com/aktivitas/' + encodeURIComponent(p.replacesSftId))
+          : '';
+        return {
+          id: p.id,
+          sftId: p.replacesSftId || '',
+          fullUrl: p.url,
+          fallbackUrl: sftFallback,
+          caption: p.caption || 'Dokumentasi Aktivitas Cabang',
+          dateText: p.dateText || (p.createdAt ? p.createdAt.slice(0, 10) : prefix),
+          salesName: p.location || r.subActivity || 'Kiaracondong',
+          sourceLabel: p.replacesSftId ? 'Diedit di SPM' : 'Upload SPM',
+          isLocalUpload: true
+        };
+      });
 
     // Auto-match SFT gallery photos only when row has a specific location/sub-activity (e.g. kecamatan FOA or venue pameran)
     let sftPhotos = [];
@@ -5402,6 +5416,11 @@
     const saveBtn = document.getElementById('spm-lb-save');
     const delBtn = document.getElementById('spm-lb-delete');
 
+    imgEl.onerror = () => {
+      if (photo.fallbackUrl && imgEl.src !== photo.fallbackUrl) {
+        imgEl.src = photo.fallbackUrl;
+      }
+    };
     imgEl.src = photo.fullUrl;
     capEl.value = photo.caption || 'Dokumentasi Aktivitas Cabang';
     locEl.value = photo.salesName || rowObj.subActivity || 'Kiaracondong';
@@ -5635,11 +5654,12 @@
             ${r.subActivity ? `<span class="spm-subact-bullet">•</span>${r.subActivity}` : '-'}
           </td>
           <td class="spm-cell-photo" style="text-align: center; vertical-align: middle; padding: 4px 6px;">
-            ${isTotalRow ? '-' : (() => {
+            ${!isSPMPhotoRow(r) ? '-' : (() => {
               const rPhotos = getSPMRowPhotos(r);
               if (rPhotos.length > 0) {
+                const fbAttr = rPhotos[0].fallbackUrl ? `onerror="if(this.src!=='${rPhotos[0].fallbackUrl}')this.src='${rPhotos[0].fallbackUrl}'"` : '';
                 return `<button type="button" class="spm-row-photo-btn" data-row-idx="${rowIdx}" title="Lihat / Edit / Tambah / Hapus Foto" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:7px;padding:2px 6px;cursor:pointer;">
-                  <img src="${rPhotos[0].fullUrl}" alt="Foto" loading="lazy" style="width:36px;height:26px;object-fit:cover;border-radius:4px;">
+                  <img src="${rPhotos[0].fullUrl}" ${fbAttr} alt="Foto" loading="lazy" style="width:36px;height:26px;object-fit:cover;border-radius:4px;">
                   <span style="font-size:10.5px;font-weight:700;color:#0284c7;">${rPhotos.length > 1 ? rPhotos.length + ' Foto' : 'Edit'}</span>
                 </button>`;
               }

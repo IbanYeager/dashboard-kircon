@@ -27,6 +27,31 @@ function handleSpmPhotosRequest($rootDir, $method) {
     };
 
     if ($method === 'GET') {
+        $imgId = trim((string)($_GET['img'] ?? ''));
+        if ($imgId !== '') {
+            $safeId = preg_replace('/[^a-zA-Z0-9_\-]/', '', $imgId);
+            foreach (['jpg', 'png', 'webp'] as $ext) {
+                $p = $uploadDir . '/' . $safeId . '.' . $ext;
+                if (file_exists($p)) {
+                    $mime = $ext === 'png' ? 'image/png' : ($ext === 'webp' ? 'image/webp' : 'image/jpeg');
+                    header('Content-Type: ' . $mime);
+                    header('Cache-Control: public, max-age=86400');
+                    readfile($p);
+                    exit;
+                }
+            }
+            $blobSnap = getSnapshot('spm_photo_blob_' . $safeId);
+            if ($blobSnap && is_array($blobSnap['payload']) && !empty($blobSnap['payload']['b64'])) {
+                $mime = (string)($blobSnap['payload']['mime'] ?? 'image/jpeg');
+                header('Content-Type: ' . $mime);
+                header('Cache-Control: public, max-age=86400');
+                echo base64_decode($blobSnap['payload']['b64']);
+                exit;
+            }
+            http_response_code(404);
+            exit;
+        }
+
         $all = $loadAll();
         $month = strtolower(trim((string)($_GET['month'] ?? '')));
         if ($month !== '' && $month !== 'all') {
@@ -65,9 +90,11 @@ function handleSpmPhotosRequest($rootDir, $method) {
             $id = 'spm_' . preg_replace('/[^a-z0-9]/', '', $mKey) . '_' . date('YmdHis') . '_' . bin2hex(random_bytes(3));
             $fileName = $id . '.' . $ext;
             if (file_put_contents($uploadDir . '/' . $fileName, $bin) === false) {
-                return [null, 'Gagal menyimpan file gambar di server'];
+                // ignore file write error if MySQL blob succeeds
             }
-            return [['id' => $id, 'url' => 'uploads/spm/' . $fileName], null];
+            $mime = $ext === 'png' ? 'image/png' : ($ext === 'webp' ? 'image/webp' : 'image/jpeg');
+            saveSnapshot('spm_photo_blob_' . $id, ['mime' => $mime, 'b64' => base64_encode($bin)], 'spm_photo_blob');
+            return [['id' => $id, 'url' => '/api/market-issues?__spm_photos=1&img=' . $id], null];
         };
 
         if ($action === 'hide_sft') {
