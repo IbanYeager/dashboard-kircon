@@ -53,15 +53,17 @@ function handleSpmPhotosRequest($rootDir, $method) {
         }
 
         $all = $loadAll();
+        $hlSnap = getSnapshot('spm_unit_highlights');
+        $highlights = ($hlSnap && is_array($hlSnap['payload'])) ? $hlSnap['payload'] : new stdClass();
         $month = strtolower(trim((string)($_GET['month'] ?? '')));
         if ($month !== '' && $month !== 'all') {
             $filtered = array_values(array_filter($all, function ($item) use ($month) {
                 return strtolower((string)($item['month'] ?? '')) === $month;
             }));
-            echo json_encode(['ok' => true, 'photos' => $filtered]);
+            echo json_encode(['ok' => true, 'photos' => $filtered, 'highlights' => $highlights]);
             exit;
         }
-        echo json_encode(['ok' => true, 'photos' => array_values($all)]);
+        echo json_encode(['ok' => true, 'photos' => array_values($all), 'highlights' => $highlights]);
         exit;
     }
 
@@ -96,6 +98,31 @@ function handleSpmPhotosRequest($rootDir, $method) {
             saveSnapshot('spm_photo_blob_' . $id, ['mime' => $mime, 'b64' => base64_encode($bin)], 'spm_photo_blob');
             return [['id' => $id, 'url' => '/api/market-issues?__spm_photos=1&img=' . $id], null];
         };
+
+        if ($action === 'save_highlight') {
+            $distKey = strtolower(trim((string)($body['distKey'] ?? '')));
+            if ($distKey === '') {
+                http_response_code(400);
+                echo json_encode(['ok' => false, 'error' => 'distKey wajib diisi']);
+                exit;
+            }
+            $hlSnap = getSnapshot('spm_unit_highlights');
+            $highlights = ($hlSnap && is_array($hlSnap['payload'])) ? $hlSnap['payload'] : [];
+            $hidden = !empty($body['hidden']);
+            if ($hidden) {
+                $highlights[$distKey] = ['hidden' => true, 'updatedAt' => date('c')];
+            } else {
+                $highlights[$distKey] = [
+                    'unit' => trim((string)($body['unit'] ?? '')),
+                    'reason' => trim((string)($body['reason'] ?? '')),
+                    'hidden' => false,
+                    'updatedAt' => date('c')
+                ];
+            }
+            $saved = saveSnapshot('spm_unit_highlights', $highlights, 'spm_unit_highlights');
+            echo json_encode(['ok' => true, 'savedDb' => $saved, 'highlights' => $highlights]);
+            exit;
+        }
 
         if ($action === 'hide_sft') {
             $sftId = trim((string)($body['sftId'] ?? ''));

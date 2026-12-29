@@ -5057,6 +5057,7 @@
   }
 
   let SPM_UPLOADED_PHOTOS_CACHE = null;
+  let SPM_UNIT_HIGHLIGHTS_CACHE = null;
   let SPM_SFT_PHOTOS_CACHE = null;
   let SPM_PHOTOS_BOUND = false;
 
@@ -5146,6 +5147,7 @@
         const r = await fetch('/api/market-issues?__spm_photos=1');
         const j = await r.json();
         SPM_UPLOADED_PHOTOS_CACHE = Array.isArray(j.photos) ? j.photos : [];
+        SPM_UNIT_HIGHLIGHTS_CACHE = (j.highlights && typeof j.highlights === 'object') ? j.highlights : {};
       } catch (_) {
         SPM_UPLOADED_PHOTOS_CACHE = [];
       }
@@ -5204,13 +5206,135 @@
     }
   };
 
-  function getSPMUnitHighlight(r) {
+  function getSPMUnitHighlightKey(r) {
     if (!r || !String(r.activity || '').toLowerCase().includes('residensial')) return null;
     const sub = String(r.subActivity || '').toLowerCase();
-    for (const [key, val] of Object.entries(SPM_FOA_UNIT_HIGHLIGHT)) {
-      if (sub.includes(key)) return val;
+    for (const key of Object.keys(SPM_FOA_UNIT_HIGHLIGHT)) {
+      if (sub.includes(key)) return key;
     }
     return null;
+  }
+
+  function getSPMUnitHighlight(r) {
+    const key = getSPMUnitHighlightKey(r);
+    if (!key) return null;
+    const override = SPM_UNIT_HIGHLIGHTS_CACHE && SPM_UNIT_HIGHLIGHTS_CACHE[key];
+    if (override) {
+      if (override.hidden) return null;
+      const unitStr = String(override.unit || '');
+      const uLow = unitStr.toLowerCase();
+      let palette = { bg: '#e0f2fe', fg: '#0369a1', border: '#bae6fd' };
+      if (uLow.includes('rangga') && uLow.includes('veloz')) {
+        palette = { bg: '#ccfbf1', fg: '#0f766e', border: '#99f6e4' };
+      } else if (uLow.includes('rangga')) {
+        palette = { bg: '#fef3c7', fg: '#b45309', border: '#fde68a' };
+      }
+      return {
+        key,
+        unit: unitStr,
+        reason: String(override.reason || ''),
+        ...palette
+      };
+    }
+    return { key, ...SPM_FOA_UNIT_HIGHLIGHT[key] };
+  }
+
+  function openSPMHighlightEditor(distKey, currentHl) {
+    let modal = document.getElementById('spm-hl-editor-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'spm-hl-editor-modal';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,0.75);display:flex;align-items:center;justify-content:center;padding:16px;';
+      modal.innerHTML = `
+        <div style="background:#fff;border-radius:12px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.3);">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0;">
+            <strong id="spm-hl-modal-title" style="font-size:13.5px;color:#0f172a;">Edit Keterangan Unit Pameran</strong>
+            <button type="button" id="spm-hl-close" style="background:none;border:none;font-size:20px;cursor:pointer;color:#64748b;">&times;</button>
+          </div>
+          <div style="padding:14px 16px;display:grid;gap:10px;background:#f8fafc;">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:3px;">Unit yang Dibawa</label>
+              <input type="text" id="spm-hl-unit-input" placeholder="Contoh: Veloz Hybrid / Hilux Rangga" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px;box-sizing:border-box;">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:3px;">Alasan / Catatan Target Pasar</label>
+              <textarea id="spm-hl-reason-input" rows="3" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px;box-sizing:border-box;resize:vertical;"></textarea>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;">
+              <button type="button" id="spm-hl-delete" style="background:#ef4444;color:#fff;border:none;border-radius:7px;padding:7px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">
+                <i class="fa-solid fa-trash"></i> Hapus Teks
+              </button>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="spm-hl-cancel" style="background:#e2e8f0;color:#334155;border:none;border-radius:7px;padding:7px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">Batal</button>
+                <button type="button" id="spm-hl-save" style="background:#0f766e;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:11.5px;font-weight:700;cursor:pointer;">Simpan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.addEventListener('click', (e) => {
+        if (e.target.id === 'spm-hl-close' || e.target.id === 'spm-hl-cancel') modal.style.display = 'none';
+      });
+    }
+
+    document.getElementById('spm-hl-modal-title').textContent = `Edit Keterangan (${distKey.toUpperCase()})`;
+    const unitInput = document.getElementById('spm-hl-unit-input');
+    const reasonInput = document.getElementById('spm-hl-reason-input');
+    const saveBtn = document.getElementById('spm-hl-save');
+    const delBtn = document.getElementById('spm-hl-delete');
+
+    unitInput.value = currentHl ? currentHl.unit : '';
+    reasonInput.value = currentHl ? currentHl.reason : '';
+
+    saveBtn.onclick = async () => {
+      saveBtn.disabled = true;
+      try {
+        const res = await fetch('/api/market-issues?__spm_photos=1', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'save_highlight',
+            distKey,
+            unit: unitInput.value.trim(),
+            reason: reasonInput.value.trim(),
+            hidden: false
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Gagal menyimpan');
+        SPM_UNIT_HIGHLIGHTS_CACHE = data.highlights || SPM_UNIT_HIGHLIGHTS_CACHE;
+        modal.style.display = 'none';
+        renderSPMTableBody();
+      } catch (err) {
+        alert('Gagal menyimpan: ' + err.message);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    };
+
+    delBtn.onclick = async () => {
+      if (!confirm('Hapus keterangan unit & alasan ini?')) return;
+      delBtn.disabled = true;
+      try {
+        const res = await fetch('/api/market-issues?__spm_photos=1', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save_highlight', distKey, hidden: true })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Gagal menghapus');
+        SPM_UNIT_HIGHLIGHTS_CACHE = data.highlights || SPM_UNIT_HIGHLIGHTS_CACHE;
+        modal.style.display = 'none';
+        renderSPMTableBody();
+      } catch (err) {
+        alert('Gagal menghapus: ' + err.message);
+      } finally {
+        delBtn.disabled = false;
+      }
+    };
+
+    modal.style.display = 'flex';
   }
 
   function isSPMPhotoRow(r) {
@@ -5719,9 +5843,15 @@
             ${(() => {
               const hl = getSPMUnitHighlight(r);
               if (!hl) return '';
-              return `<div style="margin-top:4px;padding:4px 7px;border-radius:6px;background:${hl.bg};border:1px solid ${hl.border};font-size:10.5px;line-height:1.35;color:${hl.fg};">
-                <div style="font-weight:800;"><i class="fa-solid fa-car-side" style="margin-right:4px;"></i>Unit: ${hl.unit}</div>
-                <div style="color:#334155;font-weight:500;margin-top:1px;">${hl.reason}</div>
+              return `<div style="margin-top:4px;padding:4px 7px;border-radius:6px;background:${hl.bg};border:1px solid ${hl.border};font-size:10.5px;line-height:1.35;color:${hl.fg};position:relative;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                  <div style="font-weight:800;"><i class="fa-solid fa-car-side" style="margin-right:4px;"></i>${hl.unit ? 'Unit: ' + hl.unit : 'Catatan Unit'}</div>
+                  <div style="display:inline-flex;gap:4px;flex-shrink:0;">
+                    <button type="button" class="spm-hl-edit-btn" data-row-idx="${rowIdx}" title="Edit teks" style="background:rgba(255,255,255,0.85);border:1px solid ${hl.border};color:${hl.fg};border-radius:4px;padding:1px 5px;font-size:9.5px;cursor:pointer;"><i class="fa-solid fa-pen"></i></button>
+                    <button type="button" class="spm-hl-del-btn" data-row-idx="${rowIdx}" title="Hapus teks" style="background:rgba(255,255,255,0.85);border:1px solid #fecaca;color:#dc2626;border-radius:4px;padding:1px 5px;font-size:9.5px;cursor:pointer;"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </div>
+                ${hl.reason ? `<div style="color:#334155;font-weight:500;margin-top:2px;">${hl.reason}</div>` : ''}
               </div>`;
             })()}
           </td>
@@ -5769,6 +5899,32 @@
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.getAttribute('data-row-idx'), 10);
         if (rowsToDisplay[idx]) openSPMRowPhotoModal(rowsToDisplay[idx], 0);
+      });
+    });
+    tbody.querySelectorAll('.spm-hl-edit-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(btn.getAttribute('data-row-idx'), 10);
+        const r = rowsToDisplay[idx];
+        const hl = getSPMUnitHighlight(r);
+        if (hl) openSPMHighlightEditor(hl.key, hl);
+      });
+    });
+    tbody.querySelectorAll('.spm-hl-del-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const idx = parseInt(btn.getAttribute('data-row-idx'), 10);
+        const r = rowsToDisplay[idx];
+        const hl = getSPMUnitHighlight(r);
+        if (!hl || !confirm(`Hapus keterangan unit untuk ${hl.key.toUpperCase()}?`)) return;
+        const res = await fetch('/api/market-issues?__spm_photos=1', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save_highlight', distKey: hl.key, hidden: true })
+        });
+        const data = await res.json();
+        if (data && data.highlights) SPM_UNIT_HIGHLIGHTS_CACHE = data.highlights;
+        renderSPMTableBody();
       });
     });
   }
