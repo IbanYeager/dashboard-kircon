@@ -5219,6 +5219,7 @@
     const distKey = getSPMUnitHighlightKey(r);
     if (!distKey) return null;
     const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
+    if (monthKey === 'jan' || monthKey === 'feb' || monthKey === 'mar') return null;
     const scopedKey = `${monthKey}|${distKey}`;
     const override = SPM_UNIT_HIGHLIGHTS_CACHE && SPM_UNIT_HIGHLIGHTS_CACHE[scopedKey];
     if (override) {
