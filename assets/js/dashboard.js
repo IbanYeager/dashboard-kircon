@@ -5207,8 +5207,6 @@
 
     // Auto-match SFT gallery photos only when row has a specific location/sub-activity (e.g. kecamatan FOA or venue pameran)
     let sftPhotos = [];
-    const subClean = String(r.subActivity || '').trim().toLowerCase();
-    const kw = subClean.split('(')[0].trim();
     if (kw && kw.length >= 4 && !r.activity.toLowerCase().includes('fleet')) {
       sftPhotos = (SPM_SFT_PHOTOS_CACHE || [])
         .filter(p => String(p.date || '').startsWith(prefix))
