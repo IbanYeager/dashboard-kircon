@@ -5218,7 +5218,8 @@
   function getSPMUnitHighlight(r) {
     const key = getSPMUnitHighlightKey(r);
     if (!key) return null;
-    const override = SPM_UNIT_HIGHLIGHTS_CACHE && SPM_UNIT_HIGHLIGHTS_CACHE[key];
+    const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
+    const override = SPM_UNIT_HIGHLIGHTS_CACHE && (SPM_UNIT_HIGHLIGHTS_CACHE[`${monthKey}|${key}`] || SPM_UNIT_HIGHLIGHTS_CACHE[key]);
     if (override) {
       if (override.hidden) return null;
       const unitStr = String(override.unit || '');
@@ -5278,7 +5279,7 @@
       });
     }
 
-    document.getElementById('spm-hl-modal-title').textContent = `Edit Keterangan (${distKey.toUpperCase()})`;
+    document.getElementById('spm-hl-modal-title').textContent = `Edit Keterangan (${distKey.toUpperCase()} • ${(SPM_ACTIVE_MONTH || '').toUpperCase()})`;
     const unitInput = document.getElementById('spm-hl-unit-input');
     const reasonInput = document.getElementById('spm-hl-reason-input');
     const saveBtn = document.getElementById('spm-hl-save');
@@ -5290,11 +5291,13 @@
     saveBtn.onclick = async () => {
       saveBtn.disabled = true;
       try {
+        const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
         const res = await fetch('/api/market-issues?__spm_photos=1', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             action: 'save_highlight',
+            month: monthKey,
             distKey,
             unit: unitInput.value.trim(),
             reason: reasonInput.value.trim(),
@@ -5317,10 +5320,11 @@
       if (!confirm('Hapus keterangan unit & alasan ini?')) return;
       delBtn.disabled = true;
       try {
+        const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
         const res = await fetch('/api/market-issues?__spm_photos=1', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'save_highlight', distKey, hidden: true })
+          body: JSON.stringify({ action: 'save_highlight', month: monthKey, distKey, hidden: true })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || 'Gagal menghapus');
@@ -5917,10 +5921,11 @@
         const r = rowsToDisplay[idx];
         const hl = getSPMUnitHighlight(r);
         if (!hl || !confirm(`Hapus keterangan unit untuk ${hl.key.toUpperCase()}?`)) return;
+        const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
         const res = await fetch('/api/market-issues?__spm_photos=1', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'save_highlight', distKey: hl.key, hidden: true })
+          body: JSON.stringify({ action: 'save_highlight', month: monthKey, distKey: hl.key, hidden: true })
         });
         const data = await res.json();
         if (data && data.highlights) SPM_UNIT_HIGHLIGHTS_CACHE = data.highlights;

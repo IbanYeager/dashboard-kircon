@@ -106,13 +106,14 @@ function handleSpmPhotosRequest($rootDir, $method) {
                 echo json_encode(['ok' => false, 'error' => 'distKey wajib diisi']);
                 exit;
             }
+            $hlKey = ($month !== '' ? ($month . '|' . $distKey) : $distKey);
             $hlSnap = getSnapshot('spm_unit_highlights');
             $highlights = ($hlSnap && is_array($hlSnap['payload'])) ? $hlSnap['payload'] : [];
             $hidden = !empty($body['hidden']);
             if ($hidden) {
-                $highlights[$distKey] = ['hidden' => true, 'updatedAt' => date('c')];
+                $highlights[$hlKey] = ['hidden' => true, 'updatedAt' => date('c')];
             } else {
-                $highlights[$distKey] = [
+                $highlights[$hlKey] = [
                     'unit' => trim((string)($body['unit'] ?? '')),
                     'reason' => trim((string)($body['reason'] ?? '')),
                     'hidden' => false,
