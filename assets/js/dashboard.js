@@ -5447,56 +5447,23 @@
               <strong id="spm-lb-title" style="font-size:14px;color:#0f172a;display:block;">Foto Aktivitas SPM</strong>
               <span id="spm-lb-subtitle" style="font-size:11.5px;color:#64748b;"></span>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <input type="file" id="spm-lb-add-input" accept="image/*" style="display:none;">
-              <button type="button" id="spm-lb-add-btn" style="background:#0284c7;color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">
-                <i class="fa-solid fa-plus"></i> Tambah Foto
-              </button>
-              <button type="button" id="spm-lb-close" style="background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#64748b;">&times;</button>
-            </div>
+            <button type="button" id="spm-lb-close" style="background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#64748b;">&times;</button>
           </div>
           <div id="spm-lb-thumbs" style="display:none;gap:8px;padding:8px 18px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;overflow-x:auto;"></div>
           <div id="spm-lb-unit-highlight" style="display:none;padding:9px 18px;border-bottom:1px solid #e2e8f0;font-size:12px;"></div>
           <div id="spm-lb-empty-box" style="display:none;padding:34px 20px;text-align:center;background:#f8fafc;color:#64748b;">
             <i class="fa-solid fa-camera" style="font-size:28px;color:#94a3b8;margin-bottom:8px;display:block;"></i>
-            <div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:4px;">Belum ada foto untuk aktivitas ini</div>
-            <div style="font-size:12px;">Klik tombol <strong>+ Tambah Foto</strong> di kanan atas untuk mengunggah foto bukti aktivitas.</div>
+            <div style="font-size:13px;font-weight:700;color:#1e293b;">Belum ada foto untuk aktivitas ini</div>
           </div>
-          <div id="spm-lb-preview-wrap" style="background:#0f172a;display:flex;justify-content:center;max-height:44vh;overflow:hidden;position:relative;">
-            <img id="spm-lb-img" src="" alt="Bukti Aktivitas" style="max-width:100%;max-height:44vh;object-fit:contain;">
-            <input type="file" id="spm-lb-replace-input" accept="image/*" style="display:none;">
-            <button type="button" id="spm-lb-replace-btn" style="position:absolute;bottom:12px;right:12px;background:rgba(2,132,199,0.92);color:#fff;border:none;border-radius:8px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
-              <i class="fa-solid fa-image"></i> Ganti Foto
-            </button>
+          <div id="spm-lb-preview-wrap" style="background:#0f172a;display:flex;justify-content:center;max-height:60vh;overflow:hidden;">
+            <img id="spm-lb-img" src="" alt="Bukti Aktivitas" style="max-width:100%;max-height:60vh;object-fit:contain;">
           </div>
-          <div id="spm-lb-form-wrap" style="padding:14px 18px;background:#f8fafc;display:grid;gap:10px;overflow-y:auto;">
-            <div style="display:grid;grid-template-columns:1fr;gap:8px;">
-              <div>
-                <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:3px;">Keterangan Aktivitas</label>
-                <input type="text" id="spm-lb-edit-caption" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px;box-sizing:border-box;">
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <div>
-                  <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:3px;">Lokasi / Kecamatan</label>
-                  <input type="text" id="spm-lb-edit-location" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px;box-sizing:border-box;">
-                </div>
-                <div>
-                  <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:3px;">Tanggal / Waktu</label>
-                  <input type="text" id="spm-lb-edit-date" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px;box-sizing:border-box;">
-                </div>
-              </div>
+          <div id="spm-lb-info-wrap" style="padding:12px 18px;background:#f8fafc;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="font-size:12.5px;color:#334155;">
+              <div id="spm-lb-caption" style="font-weight:700;color:#0f172a;"></div>
+              <div id="spm-lb-meta" style="color:#64748b;margin-top:2px;"></div>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px;">
-              <button type="button" id="spm-lb-delete" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;">
-                <i class="fa-solid fa-trash"></i> Hapus Foto
-              </button>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <button type="button" id="spm-lb-cancel" style="background:#e2e8f0;color:#334155;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
-                <button type="button" id="spm-lb-save" style="background:#0f766e;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;">
-                  <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
-                </button>
-              </div>
-            </div>
+            <button type="button" id="spm-lb-cancel" style="background:#e2e8f0;color:#334155;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
           </div>
         </div>
       `;
@@ -5508,7 +5475,6 @@
       });
     }
 
-    const rowKey = getSPMRowKey(rowObj);
     const actTitle = String(rowObj.activity || '').replace(/\n/g, ' ');
     const subTitle = rowObj.subActivity ? ` • ${rowObj.subActivity}` : '';
     document.getElementById('spm-lb-subtitle').textContent = `${actTitle}${subTitle} (${rowObj.funnel})`;
@@ -5524,57 +5490,14 @@
       hlBox.style.display = 'none';
     }
 
-    const addBtn = document.getElementById('spm-lb-add-btn');
-    const addInput = document.getElementById('spm-lb-add-input');
     const thumbsWrap = document.getElementById('spm-lb-thumbs');
     const emptyBox = document.getElementById('spm-lb-empty-box');
     const previewWrap = document.getElementById('spm-lb-preview-wrap');
-    const formWrap = document.getElementById('spm-lb-form-wrap');
+    const infoWrap = document.getElementById('spm-lb-info-wrap');
 
     const photos = getSPMRowPhotos(rowObj);
     const safeIdx = Math.max(0, Math.min(activeIdx, photos.length - 1));
     const photo = photos[safeIdx] || null;
-
-    addInput.value = '';
-    addBtn.onclick = () => addInput.click();
-    addInput.onchange = async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      addInput.value = '';
-      const orig = addBtn.innerHTML;
-      addBtn.disabled = true;
-      addBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Upload...';
-      try {
-        const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
-        const imageData = await compressImageToDataUrl(file, 1280, 0.8);
-        const defaultLoc = rowObj.subActivity || 'Kiaracondong';
-        const res = await fetch('/api/market-issues?__spm_photos=1', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'create',
-            month: monthKey,
-            rowKey,
-            caption: `Dokumentasi ${actTitle}${subTitle}`,
-            activity: actTitle,
-            location: defaultLoc,
-            dateText: SPM_MONTH_PREFIX[monthKey] || '',
-            imageData
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Gagal upload foto');
-        SPM_UPLOADED_PHOTOS_CACHE = null;
-        await ensureSPMPhotosLoaded();
-        renderSPMTableBody();
-        openSPMRowPhotoModal(rowObj, 0);
-      } catch (err) {
-        alert('Gagal upload foto: ' + err.message);
-      } finally {
-        addBtn.disabled = false;
-        addBtn.innerHTML = orig;
-      }
-    };
 
     if (photos.length > 1) {
       thumbsWrap.style.display = 'flex';
@@ -5592,101 +5515,24 @@
     if (!photo) {
       emptyBox.style.display = 'block';
       previewWrap.style.display = 'none';
-      formWrap.style.display = 'none';
+      infoWrap.style.display = 'none';
       modal.style.display = 'flex';
       return;
     }
 
     emptyBox.style.display = 'none';
     previewWrap.style.display = 'flex';
-    formWrap.style.display = 'grid';
+    infoWrap.style.display = 'flex';
 
-    let pendingImageData = '';
     const imgEl = document.getElementById('spm-lb-img');
-    const capEl = document.getElementById('spm-lb-edit-caption');
-    const locEl = document.getElementById('spm-lb-edit-location');
-    const dateEl = document.getElementById('spm-lb-edit-date');
-    const replaceInput = document.getElementById('spm-lb-replace-input');
-    const replaceBtn = document.getElementById('spm-lb-replace-btn');
-    const saveBtn = document.getElementById('spm-lb-save');
-    const delBtn = document.getElementById('spm-lb-delete');
-
     imgEl.onerror = () => {
       if (photo.fallbackUrl && imgEl.src !== photo.fallbackUrl) {
         imgEl.src = photo.fallbackUrl;
       }
     };
     imgEl.src = photo.fullUrl;
-    capEl.value = photo.caption || 'Dokumentasi Aktivitas Cabang';
-    locEl.value = photo.salesName || rowObj.subActivity || 'Kiaracondong';
-    dateEl.value = photo.dateText || '';
-    replaceInput.value = '';
-
-    replaceBtn.onclick = () => replaceInput.click();
-    replaceInput.onchange = async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        pendingImageData = await compressImageToDataUrl(file, 1280, 0.8);
-        imgEl.src = pendingImageData;
-      } catch (err) {
-        alert('Gagal membaca gambar: ' + err.message);
-      }
-    };
-
-    saveBtn.onclick = async () => {
-      const origText = saveBtn.innerHTML;
-      saveBtn.disabled = true;
-      saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
-      try {
-        const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
-        const res = await fetch('/api/market-issues?__spm_photos=1', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'update',
-            month: monthKey,
-            rowKey,
-            id: photo.isLocalUpload ? photo.id : '',
-            replacesSftId: photo.sftId || '',
-            existingUrl: photo.fullUrl,
-            caption: capEl.value.trim(),
-            location: locEl.value.trim(),
-            dateText: dateEl.value.trim(),
-            imageData: pendingImageData
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Gagal menyimpan perubahan');
-        SPM_UPLOADED_PHOTOS_CACHE = null;
-        await ensureSPMPhotosLoaded();
-        renderSPMTableBody();
-        modal.style.display = 'none';
-      } catch (err) {
-        alert('Gagal menyimpan: ' + err.message);
-      } finally {
-        saveBtn.disabled = false;
-        saveBtn.innerHTML = origText;
-      }
-    };
-
-    delBtn.onclick = async () => {
-      if (!confirm('Hapus foto ini dari baris aktivitas SPM?')) return;
-      const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
-      if (photo.isLocalUpload && photo.id) {
-        await fetch('/api/market-issues?__spm_photos=1&id=' + encodeURIComponent(photo.id), { method: 'DELETE' });
-      } else if (photo.sftId) {
-        await fetch('/api/market-issues?__spm_photos=1', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'hide_sft', month: monthKey, rowKey, sftId: photo.sftId })
-        });
-      }
-      SPM_UPLOADED_PHOTOS_CACHE = null;
-      await ensureSPMPhotosLoaded();
-      renderSPMTableBody();
-      openSPMRowPhotoModal(rowObj, 0);
-    };
+    document.getElementById('spm-lb-caption').textContent = photo.caption || 'Dokumentasi Aktivitas Cabang';
+    document.getElementById('spm-lb-meta').textContent = [photo.dateText, photo.salesName].filter(Boolean).join(' • ');
 
     modal.style.display = 'flex';
   }
@@ -5867,14 +5713,12 @@
               const rPhotos = getSPMRowPhotos(r);
               if (rPhotos.length > 0) {
                 const fbAttr = rPhotos[0].fallbackUrl ? `onerror="if(this.src!=='${rPhotos[0].fallbackUrl}')this.src='${rPhotos[0].fallbackUrl}'"` : '';
-                return `<button type="button" class="spm-row-photo-btn" data-row-idx="${rowIdx}" title="Lihat / Edit / Tambah / Hapus Foto" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:7px;padding:2px 6px;cursor:pointer;">
-                  <img src="${rPhotos[0].fullUrl}" ${fbAttr} alt="Foto" loading="lazy" style="width:36px;height:26px;object-fit:cover;border-radius:4px;">
-                  <span style="font-size:10.5px;font-weight:700;color:#0284c7;">${rPhotos.length > 1 ? rPhotos.length + ' Foto' : 'Edit'}</span>
+                return `<button type="button" class="spm-row-photo-btn" data-row-idx="${rowIdx}" title="Lihat Foto Aktivitas" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:7px;padding:2px 4px;cursor:pointer;">
+                  <img src="${rPhotos[0].fullUrl}" ${fbAttr} alt="Foto" loading="lazy" style="width:46px;height:30px;object-fit:cover;border-radius:4px;">
+                  ${rPhotos.length > 1 ? `<span style="font-size:10.5px;font-weight:700;color:#0284c7;padding-right:3px;">${rPhotos.length}</span>` : ''}
                 </button>`;
               }
-              return `<button type="button" class="spm-row-photo-btn" data-row-idx="${rowIdx}" title="Tambah Foto Aktivitas" style="background:#f8fafc;border:1px dashed #94a3b8;color:#475569;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;">
-                <i class="fa-solid fa-camera" style="margin-right:3px;color:#0284c7;"></i>+ Foto
-              </button>`;
+              return '-';
             })()}
           </td>
           <td style="text-align: center;">
