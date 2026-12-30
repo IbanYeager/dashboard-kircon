@@ -25,20 +25,57 @@
     if (syncIcon && forceRefresh) syncIcon.style.animation = 'spin 1s linear infinite';
 
     let loaded = null;
-    try {
-      const url = '/api/pameran-data' + (forceRefresh ? '?refresh=1&t=' + Date.now() : '');
-      const res = await fetch(url);
-      if (res.ok) loaded = await res.json();
-    } catch (e) {
-      console.warn('[Pameran] /api/pameran-data unavailable, trying fallback JSON:', e.message);
+    const foa8Set = new Set(['ANDIR', 'ANTAPANI', 'ARCAMANIK', 'BOJONGLOA KIDUL', 'BUAH BATU', 'CIDADAP', 'KIARACONDONG', 'UJUNG BERUNG', 'UJUNGBERUNG']);
+    const normKec = s => String(s || '').toUpperCase().replace(/^KEC\.?\s*/, '').replace(/\s+/g, ' ').trim();
+
+    // 1. Prefer live Total DO 2026 transactions if already loaded in dashboard
+    const liveTxAll = Array.isArray(window.__kirconAllTransactions) ? window.__kirconAllTransactions : [];
+    const livePam26 = liveTxAll.filter(t => String(t.year) === '2026' && String(t.source_prospek || '').toUpperCase().includes('PAMER'));
+    if (livePam26.length > 0) {
+      loaded = {
+        meta: { source: 'Total DO 2026 (Live)', totalRecords: livePam26.length },
+        records: livePam26.map(t => {
+          const city = String(t.owner_city || t.city || '').toUpperCase().trim();
+          return {
+            month: t.month || '',
+            year: '2026',
+            model: t.model || '',
+            mop: t.mop || '',
+            leasing: t.leasing || '',
+            pma: (city === 'KOTA BANDUNG' || city.includes('BANDUNG') || city.includes('CIMAHI')) ? 'PMA' : 'NON PMA',
+            sales: t.sales_person || '',
+            spv: t.spv || '',
+            customer: t.customer || '',
+            district: t.owner_district || '',
+            city: t.owner_city || t.city || '',
+            spkNo: t.inv_no || '',
+            invoiceDate: t.inv_date || '',
+            qty: Number(t.qty || 1),
+            is8Kec: city === 'KOTA BANDUNG' && foa8Set.has(normKec(t.owner_district))
+          };
+        })
+      };
     }
 
+    // 2. Otherwise load updated local pameran_data.json & compare with /api/pameran-data
     if (!loaded || !Array.isArray(loaded.records)) {
+      let localData = null;
       try {
-        const resLocal = await fetch('data/pameran_data.json?v=' + Date.now());
-        if (resLocal.ok) loaded = await resLocal.json();
-      } catch (e2) {
-        console.error('[Pameran] Failed to load fallback pameran_data.json:', e2);
+        const resLocal = await fetch('data/pameran_data.json?v=20261230');
+        if (resLocal.ok) localData = await resLocal.json();
+      } catch (e2) {}
+
+      let apiData = null;
+      try {
+        const url = '/api/pameran-data' + (forceRefresh ? '?refresh=1&t=' + Date.now() : '?t=' + Date.now());
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.ok) apiData = await res.json();
+      } catch (e) {}
+
+      if (apiData && Array.isArray(apiData.records) && (!localData || !Array.isArray(localData.records) || apiData.records.length >= localData.records.length)) {
+        loaded = apiData;
+      } else {
+        loaded = localData || apiData;
       }
     }
 

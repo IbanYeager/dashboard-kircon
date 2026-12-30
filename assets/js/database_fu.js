@@ -84,9 +84,6 @@
             liveSummary = cached.summary || null;
             if (cached.last_updated) lastSyncTimeStr = cached.last_updated;
             updateSyncTimeUI();
-            if (liveSummary && window.Salesforce360 && typeof window.Salesforce360.updateFromSummary === 'function') {
-              window.Salesforce360.updateFromSummary(liveSummary);
-            }
             return rawDatabase;
           }
         }
@@ -112,9 +109,6 @@
           }));
         } catch (eSave) { }
         updateSyncTimeUI();
-        if (liveSummary && window.Salesforce360 && typeof window.Salesforce360.updateFromSummary === 'function') {
-          window.Salesforce360.updateFromSummary(liveSummary);
-        }
         return rawDatabase;
       }
     } catch (e) {
@@ -132,9 +126,6 @@
           lastSyncTimeStr = data.meta.last_updated;
         }
         updateSyncTimeUI();
-        if (liveSummary && window.Salesforce360 && typeof window.Salesforce360.updateFromSummary === 'function') {
-          window.Salesforce360.updateFromSummary(liveSummary);
-        }
         return rawDatabase;
       }
     } catch (e2) {

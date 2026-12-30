@@ -22,7 +22,7 @@
           desc: 'Gabungan Seluruh Wilayah',
           theme: 'blue',
           stages: [
-            { name: 'Hot Prospect', value: 474, convNext: '38.6%' },
+            { name: 'Hot Prospect', value: 348, convNext: '52.6%' },
             { name: 'SPK', value: 183, convNext: '85.8%' },
             { name: 'DO', value: 157, convNext: null }
           ]
@@ -589,21 +589,9 @@
   }
 
   async function syncResultDatabaseFromSheet() {
-    try {
-      let res = await fetch('/api/fu-database');
-      if (!res.ok) res = await fetch('data/fu_database.json?v=' + Date.now());
-      if (res.ok) {
-        const json = await res.json();
-        if (json && json.summary) {
-          const spvEl = document.getElementById('filter-spv');
-          const spvVal = spvEl ? spvEl.value : 'all';
-          if (!window._fuDbFiltered && (!spvVal || spvVal === 'all')) {
-            updateFromSummary(json.summary);
-          }
-        }
-      }
-    } catch (e) {
-      // ignore fallback error, default snapshot already rendered
+    // Keep synced 2026 values from DatabaseFU / OFFICIAL_DATA instead of overwriting with stale /api/fu-database summary
+    if (window.DatabaseFU && typeof window.DatabaseFU.renderDatabaseTab === 'function') {
+      return;
     }
   }
 
