@@ -9666,7 +9666,7 @@
         const net2026Payload = (payload.transactions || [])
           .filter(t => String(t.year) === '2026')
           .reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0);
-        if (payload.transactions && Array.isArray(payload.transactions) && net2026Payload >= 868) {
+        if (payload.transactions && Array.isArray(payload.transactions) && net2026Payload >= 955) {
           allTransactions = payload.transactions;
           filteredTransactions = [...allTransactions];
           window.dealerSyncMeta = payload.meta;
@@ -9716,7 +9716,7 @@
     const cached2026U = (cachedSales && cachedSales.data && Array.isArray(cachedSales.data.transactions))
       ? cachedSales.data.transactions.filter(t => String(t.year) === '2026').reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0)
       : 0;
-    if (cached2026U >= 868) {
+    if (cached2026U >= 955) {
       allTransactions = cachedSales.data.transactions;
       filteredTransactions = [...allTransactions];
       if (cachedSales.data.meta) window.dealerSyncMeta = cachedSales.data.meta;
@@ -10381,16 +10381,16 @@
       const cached2026Units = (rawCachedSales && rawCachedSales.data && Array.isArray(rawCachedSales.data.transactions))
         ? rawCachedSales.data.transactions.filter(t => String(t.year) === '2026').reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0)
         : 0;
-      if (rawCachedSales && cached2026Units < 868) {
+      if (rawCachedSales && cached2026Units < 955) {
         try { localStorage.removeItem('kc_sync_sales_tx'); } catch (_) {}
       }
-      const cachedSales = cached2026Units >= 868 ? rawCachedSales : null;
+      const cachedSales = cached2026Units >= 955 ? rawCachedSales : null;
       const cachedSpm = loadSyncedCache('spm_data');
 
       const [resSales, resTx, resSpm] = await Promise.all([
-        fetch('data/sales_data.json?v=20261211').catch(() => null),
-        cachedSales ? Promise.resolve(null) : fetch('data/sales_explorer_clean.json?v=20261211').catch(() => null),
-        (cachedSpm && cachedSpm.data) ? Promise.resolve(null) : fetch('data/spm_activity_data.json?v=20261211').catch(() => null),
+        fetch('data/sales_data.json?v=20261230').catch(() => null),
+        cachedSales ? Promise.resolve(null) : fetch('data/sales_explorer_clean.json?v=20261230').catch(() => null),
+        (cachedSpm && cachedSpm.data) ? Promise.resolve(null) : fetch('data/spm_activity_data.json?v=20261230').catch(() => null),
         loadTargetModelData().catch(() => null),
         loadOneAccountData().catch(() => null),
         loadFokusModelData().catch(() => null),
