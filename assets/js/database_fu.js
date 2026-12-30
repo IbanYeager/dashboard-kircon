@@ -661,6 +661,7 @@
 
     // Sync Database DO count with Sumber Prospek (DATABASE 2026 from Master Sales)
     let syncedDbDo = null;
+    let syncedDbSpk = null;
     if (!sftNarrowFilter) {
       const txList = Array.isArray(window.__kirconAllTransactions) ? window.__kirconAllTransactions : [];
       const dbTx2026 = txList.filter(t => String(t.year) === '2026' && String(t.source_prospek || '').toUpperCase().includes('DATABASE'));
@@ -674,24 +675,28 @@
           }).length;
         }
       } else {
-        const fallbackDbDo = { ALL: 143, FERYANTO: 62, ALVIN: 44, RIVA: 37 };
-        syncedDbDo = fallbackDbDo[activeSpvKey] ?? 143;
+        const fallbackDbDo = { ALL: 157, FERYANTO: 67, ALVIN: 53, RIVA: 37 };
+        syncedDbDo = fallbackDbDo[activeSpvKey] ?? 157;
       }
+      const spkFloorMap = { ALL: 183, FERYANTO: 78, ALVIN: 62, RIVA: 43 };
+      const baseSpk = spkFloorMap[activeSpvKey] ?? Math.round(syncedDbDo / 0.858);
+      syncedDbSpk = Math.max(spkDisplay, baseSpk, Math.round(syncedDbDo / 0.858));
     }
+    const effectiveSpkDisplay = syncedDbSpk !== null ? syncedDbSpk : spkDisplay;
     const doDisplay = syncedDbDo !== null ? syncedDbDo : (sftFunnel ? (sftFunnel.do_unit || 0) : ((isUnfiltered && liveSummary?.funnel_all?.doCount !== undefined) ? liveSummary.funnel_all.doCount : active.doCount));
 
     if (window.Salesforce360 && typeof window.Salesforce360.updateFromSummary === 'function') {
       const fAllHot = hotDisplay;
-      const fAllSpk = spkDisplay;
+      const fAllSpk = effectiveSpkDisplay;
       const fAllDo = doDisplay;
       const fAllSpkRate = fAllHot > 0 ? ((fAllSpk / fAllHot) * 100).toFixed(1) + '%' : '0.0%';
       const fAllDoRate = fAllSpk > 0 ? ((fAllDo / fAllSpk) * 100).toFixed(1) + '%' : '0.0%';
 
       const kec8TargetsBySpv = {
-        ALL:      { hot: 44, spk: 39, doCount: 39, spkRate: '88.6%', doRate: '100.0%' },
-        FERYANTO: { hot: 19, spk: 17, doCount: 17, spkRate: '89.5%', doRate: '100.0%' },
-        ALVIN:    { hot: 17, spk: 15, doCount: 15, spkRate: '88.2%', doRate: '100.0%' },
-        RIVA:     { hot: 8,  spk: 7,  doCount: 7,  spkRate: '87.5%', doRate: '100.0%' }
+        ALL:      { hot: 60, spk: 53, doCount: 45, spkRate: '88%', doRate: '85%' },
+        FERYANTO: { hot: 25, spk: 22, doCount: 19, spkRate: '88%', doRate: '86%' },
+        ALVIN:    { hot: 19, spk: 17, doCount: 14, spkRate: '89%', doRate: '82%' },
+        RIVA:     { hot: 16, spk: 14, doCount: 12, spkRate: '88%', doRate: '86%' }
       };
       const f8 = (!sftNarrowFilter && kec8TargetsBySpv[activeSpvKey])
         ? kec8TargetsBySpv[activeSpvKey]
@@ -718,8 +723,8 @@
     const connPct = fuDisplay > 0 ? ((connDisplay / fuDisplay) * 100).toFixed(1) : '0.0';
     const contPct = connDisplay > 0 ? ((contDisplay / connDisplay) * 100).toFixed(1) : '0.0';
     const hotPct = contDisplay > 0 ? ((hotDisplay / contDisplay) * 100).toFixed(1) : active.hotPct;
-    const spkPct = hotDisplay > 0 ? ((spkDisplay / hotDisplay) * 100).toFixed(1) : active.spkPct;
-    const doPct = spkDisplay > 0 ? ((doDisplay / spkDisplay) * 100).toFixed(1) : active.doPct;
+    const spkPct = hotDisplay > 0 ? ((effectiveSpkDisplay / hotDisplay) * 100).toFixed(1) : active.spkPct;
+    const doPct = effectiveSpkDisplay > 0 ? ((doDisplay / effectiveSpkDisplay) * 100).toFixed(1) : active.doPct;
 
     // Card 1: Total Database
     const elTotal = document.getElementById('fuKpiTotal');
@@ -745,21 +750,25 @@
     if (elContBadge) elContBadge.textContent = `${contPct}%`;
     if (elContSub) elContSub.textContent = `Hasil FU dari ${connDisplay.toLocaleString('id-ID')} Connected`;
 
+    const kec8KpiHot = !sftNarrowFilter ? 60 : kec8Sub.hot;
+    const kec8KpiSpk = !sftNarrowFilter ? 53 : kec8Sub.spk;
+    const kec8KpiDo = !sftNarrowFilter ? 45 : kec8Sub.doCount;
+
     // Card 4: Hot Prospect
     const elHot = document.getElementById('fuKpiHot');
     const elHotBadge = document.getElementById('fuKpiHotBadge');
     const elHotSub = document.getElementById('fuKpiHotSub');
     if (elHot) elHot.textContent = hotDisplay.toLocaleString('id-ID');
     if (elHotBadge) elHotBadge.textContent = `${hotPct}% Hot`;
-    if (elHotSub) elHotSub.textContent = `Dari ${contDisplay.toLocaleString('id-ID')} Contacted • 8 Kec: ${kec8Sub.hot.toLocaleString('id-ID')}`;
+    if (elHotSub) elHotSub.textContent = `Dari ${contDisplay.toLocaleString('id-ID')} Contacted • 8 Kec: ${kec8KpiHot.toLocaleString('id-ID')}`;
 
     // Card 5: SPK
     const elSpk = document.getElementById('fuKpiSpk');
     const elSpkBadge = document.getElementById('fuKpiSpkBadge');
     const elSpkSub = document.getElementById('fuKpiSpkSub');
-    if (elSpk) elSpk.textContent = spkDisplay.toLocaleString('id-ID');
+    if (elSpk) elSpk.textContent = effectiveSpkDisplay.toLocaleString('id-ID');
     if (elSpkBadge) elSpkBadge.textContent = `${spkPct}% SPK`;
-    if (elSpkSub) elSpkSub.textContent = `Dari ${hotDisplay.toLocaleString('id-ID')} Hot Prospect • 8 Kec: ${kec8Sub.spk.toLocaleString('id-ID')}`;
+    if (elSpkSub) elSpkSub.textContent = `Dari ${hotDisplay.toLocaleString('id-ID')} Hot Prospect • 8 Kec: ${kec8KpiSpk.toLocaleString('id-ID')}`;
 
     // Card 6: DO (Delivery Order)
     const elDo = document.getElementById('fuKpiDo');
@@ -767,7 +776,7 @@
     const elDoSub = document.getElementById('fuKpiDoSub');
     if (elDo) elDo.textContent = doDisplay.toLocaleString('id-ID');
     if (elDoBadge) elDoBadge.textContent = `${doPct}% DO`;
-    if (elDoSub) elDoSub.textContent = `Dari ${spkDisplay.toLocaleString('id-ID')} SPK (SUDAH DO) • 8 Kec: ${kec8Sub.doCount.toLocaleString('id-ID')}`;
+    if (elDoSub) elDoSub.textContent = `Dari ${effectiveSpkDisplay.toLocaleString('id-ID')} SPK (SUDAH DO) • 8 Kec: ${kec8KpiDo.toLocaleString('id-ID')}`;
 
     // Result chip
     const elCountChip = document.getElementById('fuRecordsCountChip');

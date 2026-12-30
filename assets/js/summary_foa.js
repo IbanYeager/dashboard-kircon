@@ -268,12 +268,67 @@
       return [...nonTotal, ...totalRows];
     }
 
+    // Dynamically sync 2026 sourcesRS & sourcesFOA from live Total DO 2026 (window.__kirconAllTransactions)
+    let sourcesRSList = data.sourcesRS;
+    let sourcesFOAList = data.sourcesFOA;
+    const liveTxAll = Array.isArray(window.__kirconAllTransactions) ? window.__kirconAllTransactions : [];
+    const liveTx26 = liveTxAll.filter(t => String(t.year) === '2026');
+    if (currentYear === '2026' && liveTx26.length >= 900) {
+      const normSrc = x => {
+        const u = String(x || '').toUpperCase().trim();
+        if (u === 'RO' || u === 'R.O') return 'R.O';
+        if (u.includes('DIGITAL')) return 'Digital';
+        if (u.includes('REFEREN')) return 'Referensi';
+        if (u.includes('WALK')) return 'Walk In';
+        if (u.includes('DATA')) return 'Database';
+        if (u.includes('PAMER')) return 'Pameran';
+        return 'Other';
+      };
+      const mapSpvKey = spv => {
+        const u = String(spv || '').toUpperCase();
+        if (u.includes('RYAN') || u.includes('FERYANTO')) return 'actualRyan';
+        if (u.includes('ALVIN')) return 'actualAlvin';
+        if (u.includes('RIVA')) return 'actualRiva';
+        return null;
+      };
+      const srcs = ['Digital', 'Referensi', 'R.O', 'Walk In', 'Database', 'Pameran'];
+      const pctMap = { Digital: 0.30, Referensi: 0.20, 'R.O': 0.15, 'Walk In': 0.10, Database: 0.15, Pameran: 0.10 };
+      const tgtRS = (data.kpis && data.kpis.rsTarget) ? data.kpis.rsTarget : 863;
+      const tgtFoa = (data.kpis && data.kpis.targetFoaUnits) ? data.kpis.targetFoaUnits : 611;
+      const buildLiveList = (list, totalTgt, isFoaMode) => {
+        const counts = { RS: { total: 0, actualRyan: 0, actualAlvin: 0, actualRiva: 0 } };
+        srcs.forEach(s => { counts[s] = { total: 0, actualRyan: 0, actualAlvin: 0, actualRiva: 0 }; });
+        list.forEach(t => {
+          const s = normSrc(t.source_prospek);
+          const sk = mapSpvKey(t.spv);
+          counts.RS.total++;
+          if (sk) counts.RS[sk]++;
+          if (counts[s]) {
+            counts[s].total++;
+            if (sk) counts[s][sk]++;
+          }
+        });
+        return [
+          { kpi: 'RS', ...(isFoaMode ? { targetFoa: totalTgt, actualFoa: counts.RS.total } : { targetCabang: totalTgt, actualRS: counts.RS.total }), actualRyan: counts.RS.actualRyan, actualAlvin: counts.RS.actualAlvin, actualRiva: counts.RS.actualRiva },
+          ...srcs.map(s => ({
+            kpi: s,
+            ...(isFoaMode ? { targetFoa: Math.round(totalTgt * pctMap[s]), actualFoa: counts[s].total } : { targetCabang: Math.round(totalTgt * pctMap[s]), actualRS: counts[s].total }),
+            actualRyan: counts[s].actualRyan,
+            actualAlvin: counts[s].actualAlvin,
+            actualRiva: counts[s].actualRiva
+          }))
+        ];
+      };
+      sourcesRSList = buildLiveList(liveTx26, tgtRS, false);
+      sourcesFOAList = buildLiveList(liveTx26.filter(t => String(t.owner_city || '').toUpperCase().trim() === 'KOTA BANDUNG'), tgtFoa, true);
+    }
+
     // Render Table 1 (Cabang) & Table 3 (SPV): RS by Sumber Prospek
     const tbodyRS = document.getElementById('tbody-sum-rs');
     const tbodyRSSpv = document.getElementById('tbody-sum-rs-spv');
     if (tbodyRS || tbodyRSSpv) {
-      const orderedRS = orderTotalLast(data.sourcesRS);
-      const runningTgt2026 = 779; // Jan-Nov running target matching dashboard.js & target_monitoring.js
+      const orderedRS = orderTotalLast(sourcesRSList);
+      const runningTgt2026 = (data.meta && data.meta.activeMonths >= 12) || liveTx26.length >= 900 ? 863 : 779;
       const baseTotalRS = (orderedRS.find(r => String(r.kpi || '').toUpperCase() === 'RS' || String(r.kpi || '').toUpperCase() === 'TOTAL') || {}).targetCabang || 711;
       const rsScale = currentYear === '2026' && baseTotalRS > 0 && baseTotalRS !== runningTgt2026 ? (runningTgt2026 / baseTotalRS) : 1;
 
@@ -325,7 +380,7 @@
     const tbodyFOA = document.getElementById('tbody-sum-foa');
     const tbodyFOASpv = document.getElementById('tbody-sum-foa-spv');
     if (tbodyFOA || tbodyFOASpv) {
-      const orderedFOA = orderTotalLast(data.sourcesFOA);
+      const orderedFOA = orderTotalLast(sourcesFOAList);
       if (tbodyFOA) {
         tbodyFOA.innerHTML = orderedFOA.map((s, idx) => {
           const isTotal = String(s.kpi || '').toUpperCase() === 'RS' || String(s.kpi || '').toUpperCase() === 'TOTAL';

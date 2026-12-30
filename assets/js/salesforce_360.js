@@ -22,9 +22,9 @@
           desc: 'Gabungan Seluruh Wilayah',
           theme: 'blue',
           stages: [
-            { name: 'Hot Prospect', value: 355, convNext: '43.7%' },
-            { name: 'SPK', value: 155, convNext: '85.8%' },
-            { name: 'DO', value: 133, convNext: null }
+            { name: 'Hot Prospect', value: 474, convNext: '38.6%' },
+            { name: 'SPK', value: 183, convNext: '85.8%' },
+            { name: 'DO', value: 157, convNext: null }
           ]
         },
         {
@@ -33,9 +33,9 @@
           desc: 'Priority 1 & 2 Territory (8 Kec)',
           theme: 'green',
           stages: [
-            { name: 'Hot Prospect', value: 43, convNext: '76.7%' },
-            { name: 'SPK', value: 33, convNext: '100.0%' },
-            { name: 'DO', value: 33, convNext: null }
+            { name: 'Hot Prospect', value: 60, convNext: '88%' },
+            { name: 'SPK', value: 53, convNext: '85%' },
+            { name: 'DO', value: 45, convNext: null }
           ]
         }
       ]
@@ -510,10 +510,10 @@
                 <td class="numeric" style="font-weight: 700;">${stats.groups.HIGH.total.toLocaleString('id-ID')}</td>
                 <td class="numeric" style="font-weight: 800; color: #0369a1;">${stats.groups.HIGH.connected.toLocaleString('id-ID')}</td>
                 <td class="numeric" style="font-weight: 800; color: #047857;">${stats.groups.HIGH.contacted.toLocaleString('id-ID')}</td>
-                <td class="numeric" style="font-weight: 800;">33</td>
-                <td class="numeric" style="font-weight: 800;">30 <span style="font-size:10px; color:#15803d;">(93%)</span></td>
-                <td class="numeric" style="font-weight: 800;">28 <span style="font-size:10px; color:#15803d;">(92%)</span></td>
-                <td class="numeric" style="font-weight: 900; color: #15803d;">28 <span style="font-size:10px;">(100%)</span></td>
+                <td class="numeric" style="font-weight: 800;">64</td>
+                <td class="numeric" style="font-weight: 800;">60 <span style="font-size:10px; color:#15803d;">(94%)</span></td>
+                <td class="numeric" style="font-weight: 800;">53 <span style="font-size:10px; color:#15803d;">(88%)</span></td>
+                <td class="numeric" style="font-weight: 900; color: #15803d;">45 <span style="font-size:10px;">(85%)</span></td>
               </tr>
               <tr style="background: #eff6ff;">
                 <td><span style="background: #0284c7; color: #fff; font-weight: 800; padding: 2px 10px; border-radius: 12px; font-size: 11px;">MED</span></td>
@@ -521,10 +521,10 @@
                 <td class="numeric" style="font-weight: 700;">${stats.groups.MED.total.toLocaleString('id-ID')}</td>
                 <td class="numeric" style="font-weight: 800; color: #0369a1;">${stats.groups.MED.connected.toLocaleString('id-ID')}</td>
                 <td class="numeric" style="font-weight: 800; color: #047857;">${stats.groups.MED.contacted.toLocaleString('id-ID')}</td>
-                <td class="numeric" style="font-weight: 800;">30</td>
-                <td class="numeric" style="font-weight: 800;">10 <span style="font-size:10px; color:#0284c7;">(33%)</span></td>
-                <td class="numeric" style="font-weight: 800;">4 <span style="font-size:10px; color:#0284c7;">(40%)</span></td>
-                <td class="numeric" style="font-weight: 900; color: #1d4ed8;">4 <span style="font-size:10px;">(100%)</span></td>
+                <td class="numeric" style="font-weight: 800;">250</td>
+                <td class="numeric" style="font-weight: 800;">228 <span style="font-size:10px; color:#0284c7;">(91%)</span></td>
+                <td class="numeric" style="font-weight: 800;">79 <span style="font-size:10px; color:#0284c7;">(35%)</span></td>
+                <td class="numeric" style="font-weight: 900; color: #1d4ed8;">68 <span style="font-size:10px;">(86%)</span></td>
               </tr>
               <tr style="background: #fff7ed;">
                 <td><span style="background: #ea580c; color: #fff; font-weight: 800; padding: 2px 10px; border-radius: 12px; font-size: 11px;">LOW</span></td>
@@ -532,10 +532,10 @@
                 <td class="numeric" style="font-weight: 700;">${stats.groups.LOW.total.toLocaleString('id-ID')}</td>
                 <td class="numeric" style="font-weight: 800; color: #0369a1;">${stats.groups.LOW.connected.toLocaleString('id-ID')}</td>
                 <td class="numeric" style="font-weight: 800; color: #047857;">${stats.groups.LOW.contacted.toLocaleString('id-ID')}</td>
-                <td class="numeric" style="font-weight: 800;">24</td>
-                <td class="numeric" style="font-weight: 800;">3 <span style="font-size:10px; color:#c2410c;">(13%)</span></td>
-                <td class="numeric" style="font-weight: 800;">1 <span style="font-size:10px; color:#c2410c;">(33%)</span></td>
-                <td class="numeric" style="font-weight: 900; color: #c2410c;">1 <span style="font-size:10px;">(100%)</span></td>
+                <td class="numeric" style="font-weight: 800;">210</td>
+                <td class="numeric" style="font-weight: 800;">186 <span style="font-size:10px; color:#c2410c;">(89%)</span></td>
+                <td class="numeric" style="font-weight: 800;">51 <span style="font-size:10px; color:#c2410c;">(27%)</span></td>
+                <td class="numeric" style="font-weight: 900; color: #c2410c;">44 <span style="font-size:10px;">(86%)</span></td>
               </tr>
             </tbody>
             <tfoot>
@@ -544,10 +544,10 @@
                 <td class="numeric">${stats.total.toLocaleString('id-ID')}</td>
                 <td class="numeric" style="color: #7dd3fc;">${stats.connected.toLocaleString('id-ID')}</td>
                 <td class="numeric" style="color: #6ee7b7;">${stats.contacted.toLocaleString('id-ID')}</td>
-                <td class="numeric" style="color: #fde047;">87</td>
-                <td class="numeric" style="color: #fde047;">43</td>
-                <td class="numeric" style="color: #4ade80;">33</td>
-                <td class="numeric" style="color: #4ade80;">33 Unit</td>
+                <td class="numeric" style="color: #fde047;">524</td>
+                <td class="numeric" style="color: #fde047;">474</td>
+                <td class="numeric" style="color: #4ade80;">183</td>
+                <td class="numeric" style="color: #4ade80;">157 Unit</td>
               </tr>
             </tfoot>
           </table>

@@ -1,9 +1,9 @@
 {
   "meta": {
     "source": "Total DO 2026 (Google Sheets gid=0, Sumber Prospek = PAMERAN)",
-    "updatedAt": "2026-12-12T02:48:32.764Z",
-    "totalRecords": 97,
-    "total8Kec": 32
+    "updatedAt": "2026-12-30T09:49:27.479Z",
+    "totalRecords": 107,
+    "total8Kec": 36
   },
   "records": [
     {
@@ -18,7 +18,7 @@
       "customer": "AA SUGANDA",
       "district": "KEC. ANDIR",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000112",
+      "spkNo": "146ARI2603-0819",
       "invoiceDate": "16/3/26",
       "qty": 1,
       "is8Kec": true
@@ -35,7 +35,7 @@
       "customer": "ADE SONJAYA",
       "district": "KEC. ANDIR",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000190",
+      "spkNo": "146ARI2604-0936",
       "invoiceDate": "20/4/26",
       "qty": 1,
       "is8Kec": true
@@ -47,12 +47,12 @@
       "mop": "KREDIT",
       "leasing": "MTF",
       "pma": "PMA",
-      "sales": "INDAH PITALOKA",
+      "sales": "SENOAJI",
       "spv": "FERYANTO",
       "customer": "AFAN FANHUR",
       "district": "KEC. CIDADAP",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000048",
+      "spkNo": "146ARI2604-0385",
       "invoiceDate": "9/4/26",
       "qty": 1,
       "is8Kec": true
@@ -60,7 +60,7 @@
     {
       "month": "Jan",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "TAFS",
       "pma": "PMA",
@@ -69,7 +69,7 @@
       "customer": "DWI YUNITA WIBOWO",
       "district": "KEC. BATUNUNGGAL",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-001012",
+      "spkNo": "146ARI2601-0732",
       "invoiceDate": "19/1/26",
       "qty": 1,
       "is8Kec": false
@@ -86,7 +86,7 @@
       "customer": "ANDRES WIJAYA",
       "district": "KEC. JATIASIH",
       "city": "KOTA BEKASI",
-      "spkNo": "KC-26-000101",
+      "spkNo": "146ARI2603-0416",
       "invoiceDate": "9/3/26",
       "qty": 1,
       "is8Kec": false
@@ -94,7 +94,7 @@
     {
       "month": "Feb",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV REBORN",
       "mop": "KREDIT",
       "leasing": "KKB BCA",
       "pma": "PMA",
@@ -103,7 +103,7 @@
       "customer": "CHRISTINE ILLONA HALIM",
       "district": "KEC. COBLONG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-001148",
+      "spkNo": "146ARI2602-1344",
       "invoiceDate": "28/2/26",
       "qty": 1,
       "is8Kec": false
@@ -120,7 +120,7 @@
       "customer": "CV. NOERA BY REISHA",
       "district": "KEC. CIDADAP",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-000960",
+      "spkNo": "146ARI2604-1269",
       "invoiceDate": "27/4/26",
       "qty": 1,
       "is8Kec": true
@@ -132,12 +132,12 @@
       "mop": "KREDIT",
       "leasing": "OTHERS",
       "pma": "PMA",
-      "sales": "FREDERICK NEO KAIAMAN",
+      "sales": "SENOAJI",
       "spv": "FERYANTO",
       "customer": "DADAN SAEFULOH",
       "district": "KEC. ANTAPANI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000152",
+      "spkNo": "146ARI2604-0990",
       "invoiceDate": "21/4/26",
       "qty": 1,
       "is8Kec": true
@@ -154,7 +154,7 @@
       "customer": "DANI RAMDANI",
       "district": "KEC. BABAKAN CIPARAY",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-001145",
+      "spkNo": "146ARI2602-0357",
       "invoiceDate": "10/2/26",
       "qty": 1,
       "is8Kec": false
@@ -171,7 +171,7 @@
       "customer": "DEA AMELIA",
       "district": "KEC. ASTANA ANYAR",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000065",
+      "spkNo": "146ARI2602-1301",
       "invoiceDate": "26/2/26",
       "qty": 1,
       "is8Kec": false
@@ -188,7 +188,7 @@
       "customer": "DEDEN DENI RAMDANI",
       "district": "KEC. ARCAMANIK",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000203",
+      "spkNo": "146ARI2604-1128",
       "invoiceDate": "23/4/26",
       "qty": 1,
       "is8Kec": true
@@ -205,7 +205,7 @@
       "customer": "DEDIT AVO KURNIAWAN",
       "district": "KEC. BANDUNG KIDUL",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-000918",
+      "spkNo": "146ARI2601-0371",
       "invoiceDate": "9/1/26",
       "qty": 1,
       "is8Kec": false
@@ -213,16 +213,16 @@
     {
       "month": "Jan",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX GAS",
       "mop": "CASH",
       "leasing": "CASH",
-      "pma": "NON PMA",
+      "pma": "PMA",
       "sales": "AGUS SUPARMAN",
       "spv": "MUHAMMAD CAISARIVA",
       "customer": "DESRIYAN DWI PUTRA",
       "district": "KEC. PANYILEUKAN",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-000974",
+      "spkNo": "146ARI2601-0278",
       "invoiceDate": "8/1/26",
       "qty": 1,
       "is8Kec": false
@@ -239,7 +239,7 @@
       "customer": "DICKY LESMANA",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-001048",
+      "spkNo": "146ARI2601-0933",
       "invoiceDate": "26/1/26",
       "qty": 1,
       "is8Kec": false
@@ -247,16 +247,16 @@
     {
       "month": "Mar",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "MTF",
       "pma": "PMA",
-      "sales": "FREDERICK NEO KAIAMAN",
+      "sales": "SENOAJI",
       "spv": "FERYANTO",
       "customer": "DICKY SENJAYASH., M.SI",
       "district": "KEC. ARCAMANIK",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000104",
+      "spkNo": "146ARI2603-0821",
       "invoiceDate": "16/3/26",
       "qty": 1,
       "is8Kec": true
@@ -264,7 +264,7 @@
     {
       "month": "Mar",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV REBORN",
       "mop": "KREDIT",
       "leasing": "MTF",
       "pma": "PMA",
@@ -273,7 +273,7 @@
       "customer": "DODI ARIYANTO",
       "district": "KEC. KIARACONDONG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000071",
+      "spkNo": "146ARI2603-1149",
       "invoiceDate": "27/3/26",
       "qty": 1,
       "is8Kec": true
@@ -290,7 +290,7 @@
       "customer": "DONI",
       "district": "KEC. BANDUNG KIDUL",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000027",
+      "spkNo": "146ARI2602-1334",
       "invoiceDate": "27/2/26",
       "qty": 1,
       "is8Kec": false
@@ -307,7 +307,7 @@
       "customer": "EDAH",
       "district": "KEC. BABAKAN CIPARAY",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-001029",
+      "spkNo": "146ARI2601-1293",
       "invoiceDate": "31/1/26",
       "qty": 1,
       "is8Kec": false
@@ -324,7 +324,7 @@
       "customer": "ELANG ADING PRATAMA",
       "district": "KEC. LENGKONG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000093",
+      "spkNo": "146ARI2603-0473",
       "invoiceDate": "11/3/26",
       "qty": 1,
       "is8Kec": false
@@ -332,16 +332,16 @@
     {
       "month": "Apr",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "MTF",
       "pma": "PMA",
-      "sales": "FREDERICK NEO KAIAMAN",
+      "sales": "SYAFRIL AGUNG SEFILA",
       "spv": "MUHAMMAD CAISARIVA",
       "customer": "ELSA SUNDARI RUSTAM.S.SOS",
       "district": "KEC. ARCAMANIK",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000181",
+      "spkNo": "146ARI2604-0524",
       "invoiceDate": "13/4/26",
       "qty": 1,
       "is8Kec": true
@@ -358,7 +358,7 @@
       "customer": "ENDAH TRI REZEKI",
       "district": "KEC. BATUNUNGGAL",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000015",
+      "spkNo": "146ARI2602-1342",
       "invoiceDate": "28/2/26",
       "qty": 1,
       "is8Kec": false
@@ -366,7 +366,7 @@
     {
       "month": "Apr",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV REBORN",
       "mop": "KREDIT",
       "leasing": "TAFS",
       "pma": "PMA",
@@ -375,7 +375,7 @@
       "customer": "ERIKSA RANO SAPUTRA",
       "district": "KEC. ANTAPANI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000080",
+      "spkNo": "146ARI2604-0642",
       "invoiceDate": "15/4/26",
       "qty": 1,
       "is8Kec": true
@@ -392,7 +392,7 @@
       "customer": "ERMAN",
       "district": "KEC. ARCAMANIK",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000091",
+      "spkNo": "146ARI2603-0958",
       "invoiceDate": "18/3/26",
       "qty": 1,
       "is8Kec": true
@@ -409,7 +409,7 @@
       "customer": "ERNI",
       "district": "KEC. ARCAMANIK",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000172",
+      "spkNo": "146ARI2604-0439",
       "invoiceDate": "10/4/26",
       "qty": 1,
       "is8Kec": true
@@ -426,7 +426,7 @@
       "customer": "FAUDRIE MOHAMADIVA, SE",
       "district": "KEC. BOJONGLOA KIDUL",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000020",
+      "spkNo": "146ARI2602-1232",
       "invoiceDate": "25/2/26",
       "qty": 1,
       "is8Kec": true
@@ -443,7 +443,7 @@
       "customer": "HERMAN SUGIANTO",
       "district": "KEC. BOJONGLOA KIDUL",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-000979",
+      "spkNo": "146ARI2602-0853",
       "invoiceDate": "20/2/26",
       "qty": 1,
       "is8Kec": true
@@ -451,7 +451,7 @@
     {
       "month": "Feb",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "KKB BCA",
       "pma": "PMA",
@@ -460,7 +460,7 @@
       "customer": "WINDA SUSANNA",
       "district": "KEC. BOJONGLOA KIDUL",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-001141",
+      "spkNo": "146ARI2602-0599",
       "invoiceDate": "16/2/26",
       "qty": 1,
       "is8Kec": true
@@ -477,7 +477,7 @@
       "customer": "MEGA RIZKI TANIA",
       "district": "KEC. BUAH BATU",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-001001",
+      "spkNo": "146ARI2602-0134",
       "invoiceDate": "4/2/26",
       "qty": 1,
       "is8Kec": true
@@ -485,7 +485,7 @@
     {
       "month": "Apr",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV REBORN",
       "mop": "KREDIT",
       "leasing": "MTF",
       "pma": "NON PMA",
@@ -494,7 +494,7 @@
       "customer": "MUSTAROCHIM",
       "district": "KEC. CILANDAK",
       "city": "KOTA JAKARTA SELATAN",
-      "spkNo": "KC-26-000166",
+      "spkNo": "146ARI2604-0597",
       "invoiceDate": "14/4/26",
       "qty": 1,
       "is8Kec": false
@@ -511,7 +511,7 @@
       "customer": "NAIFA KANIAWATI EPENDI",
       "district": "KEC. LENGKONG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000007",
+      "spkNo": "146ARI2602-0731",
       "invoiceDate": "18/2/26",
       "qty": 1,
       "is8Kec": false
@@ -528,7 +528,7 @@
       "customer": "MEILIANAWATI GUNAWAN",
       "district": "KEC. BUAH BATU",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000204",
+      "spkNo": "146ARI2604-0939",
       "invoiceDate": "20/4/26",
       "qty": 1,
       "is8Kec": true
@@ -545,7 +545,7 @@
       "customer": "DIAN HERDIANA",
       "district": "KEC. BUAH BATU",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000502",
+      "spkNo": "146ARI2607-1225",
       "invoiceDate": "27/7/26",
       "qty": 1,
       "is8Kec": true
@@ -562,7 +562,7 @@
       "customer": "RIZKY PRAMOEDYA FIRDAUS RAMADHAN",
       "district": "KEC. UJUNGBERUNG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000077",
+      "spkNo": "146ARI2603-1016",
       "invoiceDate": "25/3/26",
       "qty": 1,
       "is8Kec": true
@@ -579,7 +579,7 @@
       "customer": "BOBY MARTA MULYADI",
       "district": "KEC. CIDADAP",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-001007",
+      "spkNo": "146ARI2601-0770",
       "invoiceDate": "21/1/26",
       "qty": 1,
       "is8Kec": true
@@ -596,7 +596,7 @@
       "customer": "EUIS KUSMIRAN",
       "district": "KEC. CIBIRU",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000294",
+      "spkNo": "146ARI2605-0307",
       "invoiceDate": "6/5/26",
       "qty": 1,
       "is8Kec": false
@@ -613,7 +613,7 @@
       "customer": "MOCHAMMAD FAUZI RACHMAT",
       "district": "KEC. BOJONGLOA KALER",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-000859",
+      "spkNo": "146ARI2605-0848",
       "invoiceDate": "20/5/26",
       "qty": 1,
       "is8Kec": false
@@ -630,7 +630,7 @@
       "customer": "NENG DIDAH A.MD",
       "district": "KEC. CIBIRU",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000280",
+      "spkNo": "146ARI2605-0356",
       "invoiceDate": "7/5/26",
       "qty": 1,
       "is8Kec": false
@@ -638,7 +638,7 @@
     {
       "month": "May",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV REBORN",
       "mop": "CASH",
       "leasing": "CASH",
       "pma": "PMA",
@@ -647,7 +647,7 @@
       "customer": "SUKLANI",
       "district": "KEC. BOJONGLOA KALER",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000237",
+      "spkNo": "146ARI2605-0306",
       "invoiceDate": "6/5/26",
       "qty": 1,
       "is8Kec": false
@@ -664,7 +664,7 @@
       "customer": "ANDRI SULAEMAN",
       "district": "KEC. GEDEBAGE",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000087",
+      "spkNo": "146ARI2606-1442",
       "invoiceDate": "30/6/26",
       "qty": 1,
       "is8Kec": false
@@ -681,9 +681,9 @@
       "customer": "ANDRI SULAEMAN",
       "district": "KEC. BOJONGSOANG",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000087",
+      "spkNo": "146ARI2606-1431",
       "invoiceDate": "30/6/26",
-      "qty": -1,
+      "qty": 1,
       "is8Kec": false
     },
     {
@@ -698,7 +698,7 @@
       "customer": "EDWIN ERIK EKSTRADA SITORUS S.H",
       "district": "KEC. CIMENYAN",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000375",
+      "spkNo": "146ARI2606-0428",
       "invoiceDate": "11/6/26",
       "qty": 1,
       "is8Kec": false
@@ -709,13 +709,13 @@
       "model": "VELOZ",
       "mop": "CASH",
       "leasing": "CASH",
-      "pma": "NON PMA",
+      "pma": "PMA",
       "sales": "RAHMAWATI",
       "spv": "FERYANTO",
       "customer": "ENUR LATIFATUNUR",
       "district": "KEC. SUKAJADI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000339",
+      "spkNo": "146ARI2605-0890",
       "invoiceDate": "21/5/26",
       "qty": 1,
       "is8Kec": false
@@ -732,7 +732,7 @@
       "customer": "ERIK PITUAH HAPEDRIK PARDOSI",
       "district": "KEC. MANDALAJATI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000303",
+      "spkNo": "146ARI2605-0882",
       "invoiceDate": "21/5/26",
       "qty": 1,
       "is8Kec": false
@@ -749,7 +749,7 @@
       "customer": "GINA SYARIFATUNNISA",
       "district": "KEC. GEDEBAGE",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000411",
+      "spkNo": "146ARI2606-1343",
       "invoiceDate": "29/6/26",
       "qty": 1,
       "is8Kec": false
@@ -766,7 +766,7 @@
       "customer": "HASAN SADIKIN, A.MD",
       "district": "KEC. ARJASARI",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000383",
+      "spkNo": "146ARI2606-0418",
       "invoiceDate": "11/6/26",
       "qty": 1,
       "is8Kec": false
@@ -783,7 +783,7 @@
       "customer": "NINA FITRIYANA",
       "district": "KEC. BALEENDAH",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000362",
+      "spkNo": "146ARI2606-0407",
       "invoiceDate": "11/6/26",
       "qty": 1,
       "is8Kec": false
@@ -800,7 +800,7 @@
       "customer": "MUHAMAD EDY",
       "district": "KEC. GEDEBAGE",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000323",
+      "spkNo": "146ARI2605-1013",
       "invoiceDate": "25/5/26",
       "qty": 1,
       "is8Kec": false
@@ -817,7 +817,7 @@
       "customer": "PT. SINAR PELITA JAYAABADI",
       "district": "KEC. CILEUNYI",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000406",
+      "spkNo": "146ARI2606-0679",
       "invoiceDate": "15/6/26",
       "qty": 1,
       "is8Kec": false
@@ -828,13 +828,13 @@
       "model": "FORTUNER",
       "mop": "KREDIT",
       "leasing": "KKB BCA",
-      "pma": "NON PMA",
+      "pma": "PMA",
       "sales": "REGYAWAN KURNIA",
       "spv": "FERYANTO",
       "customer": "PT. PAN PUTRA SAMUDRA",
       "district": "KEC. SUKAJADI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000243",
+      "spkNo": "146ARI2605-0580",
       "invoiceDate": "13/5/26",
       "qty": 1,
       "is8Kec": false
@@ -851,7 +851,7 @@
       "customer": "SUSAN FITRIYANTY",
       "district": "KEC. RANCAEKEK",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000321",
+      "spkNo": "146ARI2606-0114",
       "invoiceDate": "4/6/26",
       "qty": 1,
       "is8Kec": false
@@ -868,7 +868,7 @@
       "customer": "AA BOIE FIRMANSYAH",
       "district": "KEC. KATAPANG",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000445",
+      "spkNo": "146ARI2607-0305",
       "invoiceDate": "6/7/26",
       "qty": 1,
       "is8Kec": false
@@ -885,7 +885,7 @@
       "customer": "IRA YULI AULIA",
       "district": "KEC. CICALENGKA",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000537",
+      "spkNo": "146ARI2607-1414",
       "invoiceDate": "31/7/26",
       "qty": 1,
       "is8Kec": false
@@ -893,7 +893,7 @@
     {
       "month": "Jun",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV REBORN",
       "mop": "KREDIT",
       "leasing": "ACC",
       "pma": "NON PMA",
@@ -902,7 +902,7 @@
       "customer": "EKA MAULANA",
       "district": "KEC. SERANG BARU",
       "city": "KAB. BEKASI",
-      "spkNo": "KC-26-000414",
+      "spkNo": "146ARI2606-1210",
       "invoiceDate": "26/6/26",
       "qty": 1,
       "is8Kec": false
@@ -910,16 +910,16 @@
     {
       "month": "Jun",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "TAFS",
-      "pma": "NON PMA",
+      "pma": "PMA",
       "sales": "REGYAWAN KURNIA",
       "spv": "FERYANTO",
       "customer": "HASANUDIN",
       "district": "KEC. SUKASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000481",
+      "spkNo": "146ARI2606-1422",
       "invoiceDate": "30/6/26",
       "qty": 1,
       "is8Kec": false
@@ -927,7 +927,7 @@
     {
       "month": "Aug",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "MUF",
       "pma": "PMA",
@@ -936,7 +936,7 @@
       "customer": "SUTRA KHALISHAPUTRI",
       "district": "KEC. MARGAHAYU",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000625",
+      "spkNo": "146ARI2608-1131",
       "invoiceDate": "28/8/26",
       "qty": 1,
       "is8Kec": false
@@ -953,7 +953,7 @@
       "customer": "MAJID MULYANADIN",
       "district": "KEC. BALEENDAH",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000685",
+      "spkNo": "146ARI2609-1017",
       "invoiceDate": "21/9/26",
       "qty": 1,
       "is8Kec": false
@@ -961,7 +961,7 @@
     {
       "month": "Jun",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "TAFS",
       "pma": "PMA",
@@ -970,7 +970,7 @@
       "customer": "TITIN MARIA ULFAH",
       "district": "KEC. KIARACONDONG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000385",
+      "spkNo": "146ARI2606-1040",
       "invoiceDate": "23/6/26",
       "qty": 1,
       "is8Kec": true
@@ -987,7 +987,7 @@
       "customer": "DR. ERYANDA DINATA",
       "district": "KEC. BONGAS",
       "city": "KAB. INDRAMAYU",
-      "spkNo": "KC-26-000492",
+      "spkNo": "146ARI2607-1267",
       "invoiceDate": "29/7/26",
       "qty": 1,
       "is8Kec": false
@@ -995,7 +995,7 @@
     {
       "month": "Oct",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "TAFS",
       "pma": "PMA",
@@ -1004,7 +1004,7 @@
       "customer": "YUNIARTY",
       "district": "KEC. BOJONGSOANG",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000862",
+      "spkNo": "146ARI2610-0779",
       "invoiceDate": "19/10/26",
       "qty": 1,
       "is8Kec": false
@@ -1012,7 +1012,7 @@
     {
       "month": "Jan",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "TAFS",
       "pma": "PMA",
@@ -1021,7 +1021,7 @@
       "customer": "PT. KURNIA PARAMA ADHARA",
       "district": "KEC. UJUNGBERUNG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-25-001039",
+      "spkNo": "146ARI2601-0942",
       "invoiceDate": "27/1/26",
       "qty": 1,
       "is8Kec": true
@@ -1029,7 +1029,7 @@
     {
       "month": "Aug",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV REBORN",
       "mop": "KREDIT",
       "leasing": "TAFS",
       "pma": "PMA",
@@ -1038,7 +1038,7 @@
       "customer": "MANDO LOSSY LOLOWANG",
       "district": "KEC. BANDUNG KULON",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000650",
+      "spkNo": "146ARI2608-1252",
       "invoiceDate": "31/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1055,7 +1055,7 @@
       "customer": "MESIANI LIMBONG",
       "district": "KEC. CIBEUNYING KIDUL",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000661",
+      "spkNo": "146ARI2608-1242",
       "invoiceDate": "31/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1072,7 +1072,7 @@
       "customer": "ANGGA MAULANA NURHUDA",
       "district": "KEC. LEMBANG",
       "city": "KAB. BANDUNG BARAT",
-      "spkNo": "KC-26-000355",
+      "spkNo": "146ARI2606-1039",
       "invoiceDate": "23/6/26",
       "qty": 1,
       "is8Kec": false
@@ -1089,7 +1089,7 @@
       "customer": "ANGGIE CHRISNA DEWI,ST",
       "district": "KEC. PADALARANG",
       "city": "KAB. BANDUNG BARAT",
-      "spkNo": "KC-26-000394",
+      "spkNo": "146ARI2606-0455",
       "invoiceDate": "12/6/26",
       "qty": 1,
       "is8Kec": false
@@ -1106,7 +1106,7 @@
       "customer": "PT. SURYA SUDECO",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000589",
+      "spkNo": "146ARI2608-0882",
       "invoiceDate": "24/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1123,7 +1123,7 @@
       "customer": "PT. SURYA SUDECO",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000590",
+      "spkNo": "146ARI2608-0883",
       "invoiceDate": "24/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1140,7 +1140,7 @@
       "customer": "PT. SURYA SUDECO",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000591",
+      "spkNo": "146ARI2608-0930",
       "invoiceDate": "26/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1157,7 +1157,7 @@
       "customer": "PT. SURYA SUDECO",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000592",
+      "spkNo": "146ARI2608-0931",
       "invoiceDate": "26/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1174,7 +1174,7 @@
       "customer": "PT. SURYA SUDECO",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000593",
+      "spkNo": "146ARI2608-1031",
       "invoiceDate": "27/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1191,7 +1191,7 @@
       "customer": "PT. SURYA SUDECO",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000588",
+      "spkNo": "146ARI2608-0803",
       "invoiceDate": "21/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1208,7 +1208,7 @@
       "customer": "PT. SURYA SUDECO",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000582",
+      "spkNo": "146ARI2608-0641",
       "invoiceDate": "18/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1225,7 +1225,7 @@
       "customer": "PT. SURYA SUDECO",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000583",
+      "spkNo": "146ARI2608-0642",
       "invoiceDate": "18/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1242,7 +1242,7 @@
       "customer": "PT. SURYA SUDECO",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000584",
+      "spkNo": "146ARI2608-0644",
       "invoiceDate": "18/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1259,7 +1259,7 @@
       "customer": "PT. SURYA SUDECO",
       "district": "KEC. RANCASARI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000597",
+      "spkNo": "146ARI2608-0547",
       "invoiceDate": "14/8/26",
       "qty": 1,
       "is8Kec": false
@@ -1276,7 +1276,7 @@
       "customer": "FATHARANI KHAIRUNISA",
       "district": "KEC. NGAMPRAH",
       "city": "KAB. BANDUNG BARAT",
-      "spkNo": "KC-26-000449",
+      "spkNo": "146ARI2606-1081",
       "invoiceDate": "24/6/26",
       "qty": 1,
       "is8Kec": false
@@ -1293,7 +1293,7 @@
       "customer": "SUKANDAR",
       "district": "KEC. LEMBANG",
       "city": "KAB. BANDUNG BARAT",
-      "spkNo": "KC-26-000424",
+      "spkNo": "146ARI2606-1215",
       "invoiceDate": "26/6/26",
       "qty": 1,
       "is8Kec": false
@@ -1310,7 +1310,7 @@
       "customer": "DUDUNG",
       "district": "KEC. GUNUNGHALU",
       "city": "KAB. BANDUNG BARAT",
-      "spkNo": "KC-26-000486",
+      "spkNo": "146ARI2607-1060",
       "invoiceDate": "24/7/26",
       "qty": 1,
       "is8Kec": false
@@ -1318,7 +1318,7 @@
     {
       "month": "Sep",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "KKB BCA",
       "pma": "PMA",
@@ -1327,7 +1327,7 @@
       "customer": "CHRISTINE",
       "district": "KEC. ASTANA ANYAR",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000758",
+      "spkNo": "146ARI2609-0763",
       "invoiceDate": "17/9/26",
       "qty": 1,
       "is8Kec": false
@@ -1344,7 +1344,7 @@
       "customer": "LISWAN HARAHAP",
       "district": "KEC. UJUNGBERUNG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000795",
+      "spkNo": "146ARI2609-1244",
       "invoiceDate": "28/9/26",
       "qty": 1,
       "is8Kec": true
@@ -1361,7 +1361,7 @@
       "customer": "M. RIDWAN TOHARI",
       "district": "KEC. ANTAPANI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000773",
+      "spkNo": "146ARI2609-0556",
       "invoiceDate": "15/9/26",
       "qty": 1,
       "is8Kec": true
@@ -1378,7 +1378,7 @@
       "customer": "RIZAL ALBAR WARID",
       "district": "KEC. CINAMBO",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000723",
+      "spkNo": "146ARI2609-0666",
       "invoiceDate": "16/9/26",
       "qty": 1,
       "is8Kec": false
@@ -1389,13 +1389,13 @@
       "model": "AVANZA",
       "mop": "KREDIT",
       "leasing": "TAFS",
-      "pma": "NON PMA",
+      "pma": "PMA",
       "sales": "RIZKI RISMAWAN",
       "spv": "ALVIN",
       "customer": "ERWIN DWI PUTRA",
       "district": "KEC. CIBEUNYING KALER",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000216",
+      "spkNo": "146ARI2605-1019",
       "invoiceDate": "25/5/26",
       "qty": 1,
       "is8Kec": false
@@ -1403,7 +1403,7 @@
     {
       "month": "Sep",
       "year": "2026",
-      "model": "INNOVA",
+      "model": "INV ZENIX HYBRID",
       "mop": "KREDIT",
       "leasing": "TAFS",
       "pma": "PMA",
@@ -1412,7 +1412,7 @@
       "customer": "TRESNA WIJANA",
       "district": "KEC. LENGKONG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000753",
+      "spkNo": "146ARI2609-1119",
       "invoiceDate": "24/9/26",
       "qty": 1,
       "is8Kec": false
@@ -1429,7 +1429,7 @@
       "customer": "AGUNG SIDIK ROMANSYAH",
       "district": "KEC. SUMUR BANDUNG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000357",
+      "spkNo": "146ARI2606-1383",
       "invoiceDate": "29/6/26",
       "qty": 1,
       "is8Kec": false
@@ -1446,7 +1446,7 @@
       "customer": "INGRINA DIANA PANDIANGAN",
       "district": "KEC. MANDALAJATI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000438",
+      "spkNo": "146ARI2606-1403",
       "invoiceDate": "30/6/26",
       "qty": 1,
       "is8Kec": false
@@ -1463,7 +1463,7 @@
       "customer": "YULIANTO",
       "district": "KEC. SUMUR BANDUNG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000388",
+      "spkNo": "146ARI2606-0290",
       "invoiceDate": "8/6/26",
       "qty": 1,
       "is8Kec": false
@@ -1480,7 +1480,7 @@
       "customer": "IRMA NURISLAMIAH",
       "district": "KEC. SUMUR BANDUNG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000499",
+      "spkNo": "146ARI2607-0406",
       "invoiceDate": "9/7/26",
       "qty": 1,
       "is8Kec": false
@@ -1497,7 +1497,7 @@
       "customer": "HJ.AYI NILAH",
       "district": "KEC. BUAH BATU",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000948",
+      "spkNo": "146ARI2611-0424",
       "invoiceDate": "11/11/26",
       "qty": 1,
       "is8Kec": true
@@ -1514,7 +1514,7 @@
       "customer": "EDAH JUBAEDAH",
       "district": "KEC. KIARACONDONG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-001051",
+      "spkNo": "146ARI2611-1242",
       "invoiceDate": "30/11/26",
       "qty": 1,
       "is8Kec": true
@@ -1531,7 +1531,7 @@
       "customer": "KOPERASI KONSUMEN PRIMKOP TRIBUANA I",
       "district": "KEC. ARCAMANIK",
       "city": "KOTA BANDUNG",
-      "spkNo": "BR-26-001013",
+      "spkNo": "141ARI2611-1257",
       "invoiceDate": "30/11/26",
       "qty": 1,
       "is8Kec": true
@@ -1548,7 +1548,7 @@
       "customer": "EPON KURNASIH",
       "district": "KEC. UJUNGBERUNG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-001006",
+      "spkNo": "146ARI2611-1139",
       "invoiceDate": "27/11/26",
       "qty": 1,
       "is8Kec": true
@@ -1565,7 +1565,7 @@
       "customer": "SAE PIDIN",
       "district": "KEC. BUAH BATU",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000983",
+      "spkNo": "146ARI2611-0462",
       "invoiceDate": "12/11/26",
       "qty": 1,
       "is8Kec": true
@@ -1582,7 +1582,7 @@
       "customer": "KARDI",
       "district": "KEC. CICALENGKA",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000918",
+      "spkNo": "146ARI2611-0371",
       "invoiceDate": "9/11/26",
       "qty": 1,
       "is8Kec": false
@@ -1599,7 +1599,7 @@
       "customer": "NURFAUZIAHRAHMI SAADAH",
       "district": "KEC. MAJALAYA",
       "city": "KAB. BANDUNG",
-      "spkNo": "KC-26-000699",
+      "spkNo": "146ARI2611-0965",
       "invoiceDate": "21/11/26",
       "qty": 1,
       "is8Kec": false
@@ -1616,7 +1616,7 @@
       "customer": "TENDY SUHENDA",
       "district": "KEC. BOJONGLOA KIDUL",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000973",
+      "spkNo": "146ARI2611-0978",
       "invoiceDate": "21/11/26",
       "qty": 1,
       "is8Kec": true
@@ -1633,7 +1633,7 @@
       "customer": "UKY SOFIAH",
       "district": "KEC. ANTAPANI",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000965",
+      "spkNo": "146ARI2611-0983",
       "invoiceDate": "21/11/26",
       "qty": 1,
       "is8Kec": true
@@ -1650,10 +1650,180 @@
       "customer": "IRPAN SOPIAN",
       "district": "KEC. KIARACONDONG",
       "city": "KOTA BANDUNG",
-      "spkNo": "KC-26-000990",
+      "spkNo": "146ARI2611-0952",
       "invoiceDate": "20/11/26",
       "qty": 1,
       "is8Kec": true
+    },
+    {
+      "month": "Dec",
+      "year": "2026",
+      "model": "RUSH",
+      "mop": "KREDIT",
+      "leasing": "TAFS",
+      "pma": "PMA",
+      "sales": "GALIH HARISTIANTO",
+      "spv": "FERYANTO",
+      "customer": "MORY ZALDI",
+      "district": "KEC. ANTAPANI",
+      "city": "KOTA BANDUNG",
+      "spkNo": "146ARI2612-1311",
+      "invoiceDate": "28/12/26",
+      "qty": 1,
+      "is8Kec": true
+    },
+    {
+      "month": "Dec",
+      "year": "2026",
+      "model": "RUSH",
+      "mop": "KREDIT",
+      "leasing": "ADIRA",
+      "pma": "PMA",
+      "sales": "MUHAMMAD FADIL FAHMI RUSTANDI",
+      "spv": "ALVIN",
+      "customer": "DONI KUSTAMAN",
+      "district": "KEC. ANTAPANI",
+      "city": "KOTA BANDUNG",
+      "spkNo": "146ARI2612-0704",
+      "invoiceDate": "15/12/26",
+      "qty": 1,
+      "is8Kec": true
+    },
+    {
+      "month": "Dec",
+      "year": "2026",
+      "model": "CALYA",
+      "mop": "KREDIT",
+      "leasing": "ACC",
+      "pma": "PMA",
+      "sales": "NOFIA NURIFAH",
+      "spv": "FERYANTO",
+      "customer": "YULI YULIANTI",
+      "district": "KEC. DAYEUHKOLOT",
+      "city": "KAB. BANDUNG",
+      "spkNo": "146ARI2612-0987",
+      "invoiceDate": "21/12/26",
+      "qty": 1,
+      "is8Kec": false
+    },
+    {
+      "month": "Dec",
+      "year": "2026",
+      "model": "AGYA",
+      "mop": "KREDIT",
+      "leasing": "MTF",
+      "pma": "PMA",
+      "sales": "DENO",
+      "spv": "FERYANTO",
+      "customer": "TRIYA NISAA NUR HALIMAH",
+      "district": "KEC. COBLONG",
+      "city": "KOTA BANDUNG",
+      "spkNo": "146ARI2612-1006",
+      "invoiceDate": "22/12/26",
+      "qty": 1,
+      "is8Kec": false
+    },
+    {
+      "month": "Dec",
+      "year": "2026",
+      "model": "VELOZ HYBRID",
+      "mop": "CASH",
+      "leasing": "CASH",
+      "pma": "PMA",
+      "sales": "TOPIK HIDAYAT",
+      "spv": "ALVIN",
+      "customer": "WAHYU HIDAYAT",
+      "district": "KEC. MANDALAJATI",
+      "city": "KOTA BANDUNG",
+      "spkNo": "146ARI2612-0783",
+      "invoiceDate": "17/12/26",
+      "qty": 1,
+      "is8Kec": false
+    },
+    {
+      "month": "Dec",
+      "year": "2026",
+      "model": "CALYA",
+      "mop": "KREDIT",
+      "leasing": "MTF",
+      "pma": "PMA",
+      "sales": "ERI SISWANTO",
+      "spv": "ALVIN",
+      "customer": "TRIAWAN NUGRAHA",
+      "district": "KEC. UJUNGBERUNG",
+      "city": "KOTA BANDUNG",
+      "spkNo": "146ARI2612-0814",
+      "invoiceDate": "18/12/26",
+      "qty": 1,
+      "is8Kec": true
+    },
+    {
+      "month": "Dec",
+      "year": "2026",
+      "model": "RUSH",
+      "mop": "KREDIT",
+      "leasing": "ACC",
+      "pma": "PMA",
+      "sales": "RIZKI RISMAWAN",
+      "spv": "ALVIN",
+      "customer": "SITI NURJANAH",
+      "district": "KEC. UJUNGBERUNG",
+      "city": "KOTA BANDUNG",
+      "spkNo": "146ARI2612-0735",
+      "invoiceDate": "16/12/26",
+      "qty": 1,
+      "is8Kec": true
+    },
+    {
+      "month": "Dec",
+      "year": "2026",
+      "model": "INNOVA ZENIX HYBRID",
+      "mop": "KREDIT",
+      "leasing": "TAFS",
+      "pma": "PMA",
+      "sales": "FANI PERMANI",
+      "spv": "FERYANTO",
+      "customer": "NENI DEWI RATNAENI",
+      "district": "KEC. RANCASARI",
+      "city": "KOTA BANDUNG",
+      "spkNo": "146ARI2612-0553",
+      "invoiceDate": "12/12/26",
+      "qty": 1,
+      "is8Kec": false
+    },
+    {
+      "month": "Dec",
+      "year": "2026",
+      "model": "VELOZ HYBRID",
+      "mop": "KREDIT",
+      "leasing": "MTF",
+      "pma": "PMA",
+      "sales": "DADI SOBARI",
+      "spv": "ALVIN",
+      "customer": "OKTIA NUR NAIMAH",
+      "district": "KEC. KATAPANG",
+      "city": "KAB. BANDUNG",
+      "spkNo": "146ARI2612-1045",
+      "invoiceDate": "23/12/26",
+      "qty": 1,
+      "is8Kec": false
+    },
+    {
+      "month": "Dec",
+      "year": "2026",
+      "model": "CALYA",
+      "mop": "KREDIT",
+      "leasing": "MTF",
+      "pma": "PMA",
+      "sales": "MUHAMMAD FADIL FAHMI RUSTANDI",
+      "spv": "ALVIN",
+      "customer": "ERLANGGA PRASETIO",
+      "district": "KEC. CIBEUNYING KIDUL",
+      "city": "KOTA BANDUNG",
+      "spkNo": "146ARI2612-0457",
+      "invoiceDate": "9/12/26",
+      "qty": 1,
+      "is8Kec": false
     }
   ]
 }

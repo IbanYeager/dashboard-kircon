@@ -18,9 +18,9 @@
     "total_contacted": 4419,
     "total_prospect": 474,
     "total_hot_prospect": 474,
-    "total_spk": 155,
-    "total_do": 143,
-    "spk_conversion_percent": 1.1,
+    "total_spk": 183,
+    "total_do": 157,
+    "spk_conversion_percent": 1.3,
     "funnel_all": {
       "total_sheet": 14938,
       "total": 14938,
@@ -29,11 +29,11 @@
       "contacted": 4419,
       "prospect": 474,
       "hot": 474,
-      "spk": 155,
-      "doCount": 143,
+      "spk": 183,
+      "doCount": 157,
       "hotRate": "100.0%",
-      "spkRate": "32.7%",
-      "doRate": "92.3%"
+      "spkRate": "38.6%",
+      "doRate": "85.8%"
     },
     "funnel_8kec": {
       "total_sheet": 2532,
@@ -41,13 +41,13 @@
       "followed": 2320,
       "connected": 1335,
       "contacted": 726,
-      "prospect": 44,
-      "hot": 44,
-      "spk": 39,
-      "doCount": 39,
+      "prospect": 60,
+      "hot": 60,
+      "spk": 53,
+      "doCount": 45,
       "hotRate": "100.0%",
-      "spkRate": "88.6%",
-      "doRate": "100.0%"
+      "spkRate": "88.3%",
+      "doRate": "84.9%"
     },
     "territory_counts": {
       "all": 14293,
