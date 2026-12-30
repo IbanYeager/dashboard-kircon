@@ -346,37 +346,18 @@
         renderAll();
       } else {
         try {
-          const res = await fetch('data/districts_monthly_sales_30.json?v=' + Date.now());
+          const res = await fetch('data/districts_monthly_sales_30.json?v=20261230');
           if (res.ok) {
             dataset = applyTargetMetadata(await res.json());
             renderAll();
           }
         } catch (e) {
-          console.warn('Fallback loading local districts_monthly_sales_30.json failed:', e);
+          console.warn('Loading local districts_monthly_sales_30.json failed:', e);
         }
       }
     }
 
     if (forceLive || !hasSyncedLive) {
-      try {
-        const gRes = await fetch(GSHEET_URL);
-        if (gRes.ok) {
-          const csv = await gRes.text();
-          const parsed = parseSpreadsheetData(csv);
-          if (parsed && parsed.districts && parsed.districts.length >= 25) {
-            hasSyncedLive = true;
-            dataset = applyTargetMetadata(parsed);
-            saveDistrictCache(dataset);
-            renderAll();
-            return dataset;
-          } else {
-            console.warn('Live parsing yielded incomplete districts:', parsed ? parsed.districts.length : 0);
-          }
-        }
-      } catch (err) {
-        console.warn('Fetch live Google Sheets GID 2109739455 failed, trying /api/sales-data:', err);
-      }
-
       try {
         const apiRes = await fetch('/api/sales-data' + (forceLive ? '?refresh=1&t=' + Date.now() : '?t=' + Date.now()));
         if (apiRes.ok) {
@@ -517,7 +498,7 @@
         ? [36, 36, 35, 35, 35, 35, 35, 35, 35, 36, 36, 36]
         : [50, 52, 46, 48, 50, 50, 52, 52, 52, 52, 52, 52];
       const targetArr = MONTHS.map((m, idx) => idx < activeMonths ? monthlyKotaTargets[idx] : 0);
-      chartTitle = `Tren Total Penjualan 30 Kecamatan se-Kota Bandung (YTD ${dataset.grandTotal} Unit vs Target ${targetYtdKota} Unit)`;
+      chartTitle = 'Tren Total Penjualan 30 Kecamatan se-Kota Bandung';
       chartData = MONTHS.map(m => dataset.monthlyTotals[m] || 0);
       barColor = chartData.map((val, idx) => {
         if (idx >= activeMonths) return 'rgba(148, 163, 184, 0.45)';
@@ -589,7 +570,7 @@
         selectedDistrict = 'ALL';
         const selDist = document.getElementById('kec30-select-district');
         if (selDist) selDist.value = 'ALL';
-        chartTitle = `Tren Total Penjualan 30 Kecamatan se-Kota Bandung (YTD ${dataset.grandTotal} Unit)`;
+        chartTitle = 'Tren Total Penjualan 30 Kecamatan se-Kota Bandung';
         chartData = MONTHS.map(m => dataset.monthlyTotals[m] || 0);
         barColor = 'rgba(37, 99, 235, 0.85)';
         borderColor = '#1d4ed8';
@@ -1208,9 +1189,9 @@
       return loadData(true);
     },
     refreshFromTransactions: function (txs) {
-      if (hasSyncedLive) return;
       const built = buildDatasetFromTransactions(txs);
       if (built && built.districts && built.districts.length >= 25) {
+        hasSyncedLive = true;
         dataset = applyTargetMetadata(built);
         saveDistrictCache(dataset);
         renderAll();

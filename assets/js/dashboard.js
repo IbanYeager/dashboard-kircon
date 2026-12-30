@@ -3048,7 +3048,7 @@
       const [d25, d26] = await Promise.all([load2025(), load2026()]);
       if (d25 && d26) {
         ds = {
-          activeMonths: (d25.activeMonths || 12) + (d26.activeMonths || 11),
+          activeMonths: (d25.activeMonths || 12) + (d26.activeMonths || 12),
           districts: d26.districts.map(d => {
             const m25 = (d25.districts.find(x => x.name === d.name) || {}).monthly || {};
             const mergedMonthly = {};
@@ -3075,11 +3075,12 @@
 
     const total30Sum = enriched.reduce((s, d) => s + d.total, 0);
     const foa8Sum = foa8List.reduce((s, d) => s + d.total, 0);
-    const activeM = ds.activeMonths || 11;
+    const activeM = ds.activeMonths || 12;
     const tgtPerKecYtd = activeM * 1; // Target: 1 unit per bulan per kecamatan
     const target8Ytd = yr === '2026' ? 100 : (yr === '2025' ? 100 : (yr === 'all' ? 200 : activeM * 8));
     const foaTgt25Val = window.SUMMARY_2025_FOA_TARGET || 425;
-    const target30Ytd = yr === '2026' ? 556 : (yr === '2025' ? foaTgt25Val : (yr === 'all' ? (556 + foaTgt25Val) : activeM * 30));
+    const kota26Target = activeM >= 12 ? 608 : 556;
+    const target30Ytd = yr === '2026' ? kota26Target : (yr === '2025' ? foaTgt25Val : (yr === 'all' ? (kota26Target + foaTgt25Val) : activeM * 30));
     const foa8Pct = target8Ytd > 0 ? ((foa8Sum / target8Ytd) * 100).toFixed(1) : '0.0';
     const foa30Pct = target30Ytd > 0 ? ((total30Sum / target30Ytd) * 100).toFixed(1) : '0.0';
 

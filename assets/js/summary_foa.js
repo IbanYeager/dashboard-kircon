@@ -520,13 +520,15 @@
       // 2026 Mode: Monitoring 2025 vs 2026 Comparison
       if (titleText) titleText.textContent = 'MONITORING KINERJA KECAMATAN FOA & KOTA BANDUNG (2025 VS 2026)';
       if (subtitle) subtitle.textContent = 'Evaluasi perbandingan pertumbuhan volume penjualan unit pada kecamatan Kota Bandung & 8 fokus FOA cabang (Target FOA: 1 Unit / Bulan)';
+      const activeMonths = (data.meta && data.meta.activeMonths) || ((data.kpis && data.kpis.actualFoaUnits > 601) ? 12 : ((data.kpis && data.kpis.actualFoaUnits > 535) ? 11 : 10));
+      const foa8Actual = list.filter(d => !!d.isFoa).reduce((s, d) => s + (d.rs2026 || 0), 0);
+      const foa8Target = 8 * activeMonths;
+      const foa8Pct = foa8Target > 0 ? ((foa8Actual / foa8Target) * 100).toFixed(1) : '0.0';
       if (badge) {
         badge.className = '';
         badge.style.cssText = 'font-size: 12px; font-weight: 800; background: #ecfdf5; color: #047857; padding: 4px 12px; border-radius: 20px; border: 1px solid #a7f3d0;';
-        badge.innerHTML = '<i class="fa-solid fa-bullseye" style="color: #059669;"></i> Realisasi 8 FOA: 139 Unit / Target 80 Unit (173.8% &bull; Target 1 Unit/bln per kec)';
+        badge.innerHTML = `<i class="fa-solid fa-bullseye" style="color: #059669;"></i> Realisasi 8 FOA: ${foa8Actual} Unit / Target ${foa8Target} Unit (${foa8Pct}% &bull; Target 1 Unit/bln per kec)`;
       }
-
-      const activeMonths = (data.meta && data.meta.activeMonths) || ((data.kpis && data.kpis.actualFoaUnits > 535) ? 11 : 10);
       if (thead) {
         thead.innerHTML = `
           <tr>
