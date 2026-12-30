@@ -2985,26 +2985,47 @@
 
     const yr = String(STATE.year || '2026');
     const load2026 = async () => {
-      if (window._foaDistricts30Cache2026) return window._foaDistricts30Cache2026;
-      try {
-        const lsRaw = localStorage.getItem('tunas_cabang_sync_v2_districts30');
-        if (lsRaw) {
-          const parsed = JSON.parse(lsRaw);
-          if (parsed && Array.isArray(parsed.districts)) {
-            window._foaDistricts30Cache2026 = parsed;
-            return parsed;
+      let base = window._foaDistricts30Base2026 || null;
+      if (!base) {
+        try {
+          const res = await fetch('data/districts_monthly_sales_30.json?v=20261230');
+          if (res.ok) {
+            base = await res.json();
+            window._foaDistricts30Base2026 = base;
           }
-        }
-      } catch (e) {}
-      try {
-        const res = await fetch('data/districts_monthly_sales_30.json?v=' + Date.now());
-        if (res.ok) {
-          const d = await res.json();
-          window._foaDistricts30Cache2026 = d;
-          return d;
-        }
-      } catch (e) {}
-      return null;
+        } catch (e) {}
+      }
+      if (!base || !Array.isArray(base.districts)) return null;
+
+      // Overlay live 2026 Kota Bandung transactions from allTransactions
+      const tx26 = (typeof allTransactions !== 'undefined' && Array.isArray(allTransactions))
+        ? allTransactions.filter(t => String(t.year) === '2026' && String(t.owner_city || '').toUpperCase().trim() === 'KOTA BANDUNG')
+        : [];
+      if (tx26.length === 0) return base;
+
+      const normDist = (s) => {
+        let u = String(s || '').toUpperCase().replace(/^KEC\.?\s*/i, '').replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (u === 'UJUNGBERUNG') u = 'UJUNG BERUNG';
+        if (u === 'BUAHBATU') u = 'BUAH BATU';
+        return u;
+      };
+      const byName = new Map();
+      base.districts.forEach(d => {
+        const mObj = {};
+        UPPER_MONTHS.forEach(m => { mObj[m] = 0; });
+        byName.set(normDist(d.name), { ...d, monthly: mObj });
+      });
+      tx26.forEach(t => {
+        const m = String(t.month || '').toUpperCase().trim();
+        if (!UPPER_MONTHS.includes(m)) return;
+        const entry = byName.get(normDist(t.owner_district));
+        if (entry) entry.monthly[m] = (entry.monthly[m] || 0) + 1;
+      });
+      return {
+        ...base,
+        activeMonths: typeof getActiveMonths2026Count === 'function' ? getActiveMonths2026Count() : (base.activeMonths || 12),
+        districts: Array.from(byName.values())
+      };
     };
 
     const load2025 = async () => {

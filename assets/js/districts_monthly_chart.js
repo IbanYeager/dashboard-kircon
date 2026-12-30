@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  const SYNC_LS_KEY = 'tunas_cabang_sync_v2_districts30';
+  const SYNC_LS_KEY = 'tunas_cabang_sync_v3_districts30';
   const GSHEET_URL = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/gviz/tq?tqx=out:csv&gid=2109739455';
   const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const MONTH_NAMES = {
