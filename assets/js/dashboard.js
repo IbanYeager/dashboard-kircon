@@ -5450,6 +5450,141 @@
     return [...localPhotos, ...sftPhotos];
   }
 
+  function getSPMCoordPhotos(r) {
+    const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
+    const prefix = SPM_MONTH_PREFIX[monthKey] || '2026-01';
+    const coordKey = 'coord|' + getSPMRowKey(r);
+    return (SPM_UPLOADED_PHOTOS_CACHE || [])
+      .filter(p => !p.hiddenSftId && p.url && String(p.month || '').toLowerCase() === monthKey && normalizeStoredRowKey(String(p.rowKey || '').replace(/^coord\|/i, '')) === getSPMRowKey(r) && String(p.rowKey || '').toLowerCase().startsWith('coord|'))
+      .map(p => ({
+        id: p.id,
+        coordKey,
+        fullUrl: p.url,
+        caption: p.caption || 'Koordinasi dengan Customer',
+        dateText: p.dateText || (p.createdAt ? p.createdAt.slice(0, 10) : prefix),
+        salesName: p.location || r.subActivity || 'Kiaracondong'
+      }));
+  }
+
+  function openSPMCoordPhotoModal(rowObj) {
+    let modal = document.getElementById('spm-coord-lightbox');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'spm-coord-lightbox';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.82);display:flex;align-items:center;justify-content:center;padding:16px;';
+      modal.innerHTML = `
+        <div style="background:#fff;border-radius:14px;max-width:680px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,0.35);">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #e2e8f0;gap:10px;">
+            <div>
+              <strong style="font-size:14px;color:#0f172a;display:block;">Foto Koordinasi dengan Customer</strong>
+              <span id="spm-coord-subtitle" style="font-size:11.5px;color:#64748b;"></span>
+            </div>
+            <button type="button" id="spm-coord-close" style="background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#64748b;">&times;</button>
+          </div>
+          <div id="spm-coord-preview" style="background:#0f172a;display:flex;justify-content:center;max-height:54vh;overflow:hidden;">
+            <img id="spm-coord-img" src="" alt="Koordinasi Customer" style="max-width:100%;max-height:54vh;object-fit:contain;">
+          </div>
+          <div style="padding:12px 18px;background:#f8fafc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div style="font-size:12px;color:#475569;">
+              <strong id="spm-coord-cap" style="color:#0f172a;">Koordinasi dengan Customer</strong>
+              <div id="spm-coord-meta" style="font-size:11px;color:#64748b;"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input type="file" id="spm-coord-file" accept="image/*" style="display:none;">
+              <button type="button" id="spm-coord-del" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;">Hapus</button>
+              <button type="button" id="spm-coord-upload" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">
+                <i class="fa-solid fa-camera"></i> Ganti / Upload Foto
+              </button>
+              <button type="button" id="spm-coord-cancel" style="background:#e2e8f0;color:#334155;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.addEventListener('click', (e) => {
+        if (e.target.id === 'spm-coord-close' || e.target.id === 'spm-coord-cancel') modal.style.display = 'none';
+      });
+    }
+
+    const actTitle = String(rowObj.activity || '').replace(/\n/g, ' ');
+    const subTitle = rowObj.subActivity ? ` • ${rowObj.subActivity}` : '';
+    document.getElementById('spm-coord-subtitle').textContent = `${actTitle}${subTitle}`;
+
+    const cPhotos = getSPMCoordPhotos(rowObj);
+    const cur = cPhotos[0] || null;
+    const prevWrap = document.getElementById('spm-coord-preview');
+    const imgEl = document.getElementById('spm-coord-img');
+    const delBtn = document.getElementById('spm-coord-del');
+    const upBtn = document.getElementById('spm-coord-upload');
+    const fileInput = document.getElementById('spm-coord-file');
+
+    if (cur) {
+      prevWrap.style.display = 'flex';
+      imgEl.src = cur.fullUrl;
+      document.getElementById('spm-coord-cap').textContent = cur.caption;
+      document.getElementById('spm-coord-meta').textContent = [cur.dateText, cur.salesName].filter(Boolean).join(' • ');
+      delBtn.style.display = 'inline-block';
+    } else {
+      prevWrap.style.display = 'none';
+      document.getElementById('spm-coord-cap').textContent = 'Belum ada foto koordinasi dengan customer';
+      document.getElementById('spm-coord-meta').textContent = 'Klik tombol Upload Foto untuk menambahkan.';
+      delBtn.style.display = 'none';
+    }
+
+    fileInput.value = '';
+    upBtn.onclick = () => fileInput.click();
+    fileInput.onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      fileInput.value = '';
+      const orig = upBtn.innerHTML;
+      upBtn.disabled = true;
+      upBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengupload...';
+      try {
+        const monthKey = (SPM_ACTIVE_MONTH || 'jan').toLowerCase();
+        const coordKey = 'coord|' + getSPMRowKey(rowObj);
+        const imageData = await compressImageToDataUrl(file, 1280, 0.8);
+        const res = await fetch('/api/market-issues?__spm_photos=1', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: cur ? 'update' : 'create',
+            id: cur ? cur.id : '',
+            month: monthKey,
+            rowKey: coordKey,
+            caption: `Koordinasi dengan Customer (${rowObj.subActivity || actTitle})`,
+            activity: actTitle,
+            location: rowObj.subActivity || 'Kiaracondong',
+            dateText: SPM_MONTH_PREFIX[monthKey] || '',
+            imageData
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Gagal upload');
+        SPM_UPLOADED_PHOTOS_CACHE = null;
+        await ensureSPMPhotosLoaded();
+        renderSPMTableBody();
+        openSPMCoordPhotoModal(rowObj);
+      } catch (err) {
+        alert('Gagal upload foto koordinasi: ' + err.message);
+      } finally {
+        upBtn.disabled = false;
+        upBtn.innerHTML = orig;
+      }
+    };
+
+    delBtn.onclick = async () => {
+      if (!cur || !confirm('Hapus foto koordinasi dengan customer ini?')) return;
+      await fetch('/api/market-issues?__spm_photos=1&id=' + encodeURIComponent(cur.id), { method: 'DELETE' });
+      SPM_UPLOADED_PHOTOS_CACHE = null;
+      await ensureSPMPhotosLoaded();
+      renderSPMTableBody();
+      modal.style.display = 'none';
+    };
+
+    modal.style.display = 'flex';
+  }
+
   function openSPMRowPhotoModal(rowObj, activeIdx = 0) {
     let modal = document.getElementById('spm-photo-lightbox');
     if (!modal) {
@@ -5724,17 +5859,30 @@
               </div>`;
             })()}
           </td>
-          <td class="spm-cell-photo" style="text-align: center; vertical-align: middle; padding: 4px 6px;">
+          <td class="spm-cell-photo" style="text-align: center; vertical-align: middle; padding: 5px 6px;">
             ${!isSPMPhotoRow(r) ? '-' : (() => {
               const rPhotos = getSPMRowPhotos(r);
-              if (rPhotos.length > 0) {
-                const fbAttr = rPhotos[0].fallbackUrl ? `onerror="if(this.src!=='${rPhotos[0].fallbackUrl}')this.src='${rPhotos[0].fallbackUrl}'"` : '';
-                return `<button type="button" class="spm-row-photo-btn" data-row-idx="${rowIdx}" title="Lihat Foto Aktivitas" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:7px;padding:2px 4px;cursor:pointer;">
-                  <img src="${rPhotos[0].fullUrl}" ${fbAttr} alt="Foto" loading="lazy" style="width:46px;height:30px;object-fit:cover;border-radius:4px;">
-                  ${rPhotos.length > 1 ? `<span style="font-size:10.5px;font-weight:700;color:#0284c7;padding-right:3px;">${rPhotos.length}</span>` : ''}
-                </button>`;
-              }
-              return '-';
+              const cPhotos = getSPMCoordPhotos(r);
+              const mainHtml = rPhotos.length > 0
+                ? (() => {
+                    const fbAttr = rPhotos[0].fallbackUrl ? `onerror="if(this.src!=='${rPhotos[0].fallbackUrl}')this.src='${rPhotos[0].fallbackUrl}'"` : '';
+                    return `<button type="button" class="spm-row-photo-btn" data-row-idx="${rowIdx}" title="Lihat Foto Aktivitas" style="display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:7px;padding:2px 4px;cursor:pointer;">
+                      <img src="${rPhotos[0].fullUrl}" ${fbAttr} alt="Foto" loading="lazy" style="width:46px;height:30px;object-fit:cover;border-radius:4px;">
+                      ${rPhotos.length > 1 ? `<span style="font-size:10.5px;font-weight:700;color:#0284c7;padding-right:3px;">${rPhotos.length}</span>` : ''}
+                    </button>`;
+                  })()
+                : '<div style="font-size:11px;color:#94a3b8;">-</div>';
+
+              const coordHtml = cPhotos.length > 0
+                ? `<button type="button" class="spm-row-coord-btn" data-row-idx="${rowIdx}" title="Foto Koordinasi dengan Customer" style="display:inline-flex;align-items:center;gap:4px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:2px 5px;cursor:pointer;margin-top:4px;">
+                    <img src="${cPhotos[0].fullUrl}" alt="Koordinasi" loading="lazy" style="width:34px;height:24px;object-fit:cover;border-radius:4px;">
+                    <span style="font-size:9.5px;font-weight:700;color:#1d4ed8;">Koord.</span>
+                  </button>`
+                : `<button type="button" class="spm-row-coord-btn" data-row-idx="${rowIdx}" title="Tambah Foto Koordinasi dengan Customer" style="display:inline-block;margin-top:4px;background:#f8fafc;border:1px dashed #93c5fd;color:#0284c7;border-radius:5px;padding:2px 6px;font-size:9.5px;font-weight:700;cursor:pointer;">
+                    + Koordinasi
+                  </button>`;
+
+              return `<div style="display:flex;flex-direction:column;align-items:center;">${mainHtml}${coordHtml}</div>`;
             })()}
           </td>
           <td style="text-align: center;">
@@ -5766,6 +5914,12 @@
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.getAttribute('data-row-idx'), 10);
         if (rowsToDisplay[idx]) openSPMRowPhotoModal(rowsToDisplay[idx], 0);
+      });
+    });
+    tbody.querySelectorAll('.spm-row-coord-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-row-idx'), 10);
+        if (rowsToDisplay[idx]) openSPMCoordPhotoModal(rowsToDisplay[idx]);
       });
     });
     tbody.querySelectorAll('.spm-hl-edit-btn').forEach(btn => {
