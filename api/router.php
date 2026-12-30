@@ -62,6 +62,16 @@ if ($endpoint === 'carex-rekap' && $method === 'GET') {
     handleCarexRekapRequest($rootDir);
 }
 
+if ($endpoint === 'sales-data' && $method === 'GET') {
+    require_once __DIR__ . '/sales_spm_sync_helper.php';
+    handleSalesDataSyncRequest($rootDir);
+}
+
+if ($endpoint === 'spm-data' && $method === 'GET') {
+    require_once __DIR__ . '/sales_spm_sync_helper.php';
+    handleSpmDataSyncRequest($rootDir);
+}
+
 // Pemetaan endpoint -> [snapshot_key, fallback_json_paths]
 $ENDPOINT_MAP = [
     'ar-data'            => ['ar_data', ['data/ar_data.json', 'bengkel/data/ar_data.json']],
