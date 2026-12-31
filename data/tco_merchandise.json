@@ -4,22 +4,22 @@
     "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1hUMkGPtJUUdKKV8ZaIsKDldFhIZz0wmCA1f1ghg6U78/edit?gid=0#gid=0",
     "sheet_id": "1hUMkGPtJUUdKKV8ZaIsKDldFhIZz0wmCA1f1ghg6U78",
     "gid": "0",
-    "last_updated": "2026-12-12T02:48:35.924Z",
+    "last_updated": "2026-12-31T02:54:05.754Z",
     "status": "success"
   },
   "summary": {
-    "total_actual_revenue": 426830500,
+    "total_actual_revenue": 437127500,
     "total_target_revenue": 142000000,
     "total_target_nominal": 142000000,
-    "total_surplus_deficit": 284830500,
-    "tco_accessories_revenue": 154608500,
-    "merchandise_revenue": 252395000,
+    "total_surplus_deficit": 295127500,
+    "tco_accessories_revenue": 163323500,
+    "merchandise_revenue": 253977000,
     "bundling_revenue": 19827000,
-    "tco_share_percent": "36.2",
-    "merchandise_share_percent": "59.1",
-    "bundling_share_percent": "4.6",
-    "achievement_percent": 300.6,
-    "total_transactions": 376,
+    "tco_share_percent": "37.4",
+    "merchandise_share_percent": "58.1",
+    "bundling_share_percent": "4.5",
+    "achievement_percent": 307.8,
+    "total_transactions": 385,
     "is_meet_target": true,
     "total_all_rs_units": 783,
     "total_non_tco_units": 12,
@@ -32,68 +32,83 @@
       "name": "Tim SPV Alvin",
       "code": "ALVIN",
       "color": "#16a34a",
-      "totalRevenue": 138348000,
+      "totalRevenue": 138904000,
       "targetNominal": 50000000,
-      "tcoRevenue": 62362000,
+      "tcoRevenue": 62918000,
       "merchandiseRevenue": 66904000,
       "bundlingRevenue": 9082000,
-      "transactionsCount": 168,
-      "salesCount": 32,
-      "achievementPercent": 276.7,
+      "transactionsCount": 169,
+      "salesCount": 33,
+      "achievementPercent": 277.8,
       "isMeetTarget": true,
-      "surplus": 88348000,
+      "surplus": 88904000,
       "topSales": "SALES RIZKI (Rp 19.4 Jt)"
     },
     "FERYANTO": {
       "name": "Tim SPV Feryanto",
       "code": "FERYANTO",
       "color": "#2563eb",
-      "totalRevenue": 149584500,
+      "totalRevenue": 158726500,
       "targetNominal": 50000000,
-      "tcoRevenue": 69926500,
-      "merchandiseRevenue": 72991000,
+      "tcoRevenue": 77785500,
+      "merchandiseRevenue": 74274000,
       "bundlingRevenue": 6667000,
-      "transactionsCount": 151,
+      "transactionsCount": 157,
       "salesCount": 23,
-      "achievementPercent": 299.2,
+      "achievementPercent": 317.5,
       "isMeetTarget": true,
-      "surplus": 99584500,
-      "topSales": "SALES RAHMA (Rp 63.6 Jt)"
+      "surplus": 108726500,
+      "topSales": "SALES RAHMA (Rp 68.3 Jt)"
     },
     "RIVA": {
       "name": "Tim SPV Riva",
       "code": "RIVA",
       "color": "#d97706",
-      "totalRevenue": 18428000,
+      "totalRevenue": 18538000,
       "targetNominal": 42000000,
       "tcoRevenue": 6469000,
-      "merchandiseRevenue": 10094000,
+      "merchandiseRevenue": 10204000,
       "bundlingRevenue": 1865000,
       "transactionsCount": 20,
       "salesCount": 9,
-      "achievementPercent": 43.9,
+      "achievementPercent": 44.1,
       "isMeetTarget": false,
-      "surplus": -23572000,
+      "surplus": -23462000,
       "topSales": "SALES GALIH (Rp 7.4 Jt)"
     },
     "TIM WS": {
       "name": "Tim WS (Aftersales/Bengkel)",
       "code": "TIM WS",
       "color": "#8b5cf6",
-      "totalRevenue": 120470000,
+      "totalRevenue": 120959000,
       "targetNominal": 10000000,
-      "tcoRevenue": 15851000,
-      "merchandiseRevenue": 102406000,
+      "tcoRevenue": 16151000,
+      "merchandiseRevenue": 102595000,
       "bundlingRevenue": 2213000,
-      "transactionsCount": 37,
+      "transactionsCount": 39,
       "salesCount": 14,
-      "achievementPercent": 1204.7,
+      "achievementPercent": 1209.6,
       "isMeetTarget": true,
-      "surplus": 110470000,
+      "surplus": 110959000,
       "topSales": "TEAM PART (Rp 66.7 Jt)"
     }
   },
   "sales_leaderboard": [
+    {
+      "name": "SALES RAHMA",
+      "spv": "FERYANTO",
+      "total": 68291500,
+      "tco": 35563500,
+      "merchandise": 29796000,
+      "bundling": 2932000,
+      "count": 63,
+      "target": 5000000,
+      "rewardCount": 0,
+      "rewardItems": [],
+      "achievementPercent": 1365.8,
+      "isMeetTarget": true,
+      "surplus": 63291500
+    },
     {
       "name": "TEAM PART",
       "spv": "TIM WS",
@@ -108,21 +123,6 @@
       "achievementPercent": 3333.8,
       "isMeetTarget": true,
       "surplus": 64676000
-    },
-    {
-      "name": "SALES RAHMA",
-      "spv": "FERYANTO",
-      "total": 63552500,
-      "tco": 32107500,
-      "merchandise": 28513000,
-      "bundling": 2932000,
-      "count": 60,
-      "target": 5000000,
-      "rewardCount": 0,
-      "rewardItems": [],
-      "achievementPercent": 1271,
-      "isMeetTarget": true,
-      "surplus": 58552500
     },
     {
       "name": "WS ( EVENT GENBA TMA)",
@@ -245,6 +245,21 @@
       "surplus": 8870000
     },
     {
+      "name": "SALES ERICK",
+      "spv": "FERYANTO",
+      "total": 10827000,
+      "tco": 5253000,
+      "merchandise": 5086000,
+      "bundling": 488000,
+      "count": 7,
+      "target": 5000000,
+      "rewardCount": 0,
+      "rewardItems": [],
+      "achievementPercent": 216.5,
+      "isMeetTarget": true,
+      "surplus": 5827000
+    },
+    {
       "name": "SALES ANDRI",
       "spv": "ALVIN",
       "total": 10515000,
@@ -335,21 +350,6 @@
       "surplus": 2403000
     },
     {
-      "name": "SALES ERICK",
-      "spv": "FERYANTO",
-      "total": 7379000,
-      "tco": 1805000,
-      "merchandise": 5086000,
-      "bundling": 488000,
-      "count": 6,
-      "target": 5000000,
-      "rewardCount": 0,
-      "rewardItems": [],
-      "achievementPercent": 147.6,
-      "isMeetTarget": true,
-      "surplus": 2379000
-    },
-    {
       "name": "SALES IGO",
       "spv": "FERYANTO",
       "total": 6619000,
@@ -410,6 +410,21 @@
       "surplus": 3013000
     },
     {
+      "name": "SALES NEO",
+      "spv": "FERYANTO",
+      "total": 4798000,
+      "tco": 1737000,
+      "merchandise": 3061000,
+      "bundling": 0,
+      "count": 7,
+      "target": 5000000,
+      "rewardCount": 0,
+      "rewardItems": [],
+      "achievementPercent": 96,
+      "isMeetTarget": false,
+      "surplus": -202000
+    },
+    {
       "name": "SALES DERY",
       "spv": "RIVA",
       "total": 4747000,
@@ -423,21 +438,6 @@
       "achievementPercent": 94.9,
       "isMeetTarget": false,
       "surplus": -253000
-    },
-    {
-      "name": "SALES NEO",
-      "spv": "FERYANTO",
-      "total": 4242000,
-      "tco": 1181000,
-      "merchandise": 3061000,
-      "bundling": 0,
-      "count": 6,
-      "target": 5000000,
-      "rewardCount": 0,
-      "rewardItems": [],
-      "achievementPercent": 84.8,
-      "isMeetTarget": false,
-      "surplus": -758000
     },
     {
       "name": "SA FICKY",
@@ -502,17 +502,17 @@
     {
       "name": "SALES FANNY",
       "spv": "FERYANTO",
-      "total": 3361000,
-      "tco": 3112000,
+      "total": 3760000,
+      "tco": 3511000,
       "merchandise": 249000,
       "bundling": 0,
-      "count": 3,
+      "count": 4,
       "target": 5000000,
       "rewardCount": 0,
       "rewardItems": [],
-      "achievementPercent": 67.2,
+      "achievementPercent": 75.2,
       "isMeetTarget": false,
-      "surplus": -1639000
+      "surplus": -1240000
     },
     {
       "name": "SALES JAJANG",
@@ -605,6 +605,21 @@
       "surplus": -2124000
     },
     {
+      "name": "SA DIDIN",
+      "spv": "TIM WS",
+      "total": 2656000,
+      "tco": 1028000,
+      "merchandise": 1628000,
+      "bundling": 0,
+      "count": 7,
+      "target": 2000000,
+      "rewardCount": 0,
+      "rewardItems": [],
+      "achievementPercent": 132.8,
+      "isMeetTarget": true,
+      "surplus": 656000
+    },
+    {
       "name": "SALES TYA",
       "spv": "ALVIN",
       "total": 2556000,
@@ -633,21 +648,6 @@
       "achievementPercent": 48,
       "isMeetTarget": false,
       "surplus": -2600000
-    },
-    {
-      "name": "SA DIDIN",
-      "spv": "TIM WS",
-      "total": 2356000,
-      "tco": 728000,
-      "merchandise": 1628000,
-      "bundling": 0,
-      "count": 6,
-      "target": 2000000,
-      "rewardCount": 0,
-      "rewardItems": [],
-      "achievementPercent": 117.8,
-      "isMeetTarget": true,
-      "surplus": 356000
     },
     {
       "name": "TEAM WS",
@@ -725,6 +725,21 @@
       "surplus": -635000
     },
     {
+      "name": "MRA NURI",
+      "spv": "TIM WS",
+      "total": 1334000,
+      "tco": 0,
+      "merchandise": 1334000,
+      "bundling": 0,
+      "count": 4,
+      "target": 2000000,
+      "rewardCount": 0,
+      "rewardItems": [],
+      "achievementPercent": 66.7,
+      "isMeetTarget": false,
+      "surplus": -666000
+    },
+    {
       "name": "SALES FIRZI",
       "spv": "ALVIN",
       "total": 1298000,
@@ -755,19 +770,19 @@
       "surplus": -3812000
     },
     {
-      "name": "MRA NURI",
-      "spv": "TIM WS",
-      "total": 1145000,
-      "tco": 0,
-      "merchandise": 1145000,
+      "name": "SALES GIYONO",
+      "spv": "RIVA",
+      "total": 1184000,
+      "tco": 556000,
+      "merchandise": 628000,
       "bundling": 0,
       "count": 3,
-      "target": 2000000,
+      "target": 5000000,
       "rewardCount": 0,
       "rewardItems": [],
-      "achievementPercent": 57.3,
+      "achievementPercent": 23.7,
       "isMeetTarget": false,
-      "surplus": -855000
+      "surplus": -3816000
     },
     {
       "name": "SALES ALDO",
@@ -858,21 +873,6 @@
       "achievementPercent": 44.9,
       "isMeetTarget": false,
       "surplus": -1102000
-    },
-    {
-      "name": "SALES GIYONO",
-      "spv": "RIVA",
-      "total": 885000,
-      "tco": 556000,
-      "merchandise": 329000,
-      "bundling": 0,
-      "count": 2,
-      "target": 5000000,
-      "rewardCount": 0,
-      "rewardItems": [],
-      "achievementPercent": 17.7,
-      "isMeetTarget": false,
-      "surplus": -4115000
     },
     {
       "name": "SALES WENDY",
@@ -978,6 +978,21 @@
       "achievementPercent": 12.5,
       "isMeetTarget": false,
       "surplus": -4376000
+    },
+    {
+      "name": "SALES ROBI",
+      "spv": "ALVIN",
+      "total": 556000,
+      "tco": 556000,
+      "merchandise": 0,
+      "bundling": 0,
+      "count": 1,
+      "target": 5000000,
+      "rewardCount": 0,
+      "rewardItems": [],
+      "achievementPercent": 11.1,
+      "isMeetTarget": false,
+      "surplus": -4444000
     },
     {
       "name": "SALES ERLAN",
@@ -1145,21 +1160,6 @@
       "surplus": -1811000
     },
     {
-      "name": "Nuri",
-      "spv": "RIVA",
-      "total": 189000,
-      "tco": 0,
-      "merchandise": 189000,
-      "bundling": 0,
-      "count": 1,
-      "target": 5000000,
-      "rewardCount": 0,
-      "rewardItems": [],
-      "achievementPercent": 3.8,
-      "isMeetTarget": false,
-      "surplus": -4811000
-    },
-    {
       "name": "SALES FINA",
       "spv": "RIVA",
       "total": 139000,
@@ -1173,6 +1173,21 @@
       "achievementPercent": 2.8,
       "isMeetTarget": false,
       "surplus": -4861000
+    },
+    {
+      "name": "Nuri",
+      "spv": "RIVA",
+      "total": 0,
+      "tco": 0,
+      "merchandise": 0,
+      "bundling": 0,
+      "count": 0,
+      "target": 5000000,
+      "rewardCount": 0,
+      "rewardItems": [],
+      "achievementPercent": 0,
+      "isMeetTarget": false,
+      "surplus": -5000000
     },
     {
       "name": "SALES NEO ( RAHMA )",
@@ -1470,21 +1485,21 @@
       "month": "Dec",
       "month_label": "Desember 2026",
       "key": "DESEMBER",
-      "actual_revenue": 7326000,
+      "actual_revenue": 18548000,
       "target_nominal": 14200000,
-      "accessories_revenue": 6095000,
-      "merchandise_revenue": 1231000,
+      "accessories_revenue": 15735000,
+      "merchandise_revenue": 2813000,
       "afi_units": 0,
       "non_tco_units": 0,
       "tco_units": 0,
       "eligible_units": 0,
-      "afi_units_with_tco": 6,
-      "tco_items": 6,
+      "afi_units_with_tco": 17,
+      "tco_items": 17,
       "unit_ratio_percent": 0,
       "penetration_percent": 0,
       "revenue_per_rs": 0,
-      "achievement_percent": 51.6,
-      "is_meet_target": false
+      "achievement_percent": 130.6,
+      "is_meet_target": true
     }
   ],
   "transactions": [
@@ -4086,7 +4101,7 @@
       "type": "MERCHANDISE",
       "paymentStatus": "LUNAS",
       "price": 219000,
-      "installStatus": "BELUM TERPASANG"
+      "installStatus": "TERPASANG"
     },
     {
       "id": 201,
@@ -4099,7 +4114,7 @@
       "type": "TCO",
       "paymentStatus": "LUNAS",
       "price": 950000,
-      "installStatus": "BELUM TERPASANG"
+      "installStatus": "TERPASANG"
     },
     {
       "id": 202,
@@ -6261,11 +6276,11 @@
     },
     {
       "id": 368,
-      "spv": "RIVA",
+      "spv": "TIM WS",
       "month": "NOVEMBER",
       "no": "29",
       "customer": "H.Wawan",
-      "sales": "Nuri",
+      "sales": "MRA NURI",
       "partName": "Topi",
       "type": "MERCHANDISE",
       "paymentStatus": "LUNAS",
@@ -6309,7 +6324,7 @@
       "type": "TCO",
       "paymentStatus": "LUNAS",
       "price": 545000,
-      "installStatus": "BELUM TERPASANG"
+      "installStatus": "TERPASANG"
     },
     {
       "id": 372,
@@ -6353,7 +6368,7 @@
     {
       "id": 375,
       "spv": "FERYANTO",
-      "month": "FEB",
+      "month": "DESEMBER",
       "no": "6",
       "customer": "DUDI",
       "sales": "SALES JUARNA",
@@ -6366,7 +6381,7 @@
     {
       "id": 376,
       "spv": "ALVIN",
-      "month": "FEB",
+      "month": "DESEMBER",
       "no": "7",
       "customer": "ANDRI",
       "sales": "SALES ANDRI",
@@ -6375,6 +6390,123 @@
       "paymentStatus": "LUNAS",
       "price": 425000,
       "installStatus": "TERPASANG"
+    },
+    {
+      "id": 377,
+      "spv": "TIM WS",
+      "month": "DESEMBER",
+      "no": "8",
+      "customer": "KANTOR PERTAHANAN JABAR",
+      "sales": "SA DIDIN",
+      "partName": "PREMIUM HORN",
+      "type": "TCO",
+      "paymentStatus": "LUNAS",
+      "price": 300000,
+      "installStatus": "TERPASANG"
+    },
+    {
+      "id": 378,
+      "spv": "FERYANTO",
+      "month": "DESEMBER",
+      "no": "9",
+      "customer": "TRISTI ISRIANA",
+      "sales": "SALES RAHMA",
+      "partName": "SIDE VISOR",
+      "type": "TCO",
+      "paymentStatus": "LUNAS",
+      "price": 706000,
+      "installStatus": "TERPASANG"
+    },
+    {
+      "id": 379,
+      "spv": "FERYANTO",
+      "month": "DESEMBER",
+      "no": "10",
+      "customer": "NUNANG SANUSI",
+      "sales": "SALES FANNY",
+      "partName": "SIDE VISOR",
+      "type": "TCO",
+      "paymentStatus": "LUNAS",
+      "price": 399000,
+      "installStatus": "TERPASANG"
+    },
+    {
+      "id": 380,
+      "spv": "RIVA",
+      "month": "DESEMBER",
+      "no": "11",
+      "customer": "GIYONO",
+      "sales": "SALES GIYONO",
+      "partName": "T-SHIRT",
+      "type": "MERCHANDISE",
+      "paymentStatus": "LUNAS",
+      "price": 299000,
+      "installStatus": "TERPASANG"
+    },
+    {
+      "id": 381,
+      "spv": "FERYANTO",
+      "month": "DESEMBER",
+      "no": "13",
+      "customer": "PT PELANGI",
+      "sales": "SALES NEO",
+      "partName": "SIDEVISOR",
+      "type": "TCO",
+      "paymentStatus": "LUNAS",
+      "price": 556000,
+      "installStatus": "TERPASANG"
+    },
+    {
+      "id": 382,
+      "spv": "FERYANTO",
+      "month": "DESEMBER",
+      "no": "14",
+      "customer": "TURIMAN",
+      "sales": "SALES RAHMA",
+      "partName": "MERC",
+      "type": "MERCHANDISE",
+      "paymentStatus": "LUNAS",
+      "price": 1283000,
+      "installStatus": "TERPASANG"
+    },
+    {
+      "id": 383,
+      "spv": "ALVIN",
+      "month": "DESEMBER",
+      "no": "15",
+      "customer": "ROBI",
+      "sales": "SALES ROBI",
+      "partName": "SIDEVISOR",
+      "type": "TCO",
+      "paymentStatus": "LUNAS",
+      "price": 556000,
+      "installStatus": "TERPASANG"
+    },
+    {
+      "id": 384,
+      "spv": "FERYANTO",
+      "month": "DESEMBER",
+      "no": "16",
+      "customer": "SURITNO",
+      "sales": "SALES RAHMA",
+      "partName": "SIDEVISOR,DVR",
+      "type": "TCO",
+      "paymentStatus": "LUNAS",
+      "price": 2750000,
+      "installStatus": "BELUM TERPASANG"
+    },
+    {
+      "id": 385,
+      "spv": "FERYANTO",
+      "month": "DESEMBER",
+      "no": "17",
+      "customer": "GANJAR",
+      "sales": "SALES ERICK",
+      "partName": "PREMIUM HORN + DVR SET FR,RR",
+      "type": "TCO",
+      "paymentStatus": "LUNAS",
+      "price": 3448000,
+      "installStatus": "BELUM TERPASANG"
     }
   ]
 }

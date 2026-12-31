@@ -4,7 +4,7 @@
     "spreadsheet_id": "1b60d-JO50LU4KyywuULokmDIU7z3Ts_1",
     "gid": "457735933",
     "sheet_name": "SBI",
-    "updated_at": "2026-12-04T09:08:19.599Z",
+    "updated_at": "2026-12-31T03:02:43.062Z",
     "total_records": 2324,
     "headers": [
       "CAI",
@@ -76,9 +76,9 @@
         "acv": "87%"
       },
       "April": {
-        "dec": 0,
-        "cai": 0,
-        "acv": ""
+        "dec": 67,
+        "cai": 55,
+        "acv": "82%"
       },
       "May": {
         "dec": 62,
@@ -87,8 +87,8 @@
       },
       "June": {
         "dec": 83,
-        "cai": 66,
-        "acv": "80%"
+        "cai": 67,
+        "acv": "81%"
       },
       "July": {
         "dec": 81,
@@ -101,24 +101,24 @@
         "acv": "77%"
       },
       "September": {
-        "dec": 86,
-        "cai": 32,
-        "acv": "37%"
+        "dec": 100,
+        "cai": 75,
+        "acv": "75%"
       },
       "October": {
-        "dec": 0,
-        "cai": 0,
-        "acv": ""
+        "dec": 92,
+        "cai": 72,
+        "acv": "78%"
       },
       "November": {
-        "dec": 0,
-        "cai": 0,
-        "acv": ""
+        "dec": 62,
+        "cai": 46,
+        "acv": "74%"
       },
       "December": {
-        "dec": 0,
-        "cai": 0,
-        "acv": ""
+        "dec": 5,
+        "cai": 1,
+        "acv": "20%"
       }
     },
     "yearly_perf": {

@@ -2047,55 +2047,6 @@
       </div>
 
       <!-- Clustering Territory Priority (1-4) & Dampak Kontribusi RS di 8 Kecamatan FOA -->
-      <div style="display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 24px;">
-        <div class="table-viewport-card" style="margin-bottom: 0;">
-          <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 8px;">
-            <div class="panel-title-block" style="margin-bottom: 0;">
-              <h3>Clustering Territory Priority (Kuadran 1–4 Kota Bandung)</h3>
-              <p>Pemetaan 30 kecamatan berdasarkan Market Share (&lt;30% / &gt;30%) &amp; Retensi Servis (&lt;91% /
-                &gt;91%)</p>
-            </div>
-            <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663"
-              target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg> Sheet Data TBP
-            </a>
-          </div>
-          <div style="padding: 16px;">
-            <div id="foa-tbp-quads-grid"
-              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;"></div>
-          </div>
-        </div>
-
-        <div class="table-viewport-card" style="margin-bottom: 0;">
-          <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 8px;">
-            <div class="panel-title-block" style="margin-bottom: 0;">
-              <h3>Lonjakan Kontribusi RS di 8 Fokus FOA</h3>
-              <p>Database &amp; Exhibition: 16% (44 Unit) &rarr; 33% (139 Unit)</p>
-            </div>
-            <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663"
-              target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg> Raw Data
-            </a>
-          </div>
-          <div style="padding: 14px 18px;">
-            <div id="foa-tbp-impact-summary" style="display: flex; gap: 10px; margin-bottom: 12px;"></div>
-            <div class="chart-canvas-shell" style="height: 220px;">
-              <canvas id="foaTbpChartImpact"></canvas>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- Detail Modal for District Models -->
       <div id="modal-district-model-detail"
         style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
@@ -3481,43 +3432,6 @@
               Berikutnya <i class="fa-solid fa-chevron-right"></i>
             </button>
           </div>
-        </div>
-      </div>
-
-      <!-- Funnel Inisiatif Kaizen Prospek (Sales Force Propensity, FOA Exhibition & Virtual Dealer 360) -->
-      <div class="table-viewport-card" style="margin-bottom: 24px;">
-        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
-          <div class="panel-title-block" style="margin-bottom: 0;">
-            <h3>Funnel Konversi Inisiatif Kaizen Prospek (Sales Force, Exhibition &amp; Virtual Dealer 360&deg;)</h3>
-            <p>Pelacakan konversi Prospect &rarr; Hot Prospect &rarr; SPK &rarr; DO per segmen Propensity (High/Med/Low)
-              &amp; metode pameran FOA</p>
-          </div>
-          <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663"
-            target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
-            </svg> Buka Sheet Data TBP
-          </a>
-        </div>
-        <div class="table-scroller">
-          <table class="corporate-data-table" style="font-size: 12px;">
-            <thead>
-              <tr>
-                <th>Program Kaizen</th>
-                <th>Segmen / Periode</th>
-                <th class="numeric">Prospect</th>
-                <th class="numeric">Hot</th>
-                <th class="numeric">SPK</th>
-                <th class="numeric">DO</th>
-                <th style="text-align: center;">Conv</th>
-                <th>Catatan Strategi</th>
-              </tr>
-            </thead>
-            <tbody id="prospect-tbp-kaizen-tbody"></tbody>
-          </table>
         </div>
       </div>
 
@@ -6698,7 +6612,6 @@
   <script src="assets/js/segmentasi_model.js?v=20261214_v1"></script>
   <script src="assets/js/target_monitoring.js?v=20261218_foa_231_v2"></script>
   <script src="assets/js/districts_monthly_chart.js?v=20261218_year_v4"></script>
-  <script src="assets/js/tbp_kontes.js?v=20261210_polreg_comp"></script>
   <script src="assets/js/tiktok.js?v=20261211_v3"></script>
   <script src="assets/js/tco_progress_nov2026.js?v=20261220"></script>
   <script src="assets/js/pin_lock.js?v=20261202_pin_fast_v2"></script>

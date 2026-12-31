@@ -1156,10 +1156,6 @@
       if (typeof window.initAoReportTab === 'function') {
         window.initAoReportTab();
       }
-    } else if (targetId === 'pane-spk-outstanding') {
-      if (typeof window.initSpkOutstandingTab === 'function') {
-        window.initSpkOutstandingTab();
-      }
     } else if (targetId === 'pane-tiktok') {
       if (window.TiktokModule && typeof window.TiktokModule.init === 'function') {
         window.TiktokModule.init();

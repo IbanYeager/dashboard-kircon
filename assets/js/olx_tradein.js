@@ -27,6 +27,145 @@
   let currentPage = 1;
   let pageSize = 25;
 
+  async function fetchLiveOlxDualSheets() {
+    const parseCsvLine = (text) => {
+      const res = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (c === '"') {
+          if (inQ && text[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if (c === ',' && !inQ) { res.push(cur.trim()); cur = ''; }
+        else cur += c;
+      }
+      res.push(cur.trim());
+      return res;
+    };
+
+    const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const urlJanNov = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/gviz/tq?tqx=out:csv&gid=1623989443&t=' + Date.now();
+    const urlDes = 'https://docs.google.com/spreadsheets/d/1mYMEPVXSJidgDAf7no-k5Nm-yMwhDtLwiWCgKIk88UA/gviz/tq?tqx=out:csv&gid=945597631&t=' + Date.now();
+    const [r1, r2] = await Promise.all([fetch(urlJanNov), fetch(urlDes)]);
+    if (!r1.ok) return null;
+    const csv1 = await r1.text();
+    const csv2 = r2.ok ? await r2.text() : '';
+    if (/^\s*<!doctype|^\s*<html/i.test(csv1)) return null;
+
+    const monthMap = {};
+    const items = [];
+    const brandCounts = {};
+    const statusCounts = {};
+
+    const process = (text, skipDes, defaultMonth) => {
+      if (!text || /^\s*<!doctype|^\s*<html/i.test(text)) return;
+      let curMonth = defaultMonth;
+      let colOffset = 0;
+      if (curMonth && !monthMap[curMonth]) {
+        monthMap[curMonth] = { bulan: curMonth, year: 2026, alvin: 0, ryan: 0, riva: 0, other: 0, total: 0, appraisals: 0 };
+      }
+      text.split(/\r?\n/).forEach(line => {
+        if (!line.trim()) return;
+        const cols = parseCsvLine(line);
+        const rowText = cols.join(' ');
+        const mm = rowText.match(/(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s*(\d{4})?/i);
+        const isMonthHdr = mm && (cols.filter(Boolean).length <= 4 || /Hasil/i.test(rowText)) && !/^(Toyota|Daihatsu|Honda|Mitsubishi|Nissan|Hyundai|Wuling|Suzuki|Kia|Mazda)/i.test(cols[colOffset + 2] || '');
+        if (isMonthHdr) {
+          curMonth = mm[1].charAt(0).toUpperCase() + mm[1].slice(1).toLowerCase();
+          if (skipDes && curMonth === 'Desember') return;
+          if (!monthMap[curMonth]) monthMap[curMonth] = { bulan: curMonth, year: 2026, alvin: 0, ryan: 0, riva: 0, other: 0, total: 0, appraisals: 0 };
+          return;
+        }
+        if (skipDes && curMonth === 'Desember') return;
+        const sIdx = cols.findIndex(c => /^Sales$/i.test((c || '').trim()));
+        if (sIdx >= 0 && /^Spv$/i.test((cols[sIdx + 1] || '').trim())) { colOffset = sIdx; return; }
+        if (!curMonth) return;
+        const sales = (cols[colOffset] || '').trim();
+        const spv = (cols[colOffset + 1] || '').trim();
+        const merk = (cols[colOffset + 2] || '').trim();
+        const tipe = (cols[colOffset + 3] || '').trim();
+        if (!sales || !merk || /^(Sales|Total|Target|Feryanto|ALVIN|Riva|Target Cabang)/i.test(sales)) return;
+        const spvU = spv.toUpperCase();
+        const hasil = (cols[colOffset + 10] || '').trim();
+        const finalSt = (cols[colOffset + 11] || '').trim();
+        const ket = (cols[colOffset + 12] || '').trim();
+        const isDeal = /^deal$/i.test(hasil) || /^deal$/i.test(finalSt);
+        const harga = parseInt((cols[colOffset + 6] || '').replace(/[^0-9]/g, ''), 10) || 0;
+
+        monthMap[curMonth].appraisals++;
+        if (isDeal) {
+          monthMap[curMonth].total++;
+          if (spvU.includes('ALVIN')) monthMap[curMonth].alvin++;
+          else if (spvU.includes('RYAN') || spvU.includes('FERYANTO')) monthMap[curMonth].ryan++;
+          else if (spvU.includes('RIVA')) monthMap[curMonth].riva++;
+          else monthMap[curMonth].other++;
+        }
+        const bKey = merk.toUpperCase();
+        brandCounts[bKey] = (brandCounts[bKey] || 0) + 1;
+        const stKey = isDeal ? 'Deal' : (hasil || finalSt || 'Proses');
+        statusCounts[stKey] = (statusCounts[stKey] || 0) + 1;
+        items.push({
+          bulan: curMonth, sales, spv: spvU.includes('ALVIN') ? 'Alvin' : ((spvU.includes('RYAN') || spvU.includes('FERYANTO')) ? 'Ryan' : (spvU.includes('RIVA') ? 'Riva' : spv)),
+          merk, tipe, tahun: cols[colOffset + 4] || '', warna: cols[colOffset + 5] || '', harga, km: cols[colOffset + 7] || '',
+          pajak: cols[colOffset + 8] || '', appraisal: cols[colOffset + 9] || '', hasil: isDeal ? 'Deal' : hasil, final_status: finalSt, ket, is_deal: isDeal
+        });
+      });
+    };
+
+    process(csv1, true, null);
+    process(csv2, false, 'Desember');
+
+    const trend = MONTHS.filter(m => monthMap[m]).map(m => {
+      const d = monthMap[m];
+      const isPre = m === 'Januari' || m === 'Februari';
+      return {
+        ...d,
+        target_spv: TARGET_SPV,
+        target_cabang: TARGET_CABANG,
+        score_alvin: isPre ? 0 : (d.alvin >= TARGET_SPV ? 1 : -1),
+        score_ryan: isPre ? 0 : (d.ryan >= TARGET_SPV ? 1 : -1),
+        score_riva: isPre ? 0 : (d.riva >= TARGET_SPV ? 1 : -1),
+        cabang_status: isPre ? 'pre-target' : (d.total >= TARGET_CABANG ? 'met' : 'miss'),
+        is_pre_target: isPre
+      };
+    });
+
+    const deals = items.filter(i => i.is_deal);
+    const totalDealVal = deals.reduce((s, i) => s + i.harga, 0);
+    const postTarget = trend.filter(t => !t.is_pre_target);
+    return {
+      source: 'Google Spreadsheet Live Dual-Sheet (Jan-Nov + Des)',
+      updated_at: new Date().toISOString(),
+      kpi: {
+        total_deal_ytd: deals.length,
+        total_deal_alvin: deals.filter(d => d.spv === 'Alvin').length,
+        total_deal_ryan: deals.filter(d => d.spv === 'Ryan').length,
+        total_deal_riva: deals.filter(d => d.spv === 'Riva').length,
+        spv_monthly_target: TARGET_SPV,
+        branch_monthly_target: TARGET_CABANG,
+        target_start_month: 'Maret',
+        target_months_count: postTarget.length,
+        score_alvin: postTarget.reduce((s, t) => s + t.score_alvin, 0),
+        score_ryan: postTarget.reduce((s, t) => s + t.score_ryan, 0),
+        score_riva: postTarget.reduce((s, t) => s + t.score_riva, 0),
+        alvin_met_count: postTarget.filter(t => t.alvin >= TARGET_SPV).length,
+        ryan_met_count: postTarget.filter(t => t.ryan >= TARGET_SPV).length,
+        riva_met_count: postTarget.filter(t => t.riva >= TARGET_SPV).length,
+        cabang_met_count: postTarget.filter(t => t.total >= TARGET_CABANG).length,
+        cabang_total_target: postTarget.length * TARGET_CABANG,
+        total_appraisals_sheet: items.length,
+        deals_in_sheet: deals.length,
+        win_rate_sheet: items.length ? +((deals.length / items.length) * 100).toFixed(1) : 0,
+        total_deal_value_sheet: totalDealVal,
+        avg_deal_value_sheet: deals.length ? Math.round(totalDealVal / deals.length) : 0
+      },
+      monthly_trend: trend,
+      brand_counts: brandCounts,
+      status_counts: statusCounts,
+      items
+    };
+  }
+
   async function loadOlxData(force = false) {
     if (rawOlxData && !force) return rawOlxData;
 
@@ -39,10 +178,21 @@
         return rawOlxData;
       }
     } catch (e) {
-      console.warn('API /api/olx-data offline/dilewati, gunakan fallback lokal:', e);
+      console.warn('API /api/olx-data offline/dilewati, coba live Google Sheets:', e);
     }
 
-    // 2. Fallback to static JSON file
+    // 2. Try direct Google Sheets Dual-Sheet (Jan-Nov + Des)
+    try {
+      const liveOlx = await fetchLiveOlxDualSheets();
+      if (liveOlx) {
+        rawOlxData = liveOlx;
+        return rawOlxData;
+      }
+    } catch (e) {
+      console.warn('Direct Google Sheets OLX gagal, gunakan fallback lokal:', e);
+    }
+
+    // 3. Fallback to static JSON file
     try {
       const res = await fetch('data/olx_tradein_analytics.json?v=' + Date.now());
       if (res.ok) {

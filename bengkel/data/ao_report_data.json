@@ -3,17 +3,17 @@
     "title": "AO REPORT GR - Executive Intelligence & Monitoring",
     "outlet": "TUNAS TOYOTA KIARA CONDONG",
     "active_week": "W3",
-    "active_month": "October",
+    "active_month": "December",
     "active_year": "2026",
     "source_url": "https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1124551793#gid=1124551793",
-    "updated_at": "2026-10-19 13:09:42"
+    "updated_at": "2026-12-31 03:03:40"
   },
   "summary": {
     "this_month_closing_estimation": {
-      "cpus": 714,
+      "cpus": 750,
       "vs_tar_pct": 105
     },
-    "closing_commitment": 714,
+    "closing_commitment": 750,
     "total_cpus_gap_fm": -245,
     "gap_cpus_walkin_fm": -131,
     "act_cpus_walkin_fm": 137,

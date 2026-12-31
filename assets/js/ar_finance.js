@@ -238,7 +238,13 @@
       console.warn('API /api/ar-data tidak tersedia, menggunakan fallback lokal:', e.message);
     }
 
-    // 3. Try multiple local paths for static JSON
+    // 3. Try direct live Google Sheets (auto-sync when /api/ar-data is unavailable)
+    try {
+      const liveGsheets = await fetchLiveGoogleSheetsAr();
+      if (liveGsheets) { rawArData = liveGsheets; return rawArData; }
+    } catch (eg) {}
+
+    // 4. Fallback to static JSON
     const pathsToTry = [
       '../data/ar_data.json',
       '/data/ar_data.json',
@@ -258,12 +264,6 @@
         }
       } catch (e2) {}
     }
-
-    // 4. Fallback to direct Google Sheets
-    try {
-      const liveGsheets = await fetchLiveGoogleSheetsAr();
-      if (liveGsheets) { rawArData = liveGsheets; return rawArData; }
-    } catch (eg) {}
 
     return null;
   }

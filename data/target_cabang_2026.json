@@ -1,7 +1,7 @@
 {
   "meta": {
-    "source": "Target Cabang  2026 (1).xlsx",
-    "updatedAt": "2026-11-20T09:52:34.994Z"
+    "source": "Google Spreadsheet Master (1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4)",
+    "updatedAt": "2026-12-31T03:00:41.797Z"
   },
   "cabang": {
     "spk": {
@@ -65,59 +65,80 @@
       "monthly": {
         "Jan": {
           "target": 75,
-          "actual": 65,
-          "pct": 86.7
+          "actual": 73,
+          "pct": 97.3,
+          "gap": -2
         },
         "Feb": {
           "target": 79,
-          "actual": 65,
-          "pct": 82.3
+          "actual": 79,
+          "pct": 100,
+          "gap": 0
         },
         "Mar": {
           "target": 62,
-          "actual": 65,
-          "pct": 104.8
+          "actual": 52,
+          "pct": 83.9,
+          "gap": -10
         },
         "Apr": {
           "target": 73,
-          "actual": 74,
-          "pct": 101.4,
-          "gap": 1
+          "actual": 72,
+          "pct": 98.6,
+          "gap": -1
         },
         "May": {
           "target": 72,
           "actual": 65,
-          "pct": 90.3
+          "pct": 90.3,
+          "gap": -7
         },
         "Jun": {
           "target": 69,
-          "actual": 80,
-          "pct": 115.9
+          "actual": 95,
+          "pct": 137.7,
+          "gap": 26
         },
         "Jul": {
           "target": 70,
-          "actual": 81,
-          "pct": 115.7
+          "actual": 76,
+          "pct": 108.6,
+          "gap": 6
         },
         "Aug": {
           "target": 72,
-          "actual": 87,
-          "pct": 120.8
+          "actual": 91,
+          "pct": 126.4,
+          "gap": 19
         },
         "Sep": {
           "target": 68,
-          "actual": 110,
-          "pct": 161.8
+          "actual": 91,
+          "pct": 133.8,
+          "gap": 23
         },
         "Oct": {
           "target": 70,
-          "actual": 90,
-          "pct": 128.6
+          "actual": 89,
+          "pct": 127.1,
+          "gap": 19
+        },
+        "Nov": {
+          "target": 69,
+          "actual": 85,
+          "pct": 123.2,
+          "gap": 16
+        },
+        "Dec": {
+          "target": 84,
+          "actual": 87,
+          "pct": 103.6,
+          "gap": 3
         }
       },
-      "ytdTarget": 710,
-      "ytdActual": 782,
-      "pct": 110.1
+      "ytdTarget": 863,
+      "ytdActual": 955,
+      "pct": 110.7
     },
     "models": {
       "AGYA": {
@@ -1797,37 +1818,69 @@
       "retail": {
         "monthly": {
           "Jan": {
-            "target": 23
+            "target": 23,
+            "actual": 27,
+            "pct": 117.4
           },
           "Feb": {
-            "target": 25
+            "target": 25,
+            "actual": 24,
+            "pct": 96
           },
           "Mar": {
-            "target": 20
+            "target": 20,
+            "actual": 15,
+            "pct": 75
           },
           "Apr": {
-            "target": 23
+            "target": 23,
+            "actual": 29,
+            "pct": 126.1
           },
           "May": {
-            "target": 22
+            "target": 22,
+            "actual": 26,
+            "pct": 118.2
           },
           "Jun": {
-            "target": 20
+            "target": 20,
+            "actual": 35,
+            "pct": 175
           },
           "Jul": {
-            "target": 20
+            "target": 20,
+            "actual": 28,
+            "pct": 140
           },
           "Aug": {
-            "target": 21
+            "target": 21,
+            "actual": 30,
+            "pct": 142.9
           },
           "Sep": {
-            "target": 20
+            "target": 20,
+            "actual": 37,
+            "pct": 185
           },
           "Oct": {
-            "target": 21
+            "target": 21,
+            "actual": 31,
+            "pct": 147.6
+          },
+          "Nov": {
+            "target": 20,
+            "actual": 30,
+            "pct": 150
+          },
+          "Dec": {
+            "target": 40,
+            "actual": 42,
+            "pct": 105
           }
         },
-        "ytdTarget": 215
+        "ytdTarget": 275,
+        "ytdActual": 354,
+        "pct": 128.7
       },
       "models": {
         "AGYA": {
@@ -2502,37 +2555,69 @@
       "retail": {
         "monthly": {
           "Jan": {
-            "target": 22
+            "target": 22,
+            "actual": 18,
+            "pct": 81.8
           },
           "Feb": {
-            "target": 21
+            "target": 21,
+            "actual": 16,
+            "pct": 76.2
           },
           "Mar": {
-            "target": 17
+            "target": 17,
+            "actual": 13,
+            "pct": 76.5
           },
           "Apr": {
-            "target": 20
+            "target": 20,
+            "actual": 14,
+            "pct": 70
           },
           "May": {
-            "target": 20
+            "target": 20,
+            "actual": 13,
+            "pct": 65
           },
           "Jun": {
-            "target": 19
+            "target": 19,
+            "actual": 20,
+            "pct": 105.3
           },
           "Jul": {
-            "target": 19
+            "target": 19,
+            "actual": 18,
+            "pct": 94.7
           },
           "Aug": {
-            "target": 19
+            "target": 19,
+            "actual": 13,
+            "pct": 68.4
           },
           "Sep": {
-            "target": 18
+            "target": 18,
+            "actual": 14,
+            "pct": 77.8
           },
           "Oct": {
-            "target": 18
+            "target": 18,
+            "actual": 18,
+            "pct": 100
+          },
+          "Nov": {
+            "target": 18,
+            "actual": 11,
+            "pct": 61.1
+          },
+          "Dec": {
+            "target": 0,
+            "actual": 0,
+            "pct": 0
           }
         },
-        "ytdTarget": 193
+        "ytdTarget": 211,
+        "ytdActual": 168,
+        "pct": 79.6
       },
       "models": {
         "AGYA": {
