@@ -1,5 +1,5 @@
 /**
- * finance_data.js - Embedded Financial Dataset (DASHBOARD SR 2026 TEST, REKAP EPICOR KC 2026 & REKAP EPICOR TUNAS 2026)
+ * finance_data.js - Embedded Financial Dataset (REKAP LK toyota sd Nov 2026.xlsx)
  * Cabang Tunas Toyota Kiara Condong (#146)
  * NOTE: Sesuai instruksi manajemen, Diskon TIDAK DITAMPILKAN di dashboard.
  */
@@ -7,33 +7,31 @@ window.FINANCE_EPICOR_DATA = {
   "meta": {
     "title": "Finance & Profit Loss Executive Dashboard",
     "branch": "TR BANDUNG - KIARACONDONG (#146)",
-    "period": "Januari - Oktober 2026",
-    "source": "DASHBOARD SR 2026 TEST (Recovered), REKAP EPICOR KC 2026 & REKAP EPICOR TUNAS 2026",
-    "updatedAt": "2026-11-20T08:58:46.469Z"
+    "year": "2026",
+    "period": "Januari - November 2026",
+    "source": "REKAP LK toyota sd Nov 2026.xlsx",
+    "updatedAt": "2027-01-02T04:43:39.227Z"
   },
   "ytd": {
     "showroom": {
       "units": 769,
-      "cashUnits": 157,
-      "creditUnits": 612,
-      "cashPct": 20.4,
-      "creditPct": 79.6,
-      "sales": 273327384172,
-      "salesBudget": 266537532546.66315,
-      "revenue": 256273367795,
-      "revenueBudget": 266537532546.66315,
-      "cogs": -244209722582.81003,
-      "gp": 12063645212.19,
-      "gpBudget": 9208579963.961365,
-      "opex": -5596586146.12,
-      "opexBudget": -4170990189.422544,
-      "oi": 1370050786.13,
-      "oe": -38506120.45,
-      "pbt": 7837109852.2,
-      "pbtBudget": 6258106796.791299,
-      "ratioGp": 4.71,
-      "ratioPbt": 3.06,
-      "ratioOpex": -2.18,
+      "unitsBudget": 749,
+      "sales": 272350262038,
+      "salesBudget": 266537532547,
+      "revenue": 272350262038,
+      "revenueBudget": 266537532547,
+      "cogs": -260080278970.51913,
+      "gp": 12269983067.480856,
+      "gpBudget": 9208579964,
+      "opex": -1291162846.4594488,
+      "opexBudget": -4170990189,
+      "oi": 1370050786,
+      "oe": -38506120,
+      "pbt": 10978820221.021408,
+      "pbtBudget": 6258106797,
+      "ratioGp": 4.51,
+      "ratioPbt": 4.03,
+      "ratioOpex": -0.47,
       "ratioOi": 0.53,
       "tunasBenchmark": {
         "revenue": 6134266249031,
@@ -44,27 +42,27 @@ window.FINANCE_EPICOR_DATA = {
     },
     "workshop": {
       "entries": 8201,
-      "entriesBudget": 0,
+      "entriesBudget": 8233,
       "salesSvc": 4748092583,
       "salesPart": 3761323268,
       "salesMat": 1089492605,
       "salesOil": 2690579974,
-      "sales": 12289488430,
-      "salesBudget": 10497497337.708155,
-      "revenue": 11755821809,
-      "revenueBudget": 10497497337.708155,
-      "cogs": -7119996885.070001,
-      "gp": 4635824923.93,
-      "gpBudget": 4355223377.055754,
-      "opex": -2273479898.8599997,
-      "opexBudget": -1830252236.1039093,
-      "oi": 1280570.57,
-      "oe": -1310304.65,
-      "pbt": 2363625595.64,
-      "pbtBudget": 2560529803.5953217,
-      "ratioGp": 39.43,
-      "ratioPbt": 20.11,
-      "ratioOpex": -19.34,
+      "sales": 13096338767,
+      "salesBudget": 10497497337,
+      "revenue": 13096338767,
+      "revenueBudget": 10497497337,
+      "cogs": -7994048264,
+      "gp": 5102290503,
+      "gpBudget": 4355223377,
+      "opex": -6816768517.637696,
+      "opexBudget": -1830252236,
+      "oi": 1280571,
+      "oe": -1310305,
+      "pbt": 3001051587.5626545,
+      "pbtBudget": 2560529804,
+      "ratioGp": 38.96,
+      "ratioPbt": 22.92,
+      "ratioOpex": -52.05,
       "ratioOi": 0.01,
       "tunasBenchmark": {
         "revenue": 355490653753.16,
@@ -76,273 +74,115 @@ window.FINANCE_EPICOR_DATA = {
     "total": {
       "units": 769,
       "entries": 8201,
-      "cashUnits": 157,
-      "creditUnits": 612,
-      "cashPct": 20.4,
-      "creditPct": 79.6,
-      "sales": 285616872602,
-      "salesBudget": 277035029884.37134,
-      "revenue": 268029189604,
-      "revenueBudget": 277035029884.37134,
-      "cogs": -251329719467.44284,
-      "gp": 16699470136.557129,
-      "gpBudget": 13563803341.01712,
-      "opex": -7870066044.98,
-      "opexBudget": -6001242425.526453,
-      "oi": 1371331356.7,
-      "oe": -39816425.10000001,
-      "pbt": 10200735447.84,
-      "pbtBudget": 8818636600.386621,
-      "ratioGp": 6.23,
-      "ratioPbt": 3.81,
-      "ratioOpex": -2.94,
+      "sales": 285446600805,
+      "salesBudget": 277035029884,
+      "revenue": 285446600805,
+      "revenueBudget": 277035029884,
+      "cogs": -268074327234.51913,
+      "gp": 17372273570.480858,
+      "gpBudget": 13563803341,
+      "opex": -8107931364.097145,
+      "opexBudget": -6001242426,
+      "oi": 1371331357,
+      "oe": -39816425,
+      "pbt": 13979871808.584063,
+      "pbtBudget": 8818636600,
+      "ratioGp": 6.09,
+      "ratioPbt": 4.9,
+      "ratioOpex": -2.84,
       "ratioOi": 0.51,
       "tunasBenchmark": {
         "revenue": 6489756902784.16,
         "gpRatio": 5.76,
         "opexRatio": -3.61,
         "ebtRatio": 3.77
-      }
-    },
-    "models": {
-      "FORTUNER": 24,
-      "NEW AGYA": 22,
-      "INNOVA ZENIX": 45,
-      "CALYA": 130,
-      "INNOVA ZENIX Q": 45,
-      "HIACE": 52,
-      "YARIS CROSS": 11,
-      "RAIZE": 25,
-      "AVANZA": 151,
-      "INNOVA": 73,
-      "HILUX": 11,
-      "HILUX RANGGA PICK UP": 15,
-      "RUSH": 43,
-      "AGYA": 13,
-      "VELOZ HYBRID": 87,
-      "LANDCRUISER": 3,
-      "ALPHARD": 7,
-      "HILUX NEW": 11,
-      "COROLLA CROSS": 1
-    },
-    "leasings": {
-      "199200000": 1,
-      "204000000": 1,
-      "226500000": 2,
-      "246900000": 1,
-      "262100000": 2,
-      "270200000": 1,
-      "270700000": 1,
-      "281200000": 1,
-      "285000000": 1,
-      "294300000": 1,
-      "303000000": 3,
-      "304500000": 7,
-      "307300000": 1,
-      "311400000": 1,
-      "311800000": 1,
-      "312500000": 1,
-      "315000000": 1,
-      "322500000": 1,
-      "323200000": 2,
-      "325000000": 3,
-      "326500000": 2,
-      "350000000": 1,
-      "351500000": 3,
-      "354000000": 1,
-      "375400000": 1,
-      "385000000": 17,
-      "386500000": 1,
-      "442100000": 5,
-      "442700000": 3,
-      "461100000": 1,
-      "476600000": 1,
-      "477500000": 1,
-      "485300000": 1,
-      "486466000": 1,
-      "545900000": 1,
-      "552800000": 1,
-      "554800000": 1,
-      "574200000": 1,
-      "578900000": 4,
-      "622800000": 1,
-      "627100000": 1,
-      "628200000": 4,
-      "631100000": 6,
-      "646500000": 1,
-      "678800000": 1,
-      "679100000": 3,
-      "683700000": 1,
-      "790500000": 1,
-      "1734400000": 1,
-      "2635400000": 1,
-      "PT. MANDIRI TUNAS FINANCE": 197,
-      "001-26.64460571": 1,
-      "001-26.64460570": 1,
-      "PT. MANDIRI UTAMA FINANCE": 27,
-      "001-26.64460575": 1,
-      "PT.TOYOTA ASTRA FINANCIAL SERVICES": 231,
-      "001-26.64460585": 1,
-      "PT. MAYBANK INDONESIA FINANCE": 2,
-      "PT.ASTRA SEDAYA FINANCE": 85,
-      "001-26.64460589": 1,
-      "001-26.64460594": 1,
-      "PT. IMFI (INDOMOBILE FINANCE)": 1,
-      "001-26.64460719": 1,
-      "001-26.64460811": 1,
-      "PT.MANDIRI TUNAS FINANCE": 6,
-      "001-26.64460822": 1,
-      "001-26.64460817": 1,
-      "001-26.64460828": 1,
-      "001-26.64460831": 1,
-      "001-26.64460850": 1,
-      "PT TOYOTA ASTRA FINANCE": 1,
-      "UNIT KKB PT.BANK CENTRAL ASIA": 22,
-      "001-26.64462143": 1,
-      "001-26.64462144": 1,
-      "001-26.64462145": 1,
-      "001-26.64462146": 1,
-      "001-26.64462147": 1,
-      "001-26.64462219": 1,
-      "CIMB NIAGA FINANCE": 8,
-      "001-26.64462119": 1,
-      "001-26.64462132": 1,
-      "001-26.64462133": 1,
-      "001-26.64462134": 1,
-      "001-26.64462135": 1,
-      "001-26.64462136": 1,
-      "001-26.64462137": 1,
-      "001-26.64462138": 1,
-      "001-26.64462139": 1,
-      "001-26.64462140": 1,
-      "001-26.64462141": 1,
-      "001-26.64462142": 1,
-      "001-26.64462156": 1,
-      "001-26.64462114": 1,
-      "001-26.64462115": 1,
-      "001-26.64462126": 1,
-      "001-26.64462127": 1,
-      "001-26.64462128": 1,
-      "001-26.64462129": 1,
-      "001-26.64462130": 1,
-      "001-26.64462230": 1,
-      "001-26.64462113": 1,
-      "001-26.64462109": 1,
-      "PT. ASTRA SEDAYA FINANCE": 4,
-      "002-26.36649438": 1,
-      "002-26.36649382": 1,
-      "002-26.36649439": 1,
-      "PT. BANK SYARIAH INDONESIA TBK": 1,
-      "PT. INDOMOBIL FINANCE INDONESIA": 1,
-      "002-26.36649447": 1,
-      "002-26.36649437": 1,
-      "001-26.64463216": 1,
-      "001-26.64462994": 1,
-      "001-26.64462997": 1,
-      "PT.ADIRA DINAMIKA MULTI FINANCE TBK": 5,
-      "002-26.36649389": 1,
-      "PT.BCA FINANCE": 6,
-      "002-26.36649460": 1,
-      "PT MANDIRI TUNAS FINANCE": 3,
-      "MANDIRI TUNAS FINANCE": 7,
-      "002-26.36651756": 1,
-      "002-26.36651758": 1,
-      "003-26.21309993": 1,
-      "PT ASTRA SEDAYA FINANCE": 1,
-      "PT.BANK BCA SYARIAH": 1,
-      "PT.CLIPAN FINANCE INDONESIA TBK": 1,
-      "PT. WOORI FINANCE INDONESIA, Tbk": 1,
-      "PT. TOYOTA ASTRA FINANCIAL SERVICES": 1,
-      "003-26.56242047": 1
-    },
-    "spvs": {
-      "FERYANTO": 339,
-      "MUHAMMAD CAISARIVA": 150,
-      "ALVIN": 280
+      },
+      "fixedCost": 6233879387.552418,
+      "absorptionRate": 81.85
     },
     "expenseDetails": {
       "salaries": {
         "label": "Salaries & Allowance",
-        "actual": 4571587557.85,
-        "budget": 2672333629.5582027
+        "actual": -4571587558,
+        "budget": -2672333630
       },
       "maintenance": {
         "label": "Repair & Maintenance",
-        "actual": 388538464,
-        "budget": 366443513.51790684
+        "actual": -388538464,
+        "budget": -366443514
       },
       "travelling": {
         "label": "Travelling",
-        "actual": 34755782,
-        "budget": 15037389.058799691
+        "actual": -34755782,
+        "budget": -15037389
       },
       "stationeries": {
         "label": "Stationeries",
-        "actual": 60536705,
-        "budget": 66500391.07670808
+        "actual": -60536705,
+        "budget": -66500391
       },
       "rent": {
         "label": "Rent",
-        "actual": 89025925,
-        "budget": 65870837.0004829
+        "actual": -89025925,
+        "budget": -65870837
       },
       "communication": {
         "label": "Communication",
-        "actual": 51494328.050000004,
-        "budget": 66004106.4760138
+        "actual": -51494328,
+        "budget": -66004106
       },
       "electricity": {
         "label": "Electricity & Water",
-        "actual": 241083243,
-        "budget": 238006461.95473608
+        "actual": -241083243,
+        "budget": -238006462
       },
       "insurance": {
         "label": "Insurance",
-        "actual": 47893145.5,
-        "budget": 15319640.447931673
+        "actual": -42459470,
+        "budget": -15319640
       },
       "recruitment": {
         "label": "Recruitment & Training",
-        "actual": 10323750,
-        "budget": 8775248.885284161
+        "actual": -10323750,
+        "budget": -8775249
       },
       "legal_tax": {
         "label": "Legal & Tax",
-        "actual": 95976428.21999998,
-        "budget": 174097647.508024
+        "actual": -95976428,
+        "budget": -174097648
       },
       "depreciation": {
         "label": "Depreciation",
-        "actual": 999946382.9300001,
-        "budget": 988457360.4374996
+        "actual": -999946383,
+        "budget": -988457360
       },
       "consultant": {
         "label": "Consultant",
         "actual": 0,
-        "budget": 2516343.925772516
+        "budget": -2516344
       },
       "doubtful": {
         "label": "Allowance for Doubtful",
-        "actual": 87177864,
+        "actual": 85321656,
         "budget": 0
       },
       "advertising": {
         "label": "Advertising",
-        "actual": 325507718,
-        "budget": 90031273.20456988
+        "actual": -325507718,
+        "budget": -90031273
       },
       "sales_expense": {
         "label": "Sales Expense",
-        "actual": 535992806.15000004,
-        "budget": 823435767.7964559
+        "actual": -535992806,
+        "budget": -823435768
       },
       "office": {
-        "label": "Office",
-        "actual": 468342716,
-        "budget": 408412814.6780648
+        "label": "Office Expense",
+        "actual": -468342716,
+        "budget": -408412815
       },
       "lost": {
-        "label": "Lost",
+        "label": "Lost / Misc",
         "actual": 0,
         "budget": 0
       }
@@ -352,30 +192,26 @@ window.FINANCE_EPICOR_DATA = {
     {
       "month": "Jan",
       "monthName": "Januari",
-      "code": "JAN",
+      "code": "01",
       "showroom": {
         "units": 73,
         "unitsBudget": 76,
-        "cashUnits": 14,
-        "creditUnits": 59,
-        "cashPct": 19.2,
-        "creditPct": 80.8,
-        "sales": 32609345563,
-        "salesBudget": 25749340258.09933,
-        "revenue": 30446677846,
-        "revenueBudget": 25749340258.09933,
-        "cogs": -29180100117.85,
-        "gp": 1266577728.15,
-        "gpBudget": 844620098.1926951,
-        "opex": -459511974.77,
-        "opexBudget": -417099018.94225454,
-        "oi": 110330320.35,
-        "oe": -2570789.25,
-        "pbt": 917396073.73,
-        "pbtBudget": 548426739.6380227,
-        "ratioGp": 4.16,
-        "ratioPbt": 3.01,
-        "ratioOpex": -1.51,
+        "sales": 25948592324,
+        "salesBudget": 25749340258,
+        "revenue": 25948592324,
+        "revenueBudget": 25749340258,
+        "cogs": -24750579063,
+        "gp": 1198013261,
+        "gpBudget": 844620098,
+        "opex": -58731073.78285135,
+        "opexBudget": -417099019,
+        "oi": 110330320,
+        "oe": -2570789,
+        "pbt": 1139282187.2171485,
+        "pbtBudget": 548426740,
+        "ratioGp": 4.62,
+        "ratioPbt": 4.39,
+        "ratioOpex": -0.23,
         "ratioOi": 0.36,
         "tunasBenchmark": {
           "revenue": 883071608574,
@@ -386,27 +222,27 @@ window.FINANCE_EPICOR_DATA = {
       },
       "workshop": {
         "entries": 826,
-        "entriesBudget": 832.5,
+        "entriesBudget": 833,
         "salesSvc": 486900552,
         "salesPart": 337522302,
         "salesMat": 80802306,
         "salesOil": 269244900,
-        "sales": 1174470060,
-        "salesBudget": 1061544674.599701,
-        "revenue": 1134504816,
-        "revenueBudget": 1061544674.599701,
-        "cogs": -629051702.99,
-        "gp": 505453113.01000005,
-        "gpBudget": 440415847.1179975,
-        "opex": -213155829.37,
-        "opexBudget": -183025223.61039087,
+        "sales": 1107875192,
+        "salesBudget": 1061544675,
+        "revenue": 1107875192,
+        "revenueBudget": 1061544675,
+        "cogs": -632613660,
+        "gp": 475261532,
+        "gpBudget": 440415846,
+        "opex": -578252753.7193489,
+        "opexBudget": -183025224,
         "oi": 60166,
-        "oe": -118925.94,
-        "pbt": 292357449.64,
-        "pbtBudget": 260946489.77195445,
-        "ratioGp": 44.55,
-        "ratioPbt": 25.77,
-        "ratioOpex": -18.79,
+        "oe": -118926,
+        "pbt": 278774459.95726544,
+        "pbtBudget": 260946490,
+        "ratioGp": 42.9,
+        "ratioPbt": 25.16,
+        "ratioOpex": -52.19,
         "ratioOi": 0.01,
         "tunasBenchmark": {
           "revenue": 34055925498.66,
@@ -418,139 +254,92 @@ window.FINANCE_EPICOR_DATA = {
       "total": {
         "units": 73,
         "entries": 826,
-        "cashUnits": 14,
-        "creditUnits": 59,
-        "cashPct": 19.2,
-        "creditPct": 80.8,
-        "sales": 33783815623,
-        "salesBudget": 26810884932.69903,
-        "revenue": 31581182662,
-        "revenueBudget": 26810884932.69903,
-        "cogs": -29809151820.84,
-        "gp": 1772030841.16,
-        "gpBudget": 1285035945.3106928,
-        "opex": -672667804.14,
-        "opexBudget": -600124242.5526454,
-        "oi": 110390486.35,
-        "oe": -2689715.19,
-        "pbt": 1209753523.37,
-        "pbtBudget": 809373229.4099771,
-        "ratioGp": 5.61,
-        "ratioPbt": 3.83,
-        "ratioOpex": -2.13,
+        "sales": 27056467516,
+        "salesBudget": 26810884933,
+        "revenue": 27056467516,
+        "revenueBudget": 26810884933,
+        "cogs": -25383192723,
+        "gp": 1673274793,
+        "gpBudget": 1285035945,
+        "opex": -636983827.5022002,
+        "opexBudget": -600124243,
+        "oi": 110390486,
+        "oe": -2689715,
+        "pbt": 1418056647.174414,
+        "pbtBudget": 809373229,
+        "ratioGp": 6.18,
+        "ratioPbt": 5.24,
+        "ratioOpex": -2.35,
         "ratioOi": 0.35,
         "tunasBenchmark": {
           "revenue": 917127534072.66,
           "gpRatio": 4.17,
           "opexRatio": -2.68,
           "ebtRatio": 2.3
-        }
-      },
-      "models": {
-        "FORTUNER": 2,
-        "NEW AGYA": 1,
-        "INNOVA ZENIX": 5,
-        "CALYA": 9,
-        "INNOVA ZENIX Q": 8,
-        "HIACE": 8,
-        "YARIS CROSS": 2,
-        "RAIZE": 2,
-        "AVANZA": 18,
-        "INNOVA": 10,
-        "HILUX": 3,
-        "HILUX RANGGA PICK UP": 3,
-        "RUSH": 1,
-        "AGYA": 1
-      },
-      "leasings": {
-        "442100000": 1,
-        "PT. MANDIRI TUNAS FINANCE": 14,
-        "001-26.64460571": 1,
-        "001-26.64460570": 1,
-        "PT. MANDIRI UTAMA FINANCE": 3,
-        "001-26.64460575": 1,
-        "PT.TOYOTA ASTRA FINANCIAL SERVICES": 29,
-        "001-26.64460585": 1,
-        "PT. MAYBANK INDONESIA FINANCE": 1,
-        "PT.ASTRA SEDAYA FINANCE": 9,
-        "001-26.64460589": 1,
-        "001-26.64460594": 1,
-        "PT. IMFI (INDOMOBILE FINANCE)": 1,
-        "001-26.64460719": 1,
-        "001-26.64460811": 1,
-        "PT.MANDIRI TUNAS FINANCE": 1,
-        "001-26.64460822": 1,
-        "001-26.64460817": 1,
-        "001-26.64460828": 1,
-        "001-26.64460831": 1,
-        "001-26.64460850": 1,
-        "PT TOYOTA ASTRA FINANCE": 1
-      },
-      "spvs": {
-        "FERYANTO": 27,
-        "MUHAMMAD CAISARIVA": 18,
-        "ALVIN": 28
+        },
+        "fixedCost": 478096755.1755128,
+        "absorptionRate": 99.41
       },
       "expensesBreakdown": {
         "salaries": {
           "label": "Salaries & Allowance",
-          "actual": 450831087.97,
-          "budget": 267233362.95582038
+          "actual": -450831088,
+          "budget": -267233363
         },
         "maintenance": {
           "label": "Repair & Maintenance",
-          "actual": 31503276,
-          "budget": 36644351.35179068
+          "actual": -31503276,
+          "budget": -36644351
         },
         "travelling": {
           "label": "Travelling",
-          "actual": 1536290,
-          "budget": 1503738.9058799688
+          "actual": -1536290,
+          "budget": -1503739
         },
         "stationeries": {
           "label": "Stationeries",
-          "actual": 16381000,
-          "budget": 6650039.107670808
+          "actual": -16381000,
+          "budget": -6650039
         },
         "rent": {
           "label": "Rent",
-          "actual": 650000,
-          "budget": 6587083.700048291
+          "actual": -650000,
+          "budget": -6587084
         },
         "communication": {
           "label": "Communication",
-          "actual": 9875033.99,
-          "budget": 6600410.647601379
+          "actual": -9875034,
+          "budget": -6600411
         },
         "electricity": {
           "label": "Electricity & Water",
-          "actual": 27886157,
-          "budget": 23800646.195473604
+          "actual": -27886157,
+          "budget": -23800646
         },
         "insurance": {
           "label": "Insurance",
-          "actual": 5757527.84,
-          "budget": 1531964.044793166
+          "actual": -5757528,
+          "budget": -1531964
         },
         "recruitment": {
           "label": "Recruitment & Training",
           "actual": 0,
-          "budget": 877524.8885284162
+          "budget": -877525
         },
         "legal_tax": {
           "label": "Legal & Tax",
-          "actual": 16079777.16,
-          "budget": 17409764.750802405
+          "actual": -16079777,
+          "budget": -17409765
         },
         "depreciation": {
           "label": "Depreciation",
-          "actual": 99581809.65,
-          "budget": 98845736.04374997
+          "actual": -99581810,
+          "budget": -98845736
         },
         "consultant": {
           "label": "Consultant",
           "actual": 0,
-          "budget": 251634.39257725154
+          "budget": -251634
         },
         "doubtful": {
           "label": "Allowance for Doubtful",
@@ -559,21 +348,21 @@ window.FINANCE_EPICOR_DATA = {
         },
         "advertising": {
           "label": "Advertising",
-          "actual": 9541982,
-          "budget": 9003127.320456987
+          "actual": -9541982,
+          "budget": -9003127
         },
         "sales_expense": {
           "label": "Sales Expense",
-          "actual": 45655206.34,
-          "budget": 82343576.77964558
+          "actual": -45655206,
+          "budget": -82343577
         },
         "office": {
-          "label": "Office",
-          "actual": 33394797,
-          "budget": 40841281.46780653
+          "label": "Office Expense",
+          "actual": -33394797,
+          "budget": -40841281
         },
         "lost": {
-          "label": "Lost",
+          "label": "Lost / Misc",
           "actual": 0,
           "budget": 0
         }
@@ -582,30 +371,26 @@ window.FINANCE_EPICOR_DATA = {
     {
       "month": "Feb",
       "monthName": "Februari",
-      "code": "FEB",
+      "code": "02",
       "showroom": {
         "units": 77,
         "unitsBudget": 76,
-        "cashUnits": 30,
-        "creditUnits": 47,
-        "cashPct": 39,
-        "creditPct": 61,
-        "sales": 24085969579,
-        "salesBudget": 25932398910.5593,
-        "revenue": 22432999557,
-        "revenueBudget": 25932398910.5593,
-        "cogs": -21404704622.95,
-        "gp": 1028294934.05,
-        "gpBudget": 886060079.400072,
-        "opex": -568121627.5899999,
-        "opexBudget": -417099018.942254,
-        "oi": 92303567.65,
-        "oe": -2384262.8,
-        "pbt": 552476874.11,
-        "pbtBudget": 589866720.8454,
-        "ratioGp": 4.58,
-        "ratioPbt": 2.46,
-        "ratioOpex": -2.53,
+        "sales": 22463614762,
+        "salesBudget": 25932398911,
+        "revenue": 22463614762,
+        "revenueBudget": 25932398911,
+        "cogs": -21454720265.467125,
+        "gp": 1008894496.5328766,
+        "gpBudget": 886060079,
+        "opex": -117716083.59880415,
+        "opexBudget": -417099019,
+        "oi": 92303568,
+        "oe": -2384263,
+        "pbt": 891178412.9340725,
+        "pbtBudget": 589866721,
+        "ratioGp": 4.49,
+        "ratioPbt": 3.97,
+        "ratioOpex": -0.52,
         "ratioOi": 0.41,
         "tunasBenchmark": {
           "revenue": 607909275892,
@@ -621,22 +406,22 @@ window.FINANCE_EPICOR_DATA = {
         "salesPart": 356920108,
         "salesMat": 79124451,
         "salesOil": 249593756,
-        "sales": 1142247322,
-        "salesBudget": 990775029.6263878,
-        "revenue": 1091697747,
-        "revenueBudget": 990775029.6263878,
-        "cogs": -642088454.71,
-        "gp": 449609292.29,
-        "gpBudget": 411054790.6434642,
-        "opex": -270580752,
-        "opexBudget": -183025223.610391,
+        "sales": 1090876602,
+        "salesBudget": 990775029,
+        "revenue": 1090876602,
+        "revenueBudget": 990775029,
+        "cogs": -644377766,
+        "gp": 446498836,
+        "gpBudget": 411054791,
+        "opex": -645611790.7649151,
+        "opexBudget": -183025224,
         "oi": 89059,
-        "oe": -148229.9,
-        "pbt": 179117599.29,
-        "pbtBudget": 231585433.297421,
-        "ratioGp": 41.18,
-        "ratioPbt": 16.41,
-        "ratioOpex": -24.79,
+        "oe": -148230,
+        "pbt": 294220283.95726544,
+        "pbtBudget": 231585433,
+        "ratioGp": 40.93,
+        "ratioPbt": 26.97,
+        "ratioOpex": -59.18,
         "ratioOi": 0.01,
         "tunasBenchmark": {
           "revenue": 34078669334.16,
@@ -648,153 +433,92 @@ window.FINANCE_EPICOR_DATA = {
       "total": {
         "units": 77,
         "entries": 795,
-        "cashUnits": 30,
-        "creditUnits": 47,
-        "cashPct": 39,
-        "creditPct": 61,
-        "sales": 25228216901,
-        "salesBudget": 26923173940.185688,
-        "revenue": 23524697304,
-        "revenueBudget": 26923173940.185688,
-        "cogs": -22046793077.614162,
-        "gp": 1477904226.3858385,
-        "gpBudget": 1297114870.0435362,
-        "opex": -838702379.5899999,
-        "opexBudget": -600124242.552645,
-        "oi": 92392626.65,
-        "oe": -2532492.6999999997,
-        "pbt": 731594473.4,
-        "pbtBudget": 821452154.142821,
-        "ratioGp": 6.28,
-        "ratioPbt": 3.11,
-        "ratioOpex": -3.57,
+        "sales": 23554491364,
+        "salesBudget": 26923173940,
+        "revenue": 23554491364,
+        "revenueBudget": 26923173940,
+        "cogs": -22099098031.467125,
+        "gp": 1455393332.5328765,
+        "gpBudget": 1297114870,
+        "opex": -763327874.3637192,
+        "opexBudget": -600124243,
+        "oi": 92392627,
+        "oe": -2532493,
+        "pbt": 1185398696.8913379,
+        "pbtBudget": 821452154,
+        "ratioGp": 6.18,
+        "ratioPbt": 5.03,
+        "ratioOpex": -3.24,
         "ratioOi": 0.39,
         "tunasBenchmark": {
           "revenue": 641987945226.16,
           "gpRatio": 6.32,
           "opexRatio": -4.19,
           "ebtRatio": 3.05
-        }
-      },
-      "models": {
-        "AVANZA": 27,
-        "CALYA": 14,
-        "INNOVA": 5,
-        "INNOVA ZENIX": 6,
-        "AGYA": 3,
-        "HIACE": 4,
-        "FORTUNER": 5,
-        "RAIZE": 4,
-        "HILUX": 1,
-        "INNOVA ZENIX Q": 4,
-        "RUSH": 2,
-        "NEW AGYA": 1,
-        "YARIS CROSS": 1
-      },
-      "leasings": {
-        "545900000": 1,
-        "PT. MANDIRI UTAMA FINANCE": 4,
-        "PT. MANDIRI TUNAS FINANCE": 14,
-        "UNIT KKB PT.BANK CENTRAL ASIA": 3,
-        "001-26.64462143": 1,
-        "001-26.64462144": 1,
-        "001-26.64462145": 1,
-        "001-26.64462146": 1,
-        "001-26.64462147": 1,
-        "001-26.64462219": 1,
-        "PT.ASTRA SEDAYA FINANCE": 6,
-        "PT.TOYOTA ASTRA FINANCIAL SERVICES": 18,
-        "CIMB NIAGA FINANCE": 1,
-        "001-26.64462119": 1,
-        "001-26.64462132": 1,
-        "001-26.64462133": 1,
-        "001-26.64462134": 1,
-        "001-26.64462135": 1,
-        "001-26.64462136": 1,
-        "001-26.64462137": 1,
-        "001-26.64462138": 1,
-        "001-26.64462139": 1,
-        "001-26.64462140": 1,
-        "001-26.64462141": 1,
-        "001-26.64462142": 1,
-        "001-26.64462156": 1,
-        "001-26.64462114": 1,
-        "001-26.64462115": 1,
-        "001-26.64462126": 1,
-        "001-26.64462127": 1,
-        "001-26.64462128": 1,
-        "001-26.64462129": 1,
-        "001-26.64462130": 1,
-        "PT. MAYBANK INDONESIA FINANCE": 1,
-        "001-26.64462230": 1,
-        "001-26.64462113": 1,
-        "001-26.64462109": 1
-      },
-      "spvs": {
-        "FERYANTO": 36,
-        "ALVIN": 25,
-        "MUHAMMAD CAISARIVA": 16
+        },
+        "fixedCost": 553649322.221256,
+        "absorptionRate": 80.65
       },
       "expensesBreakdown": {
         "salaries": {
           "label": "Salaries & Allowance",
-          "actual": 462030539.58,
-          "budget": 267233362.95582
+          "actual": -462030540,
+          "budget": -267233363
         },
         "maintenance": {
           "label": "Repair & Maintenance",
-          "actual": 28465469,
-          "budget": 36644351.3517907
+          "actual": -28465469,
+          "budget": -36644351
         },
         "travelling": {
           "label": "Travelling",
-          "actual": 6328166,
-          "budget": 1503738.90587997
+          "actual": -6328166,
+          "budget": -1503739
         },
         "stationeries": {
           "label": "Stationeries",
-          "actual": 4877621,
-          "budget": 6650039.10767081
+          "actual": -4877621,
+          "budget": -6650039
         },
         "rent": {
           "label": "Rent",
-          "actual": 16590000,
-          "budget": 6587083.70004829
+          "actual": -16590000,
+          "budget": -6587084
         },
         "communication": {
           "label": "Communication",
-          "actual": 5105464,
-          "budget": 6600410.64760138
+          "actual": -5105464,
+          "budget": -6600411
         },
         "electricity": {
           "label": "Electricity & Water",
-          "actual": 25510948,
-          "budget": 23800646.1954736
+          "actual": -25510948,
+          "budget": -23800646
         },
         "insurance": {
           "label": "Insurance",
-          "actual": 4263539,
-          "budget": 1531964.04479317
+          "actual": -4263539,
+          "budget": -1531964
         },
         "recruitment": {
           "label": "Recruitment & Training",
           "actual": 0,
-          "budget": 877524.888528416
+          "budget": -877525
         },
         "legal_tax": {
           "label": "Legal & Tax",
-          "actual": 25743578.32,
-          "budget": 17409764.7508024
+          "actual": -25743578,
+          "budget": -17409765
         },
         "depreciation": {
           "label": "Depreciation",
-          "actual": 99581809.65,
-          "budget": 98845736.04375
+          "actual": -99581810,
+          "budget": -98845736
         },
         "consultant": {
           "label": "Consultant",
           "actual": 0,
-          "budget": 251634.392577252
+          "budget": -251634
         },
         "doubtful": {
           "label": "Allowance for Doubtful",
@@ -803,21 +527,21 @@ window.FINANCE_EPICOR_DATA = {
         },
         "advertising": {
           "label": "Advertising",
-          "actual": 13893271,
-          "budget": 9003127.32045699
+          "actual": -13893271,
+          "budget": -9003127
         },
         "sales_expense": {
           "label": "Sales Expense",
-          "actual": 81291927.34,
-          "budget": 82343576.7796456
+          "actual": -81291927,
+          "budget": -82343577
         },
         "office": {
-          "label": "Office",
-          "actual": 62487554,
-          "budget": 40841281.4678065
+          "label": "Office Expense",
+          "actual": -62487554,
+          "budget": -40841281
         },
         "lost": {
-          "label": "Lost",
+          "label": "Lost / Misc",
           "actual": 0,
           "budget": 0
         }
@@ -826,30 +550,26 @@ window.FINANCE_EPICOR_DATA = {
     {
       "month": "Mar",
       "monthName": "Maret",
-      "code": "MAR",
+      "code": "03",
       "showroom": {
         "units": 52,
         "unitsBudget": 61,
-        "cashUnits": 10,
-        "creditUnits": 42,
-        "cashPct": 19.2,
-        "creditPct": 80.8,
-        "sales": 17051839744,
-        "salesBudget": 30339205626.2593,
-        "revenue": 16112400846,
-        "revenueBudget": 30339205626.2593,
-        "cogs": -15196437526.37,
-        "gp": 915963319.63,
-        "gpBudget": 1170585132.84082,
-        "opex": -607423573.85,
-        "opexBudget": -417099018.942254,
-        "oi": 95608096.88,
-        "oe": -3351713.9,
-        "pbt": 404147842.66,
-        "pbtBudget": 879303382.161854,
-        "ratioGp": 5.68,
-        "ratioPbt": 2.51,
-        "ratioOpex": -3.77,
+        "sales": 15946616468,
+        "salesBudget": 30339205626,
+        "revenue": 15946616468,
+        "revenueBudget": 30339205626,
+        "cogs": -15227918433.68034,
+        "gp": 718698034.319661,
+        "gpBudget": 1170585133,
+        "opex": -125166255.37212132,
+        "opexBudget": -417099019,
+        "oi": 95608097,
+        "oe": -3351714,
+        "pbt": 593531778.9475397,
+        "pbtBudget": 879303382,
+        "ratioGp": 4.51,
+        "ratioPbt": 3.72,
+        "ratioOpex": -0.78,
         "ratioOi": 0.59,
         "tunasBenchmark": {
           "revenue": 467043296133,
@@ -860,27 +580,27 @@ window.FINANCE_EPICOR_DATA = {
       },
       "workshop": {
         "entries": 882,
-        "entriesBudget": 684.5,
+        "entriesBudget": 685,
         "salesSvc": 453703055,
         "salesPart": 396864428,
         "salesMat": 109703828,
         "salesOil": 236330630,
-        "sales": 1196601941,
-        "salesBudget": 872825621.3375325,
-        "revenue": 1139913701,
-        "revenueBudget": 872825621.3375325,
-        "cogs": -701572554.3,
-        "gp": 438341146.7,
-        "gpBudget": 362119696.5192421,
-        "opex": -241425189.01999998,
-        "opexBudget": -183025223.610391,
+        "sales": 1161489599,
+        "salesBudget": 872825621,
+        "revenue": 1161489599,
+        "revenueBudget": 872825621,
+        "cogs": -705761723,
+        "gp": 455727876,
+        "gpBudget": 362119697,
+        "opex": -685876369.8469301,
+        "opexBudget": -183025224,
         "oi": 46809,
-        "oe": -153326.85,
-        "pbt": 196962766.68,
-        "pbtBudget": 182650339.173199,
-        "ratioGp": 38.45,
-        "ratioPbt": 17.28,
-        "ratioOpex": -21.18,
+        "oe": -153327,
+        "pbt": 254342663.95726544,
+        "pbtBudget": 182650339,
+        "ratioGp": 39.24,
+        "ratioPbt": 21.9,
+        "ratioOpex": -59.05,
         "ratioOi": 0,
         "tunasBenchmark": {
           "revenue": 35469976352.65,
@@ -892,161 +612,115 @@ window.FINANCE_EPICOR_DATA = {
       "total": {
         "units": 52,
         "entries": 882,
-        "cashUnits": 10,
-        "creditUnits": 42,
-        "cashPct": 19.2,
-        "creditPct": 80.8,
-        "sales": 18248441685,
-        "salesBudget": 31212031247.596832,
-        "revenue": 17252314547,
-        "revenueBudget": 31212031247.596832,
-        "cogs": -15898010080.613152,
-        "gp": 1354304466.3868482,
-        "gpBudget": 1532704829.3600621,
-        "opex": -848848762.87,
-        "opexBudget": -600124242.552645,
-        "oi": 95654905.88,
-        "oe": -3505040.75,
-        "pbt": 601110609.34,
-        "pbtBudget": 1061953721.335053,
-        "ratioGp": 7.85,
-        "ratioPbt": 3.48,
-        "ratioOpex": -4.92,
+        "sales": 17108106067,
+        "salesBudget": 31212031248,
+        "revenue": 17108106067,
+        "revenueBudget": 31212031248,
+        "cogs": -15933680156.68034,
+        "gp": 1174425910.3196611,
+        "gpBudget": 1532704829,
+        "opex": -811042625.2190515,
+        "opexBudget": -600124243,
+        "oi": 95654906,
+        "oe": -3505041,
+        "pbt": 847874442.9048052,
+        "pbtBudget": 1061953721,
+        "ratioGp": 6.86,
+        "ratioPbt": 4.96,
+        "ratioOpex": -4.74,
         "ratioOi": 0.55,
         "tunasBenchmark": {
           "revenue": 502513272485.65,
           "gpRatio": 8.03,
           "opexRatio": -3.91,
           "ebtRatio": 7.61
-        }
-      },
-      "models": {
-        "HIACE": 3,
-        "AVANZA": 13,
-        "VELOZ HYBRID": 7,
-        "YARIS CROSS": 1,
-        "RAIZE": 3,
-        "HILUX": 3,
-        "INNOVA ZENIX": 8,
-        "INNOVA": 3,
-        "FORTUNER": 1,
-        "CALYA": 7,
-        "NEW AGYA": 1,
-        "HILUX RANGGA PICK UP": 1,
-        "AGYA": 1
-      },
-      "leasings": {
-        "PT.TOYOTA ASTRA FINANCIAL SERVICES": 16,
-        "PT.ASTRA SEDAYA FINANCE": 5,
-        "PT. MANDIRI TUNAS FINANCE": 10,
-        "PT. ASTRA SEDAYA FINANCE": 1,
-        "UNIT KKB PT.BANK CENTRAL ASIA": 2,
-        "002-26.36649438": 1,
-        "002-26.36649382": 1,
-        "002-26.36649439": 1,
-        "PT. BANK SYARIAH INDONESIA TBK": 1,
-        "PT. INDOMOBIL FINANCE INDONESIA": 1,
-        "002-26.36649447": 1,
-        "PT. MANDIRI UTAMA FINANCE": 2,
-        "002-26.36649437": 1,
-        "001-26.64463216": 1,
-        "001-26.64462994": 1,
-        "CIMB NIAGA FINANCE": 1,
-        "001-26.64462997": 1,
-        "PT.ADIRA DINAMIKA MULTI FINANCE TBK": 1,
-        "002-26.36649389": 1,
-        "PT.MANDIRI TUNAS FINANCE": 1,
-        "PT.BCA FINANCE": 1,
-        "002-26.36649460": 1
-      },
-      "spvs": {
-        "ALVIN": 10,
-        "FERYANTO": 29,
-        "MUHAMMAD CAISARIVA": 13
+        },
+        "fixedCost": 621744136.3321518,
+        "absorptionRate": 73.3
       },
       "expensesBreakdown": {
         "salaries": {
           "label": "Salaries & Allowance",
-          "actual": 469013506.27,
-          "budget": 267233362.95582
+          "actual": -469013506,
+          "budget": -267233363
         },
         "maintenance": {
           "label": "Repair & Maintenance",
-          "actual": 38204925,
-          "budget": 36644351.3517907
+          "actual": -38204925,
+          "budget": -36644351
         },
         "travelling": {
           "label": "Travelling",
-          "actual": 1262000,
-          "budget": 1503738.90587997
+          "actual": -1262000,
+          "budget": -1503739
         },
         "stationeries": {
           "label": "Stationeries",
-          "actual": 1200500,
-          "budget": 6650039.10767081
+          "actual": -1200500,
+          "budget": -6650039
         },
         "rent": {
           "label": "Rent",
-          "actual": 8620000,
-          "budget": 6587083.70004829
+          "actual": -8620000,
+          "budget": -6587084
         },
         "communication": {
           "label": "Communication",
-          "actual": 2441113,
-          "budget": 6600410.64760138
+          "actual": -2441113,
+          "budget": -6600411
         },
         "electricity": {
           "label": "Electricity & Water",
-          "actual": 20476537,
-          "budget": 23800646.1954736
+          "actual": -20476537,
+          "budget": -23800646
         },
         "insurance": {
           "label": "Insurance",
-          "actual": 6081593.66,
-          "budget": 1531964.04479317
+          "actual": -6081594,
+          "budget": -1531964
         },
         "recruitment": {
           "label": "Recruitment & Training",
-          "actual": 3060000,
-          "budget": 877524.888528416
+          "actual": -3060000,
+          "budget": -877525
         },
         "legal_tax": {
           "label": "Legal & Tax",
-          "actual": 6402578.32,
-          "budget": 17409764.7508024
+          "actual": -6402578,
+          "budget": -17409765
         },
         "depreciation": {
           "label": "Depreciation",
-          "actual": 99848476.31,
-          "budget": 98845736.04375
+          "actual": -99848476,
+          "budget": -98845736
         },
         "consultant": {
           "label": "Consultant",
           "actual": 0,
-          "budget": 251634.392577252
+          "budget": -251634
         },
         "doubtful": {
           "label": "Allowance for Doubtful",
-          "actual": 928104,
+          "actual": -928104,
           "budget": 0
         },
         "advertising": {
           "label": "Advertising",
-          "actual": 74702676,
-          "budget": 9003127.32045699
+          "actual": -74702676,
+          "budget": -9003127
         },
         "sales_expense": {
           "label": "Sales Expense",
-          "actual": 64560098.56,
-          "budget": 82343576.7796456
+          "actual": -64560099,
+          "budget": -82343577
         },
         "office": {
-          "label": "Office",
-          "actual": 48541614,
-          "budget": 40841281.4678065
+          "label": "Office Expense",
+          "actual": -48541614,
+          "budget": -40841281
         },
         "lost": {
-          "label": "Lost",
+          "label": "Lost / Misc",
           "actual": 0,
           "budget": 0
         }
@@ -1055,30 +729,26 @@ window.FINANCE_EPICOR_DATA = {
     {
       "month": "Apr",
       "monthName": "April",
-      "code": "APR",
+      "code": "04",
       "showroom": {
         "units": 72,
         "unitsBudget": 77,
-        "cashUnits": 16,
-        "creditUnits": 56,
-        "cashPct": 22.2,
-        "creditPct": 77.8,
-        "sales": 28178146851,
-        "salesBudget": 26317158305.39933,
-        "revenue": 26826253642,
-        "revenueBudget": 26317158305.39933,
-        "cogs": -25398091002.03,
-        "gp": 1428162639.97,
-        "gpBudget": 898897827.6205956,
-        "opex": -524567254.89,
-        "opexBudget": -417099018.9422545,
-        "oi": 104406589.13,
-        "oe": -2254059.33,
-        "pbt": 1008001974.21,
-        "pbtBudget": 604341671.6911602,
-        "ratioGp": 5.32,
-        "ratioPbt": 3.76,
-        "ratioOpex": -1.96,
+        "sales": 26905333101,
+        "salesBudget": 26317158305,
+        "revenue": 26905333101,
+        "revenueBudget": 26317158305,
+        "cogs": -25415623438.602753,
+        "gp": 1489709662.397249,
+        "gpBudget": 898897828,
+        "opex": -97010630.50163898,
+        "opexBudget": -417099019,
+        "oi": 104406589,
+        "oe": -2254059,
+        "pbt": 1392699031.89561,
+        "pbtBudget": 604341672,
+        "ratioGp": 5.54,
+        "ratioPbt": 5.18,
+        "ratioOpex": -0.36,
         "ratioOi": 0.39,
         "tunasBenchmark": {
           "revenue": 628088297082,
@@ -1094,22 +764,22 @@ window.FINANCE_EPICOR_DATA = {
         "salesPart": 373594813,
         "salesMat": 109929093,
         "salesOil": 254317765,
-        "sales": 1232955760,
-        "salesBudget": 1085134556.2574723,
-        "revenue": 1180820730,
-        "revenueBudget": 1085134556.2574723,
-        "cogs": -713726705.47,
-        "gp": 467094024.53,
-        "gpBudget": 450202865.94284195,
-        "opex": -232338986.14000002,
-        "opexBudget": -183025223.61039087,
+        "sales": 1178720802,
+        "salesBudget": 1085134556,
+        "revenue": 1178720802,
+        "revenueBudget": 1085134556,
+        "cogs": -717756609,
+        "gp": 460964193,
+        "gpBudget": 450202865,
+        "opex": -614530660.3354268,
+        "opexBudget": -183025224,
         "oi": 4183,
-        "oe": -123028.24,
-        "pbt": 234759221.39,
-        "pbtBudget": 270733508.5967989,
-        "ratioGp": 39.56,
-        "ratioPbt": 19.88,
-        "ratioOpex": -19.68,
+        "oe": -123028,
+        "pbt": 253919630.95726544,
+        "pbtBudget": 270733509,
+        "ratioGp": 39.11,
+        "ratioPbt": 21.54,
+        "ratioOpex": -52.14,
         "ratioOi": 0,
         "tunasBenchmark": {
           "revenue": 35952434921.68,
@@ -1121,140 +791,92 @@ window.FINANCE_EPICOR_DATA = {
       "total": {
         "units": 72,
         "entries": 824,
-        "cashUnits": 16,
-        "creditUnits": 56,
-        "cashPct": 22.2,
-        "creditPct": 77.8,
-        "sales": 29411102611,
-        "salesBudget": 27402292861.656803,
-        "revenue": 28007074372,
-        "revenueBudget": 27402292861.656803,
-        "cogs": -26111817707.446762,
-        "gp": 1895256664.5532374,
-        "gpBudget": 1349100693.5634375,
-        "opex": -756906241.03,
-        "opexBudget": -600124242.5526453,
-        "oi": 104410772.13,
-        "oe": -2377087.5700000003,
-        "pbt": 1242761195.6,
-        "pbtBudget": 875075180.2879591,
-        "ratioGp": 6.77,
-        "ratioPbt": 4.44,
-        "ratioOpex": -2.7,
+        "sales": 28084053903,
+        "salesBudget": 27402292862,
+        "revenue": 28084053903,
+        "revenueBudget": 27402292862,
+        "cogs": -26133380047.602753,
+        "gp": 1950673855.397249,
+        "gpBudget": 1349100694,
+        "opex": -711541290.8370658,
+        "opexBudget": -600124243,
+        "oi": 104410772,
+        "oe": -2377088,
+        "pbt": 1646618662.8528755,
+        "pbtBudget": 875075180,
+        "ratioGp": 6.95,
+        "ratioPbt": 5.86,
+        "ratioOpex": -2.53,
         "ratioOi": 0.37,
         "tunasBenchmark": {
           "revenue": 664040732003.68,
           "gpRatio": 6.93,
           "opexRatio": -3.5,
           "ebtRatio": 4.96
-        }
-      },
-      "models": {
-        "CALYA": 11,
-        "VELOZ HYBRID": 5,
-        "INNOVA": 15,
-        "INNOVA ZENIX": 5,
-        "FORTUNER": 3,
-        "INNOVA ZENIX Q": 4,
-        "NEW AGYA": 3,
-        "RUSH": 3,
-        "AGYA": 2,
-        "YARIS CROSS": 1,
-        "AVANZA": 10,
-        "HILUX": 2,
-        "HIACE": 4,
-        "LANDCRUISER": 1,
-        "RAIZE": 1,
-        "ALPHARD": 1,
-        "HILUX RANGGA PICK UP": 1
-      },
-      "leasings": {
-        "204000000": 1,
-        "304500000": 2,
-        "311400000": 1,
-        "315000000": 1,
-        "375400000": 1,
-        "442100000": 4,
-        "476600000": 1,
-        "485300000": 1,
-        "554800000": 1,
-        "627100000": 1,
-        "1734400000": 1,
-        "2635400000": 1,
-        "PT.TOYOTA ASTRA FINANCIAL SERVICES": 19,
-        "PT. MANDIRI TUNAS FINANCE": 14,
-        "PT.ASTRA SEDAYA FINANCE": 10,
-        "PT. MANDIRI UTAMA FINANCE": 5,
-        "CIMB NIAGA FINANCE": 2,
-        "UNIT KKB PT.BANK CENTRAL ASIA": 4,
-        "PT MANDIRI TUNAS FINANCE": 1,
-        "MANDIRI TUNAS FINANCE": 1
-      },
-      "spvs": {
-        "FERYANTO": 26,
-        "ALVIN": 32,
-        "MUHAMMAD CAISARIVA": 14
+        },
+        "fixedCost": 522261728.791154,
+        "absorptionRate": 88.26
       },
       "expensesBreakdown": {
         "salaries": {
           "label": "Salaries & Allowance",
-          "actual": 453883966.44,
-          "budget": 267233362.95582038
+          "actual": -453883966,
+          "budget": -267233363
         },
         "maintenance": {
           "label": "Repair & Maintenance",
-          "actual": 29921392,
-          "budget": 36644351.35179068
+          "actual": -29921392,
+          "budget": -36644351
         },
         "travelling": {
           "label": "Travelling",
-          "actual": 754000,
-          "budget": 1503738.9058799688
+          "actual": -754000,
+          "budget": -1503739
         },
         "stationeries": {
           "label": "Stationeries",
-          "actual": 3080300,
-          "budget": 6650039.107670808
+          "actual": -3080300,
+          "budget": -6650039
         },
         "rent": {
           "label": "Rent",
-          "actual": 8620000,
-          "budget": 6587083.700048291
+          "actual": -8620000,
+          "budget": -6587084
         },
         "communication": {
           "label": "Communication",
-          "actual": 7365341,
-          "budget": 6600410.647601379
+          "actual": -7365341,
+          "budget": -6600411
         },
         "electricity": {
           "label": "Electricity & Water",
-          "actual": 20715940,
-          "budget": 23800646.195473604
+          "actual": -20715940,
+          "budget": -23800646
         },
         "insurance": {
           "label": "Insurance",
-          "actual": 6020711.16,
-          "budget": 1531964.044793166
+          "actual": -6020711,
+          "budget": -1531964
         },
         "recruitment": {
           "label": "Recruitment & Training",
-          "actual": 1835000,
-          "budget": 877524.8885284162
+          "actual": -1835000,
+          "budget": -877525
         },
         "legal_tax": {
           "label": "Legal & Tax",
-          "actual": 7337078.32,
-          "budget": 17409764.750802405
+          "actual": -7337078,
+          "budget": -17409765
         },
         "depreciation": {
           "label": "Depreciation",
-          "actual": 99715142.98,
-          "budget": 98845736.04374997
+          "actual": -99715143,
+          "budget": -98845736
         },
         "consultant": {
           "label": "Consultant",
           "actual": 0,
-          "budget": 251634.39257725154
+          "budget": -251634
         },
         "doubtful": {
           "label": "Allowance for Doubtful",
@@ -1263,21 +885,21 @@ window.FINANCE_EPICOR_DATA = {
         },
         "advertising": {
           "label": "Advertising",
-          "actual": 9216667,
-          "budget": 9003127.320456987
+          "actual": -9216667,
+          "budget": -9003127
         },
         "sales_expense": {
           "label": "Sales Expense",
-          "actual": 48669214.56,
-          "budget": 82343576.77964558
+          "actual": -48669215,
+          "budget": -82343577
         },
         "office": {
-          "label": "Office",
-          "actual": 64948304,
-          "budget": 40841281.46780649
+          "label": "Office Expense",
+          "actual": -64948304,
+          "budget": -40841281
         },
         "lost": {
-          "label": "Lost",
+          "label": "Lost / Misc",
           "actual": 0,
           "budget": 0
         }
@@ -1286,30 +908,26 @@ window.FINANCE_EPICOR_DATA = {
     {
       "month": "Mei",
       "monthName": "Mei",
-      "code": "MEI",
+      "code": "05",
       "showroom": {
         "units": 65,
         "unitsBudget": 77,
-        "cashUnits": 11,
-        "creditUnits": 54,
-        "cashPct": 16.9,
-        "creditPct": 83.1,
-        "sales": 20034292891,
-        "salesBudget": 26317158305.39933,
-        "revenue": 18977809337,
-        "revenueBudget": 26317158305.39933,
-        "cogs": -17872877263.85,
-        "gp": 1104932073.15,
-        "gpBudget": 898897827.6205956,
-        "opex": -539216428.66,
-        "opexBudget": -417099018.9422545,
-        "oi": 131952552.33,
-        "oe": -16263611.47,
-        "pbt": 697668196.82,
-        "pbtBudget": 604341671.6911602,
-        "ratioGp": 5.82,
-        "ratioPbt": 3.68,
-        "ratioOpex": -2.84,
+        "sales": 18727733477,
+        "salesBudget": 26317158305,
+        "revenue": 18727733477,
+        "revenueBudget": 26317158305,
+        "cogs": -17904057857.541866,
+        "gp": 823675619.458134,
+        "gpBudget": 898897828,
+        "opex": -136181011.22114983,
+        "opexBudget": -417099019,
+        "oi": 131952552,
+        "oe": -16263611,
+        "pbt": 687494608.2369843,
+        "pbtBudget": 604341672,
+        "ratioGp": 4.4,
+        "ratioPbt": 3.67,
+        "ratioOpex": -0.73,
         "ratioOi": 0.7,
         "tunasBenchmark": {
           "revenue": 549874646867,
@@ -1320,27 +938,27 @@ window.FINANCE_EPICOR_DATA = {
       },
       "workshop": {
         "entries": 781,
-        "entriesBudget": 758.5,
+        "entriesBudget": 759,
         "salesSvc": 453854708,
         "salesPart": 365979706,
         "salesMat": 103608487,
         "salesOil": 235356710,
-        "sales": 1158799611,
-        "salesBudget": 967185147.9686165,
-        "revenue": 1105546491,
-        "revenueBudget": 967185147.9686165,
-        "cogs": -686025884.51,
-        "gp": 419520606.49000007,
-        "gpBudget": 401267771.81861997,
-        "opex": -242206735.82,
-        "opexBudget": -183025223.61039087,
+        "sales": 1086338814,
+        "salesBudget": 967185148,
+        "revenue": 1086338814,
+        "revenueBudget": 967185148,
+        "cogs": -693212365,
+        "gp": 393126449,
+        "gpBudget": 401267773,
+        "opex": -700164956.4382772,
+        "opexBudget": -183025224,
         "oi": 140891,
-        "oe": 115869.09,
-        "pbt": 177454761.67,
-        "pbtBudget": 221798414.4725769,
-        "ratioGp": 37.95,
-        "ratioPbt": 16.05,
-        "ratioOpex": -21.91,
+        "oe": 115869,
+        "pbt": 255046499.95726544,
+        "pbtBudget": 221798414,
+        "ratioGp": 36.19,
+        "ratioPbt": 23.48,
+        "ratioOpex": -64.45,
         "ratioOi": 0.01,
         "tunasBenchmark": {
           "revenue": 34034837210.85,
@@ -1352,132 +970,92 @@ window.FINANCE_EPICOR_DATA = {
       "total": {
         "units": 65,
         "entries": 781,
-        "cashUnits": 11,
-        "creditUnits": 54,
-        "cashPct": 16.9,
-        "creditPct": 83.1,
-        "sales": 21193092502,
-        "salesBudget": 27284343453.367947,
-        "revenue": 20083355828,
-        "revenueBudget": 27284343453.367947,
-        "cogs": -18558903148.301777,
-        "gp": 1524452679.6982224,
-        "gpBudget": 1300165599.4392157,
-        "opex": -781423164.48,
-        "opexBudget": -600124242.5526453,
-        "oi": 132093443.33,
-        "oe": -16147742.38,
-        "pbt": 875122958.49,
-        "pbtBudget": 826140086.163737,
-        "ratioGp": 7.59,
-        "ratioPbt": 4.36,
-        "ratioOpex": -3.89,
+        "sales": 19814072291,
+        "salesBudget": 27284343453,
+        "revenue": 19814072291,
+        "revenueBudget": 27284343453,
+        "cogs": -18597270222.541866,
+        "gp": 1216802068.4581342,
+        "gpBudget": 1300165599,
+        "opex": -836345967.659427,
+        "opexBudget": -600124243,
+        "oi": 132093443,
+        "oe": -16147742,
+        "pbt": 942541108.1942496,
+        "pbtBudget": 826140086,
+        "ratioGp": 6.14,
+        "ratioPbt": 4.76,
+        "ratioOpex": -4.22,
         "ratioOi": 0.66,
         "tunasBenchmark": {
           "revenue": 583909484077.85,
           "gpRatio": 6.6,
           "opexRatio": -3.77,
           "ebtRatio": 4.12
-        }
-      },
-      "models": {
-        "AVANZA": 15,
-        "INNOVA ZENIX": 2,
-        "INNOVA": 4,
-        "RAIZE": 3,
-        "VELOZ HYBRID": 8,
-        "FORTUNER": 3,
-        "INNOVA ZENIX Q": 5,
-        "NEW AGYA": 2,
-        "CALYA": 13,
-        "YARIS CROSS": 1,
-        "HILUX": 1,
-        "RUSH": 6,
-        "HIACE": 2
-      },
-      "leasings": {
-        "246900000": 1,
-        "304500000": 1,
-        "311800000": 1,
-        "325000000": 1,
-        "351500000": 1,
-        "578900000": 2,
-        "628200000": 2,
-        "002-26.36651756": 1,
-        "UNIT KKB PT.BANK CENTRAL ASIA": 2,
-        "002-26.36651758": 1,
-        "PT. MANDIRI TUNAS FINANCE": 25,
-        "PT.ASTRA SEDAYA FINANCE": 4,
-        "PT.TOYOTA ASTRA FINANCIAL SERVICES": 18,
-        "PT. MANDIRI UTAMA FINANCE": 3,
-        "CIMB NIAGA FINANCE": 1,
-        "PT.BCA FINANCE": 1
-      },
-      "spvs": {
-        "FERYANTO": 26,
-        "ALVIN": 26,
-        "MUHAMMAD CAISARIVA": 13
+        },
+        "fixedCost": 634866018.9480435,
+        "absorptionRate": 61.92
       },
       "expensesBreakdown": {
         "salaries": {
           "label": "Salaries & Allowance",
-          "actual": 442186561.07,
-          "budget": 267233362.95582038
+          "actual": -442186561,
+          "budget": -267233363
         },
         "maintenance": {
           "label": "Repair & Maintenance",
-          "actual": 33752345,
-          "budget": 36644351.35179068
+          "actual": -33752345,
+          "budget": -36644351
         },
         "travelling": {
           "label": "Travelling",
-          "actual": 2899000,
-          "budget": 1503738.9058799688
+          "actual": -2899000,
+          "budget": -1503739
         },
         "stationeries": {
           "label": "Stationeries",
-          "actual": 8028125,
-          "budget": 6650039.107670808
+          "actual": -8028125,
+          "budget": -6650039
         },
         "rent": {
           "label": "Rent",
-          "actual": 8620000,
-          "budget": 6587083.700048291
+          "actual": -8620000,
+          "budget": -6587084
         },
         "communication": {
           "label": "Communication",
-          "actual": 4741536,
-          "budget": 6600410.647601379
+          "actual": -4741536,
+          "budget": -6600411
         },
         "electricity": {
           "label": "Electricity & Water",
-          "actual": 23769912,
-          "budget": 23800646.195473604
+          "actual": -23769912,
+          "budget": -23800646
         },
         "insurance": {
           "label": "Insurance",
-          "actual": 6020711.17,
-          "budget": 1531964.044793166
+          "actual": -6020711,
+          "budget": -1531964
         },
         "recruitment": {
           "label": "Recruitment & Training",
           "actual": 0,
-          "budget": 877524.8885284162
+          "budget": -877525
         },
         "legal_tax": {
           "label": "Legal & Tax",
-          "actual": 8410078.32,
-          "budget": 17409764.750802405
+          "actual": -8410078,
+          "budget": -17409765
         },
         "depreciation": {
           "label": "Depreciation",
-          "actual": 99372992.98,
-          "budget": 98845736.04374997
+          "actual": -99372993,
+          "budget": -98845736
         },
         "consultant": {
           "label": "Consultant",
           "actual": 0,
-          "budget": 251634.39257725154
+          "budget": -251634
         },
         "doubtful": {
           "label": "Allowance for Doubtful",
@@ -1486,21 +1064,21 @@ window.FINANCE_EPICOR_DATA = {
         },
         "advertising": {
           "label": "Advertising",
-          "actual": 28827468,
-          "budget": 9003127.320456987
+          "actual": -28827468,
+          "budget": -9003127
         },
         "sales_expense": {
           "label": "Sales Expense",
-          "actual": 58838956.56,
-          "budget": 82343576.77964558
+          "actual": -58838957,
+          "budget": -82343577
         },
         "office": {
-          "label": "Office",
-          "actual": 39807736,
-          "budget": 40841281.46780649
+          "label": "Office Expense",
+          "actual": -39807736,
+          "budget": -40841281
         },
         "lost": {
-          "label": "Lost",
+          "label": "Lost / Misc",
           "actual": 0,
           "budget": 0
         }
@@ -1509,30 +1087,26 @@ window.FINANCE_EPICOR_DATA = {
     {
       "month": "Jun",
       "monthName": "Juni",
-      "code": "JUN",
+      "code": "06",
       "showroom": {
         "units": 89,
         "unitsBudget": 77,
-        "cashUnits": 13,
-        "creditUnits": 76,
-        "cashPct": 14.6,
-        "creditPct": 85.4,
-        "sales": 30116679650,
-        "salesBudget": 27611260507.3593,
-        "revenue": 28562538805,
-        "revenueBudget": 27611260507.3593,
-        "cogs": -26899974161.38,
-        "gp": 1662564643.62,
-        "gpBudget": 1031964058.65275,
-        "opex": -504832670.69,
-        "opexBudget": -417099018.942254,
-        "oi": 143203827.94,
-        "oe": -2196479.53,
-        "pbt": 1300935800.87,
-        "pbtBudget": 737407902.723317,
-        "ratioGp": 5.82,
-        "ratioPbt": 4.55,
-        "ratioOpex": -1.77,
+        "sales": 28343488536,
+        "salesBudget": 27611260507,
+        "revenue": 28343488536,
+        "revenueBudget": 27611260507,
+        "cogs": -26938058120.830566,
+        "gp": 1405430415.1694338,
+        "gpBudget": 1031964059,
+        "opex": -85796472.21704021,
+        "opexBudget": -417099019,
+        "oi": 143203828,
+        "oe": -2196480,
+        "pbt": 1319633942.9523935,
+        "pbtBudget": 737407903,
+        "ratioGp": 4.96,
+        "ratioPbt": 4.66,
+        "ratioOpex": -0.3,
         "ratioOi": 0.5,
         "tunasBenchmark": {
           "revenue": 542330861190,
@@ -1548,22 +1122,22 @@ window.FINANCE_EPICOR_DATA = {
         "salesPart": 361446187,
         "salesMat": 113239372,
         "salesOil": 292912820,
-        "sales": 1278810970,
-        "salesBudget": 1037954792.9419303,
-        "revenue": 1221111652,
-        "revenueBudget": 1037954792.9419303,
-        "cogs": -715983653.3100001,
-        "gp": 505127998.68999994,
-        "gpBudget": 430628828.29315346,
-        "opex": -191065185.57999998,
-        "opexBudget": -183025223.610391,
+        "sales": 1259844942,
+        "salesBudget": 1037954794,
+        "revenue": 1259844942,
+        "revenueBudget": 1037954794,
+        "cogs": -711521867,
+        "gp": 548323075,
+        "gpBudget": 430628829,
+        "opex": -594210436.409468,
+        "opexBudget": -183025224,
         "oi": 159921,
-        "oe": -183292.26,
-        "pbt": 314222734.11,
-        "pbtBudget": 251159470.94711,
-        "ratioGp": 41.37,
-        "ratioPbt": 25.73,
-        "ratioOpex": -15.65,
+        "oe": -183292,
+        "pbt": 298382779.95726544,
+        "pbtBudget": 251159471,
+        "ratioGp": 43.52,
+        "ratioPbt": 23.68,
+        "ratioOpex": -47.17,
         "ratioOi": 0.01,
         "tunasBenchmark": {
           "revenue": 36365397010.81,
@@ -1575,139 +1149,92 @@ window.FINANCE_EPICOR_DATA = {
       "total": {
         "units": 89,
         "entries": 813,
-        "cashUnits": 13,
-        "creditUnits": 76,
-        "cashPct": 14.6,
-        "creditPct": 85.4,
-        "sales": 31395490620,
-        "salesBudget": 28649215300.301228,
-        "revenue": 29783650457,
-        "revenueBudget": 28649215300.301228,
-        "cogs": -27615957814.63179,
-        "gp": 2167692642.368208,
-        "gpBudget": 1462592886.9459035,
-        "opex": -695897856.27,
-        "opexBudget": -600124242.552645,
-        "oi": 143363748.94,
-        "oe": -2379771.79,
-        "pbt": 1615158534.98,
-        "pbtBudget": 988567373.6704271,
-        "ratioGp": 7.28,
-        "ratioPbt": 5.42,
-        "ratioOpex": -2.34,
+        "sales": 29603333478,
+        "salesBudget": 28649215300,
+        "revenue": 29603333478,
+        "revenueBudget": 28649215300,
+        "cogs": -27649579987.830566,
+        "gp": 1953753490.1694338,
+        "gpBudget": 1462592887,
+        "opex": -680006908.6265082,
+        "opexBudget": -600124243,
+        "oi": 143363749,
+        "oe": -2379772,
+        "pbt": 1618016722.909659,
+        "pbtBudget": 988567374,
+        "ratioGp": 6.6,
+        "ratioPbt": 5.47,
+        "ratioOpex": -2.3,
         "ratioOi": 0.48,
         "tunasBenchmark": {
           "revenue": 578696258200.81,
           "gpRatio": 7.11,
           "opexRatio": -3.47,
           "ebtRatio": 5
-        }
-      },
-      "models": {
-        "INNOVA": 6,
-        "NEW AGYA": 4,
-        "AVANZA": 14,
-        "VELOZ HYBRID": 8,
-        "CALYA": 24,
-        "HILUX RANGGA PICK UP": 2,
-        "HIACE": 5,
-        "INNOVA ZENIX": 3,
-        "ALPHARD": 1,
-        "RUSH": 10,
-        "FORTUNER": 2,
-        "YARIS CROSS": 1,
-        "INNOVA ZENIX Q": 6,
-        "HILUX": 1,
-        "AGYA": 1,
-        "LANDCRUISER": 1
-      },
-      "leasings": {
-        "226500000": 1,
-        "270200000": 1,
-        "285000000": 1,
-        "304500000": 3,
-        "307300000": 1,
-        "322500000": 1,
-        "350000000": 1,
-        "477500000": 1,
-        "486466000": 1,
-        "679100000": 1,
-        "PT.TOYOTA ASTRA FINANCIAL SERVICES": 27,
-        "PT. MANDIRI TUNAS FINANCE": 28,
-        "003-26.21309993": 1,
-        "MANDIRI TUNAS FINANCE": 2,
-        "PT. MANDIRI UTAMA FINANCE": 3,
-        "PT.ASTRA SEDAYA FINANCE": 10,
-        "UNIT KKB PT.BANK CENTRAL ASIA": 3,
-        "PT.ADIRA DINAMIKA MULTI FINANCE TBK": 1,
-        "PT.BCA FINANCE": 1,
-        "PT ASTRA SEDAYA FINANCE": 1
-      },
-      "spvs": {
-        "ALVIN": 36,
-        "FERYANTO": 38,
-        "MUHAMMAD CAISARIVA": 15
+        },
+        "fixedCost": 524416613.74177504,
+        "absorptionRate": 104.56
       },
       "expensesBreakdown": {
         "salaries": {
           "label": "Salaries & Allowance",
-          "actual": 440329807.29,
-          "budget": 267233362.95582
+          "actual": -440329807,
+          "budget": -267233363
         },
         "maintenance": {
           "label": "Repair & Maintenance",
-          "actual": 20486172,
-          "budget": 36644351.3517907
+          "actual": -20486172,
+          "budget": -36644351
         },
         "travelling": {
           "label": "Travelling",
-          "actual": 1392500,
-          "budget": 1503738.90587997
+          "actual": -1392500,
+          "budget": -1503739
         },
         "stationeries": {
           "label": "Stationeries",
-          "actual": 4046400,
-          "budget": 6650039.10767081
+          "actual": -4046400,
+          "budget": -6650039
         },
         "rent": {
           "label": "Rent",
-          "actual": 8620000,
-          "budget": 6587083.70004829
+          "actual": -8620000,
+          "budget": -6587084
         },
         "communication": {
           "label": "Communication",
-          "actual": 4931738,
-          "budget": 6600410.64760138
+          "actual": -4931738,
+          "budget": -6600411
         },
         "electricity": {
           "label": "Electricity & Water",
-          "actual": 24303784,
-          "budget": 23800646.1954736
+          "actual": -24303784,
+          "budget": -23800646
         },
         "insurance": {
           "label": "Insurance",
-          "actual": 6020711.17,
-          "budget": 1531964.04479317
+          "actual": -6020711,
+          "budget": -1531964
         },
         "recruitment": {
           "label": "Recruitment & Training",
-          "actual": 1250000,
-          "budget": 877524.888528416
+          "actual": -1250000,
+          "budget": -877525
         },
         "legal_tax": {
           "label": "Legal & Tax",
-          "actual": 4753459.82,
-          "budget": 17409764.7508024
+          "actual": -4753460,
+          "budget": -17409765
         },
         "depreciation": {
           "label": "Depreciation",
-          "actual": 99335734.64,
-          "budget": 98845736.04375
+          "actual": -99335735,
+          "budget": -98845736
         },
         "consultant": {
           "label": "Consultant",
           "actual": 0,
-          "budget": 251634.392577252
+          "budget": -251634
         },
         "doubtful": {
           "label": "Allowance for Doubtful",
@@ -1716,21 +1243,21 @@ window.FINANCE_EPICOR_DATA = {
         },
         "advertising": {
           "label": "Advertising",
-          "actual": 16800583,
-          "budget": 9003127.32045699
+          "actual": -16800583,
+          "budget": -9003127
         },
         "sales_expense": {
           "label": "Sales Expense",
-          "actual": 22124044.56,
-          "budget": 82343576.7796456
+          "actual": -22124045,
+          "budget": -82343577
         },
         "office": {
-          "label": "Office",
-          "actual": 39123150,
-          "budget": 40841281.4678065
+          "label": "Office Expense",
+          "actual": -39123150,
+          "budget": -40841281
         },
         "lost": {
-          "label": "Lost",
+          "label": "Lost / Misc",
           "actual": 0,
           "budget": 0
         }
@@ -1739,37 +1266,27 @@ window.FINANCE_EPICOR_DATA = {
     {
       "month": "Jul",
       "monthName": "Juli",
-      "code": "JUL",
+      "code": "07",
       "showroom": {
         "units": 76,
         "unitsBudget": 76,
-        "cashUnits": 11,
-        "creditUnits": 65,
-        "cashPct": 14.5,
-        "creditPct": 85.5,
-        "sales": 26128440568,
-        "salesBudget": 25984617442.729324,
-        "revenue": 24144541399,
-        "revenueBudget": 25984617442.729324,
-        "cogs": -23285686090.98,
-        "gp": 858855308.02,
-        "gpBudget": 858778778.3400941,
-        "opex": -617469916.65,
-        "opexBudget": -417099018.9422545,
-        "oi": 179215421.54,
-        "oe": -1932057.11,
-        "pbt": 420600812.91,
-        "pbtBudget": 562585419.7854216,
-        "ratioGp": 3.56,
-        "ratioPbt": 1.74,
-        "ratioOpex": -2.56,
-        "ratioOi": 0.74,
-        "tunasBenchmark": {
-          "revenue": 529712904361,
-          "gpRatio": 3.69,
-          "opexRatio": -3.75,
-          "ebtRatio": 2.51
-        }
+        "sales": 24373653128,
+        "salesBudget": 25984617443,
+        "revenue": 24373653128,
+        "revenueBudget": 25984617443,
+        "cogs": -23322977810.263447,
+        "gp": 1050675317.7365547,
+        "gpBudget": 858778778,
+        "opex": -171241478.35376155,
+        "opexBudget": -417099019,
+        "oi": 179215422,
+        "oe": -1932057,
+        "pbt": 879433839.3827932,
+        "pbtBudget": 562585420,
+        "ratioGp": 4.31,
+        "ratioPbt": 3.61,
+        "ratioOpex": -0.7,
+        "ratioOi": 0.74
       },
       "workshop": {
         "entries": 829,
@@ -1778,164 +1295,107 @@ window.FINANCE_EPICOR_DATA = {
         "salesPart": 373170453,
         "salesMat": 120572502,
         "salesOil": 305286412,
-        "sales": 1301572930,
-        "salesBudget": 1179494082.8885567,
-        "revenue": 1241872446,
-        "revenueBudget": 1179494082.8885567,
-        "cogs": -739462213.5799999,
-        "gp": 502410232.42,
-        "gpBudget": 489350941.24221957,
-        "opex": -212269401.37,
-        "opexBudget": -183025223.61039087,
+        "sales": 1247782013,
+        "salesBudget": 1179494083,
+        "revenue": 1247782013,
+        "revenueBudget": 1179494083,
+        "cogs": -743029043,
+        "gp": 504752970,
+        "gpBudget": 489350942,
+        "opex": -558243609.615557,
+        "opexBudget": -183025224,
         "oi": 49476,
-        "oe": -172667.6,
-        "pbt": 290190307.05,
-        "pbtBudget": 309881583.89617646,
-        "ratioGp": 40.46,
-        "ratioPbt": 23.37,
-        "ratioOpex": -17.09,
-        "ratioOi": 0,
-        "tunasBenchmark": {
-          "revenue": 38232202377.979996,
-          "gpRatio": 41.17,
-          "opexRatio": -15.42,
-          "ebtRatio": 26.45
-        }
+        "oe": -172668,
+        "pbt": 284432843.95726544,
+        "pbtBudget": 309881584,
+        "ratioGp": 40.45,
+        "ratioPbt": 22.8,
+        "ratioOpex": -44.74,
+        "ratioOi": 0
       },
       "total": {
         "units": 76,
         "entries": 829,
-        "cashUnits": 11,
-        "creditUnits": 65,
-        "cashPct": 14.5,
-        "creditPct": 85.5,
-        "sales": 27430013498,
-        "salesBudget": 27164111525.61788,
-        "revenue": 25386413845,
-        "revenueBudget": 27164111525.61788,
-        "cogs": -24025148304.52443,
-        "gp": 1361265540.4755714,
-        "gpBudget": 1348129719.5823135,
-        "opex": -829739318.02,
-        "opexBudget": -600124242.5526453,
-        "oi": 179264897.54,
-        "oe": -2104724.71,
-        "pbt": 710791119.96,
-        "pbtBudget": 872467003.6815981,
-        "ratioGp": 5.36,
-        "ratioPbt": 2.8,
-        "ratioOpex": -3.27,
+        "sales": 25621435141,
+        "salesBudget": 27164111526,
+        "revenue": 25621435141,
+        "revenueBudget": 27164111526,
+        "cogs": -24066006853.263447,
+        "gp": 1555428287.7365546,
+        "gpBudget": 1348129720,
+        "opex": -729485087.9693185,
+        "opexBudget": -600124243,
+        "oi": 179264898,
+        "oe": -2104725,
+        "pbt": 1163866683.3400586,
+        "pbtBudget": 872467004,
+        "ratioGp": 6.07,
+        "ratioPbt": 4.54,
+        "ratioOpex": -2.85,
         "ratioOi": 0.71,
-        "tunasBenchmark": {
-          "revenue": 567945106738.98,
-          "gpRatio": 6.21,
-          "opexRatio": -4.54,
-          "ebtRatio": 4.13
-        }
-      },
-      "models": {
-        "CALYA": 16,
-        "INNOVA": 8,
-        "HILUX NEW": 2,
-        "VELOZ HYBRID": 7,
-        "INNOVA ZENIX Q": 1,
-        "RAIZE": 6,
-        "AVANZA": 8,
-        "HIACE": 6,
-        "HILUX RANGGA PICK UP": 4,
-        "RUSH": 8,
-        "YARIS CROSS": 1,
-        "FORTUNER": 5,
-        "INNOVA ZENIX": 3,
-        "ALPHARD": 1
-      },
-      "leasings": {
-        "199200000": 1,
-        "270700000": 1,
-        "281200000": 1,
-        "294300000": 1,
-        "303000000": 1,
-        "325000000": 1,
-        "461100000": 1,
-        "552800000": 1,
-        "679100000": 2,
-        "683700000": 1,
-        "PT.TOYOTA ASTRA FINANCIAL SERVICES": 21,
-        "PT. MANDIRI TUNAS FINANCE": 25,
-        "PT.ASTRA SEDAYA FINANCE": 8,
-        "PT.BANK BCA SYARIAH": 1,
-        "UNIT KKB PT.BANK CENTRAL ASIA": 3,
-        "MANDIRI TUNAS FINANCE": 2,
-        "PT. ASTRA SEDAYA FINANCE": 1,
-        "PT. MANDIRI UTAMA FINANCE": 2,
-        "PT.MANDIRI TUNAS FINANCE": 1,
-        "PT.CLIPAN FINANCE INDONESIA TBK": 1
-      },
-      "spvs": {
-        "FERYANTO": 30,
-        "ALVIN": 28,
-        "MUHAMMAD CAISARIVA": 18
+        "fixedCost": 603984961.8243136,
+        "absorptionRate": 83.57
       },
       "expensesBreakdown": {
         "salaries": {
           "label": "Salaries & Allowance",
-          "actual": 462252439.45,
-          "budget": 267233362.95582038
+          "actual": -462252439,
+          "budget": -267233363
         },
         "maintenance": {
           "label": "Repair & Maintenance",
-          "actual": 35787130,
-          "budget": 36644351.35179068
+          "actual": -35787130,
+          "budget": -36644351
         },
         "travelling": {
           "label": "Travelling",
-          "actual": 10939580,
-          "budget": 1503738.9058799688
+          "actual": -10939580,
+          "budget": -1503739
         },
         "stationeries": {
           "label": "Stationeries",
-          "actual": 3681500,
-          "budget": 6650039.107670808
+          "actual": -3681500,
+          "budget": -6650039
         },
         "rent": {
           "label": "Rent",
-          "actual": 8625925,
-          "budget": 6587083.700048291
+          "actual": -8625925,
+          "budget": -6587084
         },
         "communication": {
           "label": "Communication",
-          "actual": 4910553,
-          "budget": 6600410.647601379
+          "actual": -4910553,
+          "budget": -6600411
         },
         "electricity": {
           "label": "Electricity & Water",
-          "actual": 23286093,
-          "budget": 23800646.195473604
+          "actual": -23286093,
+          "budget": -23800646
         },
         "insurance": {
           "label": "Insurance",
-          "actual": 2713968.58,
-          "budget": 1531964.044793166
+          "actual": 2713969,
+          "budget": -1531964
         },
         "recruitment": {
           "label": "Recruitment & Training",
-          "actual": 780000,
-          "budget": 877524.8885284162
+          "actual": -780000,
+          "budget": -877525
         },
         "legal_tax": {
           "label": "Legal & Tax",
-          "actual": 6779685.24,
-          "budget": 17409764.750802405
+          "actual": -6779685,
+          "budget": -17409765
         },
         "depreciation": {
           "label": "Depreciation",
-          "actual": 99335734.64,
-          "budget": 98845736.04374997
+          "actual": -99335735,
+          "budget": -98845736
         },
         "consultant": {
           "label": "Consultant",
           "actual": 0,
-          "budget": 251634.39257725154
+          "budget": -251634
         },
         "doubtful": {
           "label": "Allowance for Doubtful",
@@ -1944,21 +1404,21 @@ window.FINANCE_EPICOR_DATA = {
         },
         "advertising": {
           "label": "Advertising",
-          "actual": 83936403,
-          "budget": 9003127.320456987
+          "actual": -83936403,
+          "budget": -9003127
         },
         "sales_expense": {
           "label": "Sales Expense",
-          "actual": 52337514.56,
-          "budget": 82343576.77964558
+          "actual": -52337515,
+          "budget": -82343577
         },
         "office": {
-          "label": "Office",
-          "actual": 37696004,
-          "budget": 40841281.46780649
+          "label": "Office Expense",
+          "actual": -37696004,
+          "budget": -40841281
         },
         "lost": {
-          "label": "Lost",
+          "label": "Lost / Misc",
           "actual": 0,
           "budget": 0
         }
@@ -1967,30 +1427,26 @@ window.FINANCE_EPICOR_DATA = {
     {
       "month": "Ags",
       "monthName": "Agustus",
-      "code": "AGT",
+      "code": "08",
       "showroom": {
         "units": 91,
         "unitsBudget": 76,
-        "cashUnits": 30,
-        "creditUnits": 61,
-        "cashPct": 33,
-        "creditPct": 67,
-        "sales": 32487154547,
-        "salesBudget": 25984617442.729324,
-        "revenue": 30695579276,
-        "revenueBudget": 25984617442.729324,
-        "cogs": -29166417960.84,
-        "gp": 1529161315.1599998,
-        "gpBudget": 858778778.3400941,
-        "opex": -619329278.15,
-        "opexBudget": -417099018.9422545,
-        "oi": 144705120.25,
-        "oe": -2958641.63,
-        "pbt": 1054537157.26,
-        "pbtBudget": 562585419.7854216,
-        "ratioGp": 4.98,
-        "ratioPbt": 3.44,
-        "ratioOpex": -2.02,
+        "sales": 30464930771,
+        "salesBudget": 25984617443,
+        "revenue": 30464930771,
+        "revenueBudget": 25984617443,
+        "cogs": -29205319085.01007,
+        "gp": 1259611685.9899294,
+        "gpBudget": 858778778,
+        "opex": -142393788.90735576,
+        "opexBudget": -417099019,
+        "oi": 144705120,
+        "oe": -2958642,
+        "pbt": 1117217897.0825737,
+        "pbtBudget": 562585420,
+        "ratioGp": 4.13,
+        "ratioPbt": 3.67,
+        "ratioOpex": -0.47,
         "ratioOi": 0.47,
         "tunasBenchmark": {
           "revenue": 640957001628,
@@ -2001,27 +1457,27 @@ window.FINANCE_EPICOR_DATA = {
       },
       "workshop": {
         "entries": 808,
-        "entriesBudget": 795.5,
+        "entriesBudget": 796,
         "salesSvc": 454963765,
         "salesPart": 371735325,
         "salesMat": 113925059,
         "salesOil": 276547863,
-        "sales": 1217172012,
-        "salesBudget": 1014364911.2841587,
-        "revenue": 1170420756,
-        "revenueBudget": 1014364911.2841587,
-        "cogs": -717594556.84,
-        "gp": 452826199.15999997,
-        "gpBudget": 420841809.46830875,
-        "opex": -225888988.79,
-        "opexBudget": -183025223.61039087,
+        "sales": 1170940160,
+        "salesBudget": 1014364912,
+        "revenue": 1170940160,
+        "revenueBudget": 1014364912,
+        "cogs": -726466633,
+        "gp": 444473527,
+        "gpBudget": 420841810,
+        "opex": -661921431.9454913,
+        "opexBudget": -183025224,
         "oi": 77808,
-        "oe": -121548.76,
-        "pbt": 227015018.37,
-        "pbtBudget": 241372452.12226567,
-        "ratioGp": 38.69,
-        "ratioPbt": 19.4,
-        "ratioOpex": -19.3,
+        "oe": -121549,
+        "pbt": 293615745.95726544,
+        "pbtBudget": 241372452,
+        "ratioGp": 37.96,
+        "ratioPbt": 25.08,
+        "ratioOpex": -56.53,
         "ratioOi": 0.01,
         "tunasBenchmark": {
           "revenue": 33326663422.09,
@@ -2033,137 +1489,92 @@ window.FINANCE_EPICOR_DATA = {
       "total": {
         "units": 91,
         "entries": 808,
-        "cashUnits": 30,
-        "creditUnits": 61,
-        "cashPct": 33,
-        "creditPct": 67,
-        "sales": 33704326559,
-        "salesBudget": 26998982354.01348,
-        "revenue": 31866000032,
-        "revenueBudget": 26998982354.01348,
-        "cogs": -29884012517.630184,
-        "gp": 1981987514.3698168,
-        "gpBudget": 1279620587.8084028,
-        "opex": -845218266.9399999,
-        "opexBudget": -600124242.5526453,
-        "oi": 144782928.25,
-        "oe": -3080190.3899999997,
-        "pbt": 1281552175.63,
-        "pbtBudget": 803957871.9076873,
-        "ratioGp": 6.22,
-        "ratioPbt": 4.02,
-        "ratioOpex": -2.65,
+        "sales": 31635870931,
+        "salesBudget": 26998982354,
+        "revenue": 31635870931,
+        "revenueBudget": 26998982354,
+        "cogs": -29931785718.01007,
+        "gp": 1704085212.9899294,
+        "gpBudget": 1279620588,
+        "opex": -804315220.8528471,
+        "opexBudget": -600124243,
+        "oi": 144782928,
+        "oe": -3080190,
+        "pbt": 1410833643.039839,
+        "pbtBudget": 803957872,
+        "ratioGp": 5.39,
+        "ratioPbt": 4.46,
+        "ratioOpex": -2.54,
         "ratioOi": 0.45,
         "tunasBenchmark": {
           "revenue": 674283665050.09,
           "gpRatio": 5.21,
           "opexRatio": -3.58,
           "ebtRatio": 3.36
-        }
-      },
-      "models": {
-        "NEW AGYA": 2,
-        "INNOVA": 12,
-        "AVANZA": 11,
-        "VELOZ HYBRID": 21,
-        "HIACE": 9,
-        "CALYA": 12,
-        "HILUX NEW": 5,
-        "INNOVA ZENIX Q": 5,
-        "RAIZE": 2,
-        "INNOVA ZENIX": 5,
-        "AGYA": 1,
-        "YARIS CROSS": 2,
-        "HILUX RANGGA PICK UP": 2,
-        "RUSH": 1,
-        "COROLLA CROSS": 1
-      },
-      "leasings": {
-        "226500000": 1,
-        "262100000": 1,
-        "303000000": 2,
-        "326500000": 1,
-        "385000000": 17,
-        "442700000": 2,
-        "574200000": 1,
-        "628200000": 2,
-        "631100000": 1,
-        "646500000": 1,
-        "678800000": 1,
-        "PT. MANDIRI UTAMA FINANCE": 2,
-        "PT.ASTRA SEDAYA FINANCE": 10,
-        "PT.TOYOTA ASTRA FINANCIAL SERVICES": 25,
-        "PT. MANDIRI TUNAS FINANCE": 20,
-        "PT. WOORI FINANCE INDONESIA, Tbk": 1,
-        "PT.MANDIRI TUNAS FINANCE": 1,
-        "PT. TOYOTA ASTRA FINANCIAL SERVICES": 1,
-        "MANDIRI TUNAS FINANCE": 1
-      },
-      "spvs": {
-        "FERYANTO": 48,
-        "ALVIN": 30,
-        "MUHAMMAD CAISARIVA": 13
+        },
+        "fixedCost": 582762656.3274952,
+        "absorptionRate": 76.27
       },
       "expensesBreakdown": {
         "salaries": {
           "label": "Salaries & Allowance",
-          "actual": 469601616.96,
-          "budget": 267233362.95582038
+          "actual": -469601617,
+          "budget": -267233363
         },
         "maintenance": {
           "label": "Repair & Maintenance",
-          "actual": 54820971,
-          "budget": 36644351.35179068
+          "actual": -54820971,
+          "budget": -36644351
         },
         "travelling": {
           "label": "Travelling",
-          "actual": 1643500,
-          "budget": 1503738.9058799688
+          "actual": -1643500,
+          "budget": -1503739
         },
         "stationeries": {
           "label": "Stationeries",
-          "actual": 10312459,
-          "budget": 6650039.107670808
+          "actual": -10312459,
+          "budget": -6650039
         },
         "rent": {
           "label": "Rent",
-          "actual": 9560000,
-          "budget": 6587083.700048291
+          "actual": -9560000,
+          "budget": -6587084
         },
         "communication": {
           "label": "Communication",
-          "actual": 4918534,
-          "budget": 6600410.647601379
+          "actual": -4918534,
+          "budget": -6600411
         },
         "electricity": {
           "label": "Electricity & Water",
-          "actual": 21621680,
-          "budget": 23800646.195473604
+          "actual": -21621680,
+          "budget": -23800646
         },
         "insurance": {
           "label": "Insurance",
-          "actual": 6020711.17,
-          "budget": 1531964.044793166
+          "actual": -6020711,
+          "budget": -1531964
         },
         "recruitment": {
           "label": "Recruitment & Training",
-          "actual": 1218750,
-          "budget": 877524.8885284162
+          "actual": -1218750,
+          "budget": -877525
         },
         "legal_tax": {
           "label": "Legal & Tax",
-          "actual": 8030064.24,
-          "budget": 17409764.750802405
+          "actual": -8030064,
+          "budget": -17409765
         },
         "depreciation": {
           "label": "Depreciation",
-          "actual": 100630734.62,
-          "budget": 98845736.04374997
+          "actual": -100630735,
+          "budget": -98845736
         },
         "consultant": {
           "label": "Consultant",
           "actual": 0,
-          "budget": 251634.39257725154
+          "budget": -251634
         },
         "doubtful": {
           "label": "Allowance for Doubtful",
@@ -2172,21 +1583,21 @@ window.FINANCE_EPICOR_DATA = {
         },
         "advertising": {
           "label": "Advertising",
-          "actual": 48527181,
-          "budget": 9003127.320456987
+          "actual": -48527181,
+          "budget": -9003127
         },
         "sales_expense": {
           "label": "Sales Expense",
-          "actual": 47542064.56,
-          "budget": 82343576.77964558
+          "actual": -47542065,
+          "budget": -82343577
         },
         "office": {
-          "label": "Office",
-          "actual": 57689810,
-          "budget": 40841281.46780649
+          "label": "Office Expense",
+          "actual": -57689810,
+          "budget": -40841281
         },
         "lost": {
-          "label": "Lost",
+          "label": "Lost / Misc",
           "actual": 0,
           "budget": 0
         }
@@ -2195,30 +1606,26 @@ window.FINANCE_EPICOR_DATA = {
     {
       "month": "Sep",
       "monthName": "September",
-      "code": "SEP",
+      "code": "09",
       "showroom": {
         "units": 87,
         "unitsBudget": 77,
-        "cashUnits": 17,
-        "creditUnits": 70,
-        "cashPct": 19.5,
-        "creditPct": 80.5,
-        "sales": 35093341676,
-        "salesBudget": 26317158305.39933,
-        "revenue": 32694244066,
-        "revenueBudget": 26317158305.39933,
-        "cogs": -31557900308.91,
-        "gp": 1136343757.0900002,
-        "gpBudget": 901218604.6135556,
-        "opex": -587571659.4,
-        "opexBudget": -417099018.9422545,
-        "oi": 178770456.7,
-        "oe": -2357306.48,
-        "pbt": 727542554.39,
-        "pbtBudget": 606662448.6841202,
-        "ratioGp": 3.48,
-        "ratioPbt": 2.23,
-        "ratioOpex": -1.8,
+        "sales": 32936270363,
+        "salesBudget": 26317158305,
+        "revenue": 32936270363,
+        "revenueBudget": 26317158305,
+        "cogs": -31594152509.56049,
+        "gp": 1342117853.4395113,
+        "gpBudget": 901218605,
+        "opex": -112068803.56783524,
+        "opexBudget": -417099019,
+        "oi": 178770457,
+        "oe": -2357306,
+        "pbt": 1230049049.871676,
+        "pbtBudget": 606662449,
+        "ratioGp": 4.07,
+        "ratioPbt": 3.73,
+        "ratioOpex": -0.34,
         "ratioOi": 0.55,
         "tunasBenchmark": {
           "revenue": 659162346339,
@@ -2234,22 +1641,22 @@ window.FINANCE_EPICOR_DATA = {
         "salesPart": 472184709,
         "salesMat": 128153828,
         "salesOil": 284657867,
-        "sales": 1339429860,
-        "salesBudget": 1132314319.5730145,
-        "revenue": 1273780906,
-        "revenueBudget": 1132314319.5730145,
-        "cogs": -831054579.03,
-        "gp": 442726326.97,
-        "gpBudget": 469776903.5925307,
-        "opex": -223831581.36,
-        "opexBudget": -183025223.61039087,
+        "sales": 1301352570,
+        "salesBudget": 1132314319,
+        "revenue": 1301352570,
+        "revenueBudget": 1132314319,
+        "cogs": -835383707,
+        "gp": 465968863,
+        "gpBudget": 469776903,
+        "opex": -564099949.3391725,
+        "opexBudget": -183025224,
         "oi": 172835,
-        "oe": -90590.55,
-        "pbt": 219067580.61,
-        "pbtBudget": 290307546.2464876,
-        "ratioGp": 34.76,
-        "ratioPbt": 17.2,
-        "ratioOpex": -17.57,
+        "oe": -90591,
+        "pbt": 263673031.95726544,
+        "pbtBudget": 290307546,
+        "ratioGp": 35.81,
+        "ratioPbt": 20.26,
+        "ratioOpex": -43.35,
         "ratioOi": 0.01,
         "tunasBenchmark": {
           "revenue": 37008553546.51,
@@ -2261,139 +1668,92 @@ window.FINANCE_EPICOR_DATA = {
       "total": {
         "units": 87,
         "entries": 836,
-        "cashUnits": 17,
-        "creditUnits": 70,
-        "cashPct": 19.5,
-        "creditPct": 80.5,
-        "sales": 36432771536,
-        "salesBudget": 27449472624.972343,
-        "revenue": 33968024972,
-        "revenueBudget": 27449472624.972343,
-        "cogs": -32388954887.905243,
-        "gp": 1579070084.0947568,
-        "gpBudget": 1370995508.2060862,
-        "opex": -811403240.76,
-        "opexBudget": -600124242.5526453,
-        "oi": 178943291.7,
-        "oe": -2447897.03,
-        "pbt": 946610135,
-        "pbtBudget": 896969994.9306078,
-        "ratioGp": 4.65,
-        "ratioPbt": 2.79,
-        "ratioOpex": -2.39,
+        "sales": 34237622933,
+        "salesBudget": 27449472625,
+        "revenue": 34237622933,
+        "revenueBudget": 27449472625,
+        "cogs": -32429536216.56049,
+        "gp": 1808086716.4395113,
+        "gpBudget": 1370995508,
+        "opex": -676168752.9070077,
+        "opexBudget": -600124243,
+        "oi": 178943292,
+        "oe": -2447897,
+        "pbt": 1493722081.8289413,
+        "pbtBudget": 896969995,
+        "ratioGp": 5.28,
+        "ratioPbt": 4.36,
+        "ratioOpex": -1.97,
         "ratioOi": 0.53,
         "tunasBenchmark": {
           "revenue": 696170899885.51,
           "gpRatio": 4.79,
           "opexRatio": -3.59,
           "ebtRatio": 2.86
-        }
-      },
-      "models": {
-        "AVANZA": 19,
-        "VELOZ HYBRID": 13,
-        "RUSH": 6,
-        "CALYA": 10,
-        "ALPHARD": 3,
-        "INNOVA ZENIX Q": 11,
-        "HIACE": 5,
-        "INNOVA": 5,
-        "FORTUNER": 2,
-        "NEW AGYA": 5,
-        "LANDCRUISER": 1,
-        "RAIZE": 2,
-        "INNOVA ZENIX": 2,
-        "HILUX NEW": 2,
-        "YARIS CROSS": 1
-      },
-      "leasings": {
-        "304500000": 1,
-        "312500000": 1,
-        "323200000": 2,
-        "325000000": 1,
-        "351500000": 2,
-        "386500000": 1,
-        "442700000": 1,
-        "578900000": 1,
-        "631100000": 5,
-        "790500000": 1,
-        "PT. MANDIRI TUNAS FINANCE": 25,
-        "PT.TOYOTA ASTRA FINANCIAL SERVICES": 22,
-        "003-26.56242047": 1,
-        "PT. ASTRA SEDAYA FINANCE": 1,
-        "UNIT KKB PT.BANK CENTRAL ASIA": 5,
-        "PT.ASTRA SEDAYA FINANCE": 9,
-        "PT.MANDIRI TUNAS FINANCE": 2,
-        "CIMB NIAGA FINANCE": 3,
-        "PT.BCA FINANCE": 1,
-        "PT.ADIRA DINAMIKA MULTI FINANCE TBK": 1,
-        "PT. MANDIRI UTAMA FINANCE": 1
-      },
-      "spvs": {
-        "ALVIN": 34,
-        "FERYANTO": 39,
-        "MUHAMMAD CAISARIVA": 14
+        },
+        "fixedCost": 527292922.04071605,
+        "absorptionRate": 88.37
       },
       "expensesBreakdown": {
         "salaries": {
           "label": "Salaries & Allowance",
-          "actual": 454313983.8,
-          "budget": 267233362.95582038
+          "actual": -454313984,
+          "budget": -267233363
         },
         "maintenance": {
           "label": "Repair & Maintenance",
-          "actual": 61723174,
-          "budget": 36644351.35179068
+          "actual": -61723174,
+          "budget": -36644351
         },
         "travelling": {
           "label": "Travelling",
-          "actual": 3752516,
-          "budget": 1503738.9058799688
+          "actual": -3752516,
+          "budget": -1503739
         },
         "stationeries": {
           "label": "Stationeries",
-          "actual": 5929500,
-          "budget": 6650039.107670808
+          "actual": -5929500,
+          "budget": -6650039
         },
         "rent": {
           "label": "Rent",
-          "actual": 10500000,
-          "budget": 6587083.700048291
+          "actual": -10500000,
+          "budget": -6587084
         },
         "communication": {
           "label": "Communication",
-          "actual": 4763291.06,
-          "budget": 6600410.647601379
+          "actual": -4763291,
+          "budget": -6600411
         },
         "electricity": {
           "label": "Electricity & Water",
-          "actual": 27414316,
-          "budget": 23800646.195473604
+          "actual": -27414316,
+          "budget": -23800646
         },
         "insurance": {
           "label": "Insurance",
-          "actual": 2869.33,
-          "budget": 1531964.044793166
+          "actual": 2869,
+          "budget": -1531964
         },
         "recruitment": {
           "label": "Recruitment & Training",
-          "actual": 2180000,
-          "budget": 877524.8885284162
+          "actual": -2180000,
+          "budget": -877525
         },
         "legal_tax": {
           "label": "Legal & Tax",
-          "actual": 6241064.24,
-          "budget": 17409764.750802405
+          "actual": -6241064,
+          "budget": -17409765
         },
         "depreciation": {
           "label": "Depreciation",
-          "actual": 101954502.4,
-          "budget": 98845736.04374997
+          "actual": -101954502,
+          "budget": -98845736
         },
         "consultant": {
           "label": "Consultant",
           "actual": 0,
-          "budget": 251634.39257725154
+          "budget": -251634
         },
         "doubtful": {
           "label": "Allowance for Doubtful",
@@ -2402,21 +1762,21 @@ window.FINANCE_EPICOR_DATA = {
         },
         "advertising": {
           "label": "Advertising",
-          "actual": 21136582,
-          "budget": 9003127.320456987
+          "actual": -21136582,
+          "budget": -9003127
         },
         "sales_expense": {
           "label": "Sales Expense",
-          "actual": 65104164.56,
-          "budget": 82343576.77964558
+          "actual": -65104165,
+          "budget": -82343577
         },
         "office": {
-          "label": "Office",
-          "actual": 43945119,
-          "budget": 40841281.46780649
+          "label": "Office Expense",
+          "actual": -43945119,
+          "budget": -40841281
         },
         "lost": {
-          "label": "Lost",
+          "label": "Lost / Misc",
           "actual": 0,
           "budget": 0
         }
@@ -2425,30 +1785,26 @@ window.FINANCE_EPICOR_DATA = {
     {
       "month": "Okt",
       "monthName": "Oktober",
-      "code": "OKT",
+      "code": "10",
       "showroom": {
         "units": 87,
         "unitsBudget": 76,
-        "cashUnits": 5,
-        "creditUnits": 82,
-        "cashPct": 5.7,
-        "creditPct": 94.3,
-        "sales": 27542173103,
-        "salesBudget": 25984617442.729324,
-        "revenue": 25380323021,
-        "revenueBudget": 25984617442.729324,
-        "cogs": -24247533527.65,
-        "gp": 1132789493.35,
-        "gpBudget": 858778778.3400941,
-        "opex": -568541761.47,
-        "opexBudget": -417099018.9422545,
-        "oi": 189554833.36,
-        "oe": -2237198.95,
-        "pbt": 753802565.24,
-        "pbtBudget": 562585419.7854216,
-        "ratioGp": 4.46,
-        "ratioPbt": 2.97,
-        "ratioOpex": -2.24,
+        "sales": 25371567843,
+        "salesBudget": 25984617443,
+        "revenue": 25371567843,
+        "revenueBudget": 25984617443,
+        "cogs": -24286814938.713947,
+        "gp": 1084752904.2860527,
+        "gpBudget": 858778778,
+        "opex": -119309561,
+        "opexBudget": -417099019,
+        "oi": 189554833,
+        "oe": -2237199,
+        "pbt": 965443343.2860527,
+        "pbtBudget": 562585420,
+        "ratioGp": 4.28,
+        "ratioPbt": 3.81,
+        "ratioOpex": -0.47,
         "ratioOi": 0.75,
         "tunasBenchmark": {
           "revenue": 626116010965,
@@ -2459,27 +1815,27 @@ window.FINANCE_EPICOR_DATA = {
       },
       "workshop": {
         "entries": 807,
-        "entriesBudget": 906.5,
+        "entriesBudget": 907,
         "salesSvc": 478757797,
         "salesPart": 351905237,
         "salesMat": 130433679,
         "salesOil": 286331251,
-        "sales": 1247427964,
-        "salesBudget": 1155904201.2307856,
-        "revenue": 1196152564,
-        "revenueBudget": 1155904201.2307856,
-        "cogs": -743436580.33,
-        "gp": 452715983.66999996,
-        "gpBudget": 479563922.41737515,
-        "opex": -220717249.41,
-        "opexBudget": -183025223.61039087,
-        "oi": 479422.57,
-        "oe": -314563.64,
-        "pbt": 232478156.83,
-        "pbtBudget": 300094565.0713321,
-        "ratioGp": 37.85,
-        "ratioPbt": 19.44,
-        "ratioOpex": -18.45,
+        "sales": 1188248252,
+        "salesBudget": 1155904201,
+        "revenue": 1188248252,
+        "revenueBudget": 1155904201,
+        "cogs": -746995612,
+        "gp": 441252640,
+        "gpBudget": 479563921,
+        "opex": -661820114,
+        "opexBudget": -183025224,
+        "oi": 479423,
+        "oe": -314564,
+        "pbt": 289341635.95726544,
+        "pbtBudget": 300094565,
+        "ratioGp": 37.13,
+        "ratioPbt": 24.35,
+        "ratioOpex": -55.7,
         "ratioOi": 0.04,
         "tunasBenchmark": {
           "revenue": 36965994077.770004,
@@ -2491,132 +1847,92 @@ window.FINANCE_EPICOR_DATA = {
       "total": {
         "units": 87,
         "entries": 807,
-        "cashUnits": 5,
-        "creditUnits": 82,
-        "cashPct": 5.7,
-        "creditPct": 94.3,
-        "sales": 28789601067,
-        "salesBudget": 27140521643.96011,
-        "revenue": 26576475585,
-        "revenueBudget": 27140521643.96011,
-        "cogs": -24990970107.935368,
-        "gp": 1585505477.0646324,
-        "gpBudget": 1338342700.7574692,
-        "opex": -789259010.88,
-        "opexBudget": -600124242.5526453,
-        "oi": 190034255.93,
-        "oe": -2551762.5900000003,
-        "pbt": 986280722.07,
-        "pbtBudget": 862679984.8567537,
-        "ratioGp": 5.97,
-        "ratioPbt": 3.71,
-        "ratioOpex": -2.97,
+        "sales": 26559816095,
+        "salesBudget": 27140521644,
+        "revenue": 26559816095,
+        "revenueBudget": 27140521644,
+        "cogs": -25033810550.713947,
+        "gp": 1526005544.2860527,
+        "gpBudget": 1338342701,
+        "opex": -781129675,
+        "opexBudget": -600124243,
+        "oi": 190034256,
+        "oe": -2551763,
+        "pbt": 1254784979.243318,
+        "pbtBudget": 862679985,
+        "ratioGp": 5.75,
+        "ratioPbt": 4.72,
+        "ratioOpex": -2.94,
         "ratioOi": 0.72,
         "tunasBenchmark": {
           "revenue": 663082005042.77,
           "gpRatio": 3.76,
           "opexRatio": -3.49,
           "ebtRatio": 2.12
-        }
-      },
-      "models": {
-        "CALYA": 14,
-        "HIACE": 6,
-        "INNOVA ZENIX": 6,
-        "AVANZA": 16,
-        "RUSH": 6,
-        "FORTUNER": 1,
-        "AGYA": 4,
-        "VELOZ HYBRID": 18,
-        "NEW AGYA": 3,
-        "HILUX RANGGA PICK UP": 2,
-        "INNOVA": 5,
-        "HILUX NEW": 2,
-        "RAIZE": 2,
-        "INNOVA ZENIX Q": 1,
-        "ALPHARD": 1
-      },
-      "leasings": {
-        "262100000": 1,
-        "326500000": 1,
-        "354000000": 1,
-        "578900000": 1,
-        "622800000": 1,
-        "PT.TOYOTA ASTRA FINANCIAL SERVICES": 36,
-        "PT.ASTRA SEDAYA FINANCE": 14,
-        "PT.BCA FINANCE": 2,
-        "PT.ADIRA DINAMIKA MULTI FINANCE TBK": 2,
-        "PT. MANDIRI TUNAS FINANCE": 22,
-        "PT. MANDIRI UTAMA FINANCE": 2,
-        "MANDIRI TUNAS FINANCE": 1,
-        "PT MANDIRI TUNAS FINANCE": 2,
-        "PT. ASTRA SEDAYA FINANCE": 1
-      },
-      "spvs": {
-        "ALVIN": 31,
-        "MUHAMMAD CAISARIVA": 16,
-        "FERYANTO": 40
+        },
+        "fixedCost": 643818670,
+        "absorptionRate": 68.54
       },
       "expensesBreakdown": {
         "salaries": {
           "label": "Salaries & Allowance",
-          "actual": 467144049.02,
-          "budget": 267233362.95582038
+          "actual": -467144049,
+          "budget": -267233363
         },
         "maintenance": {
           "label": "Repair & Maintenance",
-          "actual": 53873610,
-          "budget": 36644351.35179068
+          "actual": -53873610,
+          "budget": -36644351
         },
         "travelling": {
           "label": "Travelling",
-          "actual": 4248230,
-          "budget": 1503738.9058799688
+          "actual": -4248230,
+          "budget": -1503739
         },
         "stationeries": {
           "label": "Stationeries",
-          "actual": 2999300,
-          "budget": 6650039.107670808
+          "actual": -2999300,
+          "budget": -6650039
         },
         "rent": {
           "label": "Rent",
-          "actual": 8620000,
-          "budget": 6587083.700048291
+          "actual": -8620000,
+          "budget": -6587084
         },
         "communication": {
           "label": "Communication",
-          "actual": 2441724,
-          "budget": 6600410.647601379
+          "actual": -2441724,
+          "budget": -6600411
         },
         "electricity": {
           "label": "Electricity & Water",
-          "actual": 26097876,
-          "budget": 23800646.195473604
+          "actual": -26097876,
+          "budget": -23800646
         },
         "insurance": {
           "label": "Insurance",
-          "actual": 4990802.42,
-          "budget": 1531964.044793166
+          "actual": -4990802,
+          "budget": -1531964
         },
         "recruitment": {
           "label": "Recruitment & Training",
           "actual": 0,
-          "budget": 877524.8885284162
+          "budget": -877525
         },
         "legal_tax": {
           "label": "Legal & Tax",
-          "actual": 6199064.24,
-          "budget": 17409764.750802405
+          "actual": -6199064,
+          "budget": -17409765
         },
         "depreciation": {
           "label": "Depreciation",
-          "actual": 100589445.06,
-          "budget": 98845736.04374997
+          "actual": -100589445,
+          "budget": -98845736
         },
         "consultant": {
           "label": "Consultant",
           "actual": 0,
-          "budget": 251634.39257725154
+          "budget": -251634
         },
         "doubtful": {
           "label": "Allowance for Doubtful",
@@ -2625,25 +1941,89 @@ window.FINANCE_EPICOR_DATA = {
         },
         "advertising": {
           "label": "Advertising",
-          "actual": 18924905,
-          "budget": 9003127.320456987
+          "actual": -18924905,
+          "budget": -9003127
         },
         "sales_expense": {
           "label": "Sales Expense",
-          "actual": 49869614.55,
-          "budget": 82343576.77964558
+          "actual": -49869615,
+          "budget": -82343577
         },
         "office": {
-          "label": "Office",
-          "actual": 40708628,
-          "budget": 40841281.46780649
+          "label": "Office Expense",
+          "actual": -40708628,
+          "budget": -40841281
         },
         "lost": {
-          "label": "Lost",
+          "label": "Lost / Misc",
           "actual": 0,
           "budget": 0
         }
       }
+    },
+    {
+      "month": "Nov",
+      "monthName": "November",
+      "code": "11",
+      "showroom": {
+        "units": 0,
+        "cashUnits": 0,
+        "creditUnits": 0,
+        "cashPct": 0,
+        "creditPct": 0,
+        "oi": 0,
+        "oe": 0,
+        "sales": 20868461265,
+        "revenue": 20868461265,
+        "cogs": -19980057447.84855,
+        "gp": 888403817.151453,
+        "opex": -125547687.93689066,
+        "pbt": 762856129.2145624,
+        "ratioGp": 4.26,
+        "ratioOpex": -0.6,
+        "ratioPbt": 3.66
+      },
+      "workshop": {
+        "entries": 0,
+        "salesSvc": 0,
+        "salesPart": 0,
+        "salesMat": 0,
+        "salesOil": 0,
+        "oi": 0,
+        "oe": 0,
+        "sales": 1302869821,
+        "revenue": 1302869821,
+        "cogs": -836929279,
+        "gp": 465940542,
+        "opex": -552036445.2231092,
+        "pbt": 235302010.99,
+        "ratioGp": 35.76,
+        "ratioOpex": -42.37,
+        "ratioPbt": 18.06
+      },
+      "total": {
+        "units": 0,
+        "entries": 0,
+        "cashUnits": 0,
+        "creditUnits": 0,
+        "cashPct": 0,
+        "creditPct": 0,
+        "oi": 0,
+        "oe": 0,
+        "sales": 22171331086,
+        "revenue": 22171331086,
+        "cogs": -20816986726.84855,
+        "gp": 1354344359.151453,
+        "opex": -677584133.1599998,
+        "pbt": 998158140.2045624,
+        "ratioGp": 6.11,
+        "ratioOpex": -3.06,
+        "ratioPbt": 4.5,
+        "fixedCost": 540985602.15,
+        "absorptionRate": 86.13
+      },
+      "models": {},
+      "opexBreakdown": []
     }
   ]
 };
