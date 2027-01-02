@@ -10009,7 +10009,7 @@
         const net2026Payload = (payload.transactions || [])
           .filter(t => String(t.year) === '2026')
           .reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0);
-        if (payload.transactions && Array.isArray(payload.transactions) && net2026Payload >= 955) {
+        if (payload.transactions && Array.isArray(payload.transactions) && payload.transactions.length > 0) {
           allTransactions = payload.transactions;
           filteredTransactions = [...allTransactions];
           window.dealerSyncMeta = payload.meta;
@@ -10059,7 +10059,7 @@
     const cached2026U = (cachedSales && cachedSales.data && Array.isArray(cachedSales.data.transactions))
       ? cachedSales.data.transactions.filter(t => String(t.year) === '2026').reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0)
       : 0;
-    if (cached2026U >= 955) {
+    if (cached2026U > 0) {
       allTransactions = cachedSales.data.transactions;
       filteredTransactions = [...allTransactions];
       if (cachedSales.data.meta) window.dealerSyncMeta = cachedSales.data.meta;
@@ -10724,10 +10724,10 @@
       const cached2026Units = (rawCachedSales && rawCachedSales.data && Array.isArray(rawCachedSales.data.transactions))
         ? rawCachedSales.data.transactions.filter(t => String(t.year) === '2026').reduce((s, t) => s + (t.qty !== undefined ? Number(t.qty) : 1), 0)
         : 0;
-      if (rawCachedSales && cached2026Units < 955) {
+      if (rawCachedSales && cached2026Units === 0) {
         try { localStorage.removeItem('kc_sync_sales_tx'); } catch (_) {}
       }
-      const cachedSales = cached2026Units >= 955 ? rawCachedSales : null;
+      const cachedSales = cached2026Units > 0 ? rawCachedSales : null;
       const cachedSpm = loadSyncedCache('spm_data');
 
       const [resSales, resTx, resSpm] = await Promise.all([
