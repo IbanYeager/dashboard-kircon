@@ -236,7 +236,17 @@
     const container = document.getElementById('ctrl-sheet-tabs');
     if (!container) return;
 
-    const btns = [{ key: 'cabang', label: 'Controlling Cabang & Tim (Des)' }];
+    const MONTHS_ID_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const MONTHS_ID_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const now = new Date();
+    const curMName = MONTHS_ID_FULL[now.getMonth()];
+    const curMShort = MONTHS_ID_SHORT[now.getMonth()];
+    const curYr = now.getFullYear();
+
+    const cabTitleEl = document.getElementById('ctrl-kpi-cabang-title');
+    if (cabTitleEl) cabTitleEl.textContent = `Cabang ${curMName} ${curYr}`;
+
+    const btns = [{ key: 'cabang', label: `Controlling Cabang & Tim (${curMShort} ${curYr})` }];
     state.sheets.forEach(s => {
       btns.push({ key: s.name, label: `Tab: ${s.name}` });
     });
@@ -696,6 +706,152 @@
     return payload;
   }
 
+  async function autoRollControllingMonthIfNeeded() {
+    const MONTHS_ID_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const now = new Date();
+    const mIdx = now.getMonth();
+    const yr = now.getFullYear();
+    if (yr !== 2027) return false;
+    const targetMonthName = MONTHS_ID_FULL[mIdx];
+    const rollKey = `${yr}-${mIdx}`;
+    if (window._ctrlAutoRolledKey === rollKey) return false;
+
+    const cab = (state.sheets || []).find(s => /^Cabang/i.test(s.name || ''));
+    if (!cab || !cab.values || !cab.values[7]) return false;
+    const hdr = String(cab.values[7][0] || '').trim();
+    if (new RegExp(`${targetMonthName}\\s+${yr}`, 'i').test(hdr)) {
+      window._ctrlAutoRolledKey = rollKey;
+      return false; // Already on current month
+    }
+
+    window._ctrlAutoRolledKey = rollKey;
+    try {
+      const [rModel, rSales] = await Promise.all([
+        fetch('https://docs.google.com/spreadsheets/d/1KmIWrwwD8CNxwlC_R96web3zcdZPvwCsna6lBM7BOqc/gviz/tq?tqx=out:csv&gid=0&t=' + Date.now()),
+        fetch('https://docs.google.com/spreadsheets/d/1KmIWrwwD8CNxwlC_R96web3zcdZPvwCsna6lBM7BOqc/gviz/tq?tqx=out:csv&gid=698375917&t=' + Date.now())
+      ]);
+      if (!rModel.ok || !rSales.ok) return false;
+      const csvModel = await rModel.text();
+      const csvSales = await rSales.text();
+      if (/^\s*<!doctype|^\s*<html/i.test(csvModel)) return false;
+
+      const parseLine = (line) => {
+        const out = []; let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const c = line[i];
+          if (c === '"') { if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+          else if (c === ',' && !inQ) { out.push(cur.trim()); cur = ''; }
+          else cur += c;
+        }
+        out.push(cur.trim());
+        return out;
+      };
+      const mRows = csvModel.split(/\r?\n/).map(parseLine);
+      const sRows = csvSales.split(/\r?\n/).map(parseLine);
+
+      const normM = (m) => String(m || '').toUpperCase().replace(/\s+/g, ' ').trim();
+      const parseModelBlock = (start, end) => {
+        const map = {};
+        for (let i = start; i <= end && i < mRows.length; i++) {
+          const m = normM(mRows[i][1]);
+          const v = parseInt(mRows[i][2 + mIdx], 10) || 0;
+          if (m && v > 0) {
+            map[m] = v;
+            if (m === 'AVANZA') map['AVANZA NEW'] = v;
+            if (m === 'INNOVA') map['INNOVA REBORN'] = v;
+            if (m === 'VELOZ HYBRID') { map['VELOZ HV'] = v; map['VELOZ'] = v; }
+          }
+        }
+        return map;
+      };
+      const mCabMap = parseModelBlock(31, 79);
+      const mFerMap = parseModelBlock(86, 134);
+      const mAlvMap = parseModelBlock(142, 190);
+
+      const spTarget = {};
+      for (let i = 3; i < sRows.length; i++) {
+        const nm = String(sRows[i][1] || '').trim().toUpperCase();
+        const v = parseInt(sRows[i][3 + mIdx * 2], 10);
+        if (nm && !isNaN(v)) spTarget[nm] = v;
+      }
+
+      const postBatch = async (sheetName, updates) => {
+        if (!updates.length) return;
+        await fetch('/api/controlling-data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'batchUpdate', sheetName, updates, appsScriptUrl: getSavedScriptUrl() })
+        });
+      };
+
+      // Update Cabang
+      const cabUpdates = [];
+      const vals = cab.values || [];
+      const fmls = cab.formulas || [];
+      const hasFml = (r0, c0) => Boolean(fmls[r0] && fmls[r0][c0]);
+      if (!hasFml(7, 0)) cabUpdates.push({ row: 8, col: 1, value: `Cabang ${targetMonthName} ${yr}` });
+      if (!hasFml(8, 1)) cabUpdates.push({ row: 9, col: 2, value: `${targetMonthName} ${yr}` });
+      if (!hasFml(8, 4)) cabUpdates.push({ row: 9, col: 5, value: targetMonthName });
+      if (!hasFml(8, 7)) cabUpdates.push({ row: 9, col: 8, value: targetMonthName });
+
+      for (let r0 = 10; r0 < vals.length; r0++) {
+        const row = vals[r0] || [];
+        const mC = normM(row[0]);
+        if (mC && !/^(TOTAL|GRAND TOTAL|TTL)/i.test(mC)) {
+          if (!hasFml(r0, 1)) cabUpdates.push({ row: r0 + 1, col: 2, value: mCabMap[mC] || '' });
+          if (!hasFml(r0, 2)) cabUpdates.push({ row: r0 + 1, col: 3, value: '' });
+        }
+        const mF = normM(row[3]);
+        if (mF && !/^(TOTAL|GRAND TOTAL|TTL)/i.test(mF)) {
+          if (!hasFml(r0, 4)) cabUpdates.push({ row: r0 + 1, col: 5, value: mFerMap[mF] || '' });
+          if (!hasFml(r0, 5)) cabUpdates.push({ row: r0 + 1, col: 6, value: '' });
+        }
+        const mA = normM(row[6]);
+        if (mA && !/^(TOTAL|GRAND TOTAL|TTL)/i.test(mA)) {
+          if (!hasFml(r0, 7)) cabUpdates.push({ row: r0 + 1, col: 8, value: mAlvMap[mA] || '' });
+          if (!hasFml(r0, 8)) cabUpdates.push({ row: r0 + 1, col: 9, value: '' });
+        }
+        const spN = String(row[11] || '').trim().toUpperCase();
+        if (spN && spTarget[spN] !== undefined && !hasFml(r0, 12)) {
+          cabUpdates.push({ row: r0 + 1, col: 13, value: spTarget[spN] });
+        }
+      }
+      await postBatch(cab.name, cabUpdates);
+
+      // Update SPV sheets
+      for (const sName of ['spv feryanto', 'SPV ALVIN ']) {
+        const sh = (state.sheets || []).find(s => s.name.trim().toLowerCase() === sName.trim().toLowerCase());
+        if (!sh) continue;
+        const sUpdates = [];
+        const sVals = sh.values || [];
+        const sFmls = sh.formulas || [];
+        const sHasFml = (r0, c0) => Boolean(sFmls[r0] && sFmls[r0][c0]);
+        for (let r0 = 0; r0 < sVals.length; r0++) {
+          const row = sVals[r0] || [];
+          for (let c0 = 0; c0 < Math.min(5, row.length); c0++) {
+            const v = String(row[c0] || '');
+            if (/(JANUARI|FEBRUARI|MARET|APRIL|MEI|JUNI|JULI|AGUSTUS|SEPTEMBER|OKTOBER|NOVEMBER|DESEMBER)\s+202[67]/i.test(v) && !sHasFml(r0, c0)) {
+              sUpdates.push({ row: r0 + 1, col: c0 + 1, value: v.replace(/(JANUARI|FEBRUARI|MARET|APRIL|MEI|JUNI|JULI|AGUSTUS|SEPTEMBER|OKTOBER|NOVEMBER|DESEMBER)\s+202[67]/i, `${targetMonthName.toUpperCase()} ${yr}`) });
+            }
+          }
+          const spN = String(row[1] || '').trim().toUpperCase();
+          if (spN && row[0] && /^\d+$/.test(String(row[0]).trim())) {
+            if (spTarget[spN] !== undefined) {
+              if (!sHasFml(r0, 6)) sUpdates.push({ row: r0 + 1, col: 7, value: spTarget[spN] });
+              if (!sHasFml(r0, 3)) sUpdates.push({ row: r0 + 1, col: 4, value: spTarget[spN] });
+            }
+            if (!sHasFml(r0, 4)) sUpdates.push({ row: r0 + 1, col: 5, value: '' });
+            if (!sHasFml(r0, 7)) sUpdates.push({ row: r0 + 1, col: 8, value: '' });
+          }
+        }
+        await postBatch(sh.name, sUpdates);
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   async function loadControllingData(forceLive = false) {
     if (state.loading) return;
     state.loading = true;
@@ -727,6 +883,13 @@
         state.appsScriptConfigured = Boolean(json.appsScriptConfigured);
         state.syncedAt = json.syncedAt;
         state.sheets = json.sheets;
+        if (state.mode === 'two_way_apps_script') {
+          const rolled = await autoRollControllingMonthIfNeeded();
+          if (rolled) {
+            state.loading = false;
+            return loadControllingData(true);
+          }
+        }
         updateStatusUI();
         renderSubTabs();
         renderContent();
