@@ -14,13 +14,20 @@
   const ANNUAL_TARGETS = {
     '2024': { rs: 500, foa: 350 },
     '2025': { rs: 610, foa: 425 },
-    '2026': { rs: 711, foa: 556 }
+    '2026': { rs: 711, foa: 556 },
+    '2027': { rs: 918, foa: 579 }
   };
 
   const MONTHLY_TARGETS_2024 = [38, 40, 42, 40, 42, 42, 42, 42, 42, 43, 43, 44]; // 500
   const MONTHLY_TARGETS_2025 = [48, 50, 48, 50, 50, 50, 52, 52, 52, 52, 53, 53]; // 610
   // Identical to MONTHLY_CABANG_TARGETS in dashboard.js (Jan-Oct=710, Jan-Nov=779, Jan-Dec=863)
   const MONTHLY_TARGETS_2026_DEFAULT = [75, 79, 62, 73, 72, 69, 70, 72, 68, 70, 69, 84];
+  const MONTHLY_TARGETS_2027 = [77, 82, 71, 73, 73, 73, 73, 75, 72, 75, 79, 95]; // GAS POL 2027 (918)
+  const SPV_TARGETS_MONTHLY_2027 = {
+    FERYANTO: { Jan: 41, Feb: 40, Mar: 39, Apr: 35, May: 37, Jun: 35, Jul: 40, Aug: 38, Sep: 39, Oct: 39, Nov: 42, Dec: 48 },
+    ALVIN: { Jan: 36, Feb: 41, Mar: 32, Apr: 37, May: 34, Jun: 37, Jul: 34, Aug: 38, Sep: 35, Oct: 37, Nov: 37, Dec: 47 },
+    RIVA: { Jan: 0, Feb: 0, Mar: 0, Apr: 0, May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 0, Dec: 0 }
+  };
 
   const SPV_SHARES = {
     FERYANTO: 305 / 713,
@@ -235,12 +242,14 @@
   function getFoaTargetRatio(yr) {
     if (String(yr) === '2024') return 350 / 500;
     if (String(yr) === '2025') return (window.SUMMARY_2025_FOA_TARGET || 425) / 610;
+    if (String(yr) === '2027') return 579 / 918;
     return 556 / 779;
   }
 
   function getPmaTargetRatio(yr) {
     if (String(yr) === '2024') return 440 / 500;
     if (String(yr) === '2025') return (window.SUMMARY_2025_PMA_TARGET || 533) / 610;
+    if (String(yr) === '2027') return 826 / 918;
     return 681 / 779;
   }
 
@@ -332,7 +341,11 @@
 
     const monthlyRows = MONTHS.map((m, idx) => {
       let mTgt = 0;
-      if (year === '2024') {
+      if (year === '2027') {
+        mTgt = (spvFilter !== 'ALL' && SPV_TARGETS_MONTHLY_2027[spvFilter])
+          ? (SPV_TARGETS_MONTHLY_2027[spvFilter][m] ?? 0)
+          : MONTHLY_TARGETS_2027[idx];
+      } else if (year === '2024') {
         mTgt = spvFilter === 'ALL' ? MONTHLY_TARGETS_2024[idx] : Math.max(1, Math.round(MONTHLY_TARGETS_2024[idx] * spvShare));
       } else if (year === '2025') {
         mTgt = spvFilter === 'ALL' ? MONTHLY_TARGETS_2025[idx] : Math.max(1, Math.round(MONTHLY_TARGETS_2025[idx] * spvShare));

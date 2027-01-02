@@ -63,6 +63,63 @@
     RIVA: { Jan: 22, Feb: 21, Mar: 17, Apr: 20, May: 20, Jun: 19, Jul: 19, Aug: 19, Sep: 18, Oct: 18, Nov: 18, Dec: 0 }
   };
   const MONTHLY_CABANG_TARGETS = [75, 79, 62, 73, 72, 69, 70, 72, 68, 70, 69, 84];
+  const MONTHLY_CABANG_TARGETS_2027 = [77, 82, 71, 73, 73, 73, 73, 75, 72, 75, 79, 95]; // GAS POL 2027 (Total 918)
+  const SPV_TARGETS_YTD_2027 = { FERYANTO: 473, ALVIN: 445, RIVA: 0 };
+  const SPV_TARGETS_MONTHLY_2027 = {
+    FERYANTO: { Jan: 41, Feb: 40, Mar: 39, Apr: 35, May: 37, Jun: 35, Jul: 40, Aug: 38, Sep: 39, Oct: 39, Nov: 42, Dec: 48 },
+    ALVIN: { Jan: 36, Feb: 41, Mar: 32, Apr: 37, May: 34, Jun: 37, Jul: 34, Aug: 38, Sep: 35, Oct: 37, Nov: 37, Dec: 47 },
+    RIVA: { Jan: 0, Feb: 0, Mar: 0, Apr: 0, May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 0, Dec: 0 }
+  };
+  let PMA_TARGET_2027 = 826;
+  let FOA_TARGET_2027 = 579;
+
+  // Live sync target 2027 from GAS POL 2027 spreadsheet
+  (async function syncTargets2027FromSheet() {
+    try {
+      const url = 'https://docs.google.com/spreadsheets/d/1KmIWrwwD8CNxwlC_R96web3zcdZPvwCsna6lBM7BOqc/gviz/tq?tqx=out:csv&gid=0&t=' + Date.now();
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const text = await res.text();
+      if (!text || /^\s*<!doctype|^\s*<html/i.test(text)) return;
+      const parseLine = (line) => {
+        const out = []; let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const c = line[i];
+          if (c === '"') { if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+          else if (c === ',' && !inQ) { out.push(cur.trim()); cur = ''; }
+          else cur += c;
+        }
+        out.push(cur.trim());
+        return out;
+      };
+      const rows = text.split(/\r?\n/).map(parseLine);
+      rows.forEach((r, idx) => {
+        if ((r[16] || '').toUpperCase() === 'PMA' && parseInt(r[17], 10) > 0) PMA_TARGET_2027 = parseInt(r[17], 10);
+        if ((r[16] || '').toUpperCase() === 'FOA' && parseInt(r[17], 10) > 0) FOA_TARGET_2027 = parseInt(r[17], 10);
+        if ((r[0] || '').toUpperCase() === 'TOTAL' && (r[1] || '').toUpperCase() === 'TOTAL') {
+          for (let m = 0; m < 12; m++) {
+            const v = parseInt(r[2 + m], 10);
+            if (!isNaN(v)) MONTHLY_CABANG_TARGETS_2027[m] = v;
+          }
+        }
+        // FERYANTO & ALVIN totals in rows below TARGET CABANG 2027
+        if (idx > 80 && !r[0] && !r[1] && parseInt(r[2], 10) > 0 && parseInt(r[14], 10) > 300) {
+          const sum = parseInt(r[14], 10);
+          const targetObj = sum >= 460 ? SPV_TARGETS_MONTHLY_2027.FERYANTO : SPV_TARGETS_MONTHLY_2027.ALVIN;
+          const spvKey = sum >= 460 ? 'FERYANTO' : 'ALVIN';
+          SPV_TARGETS_YTD_2027[spvKey] = sum;
+          MONTHS.forEach((m, mi) => {
+            const v = parseInt(r[2 + mi], 10);
+            if (!isNaN(v)) targetObj[m] = v;
+          });
+        }
+      });
+      if (String(STATE.year) === '2027') {
+        if (typeof updateKPIs === 'function') updateKPIs();
+        if (typeof renderCharts === 'function') renderCharts();
+      }
+    } catch (_) {}
+  })();
 
   function getActiveMonths2026Count() {
     let maxIdx = 10; // Minimal Jan-Nov (11 bulan)
@@ -1264,7 +1321,18 @@
     const s26 = window.dealerSyncSummary2026 || null;
     const isFull2026Unfiltered = (STATE.year === '2026' || !STATE.year) && STATE.month === 'all' && STATE.quarter === 'all' && STATE.payment === 'all';
     let target = getRunningCabangTarget2026(activeMonths2026);
-    if (STATE.year === '2026') {
+    if (STATE.year === '2027') {
+      if (STATE.month !== 'all') {
+        const idx = MONTHS.indexOf(STATE.month);
+        target = idx >= 0 ? MONTHLY_CABANG_TARGETS_2027[idx] : 77;
+      } else if (STATE.quarter !== 'all') {
+        const qIdx = parseInt(STATE.quarter) - 1;
+        const start = qIdx * 3;
+        target = MONTHLY_CABANG_TARGETS_2027.slice(start, start + 3).reduce((a, b) => a + b, 0);
+      } else {
+        target = MONTHLY_CABANG_TARGETS_2027.reduce((a, b) => a + b, 0);
+      }
+    } else if (STATE.year === '2026') {
       if (STATE.month !== 'all') {
         const idx = MONTHS.indexOf(STATE.month);
         target = idx >= 0 ? MONTHLY_CABANG_TARGETS[idx] : 71;
@@ -1308,7 +1376,18 @@
     }
 
     if (STATE.spv !== 'all') {
-      if (STATE.year === '2026' || !STATE.year) {
+      if (STATE.year === '2027') {
+        if (STATE.month !== 'all') {
+          target = SPV_TARGETS_MONTHLY_2027[STATE.spv]?.[STATE.month] || 0;
+        } else if (STATE.quarter !== 'all') {
+          const qIdx = parseInt(STATE.quarter) - 1;
+          const qMonths = [['Jan', 'Feb', 'Mar'], ['Apr', 'May', 'Jun'], ['Jul', 'Aug', 'Sep'], ['Oct', 'Nov', 'Dec']][qIdx] || [];
+          target = qMonths.reduce((sum, m) => sum + (SPV_TARGETS_MONTHLY_2027[STATE.spv]?.[m] || 0), 0);
+        } else {
+          const spvKey = normalizeSpvCode(STATE.spv);
+          target = SPV_TARGETS_YTD_2027[spvKey] || 0;
+        }
+      } else if (STATE.year === '2026' || !STATE.year) {
         if (STATE.month !== 'all') {
           target = SPV_TARGETS_MONTHLY[STATE.spv]?.[STATE.month] || 0;
         } else if (STATE.quarter !== 'all') {
@@ -1481,7 +1560,18 @@
     let foaTarget = (s26 && s26.targetFoaUnits) ? s26.targetFoaUnits : 556;
     let foaActual = foaActual2026Filtered;
 
-    if (STATE.year === '2025') {
+    if (STATE.year === '2027') {
+      retailTarget = target;
+      const rs27Total = MONTHLY_CABANG_TARGETS_2027.reduce((a, b) => a + b, 0) || 918;
+      const spvShare27 = STATE.spv !== 'all' ? ((SPV_TARGETS_YTD_2027[normalizeSpvCode(STATE.spv)] || 0) / rs27Total) : 1;
+      const periodRatio27 = STATE.month !== 'all'
+        ? ((MONTHLY_CABANG_TARGETS_2027[MONTHS.indexOf(STATE.month)] || 77) / rs27Total)
+        : (STATE.quarter !== 'all'
+          ? (MONTHLY_CABANG_TARGETS_2027.slice((parseInt(STATE.quarter) - 1) * 3, parseInt(STATE.quarter) * 3).reduce((a, b) => a + b, 0) / rs27Total)
+          : 1);
+      foaTarget = Math.round(FOA_TARGET_2027 * periodRatio27 * spvShare27);
+      foaActual = foaActual2026Filtered;
+    } else if (STATE.year === '2025') {
       retailTarget = target;
       const foaTgt25 = window.SUMMARY_2025_FOA_TARGET || 425;
       foaTarget = Math.round((foaTgt25 / (STATE.month !== 'all' ? 12 : (STATE.quarter !== 'all' ? 4 : 1))) * spvShare2024_2025);
@@ -1590,7 +1680,49 @@
     const currentYear = String(STATE.year || '2026');
 
     // Dynamically update Sheet Action Links for all 4 KPI Cards based on Year filter
-    if (currentYear === '2026') {
+    if (currentYear === '2027') {
+      const sheet27Url = 'https://docs.google.com/spreadsheets/d/1KmIWrwwD8CNxwlC_R96web3zcdZPvwCsna6lBM7BOqc/edit?gid=0#gid=0';
+      if (card1SheetBtn) { card1SheetBtn.href = sheet27Url; card1SheetBtn.title = 'Buka Sheet Target GAS POL 2027 di Google Sheets'; }
+      if (card2SheetBtn) { card2SheetBtn.href = sheet27Url; card2SheetBtn.title = 'Buka Sheet Target FOA 2027 di Google Sheets'; }
+      if (card3SheetBtn) { card3SheetBtn.href = sheet27Url; card3SheetBtn.title = 'Buka Sheet Target 2027 di Google Sheets'; }
+      if (card4SheetBtn) { card4SheetBtn.href = sheet27Url; card4SheetBtn.title = 'Buka Sheet Target PMA 2027 di Google Sheets'; }
+
+      const pmaCities27 = ['KOTA BANDUNG', 'KAB. BANDUNG', 'KAB. BANDUNG BARAT', 'KOTA CIMAHI'];
+      const pmaUnits27 = txs.filter(t => {
+        const oc = (t.owner_city || '').trim().toUpperCase();
+        const cityStr = oc || (t.city || '').trim().toUpperCase();
+        return pmaCities27.some(c => cityStr.includes(c));
+      }).reduce((sum, t) => sum + (t.qty !== undefined ? t.qty : 1), 0);
+      const nonPmaUnits27 = Math.max(0, count - pmaUnits27);
+      const rs27Total = MONTHLY_CABANG_TARGETS_2027.reduce((a, b) => a + b, 0) || 918;
+      const spvPmaShare27 = STATE.spv !== 'all' ? ((SPV_TARGETS_YTD_2027[normalizeSpvCode(STATE.spv)] || 0) / rs27Total) : 1;
+      const periodRatio27 = STATE.month !== 'all'
+        ? ((MONTHLY_CABANG_TARGETS_2027[MONTHS.indexOf(STATE.month)] || 77) / rs27Total)
+        : (STATE.quarter !== 'all'
+          ? (MONTHLY_CABANG_TARGETS_2027.slice((parseInt(STATE.quarter) - 1) * 3, parseInt(STATE.quarter) * 3).reduce((a, b) => a + b, 0) / rs27Total)
+          : 1);
+      const pmaTarget27 = Math.round(PMA_TARGET_2027 * periodRatio27 * spvPmaShare27);
+      const pmaAchPct27 = pmaTarget27 > 0 ? (pmaUnits27 / pmaTarget27) * 100 : 0;
+      const isPmaGood27 = pmaUnits27 >= pmaTarget27;
+
+      if (card4Label) card4Label.textContent = 'Aktual PMA';
+      if (card4Desc) card4Desc.textContent = 'Realisasi 4 wilayah Primary Market Area (Target 2027)';
+      if (card4Unit) card4Unit.textContent = 'Unit PMA';
+      if (card4Cap1) card4Cap1.textContent = 'Target PMA';
+      if (card4Cap2) card4Cap2.textContent = 'Luar PMA';
+
+      if (oaVal) oaVal.textContent = formatNum(pmaUnits27);
+      if (oaGrowth) {
+        oaGrowth.textContent = `${pmaAchPct27.toFixed(1)}% Target`;
+        oaGrowth.className = 'kpi-growth-badge ' + (isPmaGood27 ? 'positive' : 'negative');
+      }
+      if (oaBar) {
+        oaBar.style.width = Math.min(100, pmaAchPct27) + '%';
+        oaBar.style.background = isPmaGood27 ? '#16a34a' : '#dc2626';
+      }
+      if (oaTarget) oaTarget.textContent = formatNum(pmaTarget27) + ' Unit';
+      if (oaLy) { oaLy.textContent = formatNum(nonPmaUnits27) + ' Unit'; oaLy.style.color = '#0f172a'; }
+    } else if (currentYear === '2026') {
       if (card1SheetBtn) {
         card1SheetBtn.href = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=0';
         card1SheetBtn.title = 'Buka Sheet Data Penjualan Unit (Tahun 2026) di Google Sheets';
@@ -1648,7 +1780,10 @@
       }
     } else {
       // Dynamic link update for non-2026 (2025, 2024, all)
-      if (currentYear === '2025') {
+      if (currentYear === '2027') {
+      const spvShare27 = spvCode === 'FERYANTO' ? (473 / 918) : (spvCode === 'ALVIN' ? (445 / 918) : (spvCode === 'RIVA' ? 0 : 1));
+      baseFoaTargets = [FOA_TARGET_2027, 150, 67, 30].map(v => Math.round(v * spvShare27));
+    } else if (currentYear === '2025') {
         if (card1SheetBtn) {
           card1SheetBtn.href = 'https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=389587875';
           card1SheetBtn.title = 'Buka Sheet Total DO YTD 2025 (Data Penjualan Unit 2025) di Google Sheets';
@@ -1726,7 +1861,10 @@
 
       if (oaVal) oaVal.textContent = formatNum(foaUnits);
       if (oaGrowth) {
-        if (currentYear === '2025') {
+        if (currentYear === '2027') {
+      const spvShare27 = spvCode === 'FERYANTO' ? (473 / 918) : (spvCode === 'ALVIN' ? (445 / 918) : (spvCode === 'RIVA' ? 0 : 1));
+      baseFoaTargets = [FOA_TARGET_2027, 150, 67, 30].map(v => Math.round(v * spvShare27));
+    } else if (currentYear === '2025') {
           oaGrowth.textContent = '+31,0% YoY';
           oaGrowth.className = 'kpi-growth-badge positive';
         } else {
@@ -1795,12 +1933,15 @@
       const targets = periodMonths.map((m) => {
         const idx = MONTHS.indexOf(m);
         let tgt = MONTHLY_CABANG_TARGETS[idx] || 71;
-        if (STATE.year === '2025') tgt = 51;
+        if (STATE.year === '2027') tgt = MONTHLY_CABANG_TARGETS_2027[idx] || 77;
+        else if (STATE.year === '2025') tgt = 51;
         else if (STATE.year === '2024') tgt = 50;
         else if (STATE.year === 'all') tgt = Math.round(2260 / 12);
 
         if (STATE.spv !== 'all') {
-          if (STATE.year === '2026' || !STATE.year) {
+          if (STATE.year === '2027') {
+            tgt = SPV_TARGETS_MONTHLY_2027[STATE.spv]?.[m] ?? 0;
+          } else if (STATE.year === '2026' || !STATE.year) {
             tgt = SPV_TARGETS_MONTHLY[STATE.spv]?.[m] ?? (SPV_TARGETS_YTD[STATE.spv] ? Math.round(tgt * (SPV_TARGETS_YTD[STATE.spv] / 710)) : 0);
           } else {
             const spvShare = (SPV_TARGETS_YTD[STATE.spv] || 250) / 710;
@@ -2428,12 +2569,15 @@
         const origIdx = MONTHS.indexOf(m);
         const u = yearTxs.filter(t => t.month === m && isSpvInFilter(t.spv, t.sales_person, t.year) && isPaymentInFilter(t.mop)).length;
         let tgt = MONTHLY_CABANG_TARGETS[origIdx] || 71;
-        if (STATE.year === '2025') tgt = 51;
+        if (STATE.year === '2027') tgt = MONTHLY_CABANG_TARGETS_2027[origIdx] || 77;
+        else if (STATE.year === '2025') tgt = 51;
         else if (STATE.year === '2024') tgt = 58;
         else if (STATE.year === 'all') tgt = Math.round(2260 / 12);
 
         if (STATE.spv !== 'all') {
-          if (STATE.year === '2026' || !STATE.year) {
+          if (STATE.year === '2027') {
+            tgt = SPV_TARGETS_MONTHLY_2027[STATE.spv]?.[m] ?? 0;
+          } else if (STATE.year === '2026' || !STATE.year) {
             tgt = SPV_TARGETS_MONTHLY[STATE.spv]?.[m] ?? (SPV_TARGETS_YTD[STATE.spv] ? Math.round(tgt * (SPV_TARGETS_YTD[STATE.spv] / 710)) : 0);
           } else {
             const spvShare = (SPV_TARGETS_YTD[STATE.spv] || 250) / 710;
@@ -3485,7 +3629,10 @@
       (s26 && s26.targetFoaUnits) || 556,
       75, 35, 15
     ];
-    if (currentYear === '2025') {
+    if (currentYear === '2027') {
+      const spvShare27 = spvCode === 'FERYANTO' ? (473 / 918) : (spvCode === 'ALVIN' ? (445 / 918) : (spvCode === 'RIVA' ? 0 : 1));
+      baseFoaTargets = [FOA_TARGET_2027, 150, 67, 30].map(v => Math.round(v * spvShare27));
+    } else if (currentYear === '2025') {
       const foaTgt25Val = window.SUMMARY_2025_FOA_TARGET || 425;
       const pmaTgt25Val = window.SUMMARY_2025_PMA_TARGET || 533;
       const kabBdg25 = Math.max(1, pmaTgt25Val - foaTgt25Val - 30 - 13);
