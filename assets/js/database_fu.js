@@ -684,10 +684,10 @@
       const fAllDoRate = fAllSpk > 0 ? ((fAllDo / fAllSpk) * 100).toFixed(1) + '%' : '0.0%';
 
       const kec8TargetsBySpv = {
-        ALL:      { hot: 60, spk: 53, doCount: 45, spkRate: '88%', doRate: '85%' },
-        FERYANTO: { hot: 25, spk: 22, doCount: 19, spkRate: '88%', doRate: '86%' },
-        ALVIN:    { hot: 19, spk: 17, doCount: 14, spkRate: '89%', doRate: '82%' },
-        RIVA:     { hot: 16, spk: 14, doCount: 12, spkRate: '88%', doRate: '86%' }
+        ALL:      { hot: 60, spk: 47, doCount: 45, spkRate: '78%', doRate: '96%' },
+        FERYANTO: { hot: 25, spk: 20, doCount: 19, spkRate: '80%', doRate: '95%' },
+        ALVIN:    { hot: 19, spk: 15, doCount: 14, spkRate: '79%', doRate: '93%' },
+        RIVA:     { hot: 16, spk: 12, doCount: 12, spkRate: '75%', doRate: '100%' }
       };
       const f8 = (!sftNarrowFilter && kec8TargetsBySpv[activeSpvKey])
         ? kec8TargetsBySpv[activeSpvKey]
@@ -742,7 +742,7 @@
     if (elContSub) elContSub.textContent = `Hasil FU dari ${connDisplay.toLocaleString('id-ID')} Connected`;
 
     const kec8KpiHot = !sftNarrowFilter ? 60 : kec8Sub.hot;
-    const kec8KpiSpk = !sftNarrowFilter ? 53 : kec8Sub.spk;
+    const kec8KpiSpk = !sftNarrowFilter ? 47 : kec8Sub.spk;
     const kec8KpiDo = !sftNarrowFilter ? 45 : kec8Sub.doCount;
 
     // Card 4: Hot Prospect

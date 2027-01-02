@@ -33,8 +33,8 @@
           desc: 'Priority 1 & 2 Territory (8 Kec)',
           theme: 'green',
           stages: [
-            { name: 'Hot Prospect', value: 60, convNext: '88%' },
-            { name: 'SPK', value: 53, convNext: '85%' },
+            { name: 'Hot Prospect', value: 60, convNext: '78%' },
+            { name: 'SPK', value: 47, convNext: '96%' },
             { name: 'DO', value: 45, convNext: null }
           ]
         }
@@ -512,8 +512,8 @@
                 <td class="numeric" style="font-weight: 800; color: #047857;">${stats.groups.HIGH.contacted.toLocaleString('id-ID')}</td>
                 <td class="numeric" style="font-weight: 800;">64</td>
                 <td class="numeric" style="font-weight: 800;">60 <span style="font-size:10px; color:#15803d;">(94%)</span></td>
-                <td class="numeric" style="font-weight: 800;">53 <span style="font-size:10px; color:#15803d;">(88%)</span></td>
-                <td class="numeric" style="font-weight: 900; color: #15803d;">45 <span style="font-size:10px;">(85%)</span></td>
+                <td class="numeric" style="font-weight: 800;">47 <span style="font-size:10px; color:#15803d;">(78%)</span></td>
+                <td class="numeric" style="font-weight: 900; color: #15803d;">45 <span style="font-size:10px;">(96%)</span></td>
               </tr>
               <tr style="background: #eff6ff;">
                 <td><span style="background: #0284c7; color: #fff; font-weight: 800; padding: 2px 10px; border-radius: 12px; font-size: 11px;">MED</span></td>
