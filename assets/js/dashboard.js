@@ -3287,7 +3287,33 @@
     };
 
     let ds = null;
-    if (yr === '2025') {
+    if (yr === '2027') {
+      const base26 = await load2026();
+      if (base26 && Array.isArray(base26.districts)) {
+        const normDist27 = (s) => {
+          let u = String(s || '').toUpperCase().replace(/^KEC\.?\s*/i, '').replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+          if (u === 'UJUNGBERUNG') u = 'UJUNG BERUNG';
+          if (u === 'BUAHBATU') u = 'BUAH BATU';
+          return u;
+        };
+        const byName27 = new Map();
+        base26.districts.forEach(d => {
+          const mObj = {};
+          UPPER_MONTHS.forEach(m => { mObj[m] = 0; });
+          byName27.set(normDist27(d.name), { name: d.name, isFoa: Boolean(d.isFoa), monthly: mObj });
+        });
+        const tx27 = (typeof allTransactions !== 'undefined' && Array.isArray(allTransactions))
+          ? allTransactions.filter(t => String(t.year) === '2027' && String(t.owner_city || '').toUpperCase().trim() === 'KOTA BANDUNG')
+          : [];
+        tx27.forEach(t => {
+          const m = String(t.month || '').toUpperCase().trim();
+          if (!UPPER_MONTHS.includes(m)) return;
+          const entry = byName27.get(normDist27(t.owner_district));
+          if (entry) entry.monthly[m] = (entry.monthly[m] || 0) + 1;
+        });
+        ds = { activeMonths: 12, districts: Array.from(byName27.values()) };
+      }
+    } else if (yr === '2025') {
       ds = await load2025();
     } else if (yr === 'all') {
       const [d25, d26] = await Promise.all([load2025(), load2026()]);
