@@ -1510,8 +1510,9 @@
       }
     }
 
+    // Always use live transaction count from gid=0 so any add/delete in DO sheet reflects immediately
     let rsDisplayCount = count;
-    if (isFull2026Unfiltered && s26) {
+    if (count === 0 && isFull2026Unfiltered && s26) {
       if (STATE.spv === 'all' && s26.rsTotal) {
         rsDisplayCount = s26.rsTotal;
       } else if (STATE.spv !== 'all') {
