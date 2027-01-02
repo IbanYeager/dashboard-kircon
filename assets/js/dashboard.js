@@ -482,6 +482,86 @@
     return _targetSalesPromise;
   };
 
+  let _targetSales2027Promise = null;
+  window.loadTargetSales2027SheetData = function (forceRefresh = false) {
+    if (!forceRefresh && window.SHEET_TARGET_SALES_DATA_2027) {
+      return Promise.resolve(window.SHEET_TARGET_SALES_DATA_2027);
+    }
+    if (!forceRefresh && _targetSales2027Promise) return _targetSales2027Promise;
+
+    const url = 'https://docs.google.com/spreadsheets/d/1KmIWrwwD8CNxwlC_R96web3zcdZPvwCsna6lBM7BOqc/gviz/tq?tqx=out:csv&gid=698375917' + (forceRefresh ? '&t=' + Date.now() : '');
+    _targetSales2027Promise = fetch(url)
+      .then(res => (res.ok ? res.text() : ''))
+      .then(text => {
+        if (!text || /^\s*<!doctype|^\s*<html/i.test(text)) return null;
+        const rows = parseCsvRowsFull(text);
+        const startIdx = rows.findIndex(r => String(r[1] || '').toUpperCase().includes('RAHMAWATI') || String(r[0] || '').toUpperCase().includes('RAHMAWATI'));
+        if (startIdx < 0) return null;
+
+        const isShifted = String(rows[startIdx][1] || '').toUpperCase().includes('RAHMAWATI');
+        const nameIdx = isShifted ? 1 : 0;
+        const spvIdx = isShifted ? 0 : -1;
+        const catIdx = isShifted ? 2 : -1;
+        const janTgtIdx = isShifted ? 3 : 1;
+
+        const list = [];
+        const map = {};
+        for (let i = startIdx; i < rows.length; i++) {
+          const r = rows[i];
+          const name = String(r[nameIdx] || '').trim().toUpperCase();
+          if (!name || name === 'TTL') continue;
+          const spv = spvIdx >= 0 ? normalizeSpvCode(r[spvIdx] || '') : (DECEMBER_SALES_SPV_MAP[name] || CURRENT_SALES_SPV_MAP[name] || '');
+          const category = catIdx >= 0 ? String(r[catIdx] || '').trim() : '';
+
+          const targets = {};
+          const actuals = {};
+          let ttlTgt = 0;
+          let ttlAct = 0;
+          let firstTgtIdx = -1;
+
+          MONTHS.forEach((m, mi) => {
+            const offset = mi * 2;
+            const rawT = String(r[janTgtIdx + offset] ?? '').trim();
+            const rawA = String(r[janTgtIdx + offset + 1] ?? '').trim();
+            const tVal = rawT === '' ? null : (parseInt(rawT.replace(/[^\d-]/g, ''), 10) || 0);
+            const aVal = rawA === '' ? 0 : (parseInt(rawA.replace(/[^\d-]/g, ''), 10) || 0);
+            targets[m] = tVal;
+            actuals[m] = aVal;
+            if (tVal !== null) {
+              ttlTgt += tVal;
+              if (firstTgtIdx === -1) firstTgtIdx = mi;
+            }
+            ttlAct += aVal;
+          });
+
+          const ttlTargetCol = parseInt(String(r[janTgtIdx + 24] ?? '').replace(/[^\d-]/g, ''), 10);
+          const ttlActualCol = parseInt(String(r[janTgtIdx + 25] ?? '').replace(/[^\d-]/g, ''), 10);
+          const isResigned = /resign|keluar|nonaktif|alumni/i.test(category);
+          const item = {
+            name,
+            spv: spv || 'FERYANTO',
+            category,
+            isResigned,
+            targets,
+            actuals,
+            monthlyEval: {},
+            joinMonthIdx: firstTgtIdx !== -1 ? firstTgtIdx : 0,
+            ttlTarget: !isNaN(ttlTargetCol) ? ttlTargetCol : ttlTgt,
+            ttlActual: !isNaN(ttlActualCol) ? ttlActualCol : ttlAct
+          };
+          list.push(item);
+          map[name] = item;
+        }
+
+        const payload = { list, map, updatedAt: new Date().toISOString() };
+        window.SHEET_TARGET_SALES_DATA_2027 = payload;
+        return payload;
+      })
+      .catch(() => null);
+
+    return _targetSales2027Promise;
+  };
+
   function normalizeSpvCode(raw) {
     const s = (raw || '').toUpperCase().trim();
     if (!s) return '';
@@ -6876,11 +6956,23 @@
       return 'Lainnya (Ex-Sales)';
     };
 
+    const matrixTitleEl = document.getElementById('salesmen-matrix-title');
+    if (matrixTitleEl) {
+      const yrLabel = STATE.year === 'all' ? '2024–2027' : (STATE.year || '2026');
+      matrixTitleEl.textContent = `Matriks Target vs Aktual Seluruh Wiraniaga (Januari – Desember ${yrLabel})`;
+    }
+
     const spMap = {};
-    const sheetSalesData = (STATE.year === '2026' && window.SHEET_TARGET_SALES_DATA && Array.isArray(window.SHEET_TARGET_SALES_DATA.list) && window.SHEET_TARGET_SALES_DATA.list.length > 0)
-      ? window.SHEET_TARGET_SALES_DATA
-      : null;
-    if (!sheetSalesData && STATE.year === '2026' && typeof window.loadTargetSalesSheetData === 'function') {
+    const isYr27 = String(STATE.year) === '2027';
+    const isYr26 = String(STATE.year) === '2026';
+    const sheetSalesData = isYr27
+      ? ((window.SHEET_TARGET_SALES_DATA_2027 && Array.isArray(window.SHEET_TARGET_SALES_DATA_2027.list) && window.SHEET_TARGET_SALES_DATA_2027.list.length > 0) ? window.SHEET_TARGET_SALES_DATA_2027 : null)
+      : (isYr26 && window.SHEET_TARGET_SALES_DATA && Array.isArray(window.SHEET_TARGET_SALES_DATA.list) && window.SHEET_TARGET_SALES_DATA.list.length > 0 ? window.SHEET_TARGET_SALES_DATA : null);
+    if (!sheetSalesData && isYr27 && typeof window.loadTargetSales2027SheetData === 'function') {
+      window.loadTargetSales2027SheetData(false).then(data => {
+        if (data && data.list && data.list.length > 0) renderSalesmenLeaderboard();
+      });
+    } else if (!sheetSalesData && isYr26 && typeof window.loadTargetSalesSheetData === 'function') {
       window.loadTargetSalesSheetData(false).then(data => {
         if (data && data.list && data.list.length > 0) renderSalesmenLeaderboard();
       });
@@ -6966,7 +7058,7 @@
         Q4: ['Oct', 'Nov', 'Dec']
       };
       const hasDecSheetAct = sheetSalesData.list.some(s => (s.actuals && s.actuals.Dec > 0));
-      const ytdMonths = hasDecSheetAct ? MONTHS : MONTHS.slice(0, 11);
+      const ytdMonths = (isYr27 || hasDecSheetAct) ? MONTHS : MONTHS.slice(0, 11);
       const allowedMonths = STATE.month !== 'all'
         ? [STATE.month]
         : (STATE.quarter !== 'all' && qMonthsMap[STATE.quarter] ? qMonthsMap[STATE.quarter] : ytdMonths);
