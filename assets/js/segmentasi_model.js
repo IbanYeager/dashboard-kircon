@@ -265,7 +265,34 @@
       return 0;
     };
 
-    if (yearStr === '2026' && tmModels && (!state.spv || state.spv === 'all')) {
+    if (yearStr === '2027' && window.MASTER_TOP_MODEL_TARGETS_2027) {
+      const m27 = (state.spv && state.spv.toUpperCase().includes('FERYANTO') && window.RYAN_TOP_MODEL_TARGETS_2027)
+        ? window.RYAN_TOP_MODEL_TARGETS_2027
+        : ((state.spv && state.spv.toUpperCase().includes('ALVIN') && window.ALVIN_TOP_MODEL_TARGETS_2027)
+          ? window.ALVIN_TOP_MODEL_TARGETS_2027
+          : window.MASTER_TOP_MODEL_TARGETS_2027);
+      Object.entries(m27).forEach(([cand, candTgt]) => {
+        if (['VELOZ', 'INNOVA', 'FORTUNER', 'HIACE', 'HILUX'].includes(cand)) return;
+        if (modelMap[cand] || !candTgt || candTgt <= 0) return;
+        const seg = classifySegment(cand, getSegFn);
+        const isHev = cand.includes('HYBRID') || cand.includes('HEV');
+        if (activeSegFilter === 'HEV' && !isHev) return;
+        if (activeSegFilter !== 'ALL' && activeSegFilter !== 'HEV' && seg !== activeSegFilter) return;
+        if (searchQuery && !`${cand} ${seg}`.toLowerCase().includes(searchQuery)) return;
+        modelMap[cand] = {
+          model: cand,
+          segment: seg,
+          actual: 0,
+          hev: 0,
+          cash: 0,
+          credit: 0,
+          alvin: 0,
+          riva: 0,
+          feryanto: 0,
+          variants: {}
+        };
+      });
+    } else if (yearStr === '2026' && tmModels && (!state.spv || state.spv === 'all')) {
       Object.keys(SHEET_KEY_MAP).forEach(cand => {
         if (cand === 'VELOZ HYBRID' || cand === 'INNOVA' || cand === 'ALPHARD' || cand === 'VELLFIRE') return;
         if (modelMap[cand]) return;
@@ -293,7 +320,15 @@
 
     const rows = Object.values(modelMap).map(rec => {
       let tgt = 0;
-      if (yearStr === '2026') {
+      if (yearStr === '2027' && window.MASTER_TOP_MODEL_TARGETS_2027) {
+        const m27 = (state.spv && state.spv.toUpperCase().includes('FERYANTO') && window.RYAN_TOP_MODEL_TARGETS_2027)
+          ? window.RYAN_TOP_MODEL_TARGETS_2027
+          : ((state.spv && state.spv.toUpperCase().includes('ALVIN') && window.ALVIN_TOP_MODEL_TARGETS_2027)
+            ? window.ALVIN_TOP_MODEL_TARGETS_2027
+            : window.MASTER_TOP_MODEL_TARGETS_2027);
+        const base27 = Number(m27[rec.model] ?? m27[rec.model.toUpperCase()] ?? 0);
+        tgt = Math.round(base27 * periodScale);
+      } else if (yearStr === '2026') {
         const sheetTgt = lookupSheetTarget2026(rec.model);
         if (sheetTgt !== null) {
           tgt = sheetTgt;

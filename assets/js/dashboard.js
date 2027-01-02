@@ -186,6 +186,31 @@
   window.ALVIN_TOP_MODEL_TARGETS = ALVIN_TOP_MODEL_TARGETS;
   window.RIVA_TOP_MODEL_TARGETS = RIVA_TOP_MODEL_TARGETS;
 
+  const MASTER_TOP_MODEL_TARGETS_2027 = {
+    'AVANZA': 139, 'CALYA': 167, 'INNOVA ZENIX HYBRID': 120, 'VELOZ HYBRID': 114,
+    'VELOZ': 114, 'INNOVA REBORN': 93, 'INNOVA': 93, 'AGYA': 52, 'RUSH': 46,
+    'RAIZE': 39, 'HILUX RANGGA': 25, 'FORTUNER': 23, 'FORTUNER 4X2': 23,
+    'HIACE PREMIO': 21, 'HIACE': 41, 'HILUX D-CAB': 18, 'HILUX': 18,
+    'INNOVA ZENIX GAS': 16, 'YARIS CROSS HYBRID': 16, 'ALPHARD HYBRID': 8, 'YARIS CROSS GAS': 1
+  };
+  const RYAN_TOP_MODEL_TARGETS_2027 = {
+    'AVANZA': 73, 'CALYA': 79, 'INNOVA ZENIX HYBRID': 62, 'VELOZ HYBRID': 51,
+    'VELOZ': 51, 'INNOVA REBORN': 50, 'INNOVA': 50, 'AGYA': 27, 'RUSH': 23,
+    'RAIZE': 25, 'HILUX RANGGA': 12, 'FORTUNER': 12, 'FORTUNER 4X2': 12,
+    'HIACE PREMIO': 21, 'HIACE': 31, 'HILUX D-CAB': 6, 'HILUX': 6,
+    'INNOVA ZENIX GAS': 8, 'YARIS CROSS HYBRID': 9, 'ALPHARD HYBRID': 4, 'YARIS CROSS GAS': 1
+  };
+  const ALVIN_TOP_MODEL_TARGETS_2027 = {
+    'AVANZA': 66, 'CALYA': 88, 'INNOVA ZENIX HYBRID': 58, 'VELOZ HYBRID': 52,
+    'VELOZ': 52, 'INNOVA REBORN': 43, 'INNOVA': 43, 'AGYA': 25, 'RUSH': 23,
+    'RAIZE': 14, 'HILUX RANGGA': 13, 'FORTUNER': 11, 'FORTUNER 4X2': 11,
+    'HIACE PREMIO': 11, 'HIACE': 21, 'HILUX D-CAB': 12, 'HILUX': 12,
+    'INNOVA ZENIX GAS': 8, 'YARIS CROSS HYBRID': 7, 'ALPHARD HYBRID': 4, 'YARIS CROSS GAS': 0
+  };
+  window.MASTER_TOP_MODEL_TARGETS_2027 = MASTER_TOP_MODEL_TARGETS_2027;
+  window.RYAN_TOP_MODEL_TARGETS_2027 = RYAN_TOP_MODEL_TARGETS_2027;
+  window.ALVIN_TOP_MODEL_TARGETS_2027 = ALVIN_TOP_MODEL_TARGETS_2027;
+
   // Radar 10 Pillars
   const RADAR_PILLARS = [
     { key: 'target_ach', label: 'TARGET UNIT', benchmark: 'Target (250 / 210)' },
@@ -4028,7 +4053,25 @@
       modelMap[m] = (modelMap[m] || 0) + (t.qty !== undefined ? t.qty : 1);
     });
     const currentYearStr = String(STATE.year || '2026');
-    if (currentYearStr === '2026' && TOP_MODELS_VIEW_MODE === 'all') {
+    const resolveModelTarget2027 = (m) => {
+      const mUpper = String(m || '').toUpperCase();
+      let baseFull = 0;
+      if (spvCode === 'FERYANTO') baseFull = RYAN_TOP_MODEL_TARGETS_2027[m] ?? RYAN_TOP_MODEL_TARGETS_2027[mUpper] ?? 0;
+      else if (spvCode === 'ALVIN') baseFull = ALVIN_TOP_MODEL_TARGETS_2027[m] ?? ALVIN_TOP_MODEL_TARGETS_2027[mUpper] ?? 0;
+      else if (spvCode === 'RIVA') baseFull = 0;
+      else baseFull = MASTER_TOP_MODEL_TARGETS_2027[m] ?? MASTER_TOP_MODEL_TARGETS_2027[mUpper] ?? 0;
+      if (baseFull > 0) {
+        return (isMonthlyFilter || isQuarterlyFilter) ? Math.max(1, Math.round(baseFull * modelPeriodScale)) : baseFull;
+      }
+      return 0;
+    };
+    if (currentYearStr === '2027') {
+      const src27 = spvCode === 'FERYANTO' ? RYAN_TOP_MODEL_TARGETS_2027 : (spvCode === 'ALVIN' ? ALVIN_TOP_MODEL_TARGETS_2027 : MASTER_TOP_MODEL_TARGETS_2027);
+      Object.keys(src27).forEach(cand => {
+        if (cand === 'VELOZ' || cand === 'INNOVA' || cand === 'FORTUNER' || cand === 'HIACE' || cand === 'HILUX') return;
+        if (modelMap[cand] === undefined && (src27[cand] || 0) > 0) modelMap[cand] = 0;
+      });
+    } else if (currentYearStr === '2026' && TOP_MODELS_VIEW_MODE === 'all') {
       Object.keys(MODEL_SHEET_KEYS).forEach(cand => {
         if (cand === 'VELOZ HYBRID' || cand === 'INNOVA' || cand === 'ALPHARD' || cand === 'VELLFIRE') return;
         if (modelMap[cand] === undefined) {
@@ -4057,8 +4100,8 @@
 
     const sortedModels = Object.keys(modelMap).sort((a, b) => {
       if ((modelMap[b] || 0) !== (modelMap[a] || 0)) return (modelMap[b] || 0) - (modelMap[a] || 0);
-      const tb = currentYearStr === '2026' ? resolveModelTarget2026(b) : 0;
-      const ta = currentYearStr === '2026' ? resolveModelTarget2026(a) : 0;
+      const tb = currentYearStr === '2027' ? resolveModelTarget2027(b) : (currentYearStr === '2026' ? resolveModelTarget2026(b) : 0);
+      const ta = currentYearStr === '2027' ? resolveModelTarget2027(a) : (currentYearStr === '2026' ? resolveModelTarget2026(a) : 0);
       return tb - ta;
     });
     const displayModels = (TOP_MODELS_VIEW_MODE === 'top10') ? sortedModels.slice(0, 10) : sortedModels;
@@ -4072,7 +4115,9 @@
     }
 
     const top10Target = displayModels.map(m => {
-      if (currentYearStr === '2024') {
+      if (currentYearStr === '2027') {
+        return resolveModelTarget2027(m);
+      } else if (currentYearStr === '2024') {
         return Math.max(1, Math.round((modelMap[m] || 0) * (700 / 703)));
       } else if (currentYearStr === '2026') {
         return resolveModelTarget2026(m);
@@ -6246,19 +6291,25 @@
     const totalTxs = txs.length;
 
     const modelMap = {};
-    txs.forEach(t => {
-      const m = (t.model || 'LAINNYA').toUpperCase();
+    const addBreakdownModel = (mRaw, incUnit) => {
+      const m = (mRaw || 'LAINNYA').toUpperCase();
       if (!modelMap[m]) {
         let seg = 'MPV';
         if (['RUSH', 'RAIZE', 'FORTUNER', 'COROLLA CROSS', 'YARIS CROSS'].some(k => m.includes(k))) seg = 'SUV';
         else if (['HILUX', 'HIACE', 'RANGGA', 'DYNA'].some(k => m.includes(k))) seg = 'KOMERSIAL';
         else if (['AGYA', 'YARIS'].some(k => m.includes(k))) seg = 'HATCHBACK';
 
-        // Targets resmi dari Form Data Pendukung (scaled per bulan/kuartal bila difilter)
-        const baseModelTgt = MASTER_TOP_MODEL_TARGETS[m] || salesData?.model_targets?.[m] || Math.round(totalTxs * 0.08);
+        const is27 = String(STATE.year) === '2027';
+        const spvC = normalizeSpvCode(STATE.spv);
+        const src27 = is27
+          ? (spvC === 'FERYANTO' ? RYAN_TOP_MODEL_TARGETS_2027 : (spvC === 'ALVIN' ? ALVIN_TOP_MODEL_TARGETS_2027 : MASTER_TOP_MODEL_TARGETS_2027))
+          : null;
+        const baseModelTgt = is27
+          ? (src27[m] || 0)
+          : (MASTER_TOP_MODEL_TARGETS[m] || salesData?.model_targets?.[m] || Math.round(totalTxs * 0.08));
         const bdPeriodScale = (STATE.month && STATE.month !== 'all') ? (1 / 12) : ((STATE.quarter && STATE.quarter !== 'all') ? 0.25 : 1);
-        const bdSpvScale = STATE.spv !== 'all' ? ((SPV_TARGETS_YTD[normalizeSpvCode(STATE.spv)] || 299) / 711) : 1;
-        const oapTarget = Math.max(1, Math.round(baseModelTgt * bdPeriodScale * bdSpvScale));
+        const bdSpvScale = (!is27 && STATE.spv !== 'all') ? ((SPV_TARGETS_YTD[spvC] || 299) / 711) : 1;
+        const oapTarget = is27 ? Math.round(baseModelTgt * bdPeriodScale) : Math.max(1, Math.round(baseModelTgt * bdPeriodScale * bdSpvScale));
 
         modelMap[m] = {
           name: m,
@@ -6267,8 +6318,17 @@
           target: oapTarget
         };
       }
-      modelMap[m].units++;
-    });
+      if (incUnit) modelMap[m].units++;
+    };
+    txs.forEach(t => addBreakdownModel(t.model, true));
+    if (String(STATE.year) === '2027') {
+      const spvC = normalizeSpvCode(STATE.spv);
+      const src27 = spvC === 'FERYANTO' ? RYAN_TOP_MODEL_TARGETS_2027 : (spvC === 'ALVIN' ? ALVIN_TOP_MODEL_TARGETS_2027 : MASTER_TOP_MODEL_TARGETS_2027);
+      Object.entries(src27).forEach(([k, v]) => {
+        if (['VELOZ', 'INNOVA', 'FORTUNER', 'HIACE', 'HILUX'].includes(k)) return;
+        if (v > 0) addBreakdownModel(k, false);
+      });
+    }
 
     const modelsList = Object.values(modelMap).sort((a, b) => b.units - a.units);
 
